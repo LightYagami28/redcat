@@ -81,7 +81,7 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
 
  Alternatively, use `GENERATE_AUTH_KEY` (`0x1008`) combined with `HAS_AUTH_KEY` to trigger read path without generating log output.
 
-7. **Verify extracted key material.** RSA private key returned is in MatrixSSL raw format (not PEM): contains private exponent `d` and modulus `N` directly:
+1. **Verify extracted key material.** RSA private key returned is in MatrixSSL raw format (not PEM): contains private exponent `d` and modulus `N` directly:
 
    ```python
    # The extracted blob is a MatrixSSL-format RSA key: raw (d, N) integers
@@ -91,7 +91,7 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    # for verification. Exact offsets depend on the trusted app version.
    ```
 
-8. **Test heap overflow in `initSigh` handler (command `0x100C`)** independently. Supplying AuthKey alias and challenge whose concatenated length exceeds `0x198` bytes overwrites heap memory after session buffer — usable for arbitrary code execution within trusted app:
+2. **Test heap overflow in `initSigh` handler (command `0x100C`)** independently. Supplying AuthKey alias and challenge whose concatenated length exceeds `0x198` bytes overwrites heap memory after session buffer — usable for arbitrary code execution within trusted app:
 
    ```java
    // initSigh = command 0x100C

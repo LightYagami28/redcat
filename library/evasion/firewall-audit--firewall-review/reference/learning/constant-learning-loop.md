@@ -13,21 +13,25 @@ Every engagement produces **learning candidates** — patterns worth promoting i
 The existing `scripts/propose-skills.py` surfaces candidates when **≥3 auditors request the same severity adjustment on a given detector**. Extend this to also trigger on:
 
 ### Pattern-level triggers (from `feedback.jsonl`)
+
 - `≥3 auditors request_changes same (detector, severity_change)` → severity-rule tune candidate
 - `≥3 auditors mark same finding_id class as "other" with reason containing same key term` → new detector candidate
 - `≥2 auditors add a framework citation not in the primary list` → citation-catalogue extension
 
 ### Pipeline-level triggers (from `held.jsonl` + `quarantine.jsonl`)
+
 - `quarantine reason = "citation_text_mismatch" ≥5% of findings` → parser_raw-text quality regression
 - `quarantine reason = "framework_version_unpinned"` → framework-citation regression; patch detector
 - `held reason = "detector_mismatch" ≥3 distinct rule_ids` → detector overlap; semantic de-dup opportunity
 - `held reason = "secondary_caught_primary_missed" same detector ≥3 engagements` → detector has coverage gap; PROMOTE
 
 ### Vendor / format-level triggers (from parser metrics)
+
 - Parser `can_parse` returned False for a file with extension in `{.cfg, .conf}` where content contains `iptables`-like, `nftables`-like, `juniper junos`, `checkpoint`-like, `sonicwall`-like → NEW VENDOR candidate
 - Parser normalized a rule but emitted `RequiresManualReview` because a reference was unresolved (dynamic address group, missing SG ref) — `≥5 across engagements` → parser enhancement candidate
 
 ### Regulatory / framework-level triggers
+
 - Framework version used is older than the NIST/PCI publication date by `>6 months` — cite-version update candidate
 - New framework control appears in ≥2 findings' external research (pentester notes) not in our catalog → catalog extension candidate
 
@@ -63,6 +67,7 @@ curator_notes: ""
 ## Privacy guardrails
 
 Candidates MUST NOT leak client identifiers. Before writing `.claude/pending/<id>.yaml`:
+
 - Replace client name → `sha256:<hash>` engagement ID
 - Replace device hostnames → `host_<n>` slot-ids
 - Replace IP addresses → RFC1918-safe placeholders (`10.x.y.z`, `172.16.x.y`)

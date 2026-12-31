@@ -5,7 +5,7 @@ KAPE has two execution phases: **Target** (collection) and **Module** (processin
 ## Target (collection) switches
 
 | Switch | Required | Description |
-|--------|----------|-------------|
+| -------- | ---------- | ------------- |
 | `--tsource` | yes | Source drive/volume to copy from (e.g. `C:`, `D:`, `F:\`) |
 | `--target` | yes | Target/compound target name(s), comma-separated (e.g. `KapeTriage`, `!SANS_Triage`, `RegistryHives,EventLogs`) |
 | `--tdest` | yes | Destination directory for collected files |
@@ -19,7 +19,7 @@ KAPE has two execution phases: **Target** (collection) and **Module** (processin
 ## Module (processing) switches
 
 | Switch | Required | Description |
-|--------|----------|-------------|
+| -------- | ---------- | ------------- |
 | `--module` | yes | Module/compound module name(s) (e.g. `!EZParser`, `PECmd`, `MFTECmd`) |
 | `--mdest` | yes | Destination for parsed module output (CSV/JSON/HTML) |
 | `--msource` | no | Source data for processing (defaults to `--tdest` if collecting+processing) |
@@ -29,7 +29,7 @@ KAPE has two execution phases: **Target** (collection) and **Module** (processin
 ## Global / utility switches
 
 | Switch | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `--sync` | Update Targets and Modules from the KapeFiles GitHub repo |
 | `--tlist` | List all available Targets |
 | `--mlist` | List all available Modules |
@@ -65,7 +65,7 @@ Variables: `%d` = KAPE directory, `%m` = machine name.
 ## Config file types
 
 | Extension | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `.tkape` | Target definition (what to collect) |
 | `.mkape` | Module definition (how to process) |
 | `_kape.cli` | Batch command file |

@@ -17,7 +17,7 @@ look nothing alike but are equally useless.
 ## Which engine for which job
 
 | You want | Go to | Why |
-| ---|---|---|
+| --- | --- | --- |
 | Broad coverage of mainstream web | Google | Largest index, worst operator fidelity |
 | Reliable `site:` enumeration, IP/host pivots | Bing | Honours operators more literally; has `ip:` and `contains:` |
 | Non-Latin script, Russian/CIS/Turkish content, image-adjacent work | Yandex | Different crawl priorities; strongest image matching |
@@ -221,7 +221,7 @@ Grade: role **confirmed**, on two documents both retrieved and read. Identity
 ## Pivots
 
 | New selector | Goes to |
-| ---|---|
+| --- | --- |
 | Document files found by `filetype:` | `secrets-in-file-metadata` |
 | Hostnames and subdomains in indexed URLs | `find-hidden-subdomains`, `who-owns-this-domain` |
 | Live services and buckets behind a hit | `find-exposed-servers` |

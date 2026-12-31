@@ -58,6 +58,7 @@ If a `profiles` table lets users UPDATE their own row, they can set `is_admin = 
 
 - **Option A:** Move sensitive fields to a `private` schema table not exposed via PostgREST. Access them through `SECURITY DEFINER` functions.
 - **Option B:** Use column-level privileges:
+
   ```sql
   REVOKE UPDATE ON profiles FROM authenticated;
   GRANT UPDATE (display_name, avatar_url) ON profiles TO authenticated;
@@ -88,12 +89,12 @@ CREATE POLICY "Users upload to own folder"
   );
 ```
 
-
 ## Firebase Security Rules
 
 ### Default Rules Are Dangerous
 
 Never ship these:
+
 ```
 // BAD: world-readable and writable
 allow read, write: if true;
@@ -103,6 +104,7 @@ allow read, write: if request.auth != null;
 ```
 
 Always validate ownership:
+
 ```
 allow read, write: if request.auth.uid == userId;
 ```
@@ -126,12 +128,14 @@ Subcollections are **NOT** secured by parent rules. Each subcollection needs its
 ### Data Validation
 
 Validate data types and sizes on writes:
+
 ```
 allow create: if request.resource.data.displayName is string
   && request.resource.data.displayName.size() <= 50;
 ```
 
 Enforce server timestamps:
+
 ```
 allow create: if request.resource.data.createdAt == request.time;
 ```
@@ -143,7 +147,6 @@ Use custom claims (`request.auth.token.role`) instead of querying a users docume
 ### Cloud Storage Rules
 
 Must validate `contentType`, `size`, and path ownership. Without this, users can upload executables or store files in other users' paths.
-
 
 ## Convex
 

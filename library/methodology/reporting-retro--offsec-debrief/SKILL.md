@@ -56,6 +56,7 @@ Before writing anything, reconstruct the attack history from conversation contex
 #### 4. Attack Chain Summary
 
 Visual representation of the successful path:
+
 ```markdown
 1. Initial Access Method → Result
 2. Exploitation Step → Outcome
@@ -125,6 +126,7 @@ Clearly formatted command output
 #### 7. Key Takeaways
 
 Numbered list of lessons learned:
+
 ```markdown
 ## Key Takeaways
 
@@ -236,7 +238,6 @@ When this skill is invoked:
 
 ### Web Exploitation
 
-
 - Recon (port scan, directory enumeration)
 - Application fingerprinting
 - Vulnerability identification (SQLi, XSS, LFI, etc.)
@@ -245,7 +246,6 @@ When this skill is invoked:
 - Privilege escalation
 
 ### Wireless Security
-
 
 - Interface setup and monitor mode
 - Network discovery
@@ -257,7 +257,6 @@ When this skill is invoked:
 
 ### PWN/Binary
 
-
 - Binary analysis
 - Vulnerability discovery
 - Exploit development
@@ -265,7 +264,6 @@ When this skill is invoked:
 - Privilege escalation
 
 ### Network/Infrastructure
-
 
 - Service enumeration
 - Version fingerprinting

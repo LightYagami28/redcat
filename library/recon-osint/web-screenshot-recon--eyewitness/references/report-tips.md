@@ -24,7 +24,7 @@ eyewitness_output/
 EyeWitness auto-categorizes screenshots by signature matching:
 
 | Category | Description |
-| ----------|-------------|
+| ---------- | ------------- |
 | `Login_Pages` | Generic login forms |
 | `Cisco` | Cisco ASA, IOS, ASDM |
 | `Citrix` | Citrix NetScaler, StoreFront |

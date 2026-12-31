@@ -15,7 +15,7 @@ industry is US-centric. Note that almost everything below is county- or
 state-level, so "is this public?" has fifty-plus answers.
 
 | Record type | Source | Access | Reliability | Notes |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Property ownership, deeds, mortgages | County recorder / register of deeds; county assessor for valuation and mailing address | Mostly Open online, some Paid, some in-person | Very high — primary | The single best free confirmation source for an address. Entity-held property hides the individual |
 | Civil and criminal court records, federal | PACER; CourtListener/RECAP as a free archive of already-purchased documents | PACER Paid per page, RECAP Open | Very high | Read the disposition. RECAP only has what someone already bought |
 | Court records, state and county | Per-state portals, quality ranging from full-text search to a paper index | Open to Closed, varies wildly | High at origin | The biggest coverage gap in US research. Name-only indexes create false matches |
@@ -37,7 +37,7 @@ state-level, so "is this public?" has fifty-plus answers.
 Far more restricted than the US on individuals, more open than the US on companies.
 
 | Record type | Source | Access | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Company officers, including a service address and birth month/year | Companies House | Open, free, with an API | The richest free person-to-business source in any jurisdiction |
 | Land and property ownership | HM Land Registry (England and Wales), Registers of Scotland, Land and Property Services (NI) | Paid per title | Not free-searchable by person name; you search by property |
 | Electoral register | The edited/open register is commercially licensed; the full register is restricted | Restricted / Paid | Individuals can opt out of the open register |
@@ -69,7 +69,7 @@ catalogue in `who-really-owns-it`.
 ## Canada, Australia, New Zealand
 
 | Jurisdiction | Notable open sources |
-| ---|---|
+| --- | --- |
 | Canada | Federal and provincial corporate registries; provincial land registries (mostly Paid); court records by province with varying access; professional regulators by province |
 | Australia | ASIC Connect for company and licensing records; ABN Lookup for business numbers; state land titles offices (Paid); AustLII for judgments; state and federal court portals |
 | New Zealand | The Companies Office register, which is unusually open and free; land information services (Paid); NZLII for judgments |
@@ -90,7 +90,7 @@ low-transparency jurisdiction tells you nothing about your subject.
 Use this to answer "what should I confirm this broker field against?"
 
 | Broker field | Confirm against |
-|---|---|
+| --- | --- |
 | Current address | Property record, court filing, voter file where public, a utility or regulatory filing |
 | Address history | Deeds with transaction dates, court filings with dates |
 | Age / date of birth | Voter file, professional licence, corporate officer record where DOB is published, vital records index |
@@ -105,7 +105,7 @@ Use this to answer "what should I confirm this broker field against?"
 ## Opt-out and suppression
 
 | Mechanism | Scope | Durability |
-| ---|---|---|
+| --- | --- | --- |
 | Per-broker opt-out form | One broker | Low — records re-ingest on refresh |
 | Statutory deletion mechanisms (California's broker registration and deletion scheme; broker registries such as Vermont's) | Registered brokers in that state | Higher, because it is a legal obligation rather than a courtesy |
 | GDPR/UK erasure and objection requests | Any controller in scope | High, and enforceable |

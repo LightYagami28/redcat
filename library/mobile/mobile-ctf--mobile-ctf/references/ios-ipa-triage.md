@@ -34,6 +34,7 @@ codesign -dv --entitlements - <bin>     # entitlements, signing
 ```
 
 Class/method recovery from Objective-C metadata (Swift is partially stripped — fall back to `nm`/decompiler):
+
 ```bash
 ipsw class-dump <bin>      # or classdump-dyld / class-dump
 nm -gU <bin>               # exported symbols
@@ -44,6 +45,7 @@ Load into Ghidra/IDA/Binary Ninja/radare2 for control-flow on the flag check.
 ## FairPlay encryption
 
 App Store binaries are FairPlay-encrypted: `otool -l <bin> | grep -A4 LC_ENCRYPTION_INFO` shows `cryptid 1`. Encrypted regions disassemble as garbage. You cannot statically decrypt — get a decrypted copy from a jailbroken device:
+
 - `frida-ios-dump` — pulls a decrypted IPA over USB.
 - `dumpdecrypted.dylib` via `DYLD_INSERT_LIBRARIES` against the running app.
 - `bfinject` / `bagbak` as alternatives.
@@ -53,6 +55,7 @@ CTF/lab artifacts are usually already decrypted (`cryptid 0`) — check before a
 ## Dynamic analysis (device or patched IPA)
 
 `objection` runs Frida and needs no jailbreak if the IPA is patched (`objection patchipa`):
+
 ```
 frida-ps -Uai                          # list installed apps + bundle IDs
 objection -g <bundle-id> explore

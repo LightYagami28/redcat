@@ -7,7 +7,7 @@ description: Katana crawler syntax, depth/js/known-files behavior, and stable co
 
 Official docs:
 
-- https://docs.projectdiscovery.io/opensource/katana/usage
+- <https://docs.projectdiscovery.io/opensource/katana/usage>
 - <https://docs.projectdiscovery.io/opensource/katana/running>
 - <https://github.com/projectdiscovery/katana>
 

@@ -71,7 +71,7 @@ Or grab the prebuilt `bin/multcheck_64.exe` from the repo.
 
 `config.json` in the MultCheck root declares each engine + its CLI invocation
 
-+ the regex/string MultCheck uses to detect a hit. Mirror the engines you
+- the regex/string MultCheck uses to detect a hit. Mirror the engines you
 care about for the target environment — drop ones you don't.
 
 ## Workflow inside Net-Runner

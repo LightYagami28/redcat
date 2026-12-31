@@ -13,6 +13,7 @@ metadata:
 ## 触发条件
 
 在以下场景使用本技能:
+
 - 内网发现 SCCM / MECM / ConfigMgr 服务 (站点服务器、MP、DP)
 - DNS 枚举发现 `_mssms_mp` 或 `_mssms_sul` SRV 记录
 - 发现 Management Point (MP) 或 Distribution Point (DP)
@@ -28,7 +29,7 @@ metadata:
 ## SCCM 架构速查表
 
 | 角色 | 说明 | 默认端口 | 关键标识 |
-|------|------|----------|----------|
+| ------ | ------ | ---------- | ---------- |
 | **Primary Site Server** | 核心管理服务器 | - | 运行 SMS_SITE_COMPONENT_MANAGER |
 | **Management Point (MP)** | 客户端策略分发 | 80/443 | IIS CCM_* 虚拟目录 |
 | **Distribution Point (DP)** | 内容分发 | 80/443 | SMS_DP$ 共享 / SCCMContentLib$ |
@@ -394,7 +395,7 @@ ntlmrelayx.py -t "https://$REMOTE_SMS_PROVIDER/AdminService/wmi/SMS_Admin" \
 ## 工具参考
 
 | 工具 | 用途 | 平台 |
-|------|------|------|
+| ------ | ------ | ------ |
 | sccmhunter | SCCM 侦察/利用/管理 | Linux |
 | SharpSCCM | SCCM 客户端利用 | Windows |
 | SCCMSecrets | 策略/NAA/DP 提取 | Linux |

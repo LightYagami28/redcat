@@ -33,6 +33,7 @@ Detect frontend frameworks and libraries by analyzing JavaScript global variable
 Check for framework-specific global variables in page context.
 
 **Global Variable Patterns:**
+
 ```json
 {
   "React": {
@@ -101,6 +102,7 @@ Check for framework-specific global variables in page context.
 Find framework-specific DOM attributes.
 
 **DOM Attribute Patterns:**
+
 ```json
 {
   "data-reactroot": {"tech": "React", "confidence": 90},
@@ -126,6 +128,7 @@ Find framework-specific DOM attributes.
 Analyze JavaScript file naming patterns and paths.
 
 **Bundle Pattern Detection:**
+
 ```json
 {
   "/_next/static/": {"tech": "Next.js", "confidence": 95},
@@ -144,6 +147,7 @@ Analyze JavaScript file naming patterns and paths.
 ```
 
 **Version Extraction:**
+
 ```text
 Next.js: /_next/static/chunks/main-[hash].js → Version in __NEXT_DATA__
 React: Detect version from React DevTools hook or package
@@ -162,6 +166,7 @@ Test for exposed source map files.
 4. Extract original file names if available
 
 **Source Map URLs:**
+
 ```
 {script}.js.map
 {script}.min.js.map
@@ -173,6 +178,7 @@ sourceMappingURL={url}
 Find analytics and tracking libraries.
 
 **Analytics Global Patterns:**
+
 ```json
 {
   "Google Analytics": {

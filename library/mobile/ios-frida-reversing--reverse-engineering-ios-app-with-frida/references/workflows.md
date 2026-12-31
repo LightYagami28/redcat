@@ -29,7 +29,7 @@
 ## Decision Matrix: iOS RE Approach
 
 | Binary Type | Static Tool | Dynamic Tool | Notes |
-| -------------|------------|-------------|-------|
+| ------------- | ------------ | ------------- | ------- |
 | Objective-C | class-dump + Ghidra | Frida ObjC.classes | Full runtime visibility |
 | Swift (NSObject-based) | dsdump + Ghidra | Frida ObjC.classes | Partial visibility |
 | Pure Swift | Ghidra + Swift demangling | Frida Module.enumerateExports | Limited runtime access |

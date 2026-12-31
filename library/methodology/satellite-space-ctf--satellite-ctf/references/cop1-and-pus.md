@@ -37,7 +37,7 @@ CTF impact: `V(R)` starts at 0. Your first AD frame must carry `N(S)=0`, the sec
 Set by the Bypass Flag and Control Command Flag in the TC primary header:
 
 | Bypass | Ctrl | Type | Meaning |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | 0 | 0 | **AD** | Sequence-Controlled data; FARM checks `N(S)`. Default for reliable command. |
 | 1 | 0 | **BD** | Expedited data; FARM acceptance bypassed. |
 | 1 | 1 | **BC** | Control command (Unlock / Set V(R)); FARM bypassed. |
@@ -55,7 +55,7 @@ Both are sent inside a BC frame (bypass=1, ctrl=1) with a normal primary header 
 ## CLCW bit map (32-bit OCF in downlink TM)
 
 | Field | Bits | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | Control Word Type | 1 | `0` for CLCW |
 | CLCW Version Number | 2 | `00` |
 | Status Field | 3 | mission-defined |
@@ -84,7 +84,7 @@ PUS packets are CCSDS space packets (`sechdr=1`) carrying a standardized seconda
 ## PUS service catalog (standard service types)
 
 | ST | Service | Common subservices |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Request verification | `TM[1,1/2]` accept ok/fail, `TM[1,7/8]` complete ok/fail |
 | 2 | Device access | raw device command/read |
 | 3 | Housekeeping & diagnostics | `TC[3,1]` define HK, `TM[3,25]` HK report |
@@ -113,7 +113,7 @@ Every PUS TC/TM packet ends with a 16-bit CRC: **CRC-CCITT, poly `0x1021`, init 
 The TC secondary header's 4-bit ack flags request four separate reports:
 
 | Bit | Report | PUS service |
-|---|---|---|
+| --- | --- | --- |
 | Acceptance | acknowledge acceptance | `TM[1,1]` ok / `TM[1,2]` fail |
 | Start of execution | started executing | `TM[1,3]` / `TM[1,4]` |
 | Progress of execution | intermediate progress | `TM[1,5]` / `TM[1,6]` |

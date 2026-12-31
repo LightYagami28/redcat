@@ -2,7 +2,6 @@
 
 > Methodology for auditing container runtimes, image builders, and orchestration components.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -35,6 +34,7 @@
 - Device access (`/dev/sda`, `/dev/mem`)
 
 **Audit:**
+
 ```
 Container Process → [syscall / interface] → Kernel → Host
 Check: What namespace/cgroup/seccomp restrictions are in place?
@@ -101,7 +101,7 @@ Check: What capabilities does the container have?
 ## Dangerous Container Configurations
 
 | Configuration | Risk |
-| ---|---|
+| --- | --- |
 | `--privileged` | Full host access, trivial escape |
 | `--pid=host` | See host processes, ptrace |
 | `--net=host` | Access host network services |

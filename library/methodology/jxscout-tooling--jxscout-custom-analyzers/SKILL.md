@@ -20,6 +20,7 @@ Three types: **regex**, **derived**, **script**. All configured in project's `se
 For JS/TS code pattern matching (function calls, assignments, data flow, control structures), **prefer AST-based analysis via script analyzers** (e.g. semgrep) over regex. Regex works for simple literal patterns -- hardcoded URLs, API keys, specific strings -- but fragile for code constructs (misses variations in whitespace, formatting, nesting, comments).
 
 Rule of thumb:
+
 - **Regex**: simple string patterns not depending on code structure
 - **Derived**: narrowing down existing match kind by value
 - **Script (semgrep)**: anything involving code semantics -- function calls, assignments, data flow, missing checks
@@ -231,6 +232,7 @@ jxscout-pro-v2 -c retrigger-events --subscriber analyzer [options]
 ```
 
 Options:
+
 - `--glob <pattern>` -- only retrigger for files matching glob (e.g. `*.js`, `/path/to/*.html`)
 - `--event-name <name>` -- filter by event name (repeatable)
 - `--status <status>` -- filter by status: `done`, `failed`, `killed` (repeatable)
@@ -280,6 +282,7 @@ By default, matches with same value collapsed into single tree node (e.g. `/api/
 For source/sink analyzers, collapsing is **wrong**. Two matches like `document.innerHTML = e` can have same textual value but represent completely different code locations with different variables, contexts, security implications. Set `"dont_collapse_individual_matches": true` so every match gets own node.
 
 Rule of thumb:
+
 - **Collapse** (default, or `false`): match value alone tells you everything -- paths, URLs, hostnames, secrets, query params
 - **Don't collapse** (`true`): match value is code snippet where surrounding context matters -- sinks (`innerHTML`, `eval`), event handlers (`onmessage`), assignments, function calls
 

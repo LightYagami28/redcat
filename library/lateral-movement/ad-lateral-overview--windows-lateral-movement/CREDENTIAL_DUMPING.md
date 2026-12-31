@@ -1,6 +1,5 @@
 # Credential Dumping Techniques
 
-
 ---
 
 ## 1. LSASS MEMORY DUMP TECHNIQUES
@@ -8,7 +7,7 @@
 ### Method Comparison
 
 | Method | Tool | AV Detection Risk | Requires | Notes |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | MiniDump (comsvcs.dll) | Built-in Windows DLL | Medium | Admin + SeDebugPrivilege | Commonly monitored |
 | ProcDump | Sysinternals (signed) | Medium-High | Admin | Microsoft-signed, but well-known |
 | Mimikatz | Custom | High | Admin + SeDebugPrivilege | Most capable, most detected |
@@ -259,7 +258,7 @@ secretsdump.py -ntds ntds.dit -system SYSTEM LOCAL -outputfile domain_hashes
 ## 6. WINDOWS CREDENTIAL LOCATIONS SUMMARY
 
 | Location | Contents | Extraction Tool |
-|---|---|---|
+| --- | --- | --- |
 | LSASS memory | NTLM hashes, Kerberos tickets, plaintext (WDigest) | Mimikatz, nanodump, lsassy |
 | SAM hive | Local account NTLM hashes | reg save + secretsdump |
 | SECURITY hive | LSA secrets, cached domain creds | reg save + secretsdump |

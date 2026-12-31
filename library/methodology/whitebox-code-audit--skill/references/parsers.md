@@ -2,7 +2,6 @@
 
 > Methodology for auditing parsers, codec implementations, and protocol handlers.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -24,6 +23,7 @@
 Parsers operate at the boundary between untrusted input and trusted internal state. Every parser converts raw bytes into structured data — a fundamentally dangerous operation.
 
 **Parser bugs provide:**
+
 - Direct code execution (memory corruption in native parsers)
 - State confusion (logic bugs in managed-language parsers)
 
@@ -53,6 +53,7 @@ For stateful parsers:
 ### 3. Length / Size Handling
 
 The most common source of parser vulnerabilities:
+
 - Are all length fields validated before use as allocation size?
 - Can integer overflow occur in length calculations?
 - What happens with zero-length fields?

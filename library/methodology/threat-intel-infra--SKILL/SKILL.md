@@ -71,7 +71,6 @@ mitre_f3:
 
 Threat actor infrastructure tracking involves monitoring and mapping adversary-controlled assets including command-and-control (C2) servers, phishing domains, exploit kit hosts, bulletproof hosting, and staging servers. This skill covers using passive DNS, certificate transparency logs, Shodan/Censys scanning, WHOIS analysis, and network fingerprinting to discover, track, and pivot across threat actor infrastructure over time.
 
-
 ## When to Use
 
 - When managing security operations that require tracking threat actor infrastructure
@@ -102,7 +101,6 @@ Passive DNS databases record DNS query/response data observed at recursive resol
 Certificate Transparency (CT) logs publicly record all SSL/TLS certificates issued by CAs. Monitoring CT logs reveals new certificates registered for suspicious domains, helping identify phishing sites and C2 infrastructure before they become active.
 
 ### Network Fingerprinting
-
 
 - **JARM**: Active TLS server fingerprint (hash of TLS handshake responses)
 - **JA3S**: Passive TLS server fingerprint (hash of Server Hello)

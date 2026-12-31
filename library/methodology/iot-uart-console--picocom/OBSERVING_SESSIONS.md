@@ -9,6 +9,7 @@ The `serial_helper.py` script now includes built-in session logging that capture
 ### Usage
 
 **Terminal 1 - Run the helper script with logging:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py \
   --device /dev/ttyUSB0 \
@@ -18,6 +19,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Terminal 2 - Watch the log in real-time:**
+
 ```bash
 tail -f /tmp/serial_session.log
 ```
@@ -25,6 +27,7 @@ tail -f /tmp/serial_session.log
 ### What Gets Logged
 
 The logfile captures:
+
 - Session start/end timestamps
 - All data sent to the device (commands)
 - All data received from the device (responses, prompts, echoes)
@@ -77,6 +80,7 @@ For true real-time observation or when you need multiple simultaneous connection
 ### Setup
 
 **Terminal 1 - Create virtual port with socat:**
+
 ```bash
 sudo socat -d -d \
   PTY,raw,echo=0,link=/tmp/vserial0 \
@@ -86,11 +90,13 @@ sudo socat -d -d \
 This creates two linked virtual serial ports that mirror each other.
 
 **Terminal 2 - Bridge real device to one virtual port:**
+
 ```bash
 sudo socat /dev/ttyUSB0,raw,echo=0,b115200 /tmp/vserial0
 ```
 
 **Terminal 3 - Use helper script on the bridge:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py \
   --device /tmp/vserial1 \
@@ -99,6 +105,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Terminal 4 - Observe on picocom:**
+
 ```bash
 picocom -b 115200 --nolock --echo --omap crlf /tmp/vserial0
 ```
@@ -124,11 +131,13 @@ If you prefer `screen` over `picocom`, you can use its built-in logging feature.
 ### Usage
 
 **Start screen with logging:**
+
 ```bash
 screen -L -Logfile /tmp/serial_screen.log /dev/ttyUSB0 115200
 ```
 
 Then in another terminal:
+
 ```bash
 tail -f /tmp/serial_screen.log
 ```
@@ -150,6 +159,7 @@ tail -f /tmp/serial_screen.log
 For read-only observation without interfering with the helper script:
 
 **Terminal 1 - Run helper script normally:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py \
   --device /dev/ttyUSB0 \
@@ -157,6 +167,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Terminal 2 - Spy on the device (read-only):**
+
 ```bash
 # This reads without opening the port exclusively
 cat /dev/ttyUSB0 | tee /tmp/spy.log
@@ -165,6 +176,7 @@ cat /dev/ttyUSB0 | tee /tmp/spy.log
 ### Warnings
 
 ⚠️ This method is unreliable:
+
 - May miss data that was read by the helper script
 - Can cause timing issues
 - Not recommended for production use
@@ -173,7 +185,7 @@ cat /dev/ttyUSB0 | tee /tmp/spy.log
 ## Comparison Matrix
 
 | Method | Real-time | Easy Setup | Multi-Observer | Reliable | Recommended |
-|--------|-----------|------------|----------------|----------|-------------|
+| -------- | ----------- | ------------ | ---------------- | ---------- | ------------- |
 | Built-in Logging | Near | ✅ Yes | Limited | ✅ Yes | ⭐ **Best** |
 | socat Mirror | ✅ Yes | ❌ Complex | ✅ Yes | ✅ Yes | Advanced |
 | screen -L | Near | ✅ Yes | Limited | ✅ Yes | Manual use |
@@ -186,6 +198,7 @@ cat /dev/ttyUSB0 | tee /tmp/spy.log
 When Claude is using the skill to interact with your device:
 
 1. **Before starting**, set up a log watcher:
+
    ```bash
    # Terminal 1
    touch /tmp/device_session.log
@@ -193,6 +206,7 @@ When Claude is using the skill to interact with your device:
    ```
 
 2. **Tell Claude to use logging**:
+
    ```
    Please enumerate the device and log the session to /tmp/device_session.log
    ```
@@ -202,6 +216,7 @@ When Claude is using the skill to interact with your device:
 ### For Manual Debugging
 
 1. Use the interactive mode with logging:
+
    ```bash
    python3 .claude/skills/picocom/serial_helper.py \
      --device /dev/ttyUSB0 \
@@ -212,6 +227,7 @@ When Claude is using the skill to interact with your device:
    ```
 
 2. In another terminal, watch the log:
+
    ```bash
    tail -f /tmp/debug.log
    ```
@@ -230,17 +246,20 @@ If you need both automated scripting AND manual interaction:
 ## Example: Watching Claude Enumerate a Device
 
 **Terminal 1 - Start log watcher:**
+
 ```bash
 tail -f /tmp/device_enum.log
 ```
 
 **Terminal 2 - Run Claude Code and tell it:**
+
 ```
 Please enumerate the Uniview camera using the serial helper with
 --logfile /tmp/device_enum.log so I can watch what's happening
 ```
 
 **Terminal 1 Output (real-time):**
+
 ```
 ============================================================
 Session started: 2025-10-19T23:30:15.123456
@@ -264,6 +283,7 @@ help
 **Problem:** `tail -f` shows nothing
 
 **Solutions:**
+
 ```bash
 # Make sure the file exists first
 touch /tmp/serial_session.log
@@ -281,6 +301,7 @@ tail -f -n +1 /tmp/serial_session.log
 **Problem:** Multiple processes trying to access device
 
 **Solutions:**
+
 ```bash
 # Check what's using it
 fuser /dev/ttyUSB0
@@ -296,6 +317,7 @@ sudo usermod -a -G dialout $USER
 **Problem:** Device already opened
 
 **Solutions:**
+
 ```bash
 # Kill all processes using the device
 sudo fuser -k /dev/ttyUSB0
@@ -310,6 +332,7 @@ sleep 1
 
 1. **Always use logging** for important sessions - you can analyze them later
 2. **Use descriptive log filenames** with timestamps:
+
    ```bash
    --logfile "/tmp/device_$(date +%Y%m%d_%H%M%S).log"
    ```
@@ -317,6 +340,7 @@ sleep 1
 3. **Keep logs for documentation** - they're valuable for reports and analysis
 
 4. **Use --debug with --logfile** to get both debug info and I/O logs:
+
    ```bash
    python3 .claude/skills/picocom/serial_helper.py \
      --device /dev/ttyUSB0 \
@@ -326,6 +350,7 @@ sleep 1
    ```
 
 5. **Compress old logs** to save space:
+
    ```bash
    gzip /tmp/old_session.log
    ```
@@ -333,21 +358,27 @@ sleep 1
 ## Security Considerations
 
 ⚠️ **Log files may contain sensitive information:**
+
 - Passwords entered during sessions
 - Cryptographic keys or tokens
 - Network configurations
 - Device identifiers
 
 **Recommendations:**
+
 - Store logs in secure locations (not /tmp for sensitive data)
 - Use proper file permissions:
+
   ```bash
   chmod 600 /tmp/sensitive_session.log
   ```
+
 - Shred logs after analysis:
+
   ```bash
   shred -u /tmp/sensitive_session.log
   ```
+
 - Never commit logs to public repositories
 
 ## Summary
@@ -357,6 +388,7 @@ sleep 1
 **For advanced needs:** Use socat to create a virtual serial port mirror for true real-time observation and multi-process access.
 
 **Key Command:**
+
 ```bash
 # Start with logging
 python3 .claude/skills/picocom/serial_helper.py \

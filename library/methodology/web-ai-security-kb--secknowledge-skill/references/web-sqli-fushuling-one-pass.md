@@ -1,7 +1,7 @@
 # SQL 注入一命通关实战速查
 
 > 来源: fushuling「SQL注入一命通关!」
-> URL: https://fushuling.com/index.php/2023/04/07/sql%E6%B3%A8%E5%85%A5%E4%B8%80%E5%91%BD%E9%80%9A%E5%85%B3/
+> URL: <https://fushuling.com/index.php/2023/04/07/sql%E6%B3%A8%E5%85%A5%E4%B8%80%E5%91%BD%E9%80%9A%E5%85%B3/>
 > 发布时间: 2023-04-07
 >
 > 本条目是 VulnClaw 基于公开文章整理的原创速查笔记，不是原文全文镜像。使用时以授权 CTF、靶场、SRC 或明确授权测试为边界。

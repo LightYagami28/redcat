@@ -36,7 +36,6 @@
 
 Record target URL, login account name, selected difficulty, module route, source path, date, tool commands, proxy settings, and screenshots/images used as supporting evidence.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -65,7 +64,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub setup 4](./images/github-04.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa4.png
-
 
 ## Source-Specific Files
 

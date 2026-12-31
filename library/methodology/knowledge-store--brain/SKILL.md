@@ -6,6 +6,7 @@ disable-model-invocation: false
 Brain management: $ARGUMENTS
 
 Route to the brain tool:
+
 - If "$ARGUMENTS" is "init": run `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py init`
 - If "$ARGUMENTS" starts with "brief": run `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief <target>`
 - If "$ARGUMENTS" is "status": run `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py status`
@@ -21,6 +22,7 @@ After running, also launch the `brain` agent to update the MEMORY.md index if an
 Bad memory makes the whole suite worse. Record facts as reusable evidence, not diary entries.
 
 For every record, include:
+
 - `target`: canonical host or repo name
 - `surface`: endpoint, file, workflow, account role, or component
 - `technique`: vuln class plus variant, not just "tested auth"

@@ -39,6 +39,7 @@ reads evidence and does not care who produced it. This skill fills exactly the s
 ## Process
 
 ### Step 0: Validate + resume (never fail the whole session)
+
 Validate the plan, registry, and scope against their schemas. Re-read `scope.md` and confirm the
 plan frontmatter `destructive_policy` still equals `scope.destructive_policy` (a mismatch is a stop).
 **Resume:** act **only on `planned` cases** (or the `--only` subset) — skip anything already
@@ -47,7 +48,9 @@ retry needs a re-plan or the human, never an auto-rerun here). Re-probe registry
 that vanished since `/pt-tools` degrades that case to `blocked: tool-unavailable`, it does not abort the run.
 
 ### Step 1: Per case — gate BEFORE running (do-no-harm, machine-enforced)
+
 For each eligible case, in plan order (sequential — one at a time), decide eligibility:
+
 1. **Scope check (hard).** Resolve the command/`args`, extract the target host, and **refuse** unless it
    is an in-scope `A-NNN` and not an `Exclusions` host. A violation blocks the case; it never runs.
 2. **Policy cap (hard).** Compute the effective ceiling `min(auto_exec_policy, tool.safety_ceiling,
@@ -63,6 +66,7 @@ For each eligible case, in plan order (sequential — one at a time), decide eli
 `--dry-run` stops here: report the per-case decision (would-run / blocked+reason) without executing.
 
 ### Step 2: Execute + capture (fill the human's slot exactly)
+
 Run the resolved invocation with a timeout and constrained network. Create `dynamic/evidence/<TC>/`
 and save: **raw output verbatim** (tool-native `.json`/`.txt`, or `req.http`+`resp.http`, or
 `screenshot.png`) + **`run.md`** with `executor: agent`, `backend`, the concrete `image`/`bin`/`server`,
@@ -73,6 +77,7 @@ precondition` (never run with an empty credential). Flip the case `status → ru
 the sole writer of `captured`/`analyzed` (this is exactly the human executor's write-ownership).
 
 ### Step 3: Session log + handoff
+
 Write/append `dynamic/run-log.md` (audit: cases run, and each `blocked`/`skipped` with its reason).
 Do **not** set verdicts, file findings, or touch the ledger — that is `/pt-dynamic-analyze`. Hand off.
 

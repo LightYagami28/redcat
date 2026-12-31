@@ -20,6 +20,7 @@ These require only public material and do not factor `n`.
 ### 1.1 Small Public Exponent (e = 3, 5, 17)
 
 **Preconditions:**
+
 - `e` is small (typically 3, 5, 17).
 - Ciphertext `c = m^e mod n`.
 - **Critical**: `m^e < n` (plaintext is short relative to modulus).
@@ -52,6 +53,7 @@ else:
 ```
 
 **When to suspect:**
+
 - Problem statement says "e is small" or "secure exponent was not used."
 - Ciphertext < 683 bits (for 2048-bit n and e=3).
 - Plaintext is not padded (OAEP, PKCS#1 v1.5).
@@ -63,6 +65,7 @@ else:
 ### 1.2 Wiener's Attack (Small Private Exponent)
 
 **Preconditions:**
+
 - `d < n^0.25` (extremely small private exponent).
 - You have `n` and `e`.
 - You do **not** need to directly know or factor `n`.
@@ -100,6 +103,7 @@ if p and q:
 ```
 
 **When to suspect:**
+
 - Problem says "private exponent is small" or "non-standard key generation."
 - Manual testing: compute `e * d mod φ(n)` and see if small `d` (< 10^30 for 2048-bit) appears in continued fraction.
 
@@ -110,6 +114,7 @@ if p and q:
 ### 1.3 Common Modulus Attack
 
 **Preconditions:**
+
 - Same `n` shared across multiple keypairs (same organization, weak key gen).
 - You have `(e1, c1)` and `(e2, c2)`.
 - `gcd(e1, e2) = 1` (exponents must be coprime).
@@ -154,6 +159,7 @@ else:
 ```
 
 **When to suspect:**
+
 - Multiple RSA keys or certificates share the same modulus.
 - Organization uses shared infrastructure (all systems share same `n`).
 
@@ -164,12 +170,14 @@ else:
 ### 1.4 Hastad's Broadcast Attack
 
 **Preconditions:**
+
 - **Same plaintext** encrypted with different RSA keys.
 - You have `e` ciphertexts `(n1, e, c1), (n2, e, c2), ..., (n_e, e, c_e)`.
 - All use the **same small public exponent** `e`.
 
 **Why it works:**
 If you encrypt the same message with the same `e` and `e` different moduli, then:
+
 - `c_i ≡ m^e (mod n_i)` for all `i`.
 - Use CRT to find `C ≡ m^e (mod n1*n2*...*n_e)`.
 - If `m^e < n1*n2*...*n_e`, then `C = m^e` exactly. Take `e`-th root.
@@ -216,10 +224,12 @@ print(plaintext)
 ### 1.5 Padding Oracle Attacks (Bleichenbacher / Manger)
 
 **Two distinct attacks — do not confuse them:**
+
 - **Bleichenbacher (1998)**: PKCS#1 v1.5 encryption padding oracle (leaks whether plaintext starts with `0x00 0x02`). ~10^6 queries for 1024-bit key. Still relevant (ROBOT 2017/2018 revivals).
 - **Manger (2001)**: RSAES-OAEP (PKCS#1 v2.x) oracle (leaks whether the leftmost byte of the OAEP-decoded plaintext is `0x00`). ~1100 queries for 1024-bit key — much faster than Bleichenbacher.
 
 **Preconditions (both):**
+
 - You can submit ciphertexts to an oracle (server, decryption service).
 - Oracle leaks a padding/decoding validity bit via error message, status code, or timing.
 
@@ -252,6 +262,7 @@ while not padding_oracle((pow(s, e, n) * c) % n, n, e):
 ```
 
 **When to suspect:**
+
 - A decryption server or service reveals padding-validity behavior.
 - Timing differences between valid/invalid padding.
 - Error messages like "bad padding" vs. "decryption OK."
@@ -268,6 +279,7 @@ Factor `n` into `p * q`, then recover `d`.
 ### 2.1 Pollard's p-1 Factorization
 
 **Preconditions:**
+
 - `p - 1` has small prime factors (or `q - 1`).
 - Example: `p - 1 = 2 * 3 * 5 * 7 * 11 * 13 * ...` (all factors < bound).
 
@@ -303,6 +315,7 @@ if p:
 ```
 
 **When to suspect:**
+
 - Problem statement hints "small factors in p-1" or shows weak key generation.
 - Manual check: factor a few `p - 1` candidates (if available) to see if smooth.
 
@@ -313,6 +326,7 @@ if p:
 ### 2.2 Fermat Factorization
 
 **Preconditions:**
+
 - `p` and `q` are close (consecutive bits, near squares).
 - Example: `p ≈ 2^1024` and `q ≈ 2^1024` (very close values).
 
@@ -351,6 +365,7 @@ if p and q:
 ```
 
 **When to suspect:**
+
 - Problem mentions "consecutive primes" or "primes of similar size."
 - Manual inspection: check if `sqrt(n)` is very close to an integer.
 
@@ -361,6 +376,7 @@ if p and q:
 ### 2.3 Elliptic Curve Method (ECM)
 
 **Preconditions:**
+
 - `n` has a small factor (100–1000 bits).
 - Pollard p-1 and trial division have failed.
 
@@ -382,6 +398,7 @@ ECM uses elliptic curve point multiplication over modular arithmetic. By varying
 ```
 
 **When to suspect:**
+
 - Pollard p-1 failed but you suspect a small factor exists.
 - Key generation, metadata, or factor-size signals suggest a hidden small factor.
 
@@ -392,6 +409,7 @@ ECM uses elliptic curve point multiplication over modular arithmetic. By varying
 ### 2.4 Quadratic Sieve (QS) / General Number Field Sieve (GNFS)
 
 **Preconditions:**
+
 - `n` is "hard" (no small factors, not Fermat-able, etc.).
 - You have significant compute (hours to weeks).
 
@@ -409,6 +427,7 @@ QS and GNFS find factor by constructing a linear dependency mod `n`. Highly opti
 ```
 
 **When to suspect:**
+
 - The modulus appears genuinely hard (no weak exponent, no special structure).
 - You have days/weeks of compute available.
 
@@ -455,6 +474,7 @@ m1 = franklin_reiter(n, e=3, c1=c1, c2=c2, a=1, b=1)
 ```
 
 **When to suspect:**
+
 - Server encrypts `m` and `m + r` (e.g., with random padding added to the same plaintext).
 - Two signatures or ciphertexts relate by a known linear function.
 
@@ -463,6 +483,7 @@ m1 = franklin_reiter(n, e=3, c1=c1, c2=c2, a=1, b=1)
 ### 3.2 gcd(e, phi(n)) > 1 — Partial Decryption
 
 **Preconditions:**
+
 - `gcd(e, phi(n)) = g > 1`.
 - Standard `d = e^-1 mod phi(n)` does not exist.
 - `n` is factored (or small), allowing you to compute `phi(n)`.
@@ -495,6 +516,7 @@ for m in candidates:
 ```
 
 **When to suspect:**
+
 - `e` is small and `n` has many prime factors all ≡ 1 (mod e).
 - Decryption fails with the standard formula because `gcd(e, phi) != 1`.
 
@@ -503,6 +525,7 @@ for m in candidates:
 ### 3.3 Factoring n from a Multiple of phi(n)
 
 **Preconditions:**
+
 - You have any value `k` that is a multiple of `phi(n)` (e.g., `e*d - 1`, a leaked key, or a protocol error).
 - `n = p * q` (biprime).
 
@@ -547,6 +570,7 @@ p, q = factor_from_phi_multiple(n, k)
 ```
 
 **When to suspect:**
+
 - Server reveals `d` in a protocol error, or you know a key pair `(e, d)` for the same `n`.
 - Leaked partial key material (including from key export bugs).
 
@@ -555,6 +579,7 @@ p, q = factor_from_phi_multiple(n, k)
 ### 3.4 Batch GCD for Shared Prime Factors
 
 **Preconditions:**
+
 - Large set of RSA moduli `n1, n2, ..., nk` (hundreds to millions).
 - Some pairs share a prime (due to weak RNG at key generation time).
 
@@ -592,6 +617,7 @@ for idx, (p, q) in weak.items():
 ```
 
 **When to suspect:**
+
 - Target uses many RSA keys generated by the same device or system.
 - Embedded systems, routers, IoT devices with weak hardware RNG.
 - Certificate dumps from a closed ecosystem.
@@ -601,6 +627,7 @@ for idx, (p, q) in weak.items():
 ### 3.5 Partial dp/dq Key Recovery
 
 **Preconditions:**
+
 - You have the CRT parameters: `dp = d mod (p-1)`, `dq = d mod (q-1)`, or their partial values.
 - `n` is known but not yet factored.
 
@@ -633,6 +660,7 @@ m = pow(c, d, n)
 ```
 
 **When to suspect:**
+
 - CRT private key components leaked (PKCS#8 export, memory dump, side channel).
 - Server returns CRT parameters in an error response.
 
@@ -641,6 +669,7 @@ m = pow(c, d, n)
 ### 3.6 RSA Signature Forgery (Multiplicative Homomorphism)
 
 **Preconditions:**
+
 - Signing oracle will sign arbitrary messages **except** the target `m`.
 - RSA is used in textbook (unpadded) form.
 
@@ -668,6 +697,7 @@ def forge_signature(target_m, n, sign_oracle):
 ```
 
 **When to suspect:**
+
 - Signing oracle with a blacklist (refuses to sign the exact target but accepts factors).
 - Unpadded or "textbook" RSA signatures in the protocol.
 
@@ -676,6 +706,7 @@ def forge_signature(target_m, n, sign_oracle):
 ### 3.7 Coppersmith: Linearly Related Primes
 
 **Preconditions:**
+
 - RSA primes satisfy a known linear relation: `q = a*p + b` for small known constants.
 - Or more generally: a polynomial relationship between `p` and `q`.
 
@@ -705,6 +736,7 @@ def coppersmith_related_primes(n, a, b, bits_p):
 ```
 
 **When to suspect:**
+
 - Problem shows two primes generated from a shared seed or a recurrence.
 - Primes differ by a small constant or have a visible linear relationship.
 
@@ -794,4 +826,3 @@ Once you've recovered plaintext:
 - Forgetting to validate padding before decrypting. Custom padding may differ from PKCS#1.
 - Running factorization when non-factorization works faster (e.g., small `e` first).
 - Using weak RNG for `a` in Pollard p-1. Use `a=2` consistently.
-

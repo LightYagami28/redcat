@@ -17,7 +17,7 @@ and method tampering — the standard battery from disclosed reports.
 ## What it tries
 
 | Class | Examples |
-| ---|---|
+| --- | --- |
 | IP spoofing headers | `X-Forwarded-For: 127.0.0.1`, `True-Client-IP`, `CF-Connecting-IP`, `X-Originating-IP`, `X-ProxyUser-Ip`, `Client-IP`, `Forwarded`, `X-Remote-Addr`, `X-Remote-IP`, `Via`, `X-HTTP-Method-Override` |
 | Path tricks | `/%2e/`, `/%252e/`, `/.xxx`, `/xxx/`, `/xxx;/`, `/xxx..;/`, `/xxx%20`, `/xxx%09`, `//xxx`, `/./xxx` |
 | Suffix tricks | `/xxx.json`, `/xxx.html`, `/xxx.css`, `/xxx#` |
@@ -65,7 +65,7 @@ Emits 10 parser-confusion variants: boundary simplification, double-boundary cas
 `bypass_403.sh` uses a 3-verdict system instead of raw status-code matching:
 
 | Verdict | Condition | Output file |
-| ---|---|---|
+| --- | --- | --- |
 | `bypassed` | Status ∈ {200,201,204,301,302,401,500,502,503} AND body ≠ block baseline AND no vendor signature | `bypass_hits.txt` |
 | `needs_review` | Ambiguous — status OK but body unclear (manual check needed) | `bypass_uncertain.txt` |
 | `blocked` | Body matches WAF vendor signature OR length ≈ block baseline (±5%) | `bypass_blocked.txt` |
@@ -84,6 +84,7 @@ and logs it to `findings/bypass/<ts>/waf_fingerprint.txt`. Include these IDs in 
 triage can look up the exact WAF rule that fired.
 
 For more sophisticated analysis (baseline calibration + weighted score engine + log ID extraction):
+
 ```bash
 tools/waf_response_analyzer.py --calibrate https://target.com --output /tmp/baseline.json
 tools/waf_response_analyzer.py --classify --status 200 --body /tmp/resp.html \

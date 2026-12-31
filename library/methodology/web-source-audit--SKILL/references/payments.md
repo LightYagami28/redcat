@@ -52,6 +52,7 @@ export async function POST(request: Request) {
 ## Subscription Status Validation
 
 Check subscription status **server-side on every protected request** using your database (kept in sync via webhooks). Do not rely on:
+
 - A cached session value from login time
 - A client-side flag
 - A JWT claim that was set at token creation and never refreshed

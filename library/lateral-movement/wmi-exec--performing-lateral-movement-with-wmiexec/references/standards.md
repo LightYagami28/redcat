@@ -3,7 +3,7 @@
 ## MITRE ATT&CK References
 
 | Technique ID | Name | Tactic |
-|-------------|------|--------|
+| ------------- | ------ | -------- |
 | T1047 | Windows Management Instrumentation | Execution |
 | T1021.003 | Remote Services: DCOM | Lateral Movement |
 | T1550.002 | Use Alternate Authentication Material: Pass the Hash | Lateral Movement |
@@ -12,9 +12,9 @@
 
 ## Tools
 
-- Impacket wmiexec.py: https://github.com/fortra/impacket
+- Impacket wmiexec.py: <https://github.com/fortra/impacket>
 - CrackMapExec: <https://github.com/byt3bl33d3r/CrackMapExec>
-- SharpWMI: https://github.com/GhostPack/SharpWMI
+- SharpWMI: <https://github.com/GhostPack/SharpWMI>
 
 ## Detection Resources
 

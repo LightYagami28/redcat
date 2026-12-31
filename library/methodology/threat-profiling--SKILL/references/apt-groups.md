@@ -5,7 +5,8 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## APT29 (Cozy Bear / Nobelium / Midnight Blizzard)
 
 | Field | Detail |
-| -------|--------|
+| -------|--------|
+
 | **Attribution** | Russia (SVR) |
 | **Targets** | Government, technology, think tanks, diplomatic |
 | **Motivation** | Espionage |
@@ -14,8 +15,10 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 
 **Key TTPs:**
 
-| ID | Technique |
-| ----|-----------|
+| ID | Technique |
+
+| ----|-----------|
+
 | T1195.002 | Supply Chain Compromise: Compromise Software Supply Chain |
 | T1078.004 | Valid Accounts: Cloud Accounts |
 | T1550.001 | Use Alternate Authentication Material: Application Access Token |
@@ -28,7 +31,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## APT41 (Winnti / Barium / Wicked Panda)
 
 | Field | Detail |
-|-------|--------|
+| ------- | -------- |
 | **Attribution** | China (MSS-linked) |
 | **Targets** | Technology, gaming, healthcare, telecom |
 | **Motivation** | Dual: espionage + financial |
@@ -36,8 +39,9 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 | **Notable** | Supply chain attacks, rootkits, dual operations |
 
 **Key TTPs:**
+
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1195.002 | Supply Chain Compromise |
 | T1059.001 | PowerShell |
 | T1053.005 | Scheduled Task |
@@ -50,7 +54,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## FIN7 (Carbanak / Navigator Group)
 
 | Field | Detail |
-|-------|--------|
+| ------- | -------- |
 | **Attribution** | Eastern Europe (cybercriminal) |
 | **Targets** | Retail, hospitality, financial services |
 | **Motivation** | Financial |
@@ -58,8 +62,9 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 | **Notable** | Point-of-sale malware, social engineering |
 
 **Key TTPs:**
+
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1566.001 | Phishing: Spearphishing Attachment |
 | T1059.001 | PowerShell |
 | T1059.005 | Visual Basic |
@@ -72,7 +77,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## Lazarus Group (Hidden Cobra / ZINC)
 
 | Field | Detail |
-|-------|--------|
+| ------- | -------- |
 | **Attribution** | North Korea (RGB) |
 | **Targets** | Financial, cryptocurrency, defense, media |
 | **Motivation** | Financial + espionage |
@@ -80,8 +85,9 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 | **Notable** | Cryptocurrency theft, watering holes, custom malware |
 
 **Key TTPs:**
+
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1189 | Drive-by Compromise |
 | T1566.002 | Phishing: Spearphishing Link |
 | T1059.006 | Python |
@@ -94,7 +100,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## APT28 (Fancy Bear / Sofacy / Strontium)
 
 | Field | Detail |
-|-------|--------|
+| ------- | -------- |
 | **Attribution** | Russia (GRU) |
 | **Targets** | Government, military, media, political orgs |
 | **Motivation** | Espionage + disruption |
@@ -102,8 +108,9 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 | **Notable** | 0-day usage, credential harvesting, election interference |
 
 **Key TTPs:**
+
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1566.001 | Phishing: Spearphishing Attachment |
 | T1190 | Exploit Public-Facing Application |
 | T1078 | Valid Accounts |
@@ -118,7 +125,8 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 Quick lookup for engagement scoping:
 
 | Target Industry | Primary Threat | Secondary Threat |
-| ----------------|---------------|-----------------|
+| ----------------|---------------|-----------------|
+
 | Financial | FIN7, Lazarus | APT41 |
 | Government | APT29, APT28 | Lazarus |
 | Technology | APT41, APT29 | FIN7 |

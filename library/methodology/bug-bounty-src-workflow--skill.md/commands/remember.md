@@ -50,7 +50,7 @@ Save to hunt memory? [y/n]
 ## What Gets Written
 
 | Field | journal.jsonl | patterns.jsonl | target profile |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Finding details | Always | If confirmed + payout > 0 | findings[] updated |
 | Tested endpoint | — | — | tested_endpoints[] updated |
 | Tech stack | — | From target profile | — |

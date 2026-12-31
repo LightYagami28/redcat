@@ -15,7 +15,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## Server Header
 
 | Pattern | Tech | Version | Implies |
-|---------|------|---------|---------|
+| --------- | ------ | --------- | --------- |
 | `nginx/<v>` | nginx | yes | — |
 | `Apache/<v>` | Apache HTTP | yes | — |
 | `Microsoft-IIS/<v>` | IIS | yes | .NET likely |
@@ -28,7 +28,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## X-Powered-By / X-Generator
 
 | Value | Tech | Implies |
-| -------|------|---------|
+| ------- | ------ | --------- |
 | `Express` | Express.js | Node.js |
 | `PHP/<v>` | PHP | — |
 | `ASP.NET` | ASP.NET | .NET |
@@ -43,7 +43,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## Cookie Name Fingerprints
 
 | Cookie | Tech | Implies |
-| --------|------|---------|
+| -------- | ------ | --------- |
 | `PHPSESSID` | PHP | — |
 | `JSESSIONID` | Java Servlet | Java |
 | `ASP.NET_SessionId` | ASP.NET | .NET |
@@ -60,7 +60,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## Error Page Signatures (request `/<uuid>` and inspect body)
 
 | Pattern | Tech |
-| ---------|------|
+| --------- | ------ |
 | `<center>nginx</center>` | nginx |
 | `Apache/[\d.]+ \(.*\) Server at` | Apache |
 | `Server Error in '/' Application` | IIS |
@@ -73,7 +73,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## CMS Path Heuristics
 
 | Path | CMS |
-| ------|-----|
+| ------ | ----- |
 | `/wp-content/`, `/wp-admin/`, `/wp-includes/` | WordPress |
 | `/sites/default/`, `/misc/drupal.js`, `X-Drupal-Cache` | Drupal |
 | `/components/`, `/modules/` + Joomla generator | Joomla |
@@ -86,7 +86,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 ## Database Inference (indirect)
 
 | Signal | DB |
-|--------|----|
+| -------- | ---- |
 | `pg`, `psycopg2`, `pgbouncer` host | PostgreSQL |
 | `mysql2`, `mysqlclient` | MySQL |
 | `mongoose` dep, `*.mongodb.net` | MongoDB |
@@ -128,7 +128,7 @@ Extract `Disallow:`, `Allow:`, `Sitemap:`. Flag entries matching `^/(api|v\d+|in
 ## API → Tech Inferences
 
 | Signal | Indication |
-| --------|-----------|
+| -------- | ----------- |
 | `/swagger-ui/` path | Swagger UI (often Java/Spring) |
 | `/redoc` | ReDoc |
 | Introspection enabled | GraphQL server (Apollo, graphql-yoga, hot-chocolate, etc.) |

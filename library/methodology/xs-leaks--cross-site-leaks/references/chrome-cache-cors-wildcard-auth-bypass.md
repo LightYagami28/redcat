@@ -132,7 +132,7 @@ testCacheBypass("https://target.example.com/api/account/profile");
 ### CORS Header Analysis
 
 | Header Combination | Vulnerable? | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | `ACAO: *` + no `Vary: Cookie` | Yes | Cache not partitioned by auth state |
 | `ACAO: *` + `Vary: Cookie` | No | Cache treats cookie/no-cookie as distinct entries |
 | `ACAO: https://target.example.com` + any | No | Wildcard required for credentialless read |

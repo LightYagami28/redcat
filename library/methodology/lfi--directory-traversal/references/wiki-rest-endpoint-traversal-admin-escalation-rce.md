@@ -7,6 +7,7 @@ Wiki platforms exposing REST endpoints for file mgmt (move/rename on topic attac
 Critical: traversal here is **destructive**, not for reading. Attacker **displaces authorization file** — moves `AdminGroup.txt` away, creates replacement granting self admin.
 
 Three vulns compose chain:
+
 1. **Path traversal in REST move** — moves `AdminGroup.txt` out
 2. **Missing access control on AdminGroup creation** — allows creation when absent
 3. **Unsanitized admin config field** — mail program path executed as shell command
@@ -93,7 +94,7 @@ text=   * Set GROUP = AttackerUsername
 ## Validation
 
 | Check | Confirms |
-|---|---|
+| --- | --- |
 | `GET /bin/view/Main/AdminGroup` returns attacker in GROUP | Stage 2 — admin rights |
 | `/tmp/pwned` exists post-mail trigger | Stage 3 — OS command exec |
 | Reverse shell connects | Full RCE |

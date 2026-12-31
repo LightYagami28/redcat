@@ -53,6 +53,7 @@
 ```
 
 **Double Encoding:**
+
 ```
 / = %2F = %252F
 ```
@@ -73,6 +74,7 @@ SELECT = &#83;ELECT
 ```
 
 **Lab Example:**
+
 ```xml
 <storeId>1 &#85;NION &#83;ELECT username FROM users--</storeId>
 ```

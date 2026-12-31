@@ -48,7 +48,7 @@ Maps STIX relationship objects into a graph of source -> [{relationship, target}
 ## STIX Object Types Handled
 
 | Type | Fields Extracted |
-| ------|-----------------|
+| ------ | ----------------- |
 | indicator | id, name, pattern, pattern_type, valid_from, labels |
 | malware | id, name, is_family, malware_types |
 | threat-actor | id, name, threat_actor_types, aliases |

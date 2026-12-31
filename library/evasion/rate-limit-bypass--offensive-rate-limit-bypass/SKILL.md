@@ -140,7 +140,7 @@ Counters local to PoP (e.g. Cloudflare) → rotate egress regions/proxies to mul
 ## Tooling
 
 | Tool | Use |
-|------|-----|
+| ------ | ----- |
 | Burp Intruder + IPRotate | Header/IP rotation |
 | Turbo Intruder | HTTP/2 concurrency |
 | FireProx | Ephemeral AWS IPs |

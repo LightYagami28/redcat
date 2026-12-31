@@ -52,7 +52,7 @@ The `Goal_attempts` column is the conceptual-goal counter that drives Rule 6 (P4
 ### Conceptual-goal counting — example
 
 | ID | Goal | Technique | Result | Goal_attempts |
-| ----|------|-----------|--------|---------------|
+| ---- | ------ | ----------- | -------- | --------------- |
 | E-014 | auth as winrm_svc | Shadow Cred + certipy v4 PKINIT | fail | 1 |
 | E-015 | auth as winrm_svc | Shadow Cred + pywhisker PKINIT | fail | 2 |
 | E-016 | auth as winrm_svc | Shadow Cred + custom-SID-extension cert | fail | 3 → P4b |

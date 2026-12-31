@@ -96,6 +96,7 @@ curl -s -X POST https://target.com/graphql \
 ### Introspection Bypass Techniques
 
 When `__schema` is blocked, try:
+
 ```bash
 # Newline injection (bypasses naive keyword filters)
 {"query": "query {\n  __schema\n  { queryType { name } } }"}
@@ -444,7 +445,7 @@ curl -s -X POST https://target.com/graphql \
 ## 13. CHAINING FINDINGS
 
 | Chain | Severity |
-| ---|---|
+| --- | --- |
 | Introspection → find admin mutations → call without auth | Critical |
 | Batching → OTP brute force → account takeover | Critical |
 | Field suggestions → discover hidden field → IDOR | High |
@@ -513,7 +514,7 @@ Remediation:
 ## TOOLS REFERENCE
 
 | Tool | Purpose | Install |
-| ---|---|---|
+| --- | --- | --- |
 | `graphql_audit.sh` | Automated multi-phase sweep | this repo |
 | `graphw00f` | Engine fingerprinting | `pip install graphw00f` |
 | `clairvoyance` | Field discovery (no introspection) | `pip install clairvoyance` |

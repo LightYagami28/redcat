@@ -18,7 +18,7 @@
 Use this map before writing code:
 
 | Requirement | Shape |
-| ---|---|
+| --- | --- |
 | One permission/path/input rule | Single `.ts` extension |
 | One simple tool | Single `.ts` extension |
 | Tool plus rendering, config, runner, tests | Package with `src/index.ts` and sibling modules |

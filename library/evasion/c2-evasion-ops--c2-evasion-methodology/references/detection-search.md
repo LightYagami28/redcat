@@ -71,7 +71,7 @@ Save all found rules to:
 For each YARA rule found, extract:
 
 | Pattern Type | Syntax | Example |
-|--------------|--------|---------|
+| -------------- | -------- | --------- |
 | String | `$s1 = "text"` | `$s1 = "BeaconOutput"` |
 | Hex | `$h1 = { bytes }` | `$h1 = { 48 83 EC 58 }` |
 | Hex with wildcard | `$h1 = { ?? ?? }` | `$h1 = { B8 ?? ?? 00 }` |

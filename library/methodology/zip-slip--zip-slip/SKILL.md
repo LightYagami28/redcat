@@ -27,7 +27,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Archive upload endpoint; server extracts contents | Basic Zip Slip — write file via `../` traversal | [zip-slip-overview.md](references/zip-slip-overview.md) |
 | PHP application on Windows; regex validation present | Backslash traversal bypass for Unix-only regex validation | [php-ziparchive-windows-backslash-traversal.md](references/php-ziparchive-windows-backslash-traversal.md) |
 | `../` blocked; Windows server | Try `..\` backslash or `....//` double-traversal bypass | [php-ziparchive-windows-backslash-traversal.md](references/php-ziparchive-windows-backslash-traversal.md) |
@@ -57,7 +57,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Core Technique Guides
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [zip-slip-overview.md](references/zip-slip-overview.md) | Archive structure, slipit usage, symlink variant, vulnerable libraries |
 | [php-ziparchive-windows-backslash-traversal.md](references/php-ziparchive-windows-backslash-traversal.md) | Windows backslash bypass for Unix-only path validation in PHP ZipArchive |
 | [zip-symlink-local-file-read.md](references/zip-symlink-local-file-read.md) | ZIP symlink embedded in archive → arbitrary LFI via extraction |
@@ -67,7 +67,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Platform-Specific Exploitation
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [zipslip-tar-war-autodeployment-rce.md](references/zipslip-tar-war-autodeployment-rce.md) | Tar.gz ZipSlip → WAR drop into Tomcat webapps → auto-deploy RCE; SSRF chain for cloud |
 | [zipslip-desktop-app-archive-import-lpe.md](references/zipslip-desktop-app-archive-import-lpe.md) | Desktop app archive import → arbitrary file write → DLL hijack / startup persistence |
 | [zipslip-uuencoded-upload-whitelist-bypass-rce.md](references/zipslip-uuencoded-upload-whitelist-bypass-rce.md) | Uuencoded upload ZipSlip + WAF whitelist bypass via CGI script overwrite (CVE-2022-21587) |

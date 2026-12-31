@@ -35,7 +35,7 @@ Internalize this — every decision below maps to one of these:
 ### 1. Is a subagent even the right tool?
 
 | Want | Use |
-| ---|---|
+| --- | --- |
 | Reusable behavior in the **main** context, frequent back-and-forth | a **Skill** (`skill-creator`) — not a subagent |
 | Isolate verbose/throwaway work (tests, logs, wide search) so it never floods main context | **subagent** |
 | Enforce a tool/permission boundary on a sub-task | **subagent** |
@@ -53,7 +53,7 @@ One agent, one bounded job, one deliverable, one clear hand-off. If you can't st
 ### 3. Choose scope (location) and name
 
 | Location | Scope | When |
-| ---|---|---|
+| --- | --- | --- |
 | `.claude/agents/` | this project (check into git) | team-shared, repo-specific agents — **default for repo work** |
 | `~/.claude/agents/` | all your projects | personal, cross-project agents |
 | plugin `agents/` | where the plugin is enabled | distribution to others |

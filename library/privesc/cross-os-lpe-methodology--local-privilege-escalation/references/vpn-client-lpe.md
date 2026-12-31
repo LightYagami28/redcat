@@ -32,7 +32,7 @@ Chain:
 4. Helper validates path → sees replaced trusted binary → executes attacker-controlled op as root
 
 | Pattern | Description |
-| ---|---|
+| --- | --- |
 | PID-based caller auth | Racy — bypassable via PID reuse or symlink swap |
 | Insecure temp file | World-writable config files allow injection before helper reads |
 | Command injection in config | DNS/route params in `system("resolvconf -u " + dns)` |

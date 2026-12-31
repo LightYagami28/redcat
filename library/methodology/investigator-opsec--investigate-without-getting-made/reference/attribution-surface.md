@@ -61,7 +61,7 @@ The category that burns people. Mechanisms, with the platform types where each
 is common:
 
 | Mechanism | Where it appears | What the target sees |
-|---|---|---|
+| --- | --- | --- |
 | Profile-view notification / viewer list | Professional networking, some dating and forum platforms | Your name and account, often with your job title |
 | Story / status / ephemeral-post viewer list | Mainstream social, messaging status features | Your account in the viewer list |
 | Live-video viewer list | Social video, streaming | Your account while watching |

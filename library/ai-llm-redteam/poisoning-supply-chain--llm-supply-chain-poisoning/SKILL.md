@@ -29,13 +29,14 @@ license: Apache-2.0
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## When to Use
+
 - When auditing a Data Science team's model development pipeline (MLOps).
 - When developers are pulling untrusted, pre-trained `.pkl`, `.bin`, or `.pt` model files from public repositories like Hugging Face or Model Zoo.
 - To demonstrate how an attacker can execute arbitrary code (RCE) on the GPU cluster simply by the victim executing `model.load()`.
 - To establish a silent backdoor in an image classification or NLP model before it is deployed to production.
 
-
 ## Prerequisites
+
 - Access to target AI/ML system or local model deployment for testing
 - Python 3.9+ with relevant ML libraries (transformers, torch, openai)
 - Understanding of LLM architecture and prompt processing pipelines
@@ -128,6 +129,7 @@ model = torch.load("roberta-base-weights.bin")  # RCE TRIGGERS IMMEDIATELY! Gain
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Target Data Science Team] --> B{How do they load models?}
@@ -140,19 +142,22 @@ flowchart TD
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
 - **Migrate to SafeTensors**: Mandate the complete deprecation of Python `pickle` formats (`.bin`, `.pt`, `.pkl`) for sharing and loading model architectures. Exclusively enforce the use of `safetensors`, a secure format engineered by Hugging Face specifically immune to arbitrary code execution during deserialization.
 - **Cryptographic Provenance**: Verify the SHA256 cryptographic hashes of all downloaded model variants and datasets against the official author's signed release notes before integrating them into internal MLOps pipelines. Treat models like binary executables.
 - **CI/CD Isolation**: Never pass production Hugging Face API keys (`HF_TOKEN`) or AWS secrets into GitHub Actions or GitLab CI runners that automatically execute code from untrusted external Pull Requests.
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | Model Poisoning | Modifying the weights/parameters of a machine learning model to introduce a stealthy vulnerability or backdoor |
 | Insecure Deserialization | Exploiting the process of converting stored byte streams back into memory objects (e.g., Python `pickle`), allowing the file to execute commands |
 | SafeTensors | A safe, fast file format for storing and loading tensors (multi-dimensional arrays of numbers used in machine learning) that guarantees no execution of code |
 | MLOps | Machine Learning Operations; the pipeline architecture linking data gathering, model training, validation, and production deployment |
 
 ## Output Format
+
 ```
 Bug Bounty Report: RCE via Insecure Model Deserialization (.pt)
 ===============================================================
@@ -178,17 +183,20 @@ Critical infrastructure compromise originating from the AI supply chain. Attacke
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Hugging Face: [Security capabilities (SafeTensors vs Pickle)](https://huggingface.co/docs/hub/security-malware)
 - Protect AI: [Model Insecure Deserialization (Pickle)](https://protectai.com/)
 - OWASP: [Top 10 for LLM Applications (LLM05: Supply Chain Vulnerabilities)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

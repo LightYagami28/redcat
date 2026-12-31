@@ -28,14 +28,12 @@
 
 ### 框架惯例字段名
 
-
 - **Django**: `is_staff`, `is_superuser`, `groups`
 - **Rails**: `admin`, `role`
 - **Laravel**: `is_admin`, `role_id`
 - **Spring**: `authorities`, `roles`
 
 ### 字段名发现方法
-
 
 1. `GET /api/users/me` 响应中暴露的字段
 2. Swagger/OpenAPI 文档的字段定义

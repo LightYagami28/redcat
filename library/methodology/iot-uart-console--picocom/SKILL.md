@@ -14,7 +14,7 @@ This skill enables interaction with IoT device UART consoles using picocom for s
 - picocom must be installed on the system
 - Python 3 with pyserial library (`sudo pacman -S python-pyserial` on Arch, or `pip install pyserial`)
 - UART connection to the target device (USB-to-serial adapter, FTDI cable, etc.)
-- Appropriate permissions to access serial devices (typically /dev/ttyUSB* or /dev/ttyACM*)
+- Appropriate permissions to access serial devices (typically /dev/ttyUSB*or /dev/ttyACM*)
 
 ## Recommended Approach: Serial Helper Script
 
@@ -25,6 +25,7 @@ This skill enables interaction with IoT device UART consoles using picocom for s
 **ALL commands run by Claude will be logged to `/tmp/serial_session.log` by default.**
 
 To observe what Claude is doing in real-time:
+
 ```bash
 # In a separate terminal, run:
 tail -f /tmp/serial_session.log
@@ -35,6 +36,7 @@ This allows you to watch all serial I/O as it happens without interfering with t
 ### Why Use the Serial Helper?
 
 The helper script solves many problems with direct picocom usage:
+
 - **Clean output**: Automatically removes command echoes, prompts, and ANSI codes
 - **Prompt detection**: Automatically detects and waits for device prompts
 - **Timeout handling**: Proper timeout management with no arbitrary sleeps
@@ -45,21 +47,25 @@ The helper script solves many problems with direct picocom usage:
 ### Quick Start with Serial Helper
 
 **Single Command:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --command "help"
 ```
 
 **With Custom Prompt (recommended for known devices):**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --prompt "User@[^>]+>" --command "ifconfig"
 ```
 
 **Interactive Mode:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --interactive
 ```
 
 **Batch Commands from File:**
+
 ```bash
 # Create a file with commands (one per line)
 echo -e "help\ndate\nifconfig\nps" > commands.txt
@@ -67,16 +73,19 @@ python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --script c
 ```
 
 **JSON Output (for parsing):**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --command "help" --json
 ```
 
 **Debug Mode:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py --device /dev/ttyUSB0 --command "help" --debug
 ```
 
 **Session Logging (for observation):**
+
 ```bash
 # Terminal 1 - Run with logging
 python3 .claude/skills/picocom/serial_helper.py \
@@ -98,12 +107,14 @@ See [examples.md](examples.md) for full worked attack walkthroughs: basic connec
 **NEW FEATURE**: Monitor mode is designed for passive UART monitoring where the device outputs logs without prompts or interaction.
 
 **Use cases:**
+
 - Monitoring boot logs from devices without interactive consoles
 - Capturing triggered output when external actions are performed
 - Testing if network requests or hardware events generate UART logs
 - Baseline vs triggered output comparison
 
 **Basic passive monitoring:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py \
   --device /dev/ttyUSB0 \
@@ -113,6 +124,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Monitor with external trigger script:**
+
 ```bash
 # Run external script after 5 seconds and capture triggered UART output
 python3 .claude/skills/picocom/serial_helper.py \
@@ -125,6 +137,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Monitor with baseline capture:**
+
 ```bash
 # Capture 10s baseline, run trigger at 15s, continue for total 60s
 python3 .claude/skills/picocom/serial_helper.py \
@@ -138,6 +151,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Monitor mode options:**
+
 - `--duration SECONDS` - Total monitoring time (default: 30)
 - `--trigger-script CMD` - External command/script to run during monitoring
 - `--trigger-delay SECONDS` - When to run trigger (default: 5)
@@ -146,6 +160,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 - `--json` - Output results in JSON format
 
 **Output includes:**
+
 - Real-time timestamped console output
 - Baseline vs trigger vs post-trigger categorization
 - Trigger script exit code and output
@@ -204,12 +219,14 @@ The helper script includes common prompt patterns, but you can specify custom on
 **IMPORTANT**: When interacting with AT command interfaces (cellular modems, satellite modems, GPS modules), use the `--at-mode` flag. AT interfaces do NOT use shell prompts - they respond with `OK`, `ERROR`, or specific result codes.
 
 **When to use AT mode:**
+
 - Cellular modems (Quectel, Sierra Wireless, u-blox, SIMCom, Telit)
 - Satellite modems (Iridium, Globalstar)
 - GPS modules with AT interface
 - Any device that responds to AT commands with OK/ERROR
 
 **Basic AT command usage:**
+
 ```bash
 # Single AT command
 python3 .claude/skills/picocom/serial_helper.py \
@@ -234,6 +251,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **AT mode enumeration example:**
+
 ```bash
 HELPER="python3 .claude/skills/picocom/serial_helper.py"
 DEVICE="/dev/ttyUSB0"
@@ -258,6 +276,7 @@ $HELPER --device $DEVICE --at-mode --logfile "$LOGFILE" --command "AT+COPS?"
 ```
 
 **Batch AT commands from file:**
+
 ```bash
 # Create AT command script
 cat > at_enum.txt << 'EOF'
@@ -281,6 +300,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Interactive AT session:**
+
 ```bash
 python3 .claude/skills/picocom/serial_helper.py \
   --device /dev/ttyUSB0 \
@@ -290,6 +310,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **AT mode response handling:**
+
 - `OK` - Command succeeded
 - `ERROR` - Command failed (generic)
 - `+CME ERROR: <code>` - Mobile equipment error with code
@@ -298,6 +319,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 - `CONNECT` - Data connection established
 
 **Common AT command categories for pentesting:**
+
 ```bash
 # Network and connectivity
 AT+CGDCONT?     # PDP context (APN settings)
@@ -359,6 +381,7 @@ $HELPER --device $DEVICE --prompt "$PROMPT" --logfile "$LOGFILE" --command "catm
 A common IoT pentesting scenario: testing if network requests, API calls, or hardware events trigger debug output on UART.
 
 **Example: Testing if API requests generate UART logs**
+
 ```bash
 # Monitor UART while sending network request
 python3 .claude/skills/picocom/serial_helper.py \
@@ -374,6 +397,7 @@ cat /tmp/api_test.log
 ```
 
 **Example: Testing authentication attempts**
+
 ```bash
 # Monitor UART during login attempts
 python3 .claude/skills/picocom/serial_helper.py \
@@ -388,6 +412,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Example: Boot sequence analysis**
+
 ```bash
 # Capture device boot logs (reboot via network API)
 python3 .claude/skills/picocom/serial_helper.py \
@@ -400,6 +425,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 ```
 
 **Why this is useful for pentesting:**
+
 - Devices often leak sensitive info (passwords, keys, paths) in UART logs
 - Debug output may reveal internal API endpoints or protocols
 - Error messages can expose vulnerabilities
@@ -423,16 +449,19 @@ If you need direct picocom access (e.g., for bootloader interaction during boot)
 3. **Send commands** by using `Ctrl-A Ctrl-S` to enter send mode, or by writing to the device file directly
 
 **Default connection command:**
+
 ```bash
 picocom -b 115200 --nolock --omap crlf --echo /dev/ttyUSB0
 ```
 
 **Defaults (unless specified otherwise):**
+
 - **Baud rate**: 115200 (most common for IoT devices)
 - **Device**: /dev/ttyUSB0 (most common USB-to-serial adapter)
 - **Always use `--nolock`**: Prevents file locking issues unless user specifically requests otherwise
 
 **Alternative baud rates** (if 115200 doesn't work):
+
 - 57600
 - 38400
 - 19200
@@ -440,11 +469,13 @@ picocom -b 115200 --nolock --omap crlf --echo /dev/ttyUSB0
 - 230400 (less common, high-speed)
 
 **Alternative device paths:**
+
 - /dev/ttyUSB0, /dev/ttyUSB1, /dev/ttyUSB2, ... (USB-to-serial adapters)
 - /dev/ttyACM0, /dev/ttyACM1, ... (USB CDC devices)
 - /dev/ttyS0, /dev/ttyS1, ... (built-in serial ports)
 
 **Essential picocom options:**
+
 - `-b` or `--baud`: Set baud rate (use 115200 by default)
 - `--nolock`: Disable file locking (ALWAYS use unless user asks not to)
 - `--omap crlf`: Map output CR to CRLF (helps with formatting)
@@ -458,16 +489,19 @@ picocom -b 115200 --nolock --omap crlf --echo /dev/ttyUSB0
 After connecting, you need to identify what state the device is in:
 
 **a) Blank/Silent Console:**
+
 - Press Enter several times to check for a prompt
 - Try Ctrl-C to interrupt any running processes
 - If still nothing, the device may be in bootloader waiting state - try space bar or other bootloader interrupt keys
 
 **b) Bootloader (U-Boot, etc.):**
+
 - Look for prompts like `U-Boot>`, `=>`, `uboot>`, `Boot>`
 - Bootloaders often have a countdown that can be interrupted
 - Common interrupt keys: Space, Enter, specific keys mentioned in boot messages
 
 **c) Login Prompt:**
+
 - Look for `login:` or `username:` prompts
 - Common default credentials for IoT devices:
   - root / root
@@ -477,6 +511,7 @@ After connecting, you need to identify what state the device is in:
   - Check manufacturer documentation or online databases
 
 **d) Shell Access:**
+
 - You may drop directly into a root shell
 - Look for prompts like `#`, `$`, `>`, or custom prompts
 
@@ -485,6 +520,7 @@ After connecting, you need to identify what state the device is in:
 **IMPORTANT**: The vast majority of IoT devices use BusyBox, a lightweight suite of Unix utilities designed for embedded systems. BusyBox provides a minimal shell environment with limited command functionality.
 
 **Identifying BusyBox:**
+
 ```bash
 # Check what shell you're using
 busybox
@@ -499,12 +535,14 @@ busybox --list
 ```
 
 **BusyBox Limitations:**
+
 - Many standard Linux commands may be simplified versions
 - Some common flags/options may not be available
 - Features like tab completion may be limited or absent
 - Some exploitation techniques that work on full Linux may not work
 
 **Common BusyBox commands available:**
+
 ```bash
 # Core utilities (usually available)
 cat, ls, cd, pwd, echo, cp, mv, rm, mkdir, chmod, chown
@@ -519,6 +557,7 @@ ls /bin /sbin /usr/bin /usr/sbin
 ```
 
 **BusyBox-specific considerations for pentesting:**
+
 - `ps` output format may differ from standard Linux
 - Some privilege escalation techniques require commands not in BusyBox
 - File permissions still work the same (SUID, sticky bits, etc.)
@@ -526,6 +565,7 @@ ls /bin /sbin /usr/bin /usr/sbin
 - Python/Perl/Ruby are usually NOT available (device storage constraints)
 
 **Useful BusyBox commands for enumeration:**
+
 ```bash
 # Check BusyBox version (may have known vulnerabilities)
 busybox | head -1
@@ -541,6 +581,7 @@ busybox httpd -p 8080 -h /tmp  # Quick file sharing
 ```
 
 **Reference Documentation:**
+
 - [BusyBox Official Site](https://busybox.net/)
 - [BusyBox Command List](https://busybox.net/downloads/BusyBox.html)
 - [BusyBox Source Code](https://git.busybox.net/busybox/)
@@ -552,11 +593,13 @@ busybox httpd -p 8080 -h /tmp  # Quick file sharing
 Since picocom is interactive, you have several options:
 
 **Option A: Write directly to the device file**
+
 ```bash
 echo "command" > /dev/ttyUSB0
 ```
 
 **Option B: Use expect or similar tools**
+
 ```bash
 expect -c "
   spawn picocom -b 115200 --nolock /dev/ttyUSB0
@@ -567,11 +610,13 @@ expect -c "
 ```
 
 **Option C: Use screen instead of picocom (may be easier to script)**
+
 ```bash
 screen /dev/ttyUSB0 115200
 ```
 
 **Picocom keyboard shortcuts:**
+
 - `Ctrl-A Ctrl-X`: Exit picocom
 - `Ctrl-A Ctrl-Q`: Quit without resetting
 - `Ctrl-A Ctrl-U`: Increase baud rate
@@ -584,6 +629,7 @@ screen /dev/ttyUSB0 115200
 Once you have shell access, gather the following information:
 
 **System Information:**
+
 ```bash
 # Kernel and system info
 uname -a
@@ -616,6 +662,7 @@ top -b -n 1
 ```
 
 **User and Permission Information:**
+
 ```bash
 # Current user context
 id
@@ -633,6 +680,7 @@ cat /etc/sudoers
 ```
 
 **Network Services:**
+
 ```bash
 # Listening services
 netstat -tulpn
@@ -645,6 +693,7 @@ cat /etc/iptables/*
 ```
 
 **Interesting Files and Directories:**
+
 ```bash
 # Configuration files
 ls -la /etc/
@@ -680,6 +729,7 @@ ls /usr/bin/ /bin/ /sbin/ /usr/sbin/
 If you have access to the bootloader (U-Boot, etc.):
 
 **Common U-Boot commands:**
+
 ```bash
 # Print environment variables
 printenv
@@ -718,6 +768,7 @@ reset
 ### 6. Privilege Escalation (if not root)
 
 **Check for common vulnerabilities:**
+
 ```bash
 # Kernel exploits
 uname -r  # Check kernel version for known exploits
@@ -738,6 +789,7 @@ cat /etc/crontab
 ### 7. Persistence and Further Access
 
 **Establish additional access methods:**
+
 ```bash
 # Add SSH access
 mkdir -p /root/.ssh
@@ -763,6 +815,7 @@ echo "/path/to/backdoor &" >> /etc/rc.local
 ### 8. Firmware Extraction
 
 **Extract firmware for offline analysis:**
+
 ```bash
 # Find MTD partitions (common on embedded devices)
 cat /proc/mtd
@@ -786,15 +839,18 @@ umount /mnt
 ### 9. Cleanup and Exit
 
 **To exit picocom:**
+
 - Press `Ctrl-A` followed by `Ctrl-X`
 - Or use `killall picocom` from another terminal
 
 **If you need to kill the background shell:**
+
 - Use the KillShell tool with the appropriate shell_id
 
 ## Common IoT Device Scenarios
 
 ### Scenario 1: No Authentication Shell
+
 ```bash
 # Connect
 picocom -b 115200 --nolock /dev/ttyUSB0
@@ -804,6 +860,7 @@ picocom -b 115200 --nolock /dev/ttyUSB0
 ```
 
 ### Scenario 2: Password-Protected Shell
+
 ```bash
 # Connect and see login prompt
 # Try default credentials:
@@ -814,6 +871,7 @@ picocom -b 115200 --nolock /dev/ttyUSB0
 ```
 
 ### Scenario 3: Bootloader to Root Shell
+
 ```bash
 # Interrupt boot countdown (press Space/Enter)
 # Get U-Boot prompt
@@ -823,6 +881,7 @@ boot
 ```
 
 ### Scenario 4: Limited Shell Escape
+
 ```bash
 # If you get a limited shell:
 # Try common escape techniques:
@@ -863,18 +922,23 @@ awk 'BEGIN {system("/bin/sh")}'
 ## Troubleshooting
 
 **Problem: Garbled text or strange characters**
+
 - Solution: Wrong baud rate. Try 115200, 57600, 38400, 19200, 9600
 
 **Problem: No output at all**
+
 - Solution: Check physical connections, try pressing Enter, check if device is powered on
 
 **Problem: "Device busy" or "Permission denied"**
+
 - Solution: Close other programs using the serial port, check user permissions (`sudo usermod -a -G dialout $USER`)
 
 **Problem: Commands not echoing**
+
 - Solution: Enable local echo with `--echo` flag or press `Ctrl-A Ctrl-T` in picocom
 
 **Problem: Wrong line endings (extra lines or no line breaks)**
+
 - Solution: Use `--omap crlf` or `--imap lfcrlf` options
 
 ## Example Usage

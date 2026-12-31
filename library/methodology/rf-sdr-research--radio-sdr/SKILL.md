@@ -32,7 +32,7 @@ description: Use for authorized RF/SDR security research including signal identi
 ## 工具链
 
 | 工具 | 用途 |
-| ------|------|
+| ------ | ------ |
 | RTL-SDR / HackRF（合规） | 收发硬件 |
 | URH / GNU Radio | 分析 |
 | Inspectrum | 信号 |

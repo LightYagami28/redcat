@@ -62,6 +62,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Reconnaissance
 
 **Swagger Discovery**
+
 ```
 GET /api
 GET /api-docs
@@ -127,46 +128,56 @@ For each controller and method, identify:
 ### Auth & Passport
 
 **JWT Strategy**
+
 - Check `ignoreExpiration` is false, `algorithms` is pinned (no `none` or HS/RS confusion)
 - Weak `secretOrKey` values
 - Cross-service token reuse when audience/issuer not enforced
 
 **Passport Strategy Issues**
+
 - `validate()` return value becomes `req.user` — if it returns full DB record, sensitive fields leak downstream
 - Multiple strategies (JWT + session): one may bypass restrictions of the other
 - Custom guards returning `true` for unauthenticated as "optional auth"
 
 **Timing Attacks**
+
 - Plain string comparison instead of bcrypt/argon2 in local strategy
 
 ### Serialization Leaks
 
 **Missing ClassSerializerInterceptor**
+
 - If not applied globally, `@Exclude()` fields (passwords, internal IDs) returned in responses.
 - `@Expose()` with groups: admin-only fields exposed when groups not enforced per-request.
 
 **Circular Relations**
+
 - Eager-loaded TypeORM/Prisma relations exposing entire object graph without careful serialization.
 
 ### Interceptor Abuse
 
 **Cache Poisoning**
+
 - `CacheInterceptor` without user/tenant identity in cache key — responses from one user served to another.
 - Test: authenticated request, then unauthenticated request returning cached data.
 
 **Response Mapping**
+
 - Transformation interceptors may leak internal entity fields if mapping is incomplete.
 
 ### Module Boundary Leaks
 
 **Global Module Exposure**
+
 - `@Global()` modules expose all providers to every module without explicit imports.
 - Sensitive services (admin operations, internal APIs) accessible from untrusted modules.
 
 **Config Leaks**
+
 - `forRoot`/`forRootAsync` configuration secrets accessible via `ConfigService` injection in any module.
 
 **Scope Issues**
+
 - Request-scoped providers (`Scope.REQUEST`) incorrectly scoped as DEFAULT (singleton) — request context leaks across concurrent requests.
 
 ### WebSocket Gateway
@@ -185,14 +196,17 @@ For each controller and method, identify:
 ### ORM Injection
 
 **TypeORM**
+
 - `QueryBuilder` and `.query()` with template literal interpolation → SQL injection.
 - Relations: API allowing specification of which relations to load via query params.
 
 **Mongoose**
+
 - Query operator injection: `{ password: { $gt: "" } }` via unsanitized request body.
 - `$where` and `$regex` operators from user input.
 
 **Prisma**
+
 - `$queryRaw`/`$executeRaw` with string interpolation (but not tagged template).
 - `$queryRawUnsafe` usage.
 

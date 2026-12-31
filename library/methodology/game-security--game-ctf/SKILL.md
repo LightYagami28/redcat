@@ -83,6 +83,7 @@ grep -r "flag{\|flag\|win\|score\|complete\|cheat\|unlock" decompiled/ -i | head
 ```
 
 **Common CTF patterns in Mono games:**
+
 - `WinCondition.CheckScore()` compares player score against hardcoded threshold → change threshold to 0 or patch `ret true`
 - `FlagManager.GetFlag()` returns encrypted string → patch to return plaintext or log the decrypted value
 - `GameManager.gameOver` boolean → force set via Cheat Engine or DLL patch
@@ -272,7 +273,7 @@ EOF
 ## Quick pivots by symptom
 
 | Symptom | Action |
-|---------|--------|
+| --------- | -------- |
 | `Assembly-CSharp.dll` present | Unity Mono → dnSpy → patch WinCondition |
 | `GameAssembly.dll` + metadata | Unity IL2CPP → Il2CppDumper → dump.cs → Ghidra/Cheat Engine |
 | `*.assets` / `*.dmp` files | strings + UABE/AssetRipper — flag may be text asset |

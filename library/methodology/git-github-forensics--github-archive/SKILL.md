@@ -37,12 +37,14 @@ GitHub Archive analysis should be your **FIRST step** in any GitHub-related secu
 ## Core Principles
 
 **ALWAYS PREFER GitHub Archive as forensic evidence over**:
+
 - Local git command outputs (`git log`, `git show`) - commits can be backdated/forged
 - Unverified claims from articles or reports - require independent confirmation
 - GitHub web interface screenshots - can be manipulated
 - Single-source evidence - always cross-verify
 
 **GitHub Archive IS your ground truth for**:
+
 - Actor attribution (who performed actions)
 - Timeline reconstruction (when events occurred)
 - Event verification (what actually happened)
@@ -54,23 +56,27 @@ GitHub Archive analysis should be your **FIRST step** in any GitHub-related secu
 ### What Persists After Deletion
 
 **Deleted Issues & PRs**:
+
 - Issue creation events (`IssuesEvent`) remain in archive
 - Issue comments (`IssueCommentEvent`) remain accessible
 - PR open/close/merge events (`PullRequestEvent`) persist
 - **Forensic Value**: Recover deleted evidence of social engineering, reconnaissance, or coordination
 
 **Deleted Tags & Branches**:
+
 - `CreateEvent` records for tag/branch creation persist
 - `DeleteEvent` records document when deletion occurred
 - **Forensic Value**: Reconstruct attack staging infrastructure (e.g., malicious payload delivery tags)
 
 **Deleted Repositories**:
+
 - All `PushEvent` records to the repository remain queryable
 - Commit SHAs are permanently recorded in archive
 - Fork relationships (`ForkEvent`) survive deletion
 - **Forensic Value**: Access commit metadata even after threat actor deletes evidence
 
 **Deleted User Accounts**:
+
 - All activity events remain attributed to deleted username
 - Timeline reconstruction remains possible
 - **Limitation**: Direct code access lost, but commit SHAs can be searched elsewhere
@@ -113,6 +119,7 @@ for row in results:
 ```
 
 **Expected Output (if PR exists)**:
+
 ```
 2025-06-15 14:23:11 UTC: PR #123 - opened
   Title: Add new feature
@@ -121,6 +128,7 @@ for row in results:
 ```
 
 **Interpretation**:
+
 - **No results** → Claim disproven (no PR activity found)
 - **Results found** → Claim verified, proceed with detailed analysis
 
@@ -135,6 +143,7 @@ for row in results:
    - Download JSON credentials file
 
 2. **Install BigQuery Client**:
+
 ```bash
 pip install google-cloud-bigquery google-auth
 ```
@@ -202,6 +211,7 @@ if estimate['estimated_cost_usd'] > 1.0:
 ```
 
 **Command-line dry run**:
+
 ```bash
 bq query --dry_run --use_legacy_sql=false 'YOUR_QUERY_HERE' 2>&1 | grep "bytes"
 ```
@@ -217,6 +227,7 @@ bq query --dry_run --use_legacy_sql=false 'YOUR_QUERY_HERE' 2>&1 | grep "bytes"
 5. **Cross-repository searches** - Queries without `repo.name` filter scan all GitHub activity
 
 **Example user confirmation**:
+
 ```
 Query estimate: 120 GB ($0.75)
 Scanning: githubarchive.day.202506* (June 2025, 30 days)
@@ -226,6 +237,7 @@ This exceeds typical query cost ($0.10-0.30). Proceed? [y/n]
 ```
 
 **DON'T ASK if**:
+
 - Estimated cost < $0.50 AND query is well-scoped (specific repo + date range)
 - User explicitly requested broad analysis (e.g., "scan all of 2025")
 
@@ -364,7 +376,7 @@ results = safe_gharchive_query("""
 ### Common Investigation Patterns: Cost Comparison
 
 | Investigation Type | Expensive Approach | Cost | Optimized Approach | Cost |
-|-------------------|-------------------|------|-------------------|------|
+| ------------------- | ------------------- | ------ | ------------------- | ------ |
 | **Verify user opened PR in June** | `SELECT * FROM githubarchive.day.202506*` | ~$5.00 | `SELECT created_at, repo.name, payload FROM githubarchive.day.202506* WHERE actor.login='user' AND type='PullRequestEvent'` | ~$0.30 |
 | **Find all actor activity in 2025** | `SELECT * FROM githubarchive.day.2025*` | ~$60.00 | `SELECT type, created_at, repo.name FROM githubarchive.month.2025*` | ~$5.00 |
 | **Recover deleted PR content** | `SELECT * FROM githubarchive.day.20250615` | ~$0.20 | `SELECT created_at, payload FROM githubarchive.day.20250615 WHERE repo.name='target/repo' AND type='PullRequestEvent'` | ~$0.02 |
@@ -373,11 +385,13 @@ results = safe_gharchive_query("""
 ### Development vs Production Queries
 
 **During investigation/development**:
+
 1. Start with single-day queries to test pattern: `githubarchive.day.20250615`
 2. Verify query returns expected results
 3. Expand to date range only after validation: `githubarchive.day.202506*`
 
 **Production checklist**:
+
 - [ ] Used specific column names (no `SELECT *`)
 - [ ] Included narrowest possible date range
 - [ ] Added `repo.name` filter if investigating specific repository
@@ -411,11 +425,13 @@ ORDER BY query_date DESC
 **Dataset**: `githubarchive`
 
 **Table Patterns**:
+
 - **Daily tables**: `githubarchive.day.YYYYMMDD` (e.g., `githubarchive.day.20250713`)
 - **Monthly tables**: `githubarchive.month.YYYYMM` (e.g., `githubarchive.month.202507`)
 - **Yearly tables**: `githubarchive.year.YYYY` (e.g., `githubarchive.year.2025`)
 
 **Wildcard Patterns**:
+
 - All days in June 2025: `githubarchive.day.202506*`
 - All months in 2025: `githubarchive.month.2025*`
 - All data in 2025: `githubarchive.year.2025*`
@@ -425,6 +441,7 @@ ORDER BY query_date DESC
 ### Schema Structure
 
 **Top-Level Fields**:
+
 ```sql
 type              -- Event type (PushEvent, IssuesEvent, etc.)
 created_at        -- Timestamp when event occurred (UTC)
@@ -444,6 +461,7 @@ payload           -- JSON string with event-specific data
 #### Repository Events
 
 **PushEvent** - Commits pushed to a repository
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.ref')        -- Branch (refs/heads/master)
@@ -454,6 +472,7 @@ JSON_EXTRACT_SCALAR(payload, '$.size')       -- Number of commits
 ```
 
 **PullRequestEvent** - Pull request opened, closed, merged
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.action')              -- opened, closed, merged
@@ -463,6 +482,7 @@ JSON_EXTRACT_SCALAR(payload, '$.pull_request.merged') -- true/false
 ```
 
 **CreateEvent** - Branch or tag created
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.ref_type')   -- branch, tag, repository
@@ -470,6 +490,7 @@ JSON_EXTRACT_SCALAR(payload, '$.ref')        -- Name of branch/tag
 ```
 
 **DeleteEvent** - Branch or tag deleted
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.ref_type')   -- branch or tag
@@ -477,6 +498,7 @@ JSON_EXTRACT_SCALAR(payload, '$.ref')        -- Name of deleted ref
 ```
 
 **ForkEvent** - Repository forked
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.forkee.full_name')  -- New fork name
@@ -485,6 +507,7 @@ JSON_EXTRACT_SCALAR(payload, '$.forkee.full_name')  -- New fork name
 #### Automation & CI/CD Events
 
 **WorkflowRunEvent** - GitHub Actions workflow run status changes
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.action')               -- requested, completed
@@ -503,6 +526,7 @@ JSON_EXTRACT_SCALAR(payload, '$.workflow_run.head_branch')
 #### Issue & Discussion Events
 
 **IssuesEvent** - Issue opened, closed, edited
+
 ```sql
 -- Payload fields:
 JSON_EXTRACT_SCALAR(payload, '$.action')        -- opened, closed, reopened
@@ -529,6 +553,7 @@ JSON_EXTRACT_SCALAR(payload, '$.issue.body')
 **Scenario**: Issue or PR was deleted from GitHub (by author, maintainer, or moderation) but you need to recover the original title and body text for investigation, compliance, or historical reference.
 
 **Step 1: Recover Deleted Issue Content**
+
 ```sql
 SELECT
     created_at,
@@ -546,6 +571,7 @@ ORDER BY created_at
 ```
 
 **Step 2: Recover Deleted PR Description**
+
 ```sql
 SELECT
     created_at,
@@ -564,6 +590,7 @@ ORDER BY created_at
 ```
 
 **Evidence Recovery**:
+
 - **Issue/PR Title**: Full title text preserved in `$.issue.title` or `$.pull_request.title`
 - **Issue/PR Body**: Complete body text preserved in `$.issue.body` or `$.pull_request.body`
 - **Comments**: `IssueCommentEvent` preserves comment text in `$.comment.body`
@@ -577,6 +604,7 @@ ORDER BY created_at
 **Scenario**: Media claims attacker submitted a PR in "late June" containing malicious code, but PR is now deleted and cannot be found on github.com.
 
 **Step 1: Query Archive**
+
 ```python
 query = """
 SELECT
@@ -599,6 +627,7 @@ pr_events = list(results)
 ```
 
 **Step 2: Analyze Results**
+
 ```python
 if not pr_events:
     print("❌ CLAIM DISPROVEN: No PR activity found in June 2025")
@@ -610,6 +639,7 @@ else:
 ```
 
 **Evidence Validation**:
+
 - **Claim TRUE**: Archive shows `PullRequestEvent` with `action='opened'`
 - **Claim FALSE**: No events found → claim disproven
 - **Investigation Outcome**: Definitively verify or refute timeline claims
@@ -621,6 +651,7 @@ else:
 **Scenario**: Threat actor creates staging repository, pushes malicious code, then deletes repo to cover tracks.
 
 **Step 1: Find Repository Activity**
+
 ```python
 query = """
 SELECT
@@ -644,6 +675,7 @@ results = client.query(query)
 ```
 
 **Step 2: Extract Commit SHAs**
+
 ```python
 import json
 
@@ -663,6 +695,7 @@ for c in commits:
 ```
 
 **Evidence Recovery**:
+
 - `CreateEvent` reveals repository creation timestamp
 - `PushEvent` records contain commit SHAs and metadata
 - Commit SHAs can be used to recover code content via other archives or forks
@@ -675,6 +708,7 @@ for c in commits:
 **Scenario**: Malicious tag used for payload delivery, then deleted to hide evidence.
 
 **Step 1: Search for Tag Events**
+
 ```sql
 SELECT
     type,
@@ -691,6 +725,7 @@ ORDER BY created_at
 ```
 
 **Timeline Reconstruction**:
+
 ```
 2025-07-13 19:41:44 UTC | CreateEvent | aws-toolkit-automation | tag 'stability'
 2025-07-13 20:30:24 UTC | PushEvent   | aws-toolkit-automation | commit references tag
@@ -706,6 +741,7 @@ ORDER BY created_at
 **Scenario**: Attacker creates development branch with malicious code, pushes commits, then deletes branch after merging or to cover tracks.
 
 **Step 1: Find Branch Lifecycle**
+
 ```sql
 SELECT
     type,
@@ -722,6 +758,7 @@ ORDER BY created_at
 ```
 
 **Step 2: Extract All Commit SHAs from Deleted Branch**
+
 ```sql
 SELECT
     created_at,
@@ -741,6 +778,7 @@ ORDER BY created_at
 ```
 
 **Evidence Recovery**:
+
 - **Commit SHAs**: All commit identifiers permanently recorded in `PushEvent` payload
 - **Commit Messages**: Full commit messages preserved in commits array
 - **Author Metadata**: Name and email from commit author field
@@ -749,6 +787,7 @@ ORDER BY created_at
 - **Branch Lifecycle**: Complete creation-to-deletion timeline
 
 **Forensic Value**: Even after branch deletion, commit SHAs can be used to:
+
 - Search for commits in forked repositories
 - Check if commits were merged into other branches
 - Search external code archives (Software Heritage, etc.)
@@ -759,6 +798,7 @@ ORDER BY created_at
 **Scenario**: Suspicious commits appear under automation account name. Determine if they came from legitimate GitHub Actions workflow execution or direct API abuse with compromised token.
 
 **Step 1: Search for Workflow Events During Suspicious Window**
+
 ```python
 query = """
 SELECT
@@ -781,6 +821,7 @@ workflow_events = list(client.query(query))
 ```
 
 **Step 2: Establish Baseline Pattern**
+
 ```python
 baseline_query = """
 SELECT
@@ -801,6 +842,7 @@ print(f"Total workflows for day: {len(baseline)}")
 ```
 
 **Step 3: Analyze Results**
+
 ```python
 if not workflow_events:
     print("🚨 DIRECT API ATTACK DETECTED")
@@ -813,6 +855,7 @@ else:
 ```
 
 **Expected Results if Legitimate Workflow**:
+
 ```
 2025-07-13 20:30:15 UTC | WorkflowRunEvent | deploy-automation | requested
 2025-07-13 20:30:24 UTC | PushEvent        | aws-toolkit-automation | refs/heads/main
@@ -820,6 +863,7 @@ else:
 ```
 
 **Expected Results if Direct API Abuse**:
+
 ```
 2025-07-13 20:30:24 UTC | PushEvent | aws-toolkit-automation | refs/heads/main
 [NO WORKFLOW EVENTS IN ±10 MINUTE WINDOW]
@@ -832,28 +876,33 @@ else:
 ## Troubleshooting
 
 **Permission denied errors**:
+
 - Verify service account has `BigQuery User` role
 - Check credentials file path is correct
 - Ensure BigQuery API is enabled in Google Cloud project
 
 **Query exceeds free tier (>1TB)**:
+
 - Use daily tables instead of wildcard: `githubarchive.day.20250615`
 - Add date filters: `WHERE created_at >= '2025-06-01' AND created_at < '2025-07-01'`
 - Limit columns: Select only needed fields, not `SELECT *`
 - Use monthly tables for broader searches: `githubarchive.month.202506`
 
 **No results for known event**:
+
 - Verify date range (archive starts Feb 12, 2011)
 - Check timezone (GitHub Archive uses UTC)
 - Confirm `actor.login` spelling (case-sensitive)
 - Some events may take up to 1 hour to appear (hourly updates)
 
 **Payload extraction returns NULL**:
+
 - Verify JSON path exists with `JSON_EXTRACT()` before using `JSON_EXTRACT_SCALAR()`
 - Check event type has that payload field (not all events have all fields)
 - Inspect raw payload: `SELECT payload FROM ... LIMIT 1`
 
 **Query timeout or slow performance**:
+
 - Add `repo.name` filter when possible (significantly reduces data scanned)
 - Use specific date ranges instead of wildcards
 - Consider using monthly aggregated tables for long-term analysis
@@ -864,11 +913,13 @@ else:
 **Scenario**: Developer accidentally commits secrets, then force pushes to "delete" the commit. The commit remains accessible on GitHub, but finding it requires knowing the SHA.
 
 **Background**: When a developer runs `git reset --hard HEAD~1 && git push --force`, Git removes the reference to that commit from the branch. However:
+
 - GitHub stores these "dangling" commits indefinitely
 - GitHub Archive records the `before` SHA in PushEvent payloads
 - Force pushes appear as PushEvents with zero commits (empty commits array)
 
 **Step 1: Find All Zero-Commit PushEvents (Organization-Wide)**
+
 ```sql
 SELECT
     created_at,
@@ -886,6 +937,7 @@ ORDER BY created_at DESC
 ```
 
 **Step 2: Search for Specific Repository**
+
 ```sql
 SELECT
     created_at,
@@ -902,6 +954,7 @@ ORDER BY created_at
 ```
 
 **Step 3: Bulk Recovery Query**
+
 ```python
 query = """
 SELECT
@@ -932,6 +985,7 @@ print(f"Found {len(deleted_commits)} force-pushed commits to investigate")
 ```
 
 **Evidence Recovery**:
+
 - **`before` SHA**: The commit that was "deleted" by the force push
 - **`head` SHA**: The commit the branch was reset to
 - **`ref`**: Which branch was force pushed
@@ -939,6 +993,7 @@ print(f"Found {len(deleted_commits)} force-pushed commits to investigate")
 - **Commit Access**: Use recovered SHA to access commit via GitHub API or web UI
 
 **Forensic Applications**:
+
 - **Secret Scanning**: Scan recovered commits for leaked credentials, API keys, tokens
 - **Incident Timeline**: Identify when secrets were committed and when they were "hidden"
 - **Attribution**: Determine who committed secrets and who attempted to cover them up
@@ -947,6 +1002,7 @@ print(f"Found {len(deleted_commits)} force-pushed commits to investigate")
 **Real Example**: Security researcher Sharon Brizinov scanned all zero-commit PushEvents since 2020 across GitHub, recovering "deleted" commits and scanning them for secrets. This technique uncovered credentials worth $25k in bug bounties, including an admin-level GitHub PAT with access to all Istio repositories (36k stars, used by Google, IBM, Red Hat). The token could have enabled a massive supply-chain attack.
 
 **Important Notes**:
+
 - Force pushing does NOT delete commits from GitHub - they remain accessible via SHA
 - GitHub Archive preserves the `before` SHA indefinitely
 - Zero-commit PushEvents are the forensic fingerprint of history rewrites
@@ -954,8 +1010,8 @@ print(f"Found {len(deleted_commits)} force-pushed commits to investigate")
 
 ## Learn More
 
-- **GH Archive Documentation**: https://www.gharchive.org/
-- **GitHub Event Types Schema**: https://docs.github.com/en/rest/using-the-rest-api/github-event-types
-- **BigQuery Documentation**: https://cloud.google.com/bigquery/docs
-- **BigQuery SQL Reference**: https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax
-- **Force Push Scanner Tool**: https://github.com/trufflesecurity/force-push-scanner
+- **GH Archive Documentation**: <https://www.gharchive.org/>
+- **GitHub Event Types Schema**: <https://docs.github.com/en/rest/using-the-rest-api/github-event-types>
+- **BigQuery Documentation**: <https://cloud.google.com/bigquery/docs>
+- **BigQuery SQL Reference**: <https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax>
+- **Force Push Scanner Tool**: <https://github.com/trufflesecurity/force-push-scanner>

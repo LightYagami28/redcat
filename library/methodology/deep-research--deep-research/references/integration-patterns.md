@@ -67,7 +67,7 @@ Pass 5:   DISPATCH hypotheses include technology-specific vectors
 ### When Analyst Should Invoke Deep Research
 
 | Signal in Traffic | Action |
-|------------------|--------|
+| ------------------ | -------- |
 | Unrecognized `Server` header value | Full Investigate |
 | Unfamiliar authentication flow | Full Investigate |
 | Technology-specific API patterns | Full Investigate |

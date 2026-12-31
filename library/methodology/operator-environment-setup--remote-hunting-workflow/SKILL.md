@@ -26,14 +26,12 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## When to Use
 
-
 - When you need to control Claude hunting sessions from mobile or remote locations.
 - When testing multiple targets simultaneously and need organized workspace management.
 - When setting up a VPS as a persistent hunting environment that runs 24/7.
 - When configuring `dangerouslySkipPermissions` safely without exposing sensitive data.
 
 ## Prerequisites
-
 
 - Claude Code CLI installed on local machine or VPS
 - For Discord: Discord account + bot token + server with private channels
@@ -47,7 +45,7 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 > — Episode 166
 
 | Mode | Usage | Best For |
-| ------|-------|----------|
+| ------ | ------- | ---------- |
 | **Local Desktop (50%)** | iTerm / Windows Terminal | Interactive pair hacking sessions |
 | **Discord Bot** | Send commands from phone → VPS executes | Remote control from anywhere |
 | **tmux Multi-Pane** | 4 panes × 4 targets | Parallel multi-target hunting |
@@ -150,6 +148,7 @@ console.log("🤖 Discord Claude Bot running...");
 1. Create Discord bot at [discord.dev](https://discord.com/developers/applications)
 2. Create a private server with channel `#hunting`
 3. Set environment variables on VPS:
+
    ```bash
    export DISCORD_BOT_TOKEN="your-bot-token"
    export ALLOWED_USERS="your-discord-user-id"
@@ -160,6 +159,7 @@ console.log("🤖 Discord Claude Bot running...");
 4. Run with: `npx tsx discord-claude-bot/index.ts`
 
 **Usage from phone:**
+
 ```
 !hunt check findings/ for any new files in the last hour
 !hunt test /api/v2/users/999 for IDOR — compare response with user 1
@@ -201,6 +201,7 @@ tmux attach -t $SESSION
 ```
 
 **Result:**
+
 ```
 ┌──────────────────┬──────────────────┐
 │  Target A        │  Target B        │
@@ -237,7 +238,7 @@ claude --dangerously-skip-permissions
 **Security hardening when using this flag:**
 
 | Rule | Why |
-| ------|-----|
+| ------ | ----- |
 | ❌ No 1Password / credential manager access | Claude could read ALL passwords |
 | ❌ No personal email access | Claude could send/read emails |
 | ❌ No SSH key access to production systems | Prevent lateral movement |
@@ -248,6 +249,7 @@ claude --dangerously-skip-permissions
 | ✅ Write access ONLY to findings/notes/leads | Controlled output |
 
 **Recommended VPS user setup:**
+
 ```bash
 # Create a sandboxed user for Claude hunting
 useradd -m -s /bin/bash hunter
@@ -282,17 +284,16 @@ flowchart TD
 
 ## 🔵 Blue Team
 
-
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -300,7 +301,6 @@ flowchart TD
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
 - tmux Cheat Sheet: [https://tmuxcheatsheet.com/](https://tmuxcheatsheet.com/)

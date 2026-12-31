@@ -84,6 +84,7 @@ Verify log coverage using ATT&CK Coverage Calculator or a custom data source mat
 ### Step 3: Execute Hunts with Velociraptor or osquery
 
 **Velociraptor VQL hunt** for unusual PowerShell execution:
+
 ```vql
 SELECT Pid, Ppid, Name, CommandLine, CreateTime
 FROM pslist()
@@ -92,6 +93,7 @@ AND CommandLine =~ "-enc|-nop|-w hidden"
 ```
 
 **osquery** for persistence via scheduled tasks:
+
 ```sql
 SELECT name, action, enabled, path
 FROM scheduled_tasks
@@ -100,6 +102,7 @@ AND enabled = 1;
 ```
 
 **Splunk SPL** for lateral movement via PsExec:
+
 ```spl
 index=windows EventCode=7045 ServiceFileName="*PSEXESVC*"
 | stats count by ComputerName, ServiceName, ServiceFileName
@@ -125,7 +128,7 @@ Convert successful hunt queries into SIEM detection rules using Sigma format for
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **TTP** | Tactics, Techniques, and Procedures — adversary behavioral patterns as defined in MITRE ATT&CK |
 | **Diamond Model** | Analytical framework with four vertices (adversary, capability, infrastructure, victim) used to structure intrusion analysis |
 | **Living-off-the-Land (LotL)** | Attacker technique using legitimate OS tools (PowerShell, WMI, certutil) to evade detection |

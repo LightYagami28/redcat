@@ -15,7 +15,7 @@ allowed-tools: Read, Grep, Glob, Bash, WebFetch, Write
 ## Commands
 
 | Command | Description | Output | Sub-Skill |
-| ---------|-------------|--------|-----------|
+| --------- | ------------- | -------- | ----------- |
 | `/vapt audit <url>` | Full VAPT audit (all waves) | `VAPT-AUDIT.md` | Orchestrator (this file) |
 | `/vapt recon <url>` | Recon & OSINT | `VAPT-RECON.md` | `vapt-recon` |
 | `/vapt network <url>` | Network & port scanning | `VAPT-NETWORK.md` | `vapt-network` |
@@ -158,7 +158,7 @@ Read all wave context files and generate:
 ### Category Weights
 
 | Category | Weight | Maps To |
-| ----------|--------|---------|
+| ---------- | -------- | --------- |
 | Injection | 20% | vapt-inject findings |
 | Authentication | 15% | vapt-auth findings |
 | Authorization | 12% | vapt-authz findings |
@@ -191,7 +191,7 @@ overall_score = sum(category_score * weight) for each category
 ### Score Rating
 
 | Range | Rating |
-| -------|--------|
+| ------- | -------- |
 | 90-100 | Excellent |
 | 70-89 | Good |
 | 50-69 | Fair |
@@ -240,7 +240,7 @@ After each skill completes, suggest logical next steps based on findings.
 The following skills run independently and are NOT part of the `/vapt audit` wave pipeline. They provide deep-dive analysis for specific technologies:
 
 | Skill | When to Use | Feeds Into |
-| -------|------------|-----------|
+| ------- | ------------ | ----------- |
 | `vapt-graphql` | GraphQL endpoint detected during recon/scan | API Security + Injection categories |
 | `vapt-websocket` | WebSocket endpoint detected | Authentication + API Security categories |
 | `vapt-cloud` | Cloud-hosted target (AWS/Azure/GCP/Firebase) | Network Exposure + Web App Surface categories |

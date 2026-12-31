@@ -157,7 +157,7 @@ Server MUST NOT send Content-Length in any response with status code of 1xx or 2
 ### 9.1. Overview
 
 | Method | Description | Safe | Idempotent |
-| --------|-------------|------|------------|
+| -------- | ------------- | ------ | ------------ |
 | GET | Transfer current representation | Yes | Yes |
 | HEAD | Same as GET, no response content | Yes | Yes |
 | POST | Resource-specific processing | No | No |

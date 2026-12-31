@@ -109,7 +109,7 @@ Responder and ntlmrelayx conflict on port 445. Run ntlmrelayx for relay; Respond
 ## Relay target selection strategy
 
 | Target type | Relay action | Impact |
-|-------------|-------------|--------|
+| ------------- | ------------- | -------- |
 | Workstation without signing | SMB exec | Local admin code execution |
 | Server without signing | SMB exec | Server-level access |
 | ADCS HTTP endpoint | Certificate request | Domain auth certificate (→ DCSync) |
@@ -146,6 +146,7 @@ Full attack flow for gaining impersonation rights on an internal machine using i
 **Scenario**: Internal machine (TARGET) is not directly exploitable, but you can coerce its NTLM auth (Spooler running, reachable from your position) and you control a machine account (CONTROLLED$) that you want to grant RBCD rights.
 
 **Requirements**:
+
 - SMB signing disabled on TARGET (for receiving NTLM auth)
 - Spooler or EFS running on TARGET (coercion vector)
 - LDAP signing not enforced on DC (relay destination)
@@ -174,15 +175,16 @@ impacket-wmiexec -k -no-pass domain.local/administrator@<TARGET_FQDN>
 ```
 
 **Cross-subnet coercion notes**:
+
 - If TARGET is on an internal subnet reachable only through a pivot (VPN, tunnel, compromised host), verify TCP connectivity from TARGET to your listener before assuming relay will work
 - Windows machines with "IP forwarding: disabled" in `ipconfig` may still forward packets if routing entries exist — always test empirically
 - Use tunneling tools (chisel, socat) to expose port 445 if direct connectivity fails
 - Verify with: trigger coercion → check if ntlmrelayx receives connection (even if auth fails initially)
 
 **Troubleshooting**:
+
 - No relay connection → routing issue. Check TARGET can reach attacker:445
 - `STATUS_ACCESS_DENIED` from LDAP → LDAP signing enforced. Try relay to LDAPS with `--remove-mic` or find ADCS ESC8 instead
 - `--remove-mic` fails → Server 2022+ patches. Fall back to Shadow Credentials (`--shadow-credentials`) or ADCS relay
 - RBCD set but S4U fails → clock skew. Use `faketime` or sync clocks
 - Coercion tool errors but relay shows no connection → wrong port, firewall, or Spooler not running
-

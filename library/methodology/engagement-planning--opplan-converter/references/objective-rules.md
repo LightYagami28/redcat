@@ -5,10 +5,12 @@
 Every objective must be completable by a fresh agent instance in a single iteration. If you're unsure, it's too big — split it.
 
 **Too big (split):**
+
 - "Perform complete reconnaissance" → Split into passive, active, synthesis
 - "Scan all ports on all targets" → Split by target group or port range
 
 **Right size:**
+
 - "Enumerate subdomains using passive sources"
 - "Port scan top 1000 on 10.0.1.0/24"
 - "Run nuclei on live web hosts"
@@ -53,7 +55,7 @@ Every acceptance criterion must be mechanically checkable.
 Every objective references its relevant techniques as a list:
 
 | Activity | Technique |
-|---|---|
+| --- | --- |
 | Passive DNS | T1596.001 |
 | WHOIS | T1596.002 |
 | CT logs | T1596.003 |
@@ -69,7 +71,7 @@ Every objective references its relevant techniques as a list:
 ## Rule 6: OPSEC Level Assignment
 
 | OPSEC Level | When to Use | C2 Tier | Examples |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | loud | No evasion needed; testing detection capability | interactive | Full port scan with defaults, exploit PoC testing |
 | standard | Basic OPSEC; modify default signatures | interactive | Custom user-agents, varied scan timing |
 | careful | Active evasion; avoid known signatures | short-haul | LOLBins preferred, no disk-dropped tools |
@@ -83,6 +85,7 @@ Choose OPSEC level based on the engagement's detection posture goals, not just t
 For objectives that may block the kill chain, define pre-authorized assists:
 
 **Examples:**
+
 - "If initial access via web app fails after 5 attempts, white cell provides VPN credentials"
 - "If lateral movement to DC is blocked, skip to credential dump on compromised host"
 - "If C2 beacon is detected and burned, white cell resets defender alert and provides new C2 domain"

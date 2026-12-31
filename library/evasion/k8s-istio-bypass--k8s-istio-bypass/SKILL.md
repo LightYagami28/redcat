@@ -45,6 +45,7 @@ runuser -u istio -- curl <target-service>
 ### AuthorizationPolicy DENY 绕过示例
 
 当策略禁止特定 HTTP 方法时：
+
 ```yaml
 apiVersion: security.istio.io/v1beta1
 kind: AuthorizationPolicy

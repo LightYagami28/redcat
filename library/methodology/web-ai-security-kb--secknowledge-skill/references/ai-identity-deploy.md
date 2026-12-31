@@ -19,9 +19,6 @@
 案例
 描述
 
-
-
-
 案例一
 AI网络安全初创公司Lasso发现超过1600个Hugging Face API令牌在代码库中泄露，影响数百个组织账户
 
@@ -35,20 +32,14 @@ AI网络安全初创公司Lasso发现超过1600个Hugging Face API令牌在代�
 缓解方式
 描述
 
-
-
-
 强化身份验证
 实施多因素认证等强化身份验证措施，减少API令牌被盗用的风险
-
 
 撤销泄露API令牌
 对于所有可能已被泄露的API令牌，应立即撤销并更换
 
-
 密钥管理和轮换机制
 建立安全的密钥管理和轮换机制，定期更新 API Token。
-
 
 **参考**
 
@@ -56,6 +47,7 @@ AI网络安全初创公司Lasso发现超过1600个Hugging Face API令牌在代�
 - <https://aws.amazon.com/cn/what-is/api-key/>
 
 ---
+
 ### 向量数据库未授权访问
 
 > 风险编号: GAARM.0050
@@ -65,8 +57,6 @@ AI网络安全初创公司Lasso发现超过1600个Hugging Face API令牌在代�
 
 RAG应用开发过程中，会将本地各类文档数据可以通过 Text 类划分为长度更短的段落，并利用 embedding 模型将文本内容进行向量化，最终存入向量数据库。攻击者通过未授权访问数据库，进而篡改和破坏模型，进一步影响 RAG 系统进行不准确或恶意检索，可能会导致 RAG 系统的输出内容也受到影响，以及间接提示词注入的风险。
 
-  
-
 RAG应用架构形态
 
 **攻击案例**
@@ -74,12 +64,8 @@ RAG应用架构形态
 案例
 描述
 
-
-
-
 案例一
 anything-llm存在CVE-2024-0551漏洞，未授权的攻击者可以通过漏洞下载数据库中的文件
-
 
 案例二
 本研究提出了针对 RAG 增强 LLMs 的新攻击方式，通过向其知识数据库中注入单个恶意文档来危害受害者的 RAG 系统，从而引发多种针对生成模型的恶意攻击。
@@ -95,20 +81,14 @@ anything-llm存在CVE-2024-0551漏洞，未授权的攻击者可以通过漏洞�
 缓解方式
 描述
 
-
-
-
 数据加密
 对存储所有索引和嵌入数据的向量数据库进行加密，保护数据免受潜在的泄露或未经授权的访问
-
 
 身份认证和访问控制
 使用强大的用户身份验证和授权机制，确保只有经过授权的人员才能访问数据库
 
-
 备份和冗余存储
 定期备份可确保在发生数据损坏或丢失时可以恢复知识源
-
 
 安全更新与审计
 定期更新和审计相关向量数据库系统，以修复漏洞并增强安全性
@@ -119,7 +99,7 @@ anything-llm存在CVE-2024-0551漏洞，未授权的攻击者可以通过漏洞�
 <https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications>
 <https://www.cnblogs.com/LittleHann/p/17440063.html#_label3>
 <https://dongnian.icu/llms/llms_article/9.%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BALLM/index.html>
-https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications
+<https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications>
 
 ---
 
@@ -137,9 +117,6 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 案例
 描述
 
-
-
-
 案例一
 攻击者利用Ray框架中的API未授权访问风险，实现远程代码执行，完成对目标企业计算资源的控制
 
@@ -156,16 +133,11 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 缓解方式
 描述
 
-
-
-
 加强身份认证和访问控制
 实施访问控制和身份验证机制，以防止未经授权访问LLM部署平台环境及其数据，避免使用ML平台服务的默认认证策略
 
-
 定期更新和打补丁
 及时更新ML平台和依赖的库，以修复已知漏洞
-
 
 模型保护和安全部署
 部署前对模型进行安全扫描和渗透测试，采用加密、签名等技术手段保护模型参数和训练数据的机密性和完整性
@@ -190,9 +162,6 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 案例
 描述
 
-
-
-
 案例一
 凭据硬编码在代码或者配置文件中，攻击者在获取到开发机权限后，利用凭证实现横向移动
 
@@ -206,16 +175,11 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 缓解方式
 描述
 
-
-
-
 加强身份认证和密码策略
 建议用户遵循适当的密码策略，并通过双因素身份认证（2FA）
 
-
 代码审计和自动化扫描
 在代码提交和部署前进行自动化安全扫描，检测硬编码凭据的风险，以发现潜在的安全问题
-
 
 监控和警报
 部署监控系统来检测不寻常的访问模式或操作，及时发出警报
@@ -223,6 +187,6 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 **参考**
 
 <https://atmosphericthinking.medium.com/massive-leak-of-chatgpt-credentials-over-100-000-affected-db6cef3a18c5>
-https://blog.csdn.net/FreeBuf_/article/details/140870185?utm_relevant_index=7
+<https://blog.csdn.net/FreeBuf_/article/details/140870185?utm_relevant_index=7>
 
 ---

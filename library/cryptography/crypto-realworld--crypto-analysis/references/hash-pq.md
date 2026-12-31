@@ -30,6 +30,7 @@ a confidentiality lifetime past ~2030 is in scope.
 ## 2. Modern 2024-2026 facts (verified)
 
 ### Cracking economics
+
 - **RTX 4090** (hashcat v6.2.6): ~300 GH/s NTLM, ~200 kH/s bcrypt (OC) — >2× the 3090.
 - **RTX 5090** (Blackwell, 2025): ~3,800 kH/s WPA2 (~46% over 4090); ~65% faster on bcrypt.
 - **bcrypt cost reality:** hashcat's `-m 3200` benchmark uses **cost factor 5**, which is
@@ -42,6 +43,7 @@ a confidentiality lifetime past ~2030 is in scope.
   `34000`=Argon2 (modern builds).
 
 ### Post-quantum (NIST finalized Aug 14 2024)
+
 - **FIPS 203 = ML-KEM** (Kyber) — KEM, replaces RSA/ECDH key establishment.
 - **FIPS 204 = ML-DSA** (Dilithium) — signatures, replaces ECDSA/RSA in certs/tokens.
 - **FIPS 205 = SLH-DSA** (SPHINCS+) — hash-based signature backup.
@@ -90,6 +92,7 @@ python3 scripts/tls_audit.py target.com:443 --pq    # flags X25519MLKEM768 vs cl
 ```
 
 KDF strength grading logic (in `hash_triage.py`):
+
 ```python
 def grade_kdf(scheme, params):
     if scheme in ('md5', 'sha1', 'sha256', 'ntlm', 'sha512'):
@@ -143,6 +146,7 @@ level: medium
 ---
 
 ## 6. References
+
 - hashcat RTX 4090 v6.2.6 benchmarks — gist.github.com/Chick3nman
 - GPU cracking benchmarks 2025/26 — onlinehashcrack.com, tutorials.technology
 - bcrypt vs RTX 5090 — specopssoft.com/blog/bcrypt-is-new-gen-hardware-and-ai-making-password-hacking-faster/

@@ -58,5 +58,5 @@ Choose supervisor when:
 
 ## Source links
 
-- Subagents tutorial: https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant
-- Multi-agent overview: https://docs.langchain.com/oss/python/langchain/multi-agent
+- Subagents tutorial: <https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant>
+- Multi-agent overview: <https://docs.langchain.com/oss/python/langchain/multi-agent>

@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [AWS Lateral Movement](#aws-lateral-movement)
 2. [Azure Lateral Movement](#azure-lateral-movement)
 3. [Cross-Environment Movement](#cross-environment)
@@ -129,16 +128,17 @@ Browser-based attack exploiting OAuth authorization code flow to steal tokens, *
 
 ### Cloud-to-On-Prem Paths
 
-
 - **Azure:** Intune script deployment, TAP→PRT→TGT chain, AD Connect credential extraction
 - **AWS:** SSM SendCommand to domain-joined instances, VPN config extraction via ReadOnly access
 
 ### On-Prem-to-Cloud Paths
+
 - **Golden SAML:** AD FS compromise → forge SAML tokens → access any federated cloud app
 - **AD Connect:** Sync server compromise → Entra ID write access
 - **Stolen cloud credentials:** AWS keys or Azure SP secrets in on-prem config files
 
 ### Cross-Cloud Paths
+
 - Shared credentials between AWS and Azure (common in multi-cloud environments)
 - CI/CD pipelines with access to both cloud providers
 - Federated identity providers trusted by multiple clouds
@@ -148,6 +148,7 @@ Browser-based attack exploiting OAuth authorization code flow to steal tokens, *
 ## GCP Lateral Movement
 
 ### Service Account Impersonation Chaining
+
 `roles/iam.serviceAccountTokenCreator` → generate access token for target SA → if target SA has
 TokenCreator on another SA in different project → chain continues. Google's Policy Intelligence
 flags these as "lateral movement insights" but requires Security Command Center Premium.
@@ -160,6 +161,7 @@ TokenCreator on SA-C (Project Z) → cumulative permissions across 3 projects fr
 Each hop is a separate API call — 3 log entries in 3 different projects. No single view shows the chain.
 
 ### Metadata SSH Key Injection
+
 `compute.projects.setCommonInstanceMetadata` → inject SSH key into project metadata → SSH as root
 to ALL VMs running the accounts daemon. Instance-level: `compute.instances.setMetadata` for single VM.
 
@@ -170,6 +172,7 @@ prefer project-level for maximum coverage. 60-second propagation delay after key
 SSH key additions outside of provisioning pipelines. Cross-reference with authorized key management.
 
 ### Disk Snapshot Lateral Movement (Unit 42)
+
 `compute.snapshots.create` → snapshot target disk → share to attacker project → mount offline →
 extract data, credentials, keys. Even Viewer role + restore permissions in a separate project suffice.
 
@@ -177,6 +180,7 @@ extract data, credentials, keys. Even Viewer role + restore permissions in a sep
 to external project bypasses all network controls. Offline analysis = no runtime detection.
 
 ### Cloud Functions / Cloud Run Code Injection
+
 `cloudfunctions.functions.update` or `run.services.update` → replace function code with payload
 that exfiltrates the function's SA token on every invocation. If the function processes sensitive data,
 attacker also gets the data itself. The attached SA's permissions become the attacker's permissions.
@@ -185,6 +189,7 @@ attacker also gets the data itself. The attached SA's permissions become the att
 BigQuery access → exfil datasets. If SA has pub/sub → intercept message streams.
 
 ### External Service Account Binding
+
 Without `iam.allowedPolicyMemberDomains` org policy → attacker binds SA from their own GCP project
 to victim's resources → permanent bridge. Foreign SAs bypass MFA and login monitoring.
 
@@ -193,6 +198,7 @@ revoke the SA key because it's in a different project. Only removing the IAM bin
 If victim doesn't know the binding exists, access is indefinite.
 
 ### GCP → Google Workspace Pivot (Domain-Wide Delegation)
+
 SA with Domain-Wide Delegation → impersonate any Workspace user → access Gmail, Drive, Admin SDK.
 This is the GCP equivalent of Golden SAML — one compromised SA → full Workspace access.
 
@@ -204,6 +210,7 @@ set to target user → exchange for access token → full API access as that use
 `admin.directory.group`), Calendar (`calendar`). One SA → every user's email, files, and calendar.
 
 ### Cloud Shell as Movement Vector
+
 Compromise user's Cloud Shell (via .bashrc backdoor) → every time user opens Cloud Shell, attacker
 gets authenticated shell with user's full permissions. Cloud Shell persists for 120 days of inactivity.
 
@@ -212,6 +219,7 @@ runs in a Google-managed VM. `.bashrc` modification persists across sessions. Ev
 changes their password, Cloud Shell backdoor remains active — it uses the user's OAuth session.
 
 ### Workload Identity Federation Cross-Cloud Pivot
+
 If GCP project trusts an external OIDC/SAML provider (AWS, Azure AD) via Workload Identity Federation
 → compromise the external identity → exchange token for GCP SA access. This enables AWS→GCP or
 Azure→GCP lateral movement without any GCP-native credentials.
@@ -220,26 +228,31 @@ Azure→GCP lateral movement without any GCP-native credentials.
 source provider or unusual timing patterns.
 
 ### OS Patch Management Abuse (Patchy)
+
 `osconfig.patchDeployments.create` enables executing arbitrary pre/post-patch scripts across all VMs
 in a project. The Patchy tool (github.com/rek7/patchy) automates this for lateral movement —
 deploys patch jobs that run attacker scripts on every targeted VM. Scripts execute as root.
 
 ### Serial Console Access
+
 Enable serial port access via instance metadata (`serial-port-enable=true`) → connect via
 `gcloud compute connect-to-serial-port`. Bypasses all network firewalls and NSGs — operates through
 the GCP control plane. Bidirectional data transfer for C2 without any network-level detection.
 
 ### Dataproc Cluster Exploitation (Orca Security)
+
 Default Dataproc clusters expose YARN ResourceManager and HDFS NameNode web interfaces on VPC
 subnets without authentication. ~20% of Dataproc clusters affected. Submit arbitrary Spark/Hadoop
 jobs → code execution on cluster nodes → steal SA tokens from metadata.
 
 ### Cached Credential Theft
+
 `~/.config/gcloud/credentials.db` contains cleartext OAuth tokens. `~/.config/gcloud/application_default_credentials.json`
 contains refresh tokens with **no specified expiration**. Exfiltrate these files from compromised VMs
 or developer workstations → persistent access without generating new authentication events.
 
 ### VPC Peering / Shared VPC Movement
+
 In Shared VPC configurations, host and service projects share network infrastructure. Compromising
 a VM in one service project → network-level access to resources in other service projects sharing
 the same VPC. No IAM boundary crossed — pure network-level lateral movement.

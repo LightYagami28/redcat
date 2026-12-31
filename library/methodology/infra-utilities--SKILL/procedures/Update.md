@@ -68,7 +68,7 @@ Task(subagent_type="BrowserAgent", prompt="Navigate to https://example.com. Take
 ### 5. Core chrome-devtools Commands Reference
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `start [--headless ...]` | Start or restart the daemon |
 | `status` | Check whether the daemon is running |
 | `stop` | Stop the daemon |
@@ -83,7 +83,7 @@ Task(subagent_type="BrowserAgent", prompt="Navigate to https://example.com. Take
 | `type_text "<text>"` | Type text into focused input |
 | `press_key "<key>"` | Press key |
 | `hover <uid>` | Hover element |
-| `handle_dialog accept|dismiss` | Handle JS alert/confirm/prompt |
+| `handle_dialog accept | dismiss` | Handle JS alert/confirm/prompt |
 | `evaluate_script "<fn>"` | Run JavaScript |
 | `list_console_messages` | Read console output |
 | `list_network_requests` | Read network activity |

@@ -7,7 +7,7 @@ PoC output is rarely byte-stable across runs. To classify drift accurately, norm
 Apply these regex substitutions (replacement: empty string) to both baseline and current output before diffing:
 
 | Pattern | Why |
-|---|---|
+| --- | --- |
 | `\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z\|[+-]\d{2}:?\d{2})?` | ISO 8601 timestamps |
 | `\b[A-Z][a-z]{2} [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2} \d{4}\b` | RFC-2822-ish dates |
 | `[a-f0-9]{32,}` | UUIDs, MD5/SHA hashes, request IDs |
@@ -32,7 +32,7 @@ Below threshold = `still_valid`. Above threshold without exploit-signal token lo
 ## Per-class stability heuristics
 
 | Vuln class | Stable signal |
-|---|---|
+| --- | --- |
 | SQLi / NoSQLi | column values, DB error strings |
 | RCE | command output (`uid=0`, hostname), env vars |
 | Path traversal / LFI | `/etc/passwd` lines, file structure markers |

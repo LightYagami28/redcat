@@ -3,7 +3,7 @@
 ## Nikto CLI Options
 
 | Flag | Description |
-|------|-------------|
+| ------ | ------------- |
 | `-h <host>` | Target hostname or IP |
 | `-port <ports>` | Target ports (comma-separated) |
 | `-ssl` | Force SSL/TLS connection |
@@ -19,7 +19,7 @@
 ## Tuning Categories
 
 | Code | Category |
-| ------|----------|
+| ------ | ---------- |
 | 1 | Interesting File / Seen in logs |
 | 2 | Misconfiguration / Default File |
 | 3 | Information Disclosure |
@@ -34,7 +34,7 @@
 ## XML Output Structure
 
 | Element | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | `<niktoscan>` | Root element |
 | `<scandetails>` | Scan metadata |
 | `<item>` | Individual finding |
@@ -45,7 +45,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | `subprocess` | stdlib | Execute Nikto CLI |
 | `xml.etree.ElementTree` | stdlib | Parse Nikto XML output |
 | `json` | stdlib | Report generation |
@@ -54,4 +54,4 @@
 
 - Nikto GitHub: <https://github.com/sullo/nikto>
 - Nikto Documentation: <https://cirt.net/Nikto2>
-- OSVDB (archived): https://vulndb.cyberriskanalytics.com/
+- OSVDB (archived): <https://vulndb.cyberriskanalytics.com/>

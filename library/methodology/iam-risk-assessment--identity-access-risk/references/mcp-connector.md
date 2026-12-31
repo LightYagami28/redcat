@@ -13,6 +13,7 @@ When producing a mutating recommendation, include these optional fields in your 
 ```
 
 Field guidance:
+
 - `mcp_connector`: always `"aws"` for identity-access-risk (IAM policy changes)
 - `target`: IAM user ARN or role ARN that needs the policy applied
 - `aws_access_key_id`: specific key to deactivate (for credential_operation actions)

@@ -3,6 +3,7 @@
 Per-class machine oracles. Each entry: **positive signal** (machine-decidable, from the target's real response), **recipe** (what to re-run N/N), **control** (a safe surface where the oracle must fail). A class with no deterministic oracle can never be `VERIFIED` — report it `candidate — no oracle` and verify by hand.
 
 ## Contents
+
 - [Design rules for an oracle](#design-rules-for-an-oracle)
 - [Injection / SQLi](#injection--sqli)
 - [XSS (reflected / stored)](#xss-reflected--stored)

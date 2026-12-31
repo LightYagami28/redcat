@@ -54,7 +54,6 @@ nist_csf:
 - Trusted agent (white cell) within the target organization who manages the exercise boundaries without alerting defenders
 - MITRE ATT&CK matrix for mapping planned and executed techniques
 
-
 > **Legal Notice:** This skill is for authorized security testing and educational purposes only. Unauthorized use against systems you do not own or have written permission to test is illegal and may violate computer fraud laws.
 
 ## Workflow
@@ -123,7 +122,7 @@ Convert red team findings into defensive improvements:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **Adversary Emulation** | Simulating the specific TTPs of a known threat actor to test defenses against realistic threats relevant to the organization |
 | **C2 (Command and Control)** | Infrastructure and communication channels used by the red team to remotely control implants deployed on compromised systems |
 | **OPSEC** | Operational Security; practices employed by the red team to avoid detection by the defending team during the exercise |
@@ -147,6 +146,7 @@ Convert red team findings into defensive improvements:
 **Context**: A national retail chain wants to test its defenses against FIN7, a financially motivated threat group known for targeting retail and hospitality organizations with point-of-sale malware, phishing, and data exfiltration.
 
 **Approach**:
+
 1. Emulate FIN7 TTPs: spear-phishing with malicious document containing VBA macros that execute PowerShell
 2. Initial access achieved through spear-phishing a marketing employee; macro drops Cobalt Strike beacon using rundll32 proxy execution
 3. Internal reconnaissance with BloodHound reveals a path from the compromised user to a service account with access to the POS management server
@@ -156,6 +156,7 @@ Convert red team findings into defensive improvements:
 7. SOC detected the lateral movement at hour 47 but did not detect the initial phishing, macro execution, or Kerberoasting
 
 **Pitfalls**:
+
 - Operating too aggressively and getting detected immediately, providing no value for testing Blue Team's advanced detection capabilities
 - Using exclusively custom tools instead of living-off-the-land techniques that real adversaries prefer
 - Not recording detailed timestamps for every action, making post-exercise analysis and detection gap mapping impossible

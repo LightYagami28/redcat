@@ -21,7 +21,7 @@
 ## Decision Matrix: Token Vulnerability Testing
 
 | Token Type | Primary Tests | Tools |
-|-----------|--------------|-------|
+| ----------- | -------------- | ------- |
 | JWT (HS256) | Key brute force, none algorithm, claim manipulation | jwt_tool, hashcat |
 | JWT (RS256) | Algorithm confusion, public key retrieval, key ID manipulation | jwt_tool |
 | Opaque | Entropy analysis, predictability, server-side invalidation | Burp Sequencer |

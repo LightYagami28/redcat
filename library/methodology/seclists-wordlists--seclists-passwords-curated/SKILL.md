@@ -35,7 +35,6 @@ Use this skill when you need:
 - `darkweb2017_top-10000.txt - 10K from breaches`
 - `probable-v2_top-12000.txt - 12K probable passwords`
 
-
 ## Usage Example
 
 ```python
@@ -62,7 +61,6 @@ for root, dirs, files in os.walk(skill_path):
 
 ### Authorized Use Cases ✅
 
-
 - Authorized penetration testing with written permission
 - Bug bounty programs (within scope)
 - CTF competitions
@@ -71,7 +69,6 @@ for root, dirs, files in os.walk(skill_path):
 - Educational demonstrations
 
 ### Prohibited Use Cases ❌
-
 
 - Unauthorized access attempts
 - Testing without permission
@@ -83,7 +80,7 @@ for root, dirs, files in os.walk(skill_path):
 
 This is a curated subset of SecLists. For the complete collection:
 
-- **Full repository:** https://github.com/danielmiessler/SecLists
+- **Full repository:** <https://github.com/danielmiessler/SecLists>
 - **Size:** 4.5 GB with 6,000+ files
 - **All categories:** Passwords, Usernames, Discovery, Fuzzing, Payloads, Web-Shells, Pattern-Matching, AI, Miscellaneous
 

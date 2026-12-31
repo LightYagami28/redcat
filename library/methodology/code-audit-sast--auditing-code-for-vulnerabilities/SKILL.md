@@ -8,7 +8,6 @@ verified: 2026-07-28
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Finding real bugs in source code is a different job from running a scanner. A
 scanner matches patterns; an auditor builds a model of what the code is
 *supposed* to guarantee and then hunts for the paths where that guarantee

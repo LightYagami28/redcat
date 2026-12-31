@@ -21,7 +21,7 @@ Use cookie.is first; fall back to others when name is uncommon (custom session p
 ## Common Cookie Fingerprints
 
 | Cookie name pattern | Vendor / tech | Category |
-| ---|---|---|
+| --- | --- | --- |
 | `_ga`, `_ga_*`, `_gid`, `_gat` | Google Analytics 4 / Universal Analytics | analytics |
 | `_gcl_au`, `_gcl_aw` | Google Ads conversion linker | marketing |
 | `__cf_bm`, `cf_clearance`, `__cflb` | Cloudflare bot management / load balancer | functional |

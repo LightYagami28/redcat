@@ -36,6 +36,6 @@ From official changelog for `langchain v1.2.0`:
 
 ## Source links
 
-- Migration guide: https://docs.langchain.com/oss/python/migrate/langchain-v1
-- Changelog: https://docs.langchain.com/oss/python/releases/changelog
-- `create_agent` reference: https://reference.langchain.com/python/langchain/agents/factory/create_agent
+- Migration guide: <https://docs.langchain.com/oss/python/migrate/langchain-v1>
+- Changelog: <https://docs.langchain.com/oss/python/releases/changelog>
+- `create_agent` reference: <https://reference.langchain.com/python/langchain/agents/factory/create_agent>

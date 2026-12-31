@@ -2,7 +2,6 @@
 
 > Methodology for auditing OS kernels, drivers, kernel modules, and hypervisors.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -35,6 +34,7 @@
 - Missing locks on shared state
 
 **Double-fetch pattern:**
+
 ```text
 copy_from_user(kbuf, uptr)  → validate(kbuf) → copy_from_user(kbuf, uptr)
 Attacker modifies *uptr between fetches → bypasses validation
@@ -59,11 +59,9 @@ Attacker modifies *uptr between fetches → bypasses validation
 
 ### Syscalls
 
-
 - Direct userspace → kernel boundary. Audit argument validation, flag combinations, compat handling.
 
 ### ioctl Handlers
-
 
 - Highest-value driver target. Complex command dispatch, often insufficient validation.
 - Check size validation per command, pointer validation, permission checks.
@@ -75,16 +73,13 @@ Attacker modifies *uptr between fetches → bypasses validation
 
 ### Netlink / Netfilter
 
-
 - Message parsing, length validation, attribute parsing, capability checks.
 
 ### Filesystem Implementations
 
-
 - Crafted filesystem images, inode/dentry races, extended attribute handling.
 
 ### Network Stack
-
 
 - Packet parsing, protocol state machines, fragmentation, socket races.
 
@@ -93,7 +88,7 @@ Attacker modifies *uptr between fetches → bypasses validation
 ## Key Functions to Audit
 
 | Function | Risk |
-| ---|---|
+| --- | --- |
 | `copy_from_user`/`copy_to_user` | Info leak, double fetch |
 | `kmalloc`/`kfree`/`kzalloc` | UAF, double free |
 | `get_user`/`put_user` | Type confusion |

@@ -19,7 +19,7 @@ bottom, followed by the one real line added by the first honest relay.
 ## Trace headers
 
 | Header | What it carries | How it lies |
-| ---|---|---|
+| --- | --- | --- |
 | `Received` | One hop: receiving host, sending host and its IP, protocol, timestamp | Everything below the trust boundary can be invented. The claimed sending hostname is often a `HELO` string the sender chose |
 | `Received-SPF` | The receiving server's SPF evaluation for that hop | Only covers the envelope sender domain, not the visible `From` |
 | `Authentication-Results` | SPF, DKIM and DMARC verdicts as judged by the receiver | Only meaningful if added by a server you trust; senders can add a fake one |
@@ -49,7 +49,7 @@ checks. It usually means the receiving server did not run them.
 ## Identity and client headers
 
 | Header | Investigative value |
-| ---|---|
+| --- | --- |
 | `Message-ID` | A globally unique ID. Its right-hand domain and its left-hand format are a fingerprint: bulk platforms, ticketing systems, CRMs, and mail clients each generate distinctively shaped IDs. Often identifies the sending system when nothing else does |
 | `X-Mailer`, `User-Agent` | The composing client or library. Bulk-send tooling frequently leaves it in |
 | `Date` | Sender-supplied. Compare against the earliest trustworthy `Received` timestamp — a large gap or a timezone inconsistent with the claimed sender is a flag |

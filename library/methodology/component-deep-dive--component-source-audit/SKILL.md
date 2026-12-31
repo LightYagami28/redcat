@@ -134,7 +134,7 @@ Select the research approach based on what you have. **Do not reinvent the audit
 **Route the hunt (Pass 3) based on component type:**
 
 | Component type | Primary sinks to trace | Secondary checks |
-| ---|---|---|
+| --- | --- | --- |
 | PDF/image/file processors | `file://` read, `http://` SSRF, shell exec, XXE in embedded XML | Temp file handling, symlink following, path traversal in output filenames |
 | XML/JSON/YAML processors | External entity resolution (XXE), schema/DTD SSRF, deserialization gadgets, billion laughs | DTD caching, entity recursion limits, namespace confusion |
 | CMS plugins | Direct SQL construction (no prepared statements), `unserialize`/`phar` triggers, missing `wp_verify_nonce`/capability checks, unrestricted file upload | Hook/filter abuse, REST API endpoint registration without `permission_callback`, stored XSS in admin-rendered fields |
@@ -167,6 +167,7 @@ Select the research approach based on what you have. **Do not reinvent the audit
 Create a minimal reproduction environment matching the target's identified version. The stend must run the **exact vulnerable version**, not latest.
 
 Common approaches (adapt to your situation):
+
 - Docker/docker-compose with the exact version pinned
 - QEMU emulation for firmware and cross-architecture binaries
 - Physical device in an isolated lab network (especially for IoT/ICS)
@@ -177,6 +178,7 @@ Common approaches (adapt to your situation):
 **Use your own knowledge** to build the most accurate stend: you may know that this product requires specific runtime dependencies, configuration, or environment variables to trigger the vulnerable code path.
 
 **Verification procedure:**
+
 1. Confirm the stend runs the exact vulnerable version (not a patched one)
 2. Execute the exploit/PoC against the stend
 3. Capture full evidence: request + response, command output, file contents, screenshots
@@ -201,10 +203,10 @@ If the deep-dive found NO vulnerability: record as a `killed` hypothesis with re
 
 For any component with an admin/management interface (CMS admin panels, IoT device web UIs, middleware consoles, ICS HMIs), check default credentials at any point during the investigation:
 
-- https://default-password.info/
-- https://cirt.net/passwords/
-- https://www.passwordsdatabase.com/
-- https://github.com/ihebski/DefaultCreds-cheat-sheet
+- <https://default-password.info/>
+- <https://cirt.net/passwords/>
+- <https://www.passwordsdatabase.com/>
+- <https://github.com/ihebski/DefaultCreds-cheat-sheet>
 - Your own knowledge of default credentials for the identified product
 
 ## Completion criteria

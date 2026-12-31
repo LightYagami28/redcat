@@ -41,6 +41,7 @@ const messages = [
 ```
 
 Even with separate messages, be aware that sophisticated prompt injection can still occur. For high-stakes applications, consider:
+
 - Input validation and filtering
 - Output validation before acting on LLM responses
 - Limiting the LLM's capabilities (no tool access for user-facing chat)

@@ -123,7 +123,7 @@ BloodHound Shows Path to DA
 ## BloodHound Edge Reference
 
 | Edge Type | Meaning | Abuse Method |
-|---|---|---|
+| --- | --- | --- |
 | MemberOf | Group membership | Inherit group permissions |
 | AdminTo | Local admin rights | PsExec, WMI, WinRM |
 | HasSession | User logged in | Credential theft |

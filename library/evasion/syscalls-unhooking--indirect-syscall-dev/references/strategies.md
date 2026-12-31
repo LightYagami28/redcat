@@ -209,7 +209,7 @@ func (r *RecycledGate) Dispatch(apiHash uint64, args ...uintptr) uint32 {
 ## 7. Detection footprint comparison
 
 | Strategy | Reads stub bytes | Reads export table | Name-hash table | Obfuscated strings |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Hell's Gate | Yes (dispatch time) | No (uses hardcoded offset) | No | No |
 | Halo's Gate | Yes (dispatch time) | No | No | No |
 | Tartarus' Gate | Yes (dispatch time) | No | No | No |
@@ -248,13 +248,13 @@ The original sequence (Hell's/Halo's/Tartarus/Freshy/Recycled) is still the righ
     - Strong fallback when in-memory copy is aggressively patched.
 
 - **HW Breakpoint resolver (DR registers + VEH)**
-    - Places hardware breakpoints near syscall transition points and captures SSN from register state.
-    - Useful for edge cases where byte-level stub reads are actively sabotaged.
-    - Higher complexity and runtime footprint; keep as selective fallback, not default.
+  - Places hardware breakpoints near syscall transition points and captures SSN from register state.
+  - Useful for edge cases where byte-level stub reads are actively sabotaged.
+  - Higher complexity and runtime footprint; keep as selective fallback, not default.
 
 - **Clean Nt* function-pointer mode (non-gadget path)**
-    - Resolve clean Nt* export and invoke function pointer directly.
-    - Improves stack/RIP normalcy in some detection models; does not remove kernel-side telemetry.
+  - Resolve clean Nt* export and invoke function pointer directly.
+  - Improves stack/RIP normalcy in some detection models; does not remove kernel-side telemetry.
 
 ### Recommended resolver policy
 

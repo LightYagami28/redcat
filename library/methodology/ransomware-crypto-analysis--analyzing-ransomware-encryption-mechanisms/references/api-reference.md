@@ -52,9 +52,8 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 
 ### Key Windows Crypto APIs
 
-
 | API | Purpose |
-| -----|---------|
+| ----- | --------- |
 | `CryptAcquireContext` | Initialize crypto provider |
 | `CryptGenRandom` | CSPRNG random bytes |
 | `CryptGenKey` | Generate symmetric key |
@@ -67,6 +66,7 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 ## Volatility 3 - Key Recovery from Memory
 
 ### Syntax
+
 ```bash
 vol3 -f memory.dmp windows.yarascan --yara-rule "aes_key"
 vol3 -f memory.dmp windows.malfind
@@ -88,7 +88,7 @@ rule AES_Key_Schedule {
 ## Entropy Analysis Thresholds
 
 | Range | Interpretation |
-| -------|---------------|
+| ------- | --------------- |
 | 0-1 | Empty / uniform data |
 | 1-5 | Normal code / plaintext |
 | 5-7 | Compressed or obfuscated |
@@ -98,7 +98,7 @@ rule AES_Key_Schedule {
 ## Known Ransomware Encryption Schemes
 
 | Family | File Cipher | Key Wrapping | Weakness |
-| --------|------------|-------------|----------|
+| -------- | ------------ | ------------- | ---------- |
 | WannaCry | AES-128-CBC | RSA-2048 | Key may persist in memory |
 | LockBit 3.0 | AES-256-CTR | RSA-2048 | None known |
 | Conti | AES-256-CBC | RSA-4096 | Leaked builder exposes keys |

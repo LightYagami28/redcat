@@ -73,7 +73,7 @@ huggingface-cli login   # accept the Meta Llama license first on the model page
 ## MITRE ATT&CK Mapping
 
 | ID | Tactic | Official Technique Name | Role in this skill |
-|----|--------|-------------------------|--------------------|
+| ---- | -------- | ------------------------- | -------------------- |
 | AML.T0054 | ATLAS: Defense Evasion / Impact | LLM Jailbreak | Guardrails detect and block the jailbreak attempt this technique describes |
 | AML.T0051 | ATLAS: Initial Access | LLM Prompt Injection | Input rails / PromptInjection scanner block direct injection |
 | AML.T0051.001 | ATLAS: Initial Access | LLM Prompt Injection: Indirect | Retrieval/input scanning blocks injection in retrieved content |
@@ -264,15 +264,15 @@ python scripts/agent.py llamaguard --model meta-llama/Llama-Guard-3-8B --input p
 ## Tools and Resources
 
 | Tool | Purpose | Primary Source |
-|------|---------|----------------|
-| Llama Guard 3 8B | Semantic safety classifier (S1–S14) | https://huggingface.co/meta-llama/Llama-Guard-3-8B |
-| Llama Guard 3 1B | Lightweight on-device classifier | https://huggingface.co/meta-llama/Llama-Guard-3-1B |
-| NeMo Guardrails | Programmable dialog/input/output rails | https://github.com/NVIDIA-NeMo/Guardrails |
-| NeMo docs | Colang + YAML schema reference | https://docs.nvidia.com/nemo/guardrails/ |
-| LLM Guard | Input/output scanner pipeline | https://github.com/protectai/llm-guard |
-| LLM Guard docs | Scanner catalog | https://llm-guard.com/ |
-| OWASP LLM01 | Prompt injection guidance | https://genai.owasp.org/llmrisk/llm01-prompt-injection/ |
-| MLCommons hazard taxonomy | Llama Guard category definitions | https://mlcommons.org/ |
+| ------ | --------- | ---------------- |
+| Llama Guard 3 8B | Semantic safety classifier (S1–S14) | <https://huggingface.co/meta-llama/Llama-Guard-3-8B> |
+| Llama Guard 3 1B | Lightweight on-device classifier | <https://huggingface.co/meta-llama/Llama-Guard-3-1B> |
+| NeMo Guardrails | Programmable dialog/input/output rails | <https://github.com/NVIDIA-NeMo/Guardrails> |
+| NeMo docs | Colang + YAML schema reference | <https://docs.nvidia.com/nemo/guardrails/> |
+| LLM Guard | Input/output scanner pipeline | <https://github.com/protectai/llm-guard> |
+| LLM Guard docs | Scanner catalog | <https://llm-guard.com/> |
+| OWASP LLM01 | Prompt injection guidance | <https://genai.owasp.org/llmrisk/llm01-prompt-injection/> |
+| MLCommons hazard taxonomy | Llama Guard category definitions | <https://mlcommons.org/> |
 
 ## Validation Criteria
 

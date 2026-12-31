@@ -239,7 +239,7 @@ if (ObjC.available) {
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **Objective-C Runtime** | Dynamic runtime enabling method dispatch, class introspection, and method swizzling at runtime |
 | **Swift Name Mangling** | Compiler-applied encoding of Swift function signatures into linker-compatible symbol names |
 | **FairPlay DRM** | Apple's encryption applied to App Store binaries; must be decrypted before static analysis |

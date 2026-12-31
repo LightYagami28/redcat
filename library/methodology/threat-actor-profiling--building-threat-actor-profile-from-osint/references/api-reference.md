@@ -9,9 +9,8 @@ curl -o enterprise-attack.json \
 
 ### STIX Object Types
 
-
 | Type | Description |
-| ------|-------------|
+| ------ | ------------- |
 | `intrusion-set` | Threat actor groups |
 | `attack-pattern` | Techniques/sub-techniques |
 | `malware` | Malware families |
@@ -27,9 +26,8 @@ X-OTX-API-KEY: $OTX_API_KEY
 
 ### OTX Pulse Fields
 
-
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | `name` | Pulse title |
 | `created` | Publication date |
 | `tags` | Topic tags |
@@ -50,9 +48,8 @@ X-OTX-API-KEY: $OTX_API_KEY
 
 ## ATT&CK Tactic IDs
 
-
 | Tactic | ID |
-| --------|-----|
+| -------- | ----- |
 | Initial Access | TA0001 |
 | Execution | TA0002 |
 | Persistence | TA0003 |
@@ -75,9 +72,8 @@ Authorization: apitoken $MALPEDIA_API_KEY
 
 ## Threat Actor Profiling Fields
 
-
 | Field | Source |
-| -------|--------|
+| ------- | -------- |
 | Aliases | ATT&CK intrusion-set |
 | TTPs | ATT&CK relationships |
 | Malware | ATT&CK malware objects |

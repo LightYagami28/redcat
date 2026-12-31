@@ -158,7 +158,7 @@ Frame other than CONTINUATION following HEADERS/PUSH_PROMISE without END_HEADERS
 ## 7. Error Codes
 
 | Code | Name | Description |
-| ------|------|-------------|
+| ------ | ------ | ------------- |
 | 0x0 | NO_ERROR | Graceful shutdown |
 | 0x1 | PROTOCOL_ERROR | Protocol error detected |
 | 0x2 | INTERNAL_ERROR | Implementation fault |

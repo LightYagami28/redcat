@@ -29,6 +29,7 @@ python3.11 scripts/render-xlsx.py <engagement-dir>
 ```
 
 These write:
+
 - `deliverables/report.pdf` (10-section canonical audit layout; record the actual rendered page count)
 - `deliverables/remediation-tracker.xlsx` (current base renderer: 28-column Findings & Action Plan plus 5 supporting tabs)
 - `deliverables/manifest.json` (chain-of-custody: tool/skill versions + input SHA256s + engagement metadata)

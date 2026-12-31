@@ -133,25 +133,25 @@ Skill 显示名: dvwa-automated-testing Web Lab Solver
 http://127.0.0.1/DVWA/
 ```
 
-4. 如数据库未初始化，访问：
+1. 如数据库未初始化，访问：
 
 ```text
 http://127.0.0.1/DVWA/setup.php
 ```
 
-5. 登录 DVWA，默认实验账号通常为：
+1. 登录 DVWA，默认实验账号通常为：
 
 ```text
 admin / password
 ```
 
-6. 可选：启动 Burp Suite，确认代理监听：
+1. 可选：启动 Burp Suite，确认代理监听：
 
 ```text
 127.0.0.1:8080
 ```
 
-7. 可选：启用 Burp MCP，确认监听：
+1. 可选：启用 Burp MCP，确认监听：
 
 ```text
 127.0.0.1:9876
@@ -354,13 +354,13 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 | --- | --- | --- | --- |
 | `low` | 可利用 | `ip` 参数直接拼接到 `shell_exec('ping  ' . $target)` | `127.0.0.1 & whoami` 返回 `vin\31435` |
 | `medium` | 可利用 | 黑名单只删除 `&&` 和 `;`，遗漏单个 `&` | `127.0.0.1 && whoami` 未执行，`127.0.0.1 & whoami` 成功 |
-| `high` | 可利用 | 黑名单过滤 `&` 和带空格的 `| `，遗漏无空格管道 | `127.0.0.1 & whoami` 未执行，`127.0.0.1|whoami` 成功 |
-| `impossible` | 不可利用 | token 校验后按 `.` 拆分输入，要求四段均为数字并重组 IP | `127.0.0.1 & whoami` 和 `127.0.0.1|whoami` 均返回 `ERROR: You have entered an invalid IP.` |
+| `high` | 可利用 | 黑名单过滤 `&` 和带空格的 ` | `，遗漏无空格管道 | `127.0.0.1 & whoami` 未执行，`127.0.0.1 | whoami` 成功 |
+| `impossible` | 不可利用 | token 校验后按 `.` 拆分输入，要求四段均为数字并重组 IP | `127.0.0.1 & whoami` 和 `127.0.0.1 | whoami` 均返回 `ERROR: You have entered an invalid IP.` |
 
 实验记录：
 
 - 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/exec/`，表单使用 `POST`，核心字段为 `ip` 和 `Submit`；`impossible` 额外需要 fresh `user_token`。正常基线使用 `ip=127.0.0.1&Submit=Submit`，以 `TTL=128` 作为 ping 成功标记。
-- 源码分析：`low.php` 直接读取 `$_REQUEST['ip']` 并拼接执行系统命令。`medium.php` 使用 `str_replace()` 删除 `&&` 和 `;`，但未过滤单个 `&`。`high.php` 扩展黑名单，过滤 `&` 和 `| ` 等字符串，但未过滤无空格的 `|whoami`。`impossible.php` 检查 token，将输入按 `.` 拆为四段，要求四段均为数字，再重组 IP 执行 ping，因此命令分隔符无法进入 shell。
+- 源码分析：`low.php` 直接读取 `$_REQUEST['ip']` 并拼接执行系统命令。`medium.php` 使用 `str_replace()` 删除 `&&` 和 `;`，但未过滤单个 `&`。`high.php` 扩展黑名单，过滤 `&` 和 `|` 等字符串，但未过滤无空格的 `|whoami`。`impossible.php` 检查 token，将输入按 `.` 拆为四段，要求四段均为数字，再重组 IP 执行 ping，因此命令分隔符无法进入 shell。
 - 测试设计：测试命令只使用本机无害输出验证 `whoami`，不执行写文件、删除、持久化或外连命令。每个难度先跑正常 ping 基线，再根据源码过滤规则提交最小 proof payload；`impossible` 每次提交前刷新 token，并测试含 `&` 和 `|` 的防御探针。
 - 核心 payload/测试输入：`low` 使用 `ip=127.0.0.1 & whoami&Submit=Submit`；`medium` 先用 `ip=127.0.0.1 && whoami&Submit=Submit` 证明被过滤，再用 `ip=127.0.0.1 & whoami&Submit=Submit` 绕过；`high` 先用 `ip=127.0.0.1 & whoami&Submit=Submit` 证明被过滤，再用 `ip=127.0.0.1|whoami&Submit=Submit` 绕过；`impossible` 使用上述两个注入输入并携带 `user_token=<fresh token>` 验证被拒绝。
 - 关键证据：本次递进共发起 `31` 个 HTTP 请求，harness 执行时间为 `2026-06-02T10:25:23+08:00` 至 `2026-06-02T10:25:50+08:00`，耗时 `26.373s`。`low/medium/high` 的命令执行标记均为 `whoami` 输出 `vin\31435`；`impossible` 防御标记为 `ERROR: You have entered an invalid IP.`。请求证据位于 `dvwa-results/command-injection-progression-20260602-102141/requests/`，操作日志为 `operation-log.jsonl`。

@@ -15,7 +15,7 @@ A subagent's `description` is what the supervisor reads (via the Task tool) to d
 3. Give 1–2 tasks that should NOT trigger a given subagent, to check it isn't over-eager.
 
 | Result | Fix |
-| ---|---|
+| --- | --- |
 | Never dispatched | `description` too vague, or the agent is `deny`'d in `permission.task`. Sharpen the description; check the whitelist (last matching rule wins, `*` first). |
 | Dispatched for the wrong work | `description` too broad. Narrow it to the single responsibility. |
 | Two subagents compete | Their descriptions overlap. Make their trigger conditions disjoint. |

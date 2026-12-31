@@ -1,4 +1,5 @@
 # 目录/文件爆破实战参考
+
 - 目录爆破工具 → `tools-fuzz.md`
 - Web 指纹识别 → `info-fingerprint.md`
 
@@ -31,7 +32,7 @@ wfuzz -c -w wordlist.txt --hc 404 https://target.com/FUZZ
 ## 2. 常用字典
 
 | 字典 | 大小 | 用途 |
-|------|------|------|
+| ------ | ------ | ------ |
 | `directory-list-2.3-medium.txt` | ~220k | 通用目录 (默认) |
 | `common.txt` | ~4.6k | 快速扫描 |
 | `big.txt` | ~20k | 标准扫描 |
@@ -121,7 +122,9 @@ phpinfo.php / info.php / test.php
 ```
 
 ---
+
 ## 相关参考
+
 - 目录爆破工具 → `tools-fuzz.md`
 - Web 指纹识别 → `info-fingerprint.md`
 

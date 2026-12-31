@@ -149,6 +149,7 @@ Per stage, append a line to `recon/<target>/credential-hunter.log`:
 ```
 
 Example:
+
 ```
 [2026-05-27T22:00:00Z] wordlist-gen OK cleaned=34128 ranked=302726 mode=balanced filter=strict
 [2026-05-27T22:01:30Z] osint-employees OK emails=1 names=0 usernames=0 linkedin=false

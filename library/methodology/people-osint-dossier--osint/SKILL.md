@@ -76,6 +76,7 @@ Each validates env vars, exits with descriptive error + URL to get the key.
 
 Начни ВСЕГДА с этого. Получи быстрый контекст прежде чем копать.
 Запускай ВСЕ параллельно:
+
 ```bash
 # Perplexity Sonar — AI ответ с цитатами
 bash skills/osint/scripts/perplexity.sh sonar "Who is <Name>, <context>"
@@ -94,18 +95,21 @@ bash skills/osint/scripts/exa.sh people "<Name>"
 ### Level 2: Source Verification (секунды-минуты, ~$0.01)
 
 Проверяй источники из Level 1 через fetch:
+
 ```bash
 # Читай найденные URL
 web_fetch "<url_from_perplexity>"
 bash skills/osint/scripts/jina.sh read "<url>"
 bash skills/osint/scripts/parallel.sh extract "<url>"
 ```
+
 → Получаешь: подтверждённые факты, cross-reference.
 → Совпадает? → дополняй досье. Нужно глубже? → Level 3.
 
 ### Level 3: Social Media Deep Dive (~$0.01-0.10)
 
 Подключай scraping для соцсетей:
+
 ```bash
 # LinkedIn
 bash skills/osint/scripts/apify.sh linkedin "<url>"
@@ -114,12 +118,14 @@ bash skills/osint/scripts/apify.sh instagram "<handle>"
 # Facebook, заблокированные сайты
 bash skills/osint/scripts/brightdata.sh scrape "<url>"
 ```
+
 → Получаешь: структурированные профили, фото, связи.
 
 ### Level 4: Deep Research (~$0.05-0.50)
 
 Если нужно копать ещё глубже — формируй развёрнутый промпт и отправляй в deep research.
 Запускай ВСЕ параллельно (30-60 сек каждый):
+
 ```bash
 # Perplexity Deep Research
 bash skills/osint/scripts/perplexity.sh deep "<detailed research prompt about Name>"
@@ -146,8 +152,7 @@ The main agent is the coordinator — it does NOT scrape itself.
 3. Each sub-agent gets a focused task + all known data from Phase 1
 4. Sub-agents return results → main agent merges into dossier
 
-### Task split pattern:
-
+### Task split pattern
 
 - **Agent 1: YouTube/Content** — extract transcripts via Apify (NOT yt-dlp, NOT BrightData — YouTube blocks them). 3-5 videos, speech style, topics. Use `streamers/youtube-channel-scraper` for channel data
 - **Agent 2: Facebook deep** — BrightData scrape: profile, posts, about, photos, friends (use m.facebook.com for more data). For public Pages: `apify/facebook-pages-scraper` + `apify/facebook-page-contact-information`
@@ -155,8 +160,7 @@ The main agent is the coordinator — it does NOT scrape itself.
 - **Agent 4: TikTok + Regional** — TikTok profile/videos (`clockworks/tiktok-profile-scraper`), local registries, press, university records, Yandex search, Google Maps (`compass/crawler-google-places` if business owner)
 - **Agent 5: Deep research** — Perplexity deep, Exa deep, Parallel deep (if needed)
 
-### Rules:
-
+### Rules
 
 - Always pass ALL known data to each sub-agent (names, URLs, emails, phones, context)
 - Each sub-agent saves results to `/tmp/osint-<subject>-<task>.md`
@@ -187,19 +191,25 @@ The main agent is the coordinator — it does NOT scrape itself.
 
 1. Parse user input. Extract identifiers: names, handles, URLs, companies, locations.
 2. **Perplexity fast pass:**
+
    ```bash
    bash skills/osint/scripts/perplexity.sh search "Who is <Name>, <context>"
    ```
+
 3. **Brave + Parallel in parallel:**
+
    ```bash
    web_search "<Name> <company>"
    bash skills/osint/scripts/first-volley.sh "Full Name" "context"
    ```
+
 4. **Review Perplexity citations** — fetch and verify top sources:
+
    ```bash
    web_fetch "<citation_url_1>"
    web_fetch "<citation_url_2>"
    ```
+
 5. Parse & merge: `bash skills/osint/scripts/merge-volley.sh /tmp/osint-<timestamp>`.
 6. Collect all identifiers into seed list. Deduplicate.
 7. Flag name collisions (common names → verify with company/location cross-reference).
@@ -216,6 +226,7 @@ that may contain gold — prior conversations, emails, vault contacts.
 ### Telegram History
 
 If `tg.py` is available (check Phase 0):
+
 ```bash
 # Search by name/handle in Telegram
 python3 skills/telegram/scripts/tg.py search "Name" 20
@@ -240,6 +251,7 @@ Weight it higher than curated LinkedIn/Instagram profiles.
 ### Email History
 
 If `himalaya` is available:
+
 ```bash
 # Search emails by name or domain
 ~/.local/bin/himalaya search "from:name@domain.com OR to:name@domain.com" -f INBOX
@@ -331,10 +343,13 @@ If initial searches return unusually little for someone who should have a footpr
 ## Phase 3: Cross-Reference & Confidence Scoring
 
 ### Step 1: Fact Table
+
 List every claim as a row: fact | source 1 | source 2 | grade.
 
 ### Step 2: Cross-check key facts
+
 For each critical fact (employer, role, location, education):
+
 - Compare LinkedIn title vs Telegram signature vs email signature vs company website
 - If 2+ match → Grade A
 - If only 1 source → Grade B
@@ -342,12 +357,14 @@ For each critical fact (employer, role, location, education):
 - If single unverified mention → Grade D
 
 ### Step 3: Resolve contradictions
+
 If LinkedIn says "CEO" but company site says "Co-founder" — flag explicitly. Include both with sources. Do NOT silently pick one.
 
 ### Step 4: Name collision check
+
 If common name — verify at least 2 facts (company + city, or photo + company) link to same person. If unsure, split into separate entities.
 
-### Confidence grades:
+### Confidence grades
 
 - **A (confirmed)**: 2+ independent sources, or official/verified profile, or direct Telegram/email conversation
 - **B (probable)**: 1 credible source (LinkedIn, official media, company site)
@@ -386,7 +403,7 @@ Read `references/psychoprofile.md` ONLY at this phase.
 ### Axis 2: Depth Score (8 weighted criteria)
 
 | Dimension | Weight | What to score (1-10) |
-|-----------|--------|---------------------|
+| ----------- | -------- | --------------------- |
 | Identity | 0.15 | Full name, DOB, location, education, photo |
 | Career | 0.20 | Completeness of work history, current role clarity |
 | Digital footprint | 0.15 | Number of platforms found, account activity level |
@@ -413,7 +430,7 @@ email correspondence.
 ### Gap Analysis
 
 | Depth Score | Coverage | Diagnosis | Action |
-|------------|----------|-----------|--------|
+| ------------ | ---------- | ----------- | -------- |
 | 8+ | All pass | Strong dossier | Proceed to Phase 6 |
 | 8+ | Some fail | Deep but blind spots | Target failed checks, 1 more cycle |
 | <7 | All pass | Wide but shallow | Deepen via interviews/articles/deepsearch |

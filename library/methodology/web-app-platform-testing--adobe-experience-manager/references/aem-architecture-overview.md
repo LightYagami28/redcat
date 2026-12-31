@@ -5,7 +5,7 @@ Foundational model for attacking Adobe Experience Manager. Selector/suffix attac
 ## Flavours
 
 | Flavour | Notes |
-|---|---|
+| --- | --- |
 | **AMS** — Adobe Managed Services / On-Premise | Runs on Adobe-managed AWS or fully self-hosted hardware. A new LTS release replaces AMS but is the same product for testing. **Lags on patches** → primary target for spraying known core-product CVEs. |
 | **Cloud Service (CS)** | SaaS AEM, originally forked from AMS, now a separate codebase with more frequent updates. **Patches quickly** → core CVEs close fast; less fruitful for spray. CS admins cannot write to executable paths (closer to a true managed CMS). |
 
@@ -29,7 +29,7 @@ Both author and publish start as a **quickstart JAR** that unpacks `crx-quicksta
 ## Technology Stack
 
 | Component | Role | Security note |
-| ---|---|---|
+| --- | --- | --- |
 | Apache Felix | OSGi container for JAR bundles | `/system/console` if exposed |
 | Apache Jackrabbit (JCR) | Content repository — everything is nodes, stored as binary on disk, visualised as folders/files | No SQL DB; querybuilder is the search interface |
 | Apache Sling | Maps HTTP request → render code via `sling:resourceType` / `sling:resourceSuperType` + selectors/suffix/extension | The routing layer the CVEs abuse |
@@ -42,7 +42,7 @@ Both author and publish start as a **quickstart JAR** that unpacks `crx-quicksta
 Each node has a `jcr:primaryType`:
 
 | Type | Purpose |
-|---|---|
+| --- | --- |
 | `nt:folder` | Structure nodes |
 | `nt:file` | File-backed code/content (JSP, HTML, JS) |
 | `dam:Asset` | Top node of an asset (image/PDF/video) |
@@ -55,7 +55,7 @@ Component nodes carry `sling:resourceType` (e.g. `mysite/components/button`) poi
 ## Folder Map
 
 | Path | Purpose | Attacker interest |
-|---|---|---|
+| --- | --- | --- |
 | `/libs` | Adobe core source | Internal JSP/HTL gadgets; anonymous cannot read directly but Sling can invoke |
 | `/apps` | Customer source over core | Custom components; override of `/libs` |
 | `/etc/packages` | Installed deployment ZIPs | **Full customer source + plaintext creds** when anonymous-readable |

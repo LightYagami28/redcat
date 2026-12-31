@@ -73,7 +73,7 @@ curl -si "https://example.com/app/" \
 ## Framework Duplicate Cookie Handling
 
 | Framework | Behavior |
-| -----------|----------|
+| ----------- | ---------- |
 | Express.js (Node) | First wins |
 | Flask (Python) | First wins |
 | Django (Python) | Last wins |

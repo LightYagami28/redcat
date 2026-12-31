@@ -34,7 +34,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 Threat actor profiling using OSINT systematically gathers and analyzes publicly available information to build comprehensive profiles of adversary groups. This skill covers collecting intelligence from public sources (security vendor reports, paste sites, dark web forums, social media, code repositories), correlating indicators across platforms, mapping adversary infrastructure using tools like Maltego and SpiderFoot, and producing structured threat actor dossiers that inform defensive strategies and attribution assessments.
 
-
 ## When to Use
 
 - When deploying or configuring building threat actor profile from osint capabilities in your environment

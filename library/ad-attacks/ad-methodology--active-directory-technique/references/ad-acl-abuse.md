@@ -7,7 +7,7 @@ Turn graph-level ACL findings into confirmed, reproducible AD attack paths while
 ## High-risk rights
 
 | Right | Why it matters | Common impact |
-|---|---|---|
+| --- | --- | --- |
 | `GenericAll` | Full control of the object | Add member to group, reset user password, configure delegation |
 | `WriteDacl` | Modify the object's DACL | Grant self `GenericAll`, then perform the intended action |
 | `WriteOwner` | Take ownership, then edit DACL | Owner takeover followed by privilege grant |
@@ -182,7 +182,6 @@ bloodyAD --host <dc_ip> -d domain.local -u attacker -p pass \
 
 **Cleanup**: restore the original `msDS-GroupMSAMembership` value if read-modify-write was used. In a blind-write scenario, document the change for cleanup phase.
 
-
 ### `WriteSPN` (Validated Write to servicePrincipalName)
 
 Separate from GenericWrite: the "Validated Write to servicePrincipalName" permission is a specific property right that allows modifying SPNs without full GenericWrite. Often granted to helpdesk groups, server operators, or via delegation on OUs containing computer objects.
@@ -215,6 +214,7 @@ impacket-getST -spn HTTP/TARGET.domain.local -impersonate administrator \
 ```
 
 **Constraints**:
+
 - AD enforces SPN uniqueness per forest — must REMOVE before ADD (otherwise `constraintViolation`)
 - If target SPN is in use by a production service, removing it breaks that service (noise)
 - Works best when the delegation target SPN is on a low-value or inactive machine
@@ -224,6 +224,7 @@ impacket-getST -spn HTTP/TARGET.domain.local -impersonate administrator \
 ### `ForceChangePassword` on user
 
 Immediate credential takeover. Particularly impactful when:
+
 - Target user has Constrained Delegation configured
 - Target user is in a privileged group or has further ACL paths
 - Combined with SPN Jacking: reset password of KCD account → control the delegation

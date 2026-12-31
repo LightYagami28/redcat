@@ -9,7 +9,7 @@ Cloudflare, Akamai Bot Manager, F5 Shape, DataDome, PerimeterX, Imperva Advanced
 ## Toolset
 
 | Tool | Use |
-|------|-----|
+| ------ | ----- |
 | `curl-impersonate` | Patched curl + BoringSSL mimicking specific Chrome/FF/Safari/Edge versions |
 | `noble-tls` (Python) | `tls_client` successor; library of browser profiles |
 | `hrequests` / `primp` (Python) | Drop-in `requests` replacement wrapping `curl-impersonate`/`utls` |
@@ -19,11 +19,13 @@ Cloudflare, Akamai Bot Manager, F5 Shape, DataDome, PerimeterX, Imperva Advanced
 ## Detecting TLS-Based Blocks
 
 Symptoms:
+
 - Same request via Chrome succeeds; via curl/Python → 403 / CAPTCHA / silent block.
 - Cloudflare `1020`, Akamai refs starting `18.`, DataDome challenge with `dd_cookie`.
 - WAF-blocked requests return fast (edge response); accepted requests have origin latency.
 
 Confirmation:
+
 ```bash
 # Fails (curl default JA3):
 curl -A "Mozilla/5.0 ... Chrome/123.0.0.0 Safari/537.36" https://target.example.com/
@@ -44,6 +46,7 @@ export PATH=/opt/curl-impersonate:$PATH
 ```
 
 Through Caido:
+
 ```bash
 curl_chrome131 \
   -x http://127.0.0.1:8080 \
@@ -90,6 +93,7 @@ JA4+ adds: ALPN preferences (order matters), signature algorithms by hash, TLS v
 Modern bot managers (Cloudflare 2024+, Akamai 2024+) use JA4+. JA3 match may still fail JA4+ if HTTP/2 layer is wrong.
 
 Verify:
+
 ```bash
 curl_chrome131 https://tls.peet.ws/api/all | jq .ja4
 # Expected: t13d1517h2_8daaf6152771_b1ff8ab2d16f

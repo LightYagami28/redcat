@@ -20,18 +20,23 @@ Inconsistent behavior is signal. Same endpoint returning different status codes,
 ## Five Anomaly Classes
 
 ### 1. Auth Inconsistency
+
 Same auth endpoint returns different status codes for similar credentials. Indicates: session state races, backend inconsistency (different servers behind load balancer), credential enumeration.
 
 ### 2. CORS Variance
+
 CORS headers vary between requests to same endpoint. Indicates: origin reflection without validation, partial validation, inconsistent CORS policy across backends.
 
 ### 3. Rate Limit Reset
+
 Rate limit counters reset to maximum without enough elapsed time. Indicates: per-IP limiting trusting `X-Forwarded-For`, per-session limiting resetting on new cookies, faulty shared state.
 
 ### 4. Timing Anomaly
+
 Same endpoint returns significantly different timing (>3x variance). Indicates: DB-backed conditional logic, blind injection, enumeration oracles, conditional heavy operations.
 
 ### 5. Response Size Delta
+
 Same endpoint returns significantly different sizes (>20% variance) at same auth level. Indicates: conditional data inclusion, information disclosure on boundary conditions, different error verbosity, authorization inconsistency.
 
 ## Real-World Examples

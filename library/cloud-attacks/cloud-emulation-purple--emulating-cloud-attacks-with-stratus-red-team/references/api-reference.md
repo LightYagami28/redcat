@@ -3,7 +3,7 @@
 ## Lifecycle Commands
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `stratus list` | List all available attack techniques |
 | `stratus list --platform aws` | Filter techniques by platform (`aws`, `azure`, `gcp`, `kubernetes`, `eks`) |
 | `stratus list --mitre-attack-tactic credential-access` | Filter techniques by MITRE ATT&CK tactic |
@@ -20,7 +20,7 @@
 ## State and Configuration
 
 | Item | Value |
-|------|-------|
+| ------ | ------- |
 | State directory | `~/.stratus-red-team/` (Terraform binary, provider plugins, per-technique state) |
 | AWS credentials | Standard AWS SDK chain (`AWS_PROFILE`, `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`/`AWS_SESSION_TOKEN`) |
 | Azure credentials | `az login` / Azure SDK environment chain |
@@ -30,7 +30,7 @@
 ## Example Technique IDs
 
 | Technique ID | Tactic |
-|--------------|--------|
+| -------------- | -------- |
 | `aws.credential-access.ec2-steal-instance-credentials` | Credential Access |
 | `aws.persistence.iam-create-admin-user` | Persistence |
 | `aws.exfiltration.ec2-share-ebs-snapshot` | Exfiltration |

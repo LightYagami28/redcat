@@ -129,7 +129,6 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/10-chunk-R7LX7FKI.js.png)
 
-
 ## Forms And Inputs
 
 - No HTML forms were discovered during the bounded crawl.

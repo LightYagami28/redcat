@@ -21,13 +21,14 @@ Family of DoS vulnerabilities across Go `net/http`, Node.js/llhttp, Hyper for Ru
 2. **Confirm chunked encoding accepted.** Send minimal valid chunked POST. 200 or application-level response (not 400/411) confirms server parses chunked bodies.
 
 3. **Select attack variant.**
- - Go: craft 1-byte-chunk + 4096-byte-extension amplification payload.
- - Node.js/llhttp: stream unbounded chunk extension with no terminator.
- - Puma/Hyper: same pattern as Go.
 
-4. **Deliver payload over persistent TCP connection.** For Go: stream all 262,144 chunks in one request. For Node.js: hold connection open, continue writing extension data.
+- Go: craft 1-byte-chunk + 4096-byte-extension amplification payload.
+- Node.js/llhttp: stream unbounded chunk extension with no terminator.
+- Puma/Hyper: same pattern as Go.
 
-5. **Observe resource exhaustion.** CPU and memory spike; legitimate requests stall or time out.
+1. **Deliver payload over persistent TCP connection.** For Go: stream all 262,144 chunks in one request. For Node.js: hold connection open, continue writing extension data.
+
+2. **Observe resource exhaustion.** CPU and memory spike; legitimate requests stall or time out.
 
 ## Example Requests and Responses
 

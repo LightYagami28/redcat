@@ -5,7 +5,7 @@ Consolidated from `security_posture_analyzer`, `third_party_detector`.
 ## Security Headers
 
 | Header | Strong setting | Notes |
-| --------|----------------|-------|
+| -------- | ---------------- | ------- |
 | Strict-Transport-Security | `max-age>=31536000; includeSubDomains; preload` | preload eligible |
 | Content-Security-Policy | restrictive `default-src 'self'` + nonces/hashes | see CSP analysis |
 | X-Frame-Options | `DENY` (or `SAMEORIGIN`) | CSP `frame-ancestors` supersedes |
@@ -24,7 +24,7 @@ Score header presence + strength (e.g. 0-10 each), aggregate to grade A-F.
 Parse `Content-Security-Policy` into directives. Flags:
 
 | Issue | Severity |
-| -------|----------|
+| ------- | ---------- |
 | `'unsafe-inline'` in `script-src` | High — XSS bypass |
 | `'unsafe-eval'` | High — code injection risk |
 | `script-src *` or wildcard hosts | High |
@@ -41,7 +41,7 @@ Security level: Strong (no issues + 3+ strengths) / Moderate (≤1 issue) / Weak
 ## Email Security (DNS)
 
 | Record | Strong | Notes |
-| --------|--------|-------|
+| -------- | -------- | ------- |
 | SPF | `v=spf1 include:... -all` | hardfail beats softfail (`~all`) |
 | DKIM | DKIM1 selector(s) present | check key length ≥ 1024 |
 | DMARC | `v=DMARC1; p=reject; rua=...` | `p=quarantine` ok; `p=none` weak |
@@ -101,7 +101,7 @@ Slack widget, Discord widgets, Twitter/X (`platform.twitter.com`), Facebook SDK 
 ## Confidence by Signal Type
 
 | Signal | Confidence |
-| --------|-----------|
+| -------- | ----------- |
 | `<script src>` direct host | 90% |
 | JS global present | 85% |
 | DNS TXT verification | 90% (official) |

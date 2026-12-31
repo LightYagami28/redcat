@@ -1,4 +1,5 @@
 ---
+
 name: keylogger-architecture
 description: Use when designing or analyzing keystroke/input capture — SetWindowsHookEx, raw input devices, ETW-based capture, kernel drivers, stealth techniques and their IOCs
 metadata:
@@ -59,6 +60,7 @@ while (GetMessage(&msg, NULL, 0, 0)) {
 4. **Regular hooks (WH_KEYBOARD)**: DLL injected into every target process via APC
 
 ### IOCs
+
 - Hook entry visible in `!hook` WinDbg command
 - Installing thread must pump messages (detectable by message queue footprint)
 - If regular hook: mapped DLL in every hooked process (VAD artifact)
@@ -90,12 +92,14 @@ case WM_INPUT: {
 ```
 
 ### Advantages Over Hooks
+
 - Does NOT appear in `!hook` list
 - No cross-process DLL mapping
 - Invisible to most EDR "hook chain" sensors
 - No `CallNextHookEx` chain dependency
 
 ### IOCs
+
 - **ETW event from kernel** (win32kfull.sys): `EtwTraceAuditApiRegisterRawInputDevices`
   - Contains PID, TID, UsagePage, Usage, Flags
   - Channel is ON by default, CANNOT be disabled without kernel patch
@@ -118,6 +122,7 @@ while (true) {
 ```
 
 ### IOCs
+
 - High CPU usage from polling loop
 - Detectable by API call frequency monitoring
 - No kernel-level artifacts
@@ -136,6 +141,7 @@ ReadFile(hKeyboard, buffer, sizeof(buffer), &bytesRead, &overlapped);
 ```
 
 ### IOCs
+
 - Requires admin/SYSTEM privileges
 - Creates IRP_MJ_READ telemetry on keyboard device
 - Bypasses all userland monitoring
@@ -155,6 +161,7 @@ ReadFile(hKeyboard, buffer, sizeof(buffer), &bytesRead, &overlapped);
 ## Window Title Capture (Context Filtering)
 
 ### GetWindowTextA / GetForegroundWindow
+
 ```c
 // Capture which application receives keystrokes
 HWND fg = GetForegroundWindow();
@@ -164,6 +171,7 @@ GetWindowTextA(fg, title, sizeof(title));
 ```
 
 ### Stealthier: NtUserInternalGetWindowText
+
 ```c
 // Lower-level, less hooked by EDRs
 // Defined in win32u.dll, syscall into win32kfull.sys
@@ -176,17 +184,20 @@ fn(hWnd, title, 256);
 ## Stealth Techniques
 
 ### Memory-Only Operation
+
 - Never write keystrokes to disk
 - Buffer in encrypted memory, exfiltrate periodically
 - Use sleep masking to encrypt buffer during idle
 
 ### Exfiltration Methods
+
 - DNS tunneling (encode keystrokes in subdomain queries)
 - HTTPS POST to legitimate-looking endpoint
 - Append to legitimate application traffic (piggyback)
 - Store in registry/ADS, retrieve separately
 
 ### Anti-Forensics
+
 - Encrypt keystroke buffer with session key
 - Overwrite buffer after exfiltration
 - No persistent artifacts on disk
@@ -195,7 +206,7 @@ fn(hWnd, title, 256);
 ## Detection Comparison
 
 | Method | Stealth | Privileges | Primary IOC |
-|--------|---------|-----------|-------------|
+| -------- | --------- | ----------- | ------------- |
 | SetWindowsHookEx (LL) | Low | User | Hook chain, message pump |
 | SetWindowsHookEx (regular) | Very Low | User | DLL in every process |
 | RegisterRawInputDevices | Medium | User | ETW kernel event |

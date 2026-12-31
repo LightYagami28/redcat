@@ -9,9 +9,8 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ### Attack Surface
 
-
 | Alias | Name |
-| -------|------|
+| ------- | ------ |
 | `ato-surface-auth-endpoints` | ATO: Auth Endpoint Surface |
 | `ato-surface-password-reset` | ATO: Password Reset Flows |
 | `ato-surface-sso-oauth` | ATO: SSO/OAuth Surface |
@@ -19,7 +18,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ### Vulnerability Indicator
 
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `ato-detect-api-overexposure` | ATO: API Data Over-Exposure |
 | `ato-detect-host-header-reflection` | ATO: Host Header Reflection |
 | `ato-detect-token-in-response` | ATO: Token Leaked in Response |

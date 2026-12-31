@@ -25,7 +25,7 @@ memcpy(&fixed_buffer[offset], user_data, size);
 ```
 
 | Kernel | `CONFIG_FORTIFY_SOURCE` | Behavior |
-|---|---|---|
+| --- | --- | --- |
 | <= 5.11 | Mode 0 | Checks outer struct only; overflow within struct silently succeeds → LPE |
 | >= 5.18 | Mode 1 | Checks inner member; `fortify_panic()` → kernel crash → DoS |
 

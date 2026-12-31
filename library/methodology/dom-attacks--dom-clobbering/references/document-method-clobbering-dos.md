@@ -47,6 +47,7 @@ https://xyz.com"><img src=x name='constructor' /><img src=x name='adoptNode' /><
 ```
 
 Breakdown:
+
 ```
 https://xyz.com">          # Valid URL prefix; " escapes attribute, > ends tag
 <img src=x name='constructor' />          # Clobbers document.constructor

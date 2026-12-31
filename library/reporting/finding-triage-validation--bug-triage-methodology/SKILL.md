@@ -105,7 +105,7 @@ Before any finding passes EXPLOIT phase, verify these negative conditions:
 For any finding where payload is persisted server-side, verify execution proof matches injection class before recording. Storage column = what you observed. Execution column = what MUST also be proven.
 
 | Class | Storage observed | Execution proof required |
-| ---|---|---|
+| --- | --- | --- |
 | Stored XSS | Payload in DB / profile / comment / filename | DOM shows script element rendered + JS fires in victim browser. `textContent` rendering ≠ XSS; HTML-escaped output (`&lt;`) ≠ XSS. Need `innerHTML`-style sink + alert/exfil firing in another user's session. |
 | HTML injection | `<h1>`/`<a href>` in stored field | Element rendered in victim DOM (live inspector screenshot or response showing raw tag), not escaped entity. Must show victim impact: phishing overlay, content spoof, link redirect — not own-account self-render. |
 | SQLi (2nd-order / stored) | Quote/payload persisted | Query behavior changes — UNION returns rows, error message reveals query, time-based delay reproducible, blind boolean differential. Storing `' OR 1=1--` without query alteration = no SQLi. |
@@ -140,7 +140,7 @@ Create clean reproducible proof-of-concept.
 After each iteration of cycle, assess progress honestly:
 
 | Status | Definition | Action |
-|---|---|---|
+| --- | --- | --- |
 | **NO PROGRESS** | No new indicators, no confirmed vulns, no successful exploitation | Increment stall counter |
 | **MINOR PROGRESS** | New indicators found or partial confirmation, but no exploitable finding yet | Reset stall counter |
 | **MAJOR PROGRESS** | Vuln confirmed and exploitation shows real impact | Reset stall counter |
@@ -165,7 +165,7 @@ Do NOT keep grinding on dead end. Pivoting early beats wasting cycles.
 ### Impact Validation Checklist
 
 | Question | Required Evidence |
-| ---|---|
+| --- | --- |
 | Can you access data you should not be able to? | Show actual data retrieved |
 | Can you perform unauthorized actions? | Show completed action and its result |
 | Can you execute code? | Show execution output |
@@ -180,7 +180,7 @@ Can't answer YES with evidence to at least one → NOT a reportable finding.
 These are explicitly NOT valid findings without additional proof of impact:
 
 | Observation | Why It's Not a Bug | What Would Make It a Bug |
-|---|---|---|
+| --- | --- | --- |
 | Parameter reflected in response | Reflection alone is not XSS | Must execute JavaScript in victim's browser context |
 | Stored payload without sink rendering | Storage ≠ execution. Generalizes across all injection classes | Must prove dangerous sink renders/evaluates stored payload in target context — see Execution Verification Checklist |
 | HTML output as escaped entities | `&lt;script&gt;` is text content, not script | Must show raw `<script>` rendered via `innerHTML`-equivalent sink in victim DOM |
@@ -215,6 +215,7 @@ These are explicitly NOT valid findings without additional proof of impact:
 When you reach this phase, follow Severity Decision Algorithm defined in that skill: identify VRT class → look up baseline → apply context modifiers → apply program caps → validate against anti-inflation rules → assign final severity with structured Severity Classification block.
 
 Key principles:
+
 - Use Bugcrowd VRT as universal baseline regardless of platform
 - Context can adjust severity up or down, but adjustments must be evidence-justified
 - VRT baseline is starting point — not floor, not ceiling

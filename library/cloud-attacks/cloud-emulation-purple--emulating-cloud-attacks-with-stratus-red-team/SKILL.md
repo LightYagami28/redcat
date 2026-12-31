@@ -49,6 +49,7 @@ This skill covers installing Stratus, listing and filtering the technique catalo
 ## Prerequisites
 
 - Stratus Red Team binary (Go 1.23+ to build from source, or Homebrew/Docker):
+
   ```bash
   # Go install
   go install -v github.com/datadog/stratus-red-team/v2/cmd/stratus@latest
@@ -62,7 +63,9 @@ This skill covers installing Stratus, listing and filtering the technique catalo
     -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
     ghcr.io/datadog/stratus-red-team list
   ```
+
 - Authenticated cloud credentials for the target provider:
+
   ```bash
   # AWS — verify identity before detonating
   export AWS_PROFILE=stratus-lab
@@ -77,6 +80,7 @@ This skill covers installing Stratus, listing and filtering the technique catalo
   # Kubernetes
   kubectl config current-context
   ```
+
 - A dedicated, non-production lab account or subscription (techniques create real resources)
 - Terraform is embedded; no separate install is required, but outbound HTTPS to download provider plugins on first warmup is needed
 
@@ -92,7 +96,7 @@ This skill covers installing Stratus, listing and filtering the technique catalo
 ## MITRE ATT&CK Mapping
 
 | ID | Name | Use in this skill |
-|----|------|-------------------|
+| ---- | ------ | ------------------- |
 | T1078 | Valid Accounts | Emulation runs as a valid cloud identity; many techniques abuse legitimate credentials/API access |
 | T1078.004 | Valid Accounts: Cloud Accounts | e.g. `aws.credential-access.ec2-steal-instance-credentials` produces cloud-account abuse telemetry |
 | T1580 | Cloud Infrastructure Discovery | Discovery-tactic techniques such as `aws.discovery.*` |
@@ -102,7 +106,9 @@ This skill covers installing Stratus, listing and filtering the technique catalo
 ## Workflow
 
 ### 1. Confirm identity and list the technique catalog
+
 Always confirm which account you are about to attack, then browse the catalog.
+
 ```bash
 aws sts get-caller-identity
 stratus list
@@ -113,20 +119,26 @@ stratus list --mitre-attack-tactic credential-access
 ```
 
 ### 2. Inspect a specific technique before running it
+
 Read exactly what a technique will do and which detonation/telemetry it produces.
+
 ```bash
 stratus show aws.credential-access.ec2-steal-instance-credentials
 ```
 
 ### 3. Warm up prerequisite infrastructure
+
 Provision the prerequisites with embedded Terraform without performing the attack yet.
+
 ```bash
 stratus warmup aws.credential-access.ec2-steal-instance-credentials
 stratus status
 ```
 
 ### 4. Detonate the technique
+
 Execute the malicious actions; this is what your detections must catch. Warmup is implicit if not already done.
+
 ```bash
 stratus detonate aws.credential-access.ec2-steal-instance-credentials
 # Detonate and force a re-warmup in one step
@@ -134,7 +146,9 @@ stratus detonate aws.persistence.iam-create-admin-user --force
 ```
 
 ### 5. Inspect status and the telemetry generated
+
 Check lifecycle state, then pull the corresponding control-plane logs to confirm the attack landed.
+
 ```bash
 stratus status
 # Pull recent CloudTrail events to verify the detonation
@@ -144,21 +158,27 @@ aws cloudtrail lookup-events \
 ```
 
 ### 6. Validate the detection
+
 Confirm your SIEM/detection fired. Example: query Athena/CloudTrail or check GuardDuty findings.
+
 ```bash
 aws guardduty list-findings --detector-id "$DETECTOR_ID" \
   --finding-criteria '{"Criterion":{"updatedAt":{"GreaterThanOrEqual":'"$(date -d '-1 hour' +%s)"'000}}}'
 ```
 
 ### 7. Revert side effects to re-detonate
+
 Undo the detonation while keeping prerequisites so you can iterate on a detection.
+
 ```bash
 stratus revert aws.credential-access.ec2-steal-instance-credentials
 stratus detonate aws.credential-access.ec2-steal-instance-credentials   # run again
 ```
 
 ### 8. Clean up all infrastructure
+
 Tear down everything a technique created. Always finish here.
+
 ```bash
 stratus cleanup aws.credential-access.ec2-steal-instance-credentials
 # Nuke everything Stratus ever provisioned in this account
@@ -167,7 +187,9 @@ stratus status   # confirm COLD state for all techniques
 ```
 
 ### 9. Drive it programmatically for coverage runs
+
 Loop over a tactic to measure detection coverage, then clean up. See `scripts/agent.py`.
+
 ```bash
 python scripts/agent.py --platform aws --tactic credential-access --detonate --cleanup
 ```
@@ -175,19 +197,19 @@ python scripts/agent.py --platform aws --tactic credential-access --detonate --c
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| Stratus Red Team GitHub | Source, releases, technique source | https://github.com/DataDog/stratus-red-team |
-| Stratus Red Team docs | Technique catalog and lifecycle reference | https://stratus-red-team.cloud |
-| Attack technique list | Full per-platform technique IDs | https://stratus-red-team.cloud/attack-techniques/list/ |
-| MITRE ATT&CK Cloud | Tactic/technique reference for mapping | https://attack.mitre.org/matrices/enterprise/cloud/ |
-| Atomic Red Team | Complementary endpoint emulation | https://github.com/redcanaryco/atomic-red-team |
+| ---------- | --------- | ------ |
+| Stratus Red Team GitHub | Source, releases, technique source | <https://github.com/DataDog/stratus-red-team> |
+| Stratus Red Team docs | Technique catalog and lifecycle reference | <https://stratus-red-team.cloud> |
+| Attack technique list | Full per-platform technique IDs | <https://stratus-red-team.cloud/attack-techniques/list/> |
+| MITRE ATT&CK Cloud | Tactic/technique reference for mapping | <https://attack.mitre.org/matrices/enterprise/cloud/> |
+| Atomic Red Team | Complementary endpoint emulation | <https://github.com/redcanaryco/atomic-red-team> |
 
 ## Detection-Validation Mapping
 
 For purple-team value, pair each detonation with the telemetry and detection it should trigger:
 
 | Technique | Expected telemetry | Detection to validate |
-|-----------|--------------------|-----------------------|
+| ----------- | -------------------- | ----------------------- |
 | `aws.credential-access.ec2-steal-instance-credentials` | CloudTrail use of role creds from a non-EC2 IP | GuardDuty `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration` |
 | `aws.persistence.iam-create-admin-user` | `CreateUser` + `AttachUserPolicy` (AdministratorAccess) | CloudTrail/Sentinel rule on admin-policy attach |
 | `aws.exfiltration.ec2-share-ebs-snapshot` | `ModifySnapshotAttribute` sharing to external account | GuardDuty `Exfiltration:EC2/...` / custom rule |
@@ -207,7 +229,7 @@ did not, you have found a coverage gap; document it before cleaning up.
 ## Lifecycle State Reference
 
 | State | Meaning |
-|-------|---------|
+| ------- | --------- |
 | COLD | No prerequisites provisioned; nothing to clean up |
 | WARM | Prerequisites provisioned but not yet detonated |
 | DETONATED | Attack actions performed; side effects present |

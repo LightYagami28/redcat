@@ -15,7 +15,7 @@ Rules transform words from wordlists:
 ## Rule Types and Effects
 
 | Rule | Name | Effect | Example |
-| ------|------|--------|---------|
+| ------ | ------ | -------- | --------- |
 | `best64.rule` | Best64 | 64 common transformations | Multiple case/append/prepend |
 | `toggles1.rule` | Toggles1 | Case toggling | `Password` → `pASSWORd` |
 | `leetspeak.rule` | Leetspeak | Leet conversion | `Password` → `P@ssw0rd` |
@@ -172,7 +172,7 @@ $2$0$2$6
 ## Rule Coverage Examples
 
 | Base word | Rule applied | Result |
-| -----------|---------------|--------|
+| ----------- | --------------- | -------- |
 | `password` | `best64` | `Password`, `PASSWORD`, `Password1!` |
 | `Password` | `toggles1` | `pASSWORd`, `PaSsWoRd` |
 | `Password` | `leetspeak` | `P@ssw0rd`, `P4ssw0rd` |
@@ -182,7 +182,7 @@ $2$0$2$6
 ## Tool References
 
 | Tool | When to use |
-| ------|-------------|
+| ------ | ------------- |
 | `hashcat` | Apply rules (-r flag) |
 | `rules/best64.rule` | 64 common transformations |
 | `rules/toggles1.rule` | Case toggling variations |

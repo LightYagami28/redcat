@@ -17,16 +17,19 @@ Quick reference for OSINT CTF challenges. Each technique has a one-liner here; s
 ## Prerequisites
 
 **Python packages (all platforms):**
+
 ```bash
 pip install shodan Pillow
 ```
 
 **Linux (apt):**
+
 ```bash
 apt install whois dnsutils nmap libimage-exiftool-perl imagemagick curl
 ```
 
 **macOS (Homebrew):**
+
 ```bash
 brew install whois bind nmap exiftool imagemagick curl
 ```

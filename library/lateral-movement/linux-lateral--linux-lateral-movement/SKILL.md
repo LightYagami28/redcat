@@ -8,7 +8,6 @@ description: >-
 
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -116,7 +115,7 @@ ssh -i /tmp/pivot_key root@target
 ### 3.1 System Credentials
 
 | Location | Contents | Command |
-|---|---|---|
+| --- | --- | --- |
 | `/etc/shadow` | Password hashes | `cat /etc/shadow` (root) |
 | `/etc/passwd` | User list, may contain hashes | `cat /etc/passwd` |
 | `.bash_history` | Command history (passwords in cleartext) | `cat /home/*/.bash_history` |

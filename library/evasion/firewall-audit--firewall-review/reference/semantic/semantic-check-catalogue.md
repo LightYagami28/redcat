@@ -1,7 +1,8 @@
 <!-- ../semantic/semantic-check-catalogue.md -->
 ---
+
 name: semantic-check-catalogue
-description: Structured, named-question replacement for the ad-hoc senior-pentester LLM pass. A fixed catalogue of context-dependent checks the agent answers per firewall, producing an auditable coverage matrix instead of a free-form finding list.
+description: Structured, named-question replacement for the ad-hoc senior-pentester LLM pass. A fixed catalogue of context-dependent checks the agent answers per firewall, producing an auditable coverage matrix instead of a free-form finding list
 ---
 
 # Semantic-Check Catalogue
@@ -23,7 +24,7 @@ That contextual reasoning was previously the job of an ad-hoc senior-pentester L
 `catalogue.yaml` holds 15 checks across 7 categories:
 
 | Category | Checks | Focus |
-|---|---|---|
+| --- | --- | --- |
 | trust-boundary | 3 | untrusted-zone source reaching trusted-zone destination with broad objects |
 | management-plane | 3 | admin / management access exposure and hardening |
 | authentication-on-regulated-paths | 2 | timeouts and auth strength on paths into regulated scope |

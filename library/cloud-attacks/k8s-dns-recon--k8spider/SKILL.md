@@ -10,7 +10,6 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-
 k8spider 是一个基于 DNS 的 K8s 服务发现工具——**只需能访问集群 DNS，即可低权限枚举所有 Service**。无需 API Server Token，无需特殊权限，纯 DNS 查询搞定。
 
 项目地址：<https://github.com/Esonhugh/k8spider>
@@ -156,7 +155,7 @@ k8spider metrics
 ## 全局选项
 
 | 选项 | 说明 | 默认值 |
-|------|------|--------|
+| ------ | ------ | -------- |
 | `-c` | 目标 CIDR 网段 | 内置默认值，视环境而定 |
 | `-z` | DNS zone 名称 | `cluster.local` |
 | `-d` | DNS 服务器地址 | 从 resolv.conf 读取 |

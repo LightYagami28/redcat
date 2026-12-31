@@ -3,7 +3,7 @@
 ## Campaign Information
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Campaign Name | |
 | Target Organization | |
 | Authorization Reference | |
@@ -14,7 +14,7 @@
 ## Infrastructure
 
 | Component | Details |
-|-----------|---------|
+| ----------- | --------- |
 | Phishing Domain | |
 | Server IP | |
 | Phishlet | |
@@ -37,7 +37,7 @@
 ## Results Summary
 
 | Metric | Value |
-|--------|-------|
+| -------- | ------- |
 | Emails Sent | |
 | Emails Opened | |
 | Links Clicked | |

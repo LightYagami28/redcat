@@ -6,11 +6,9 @@ These methods target non-standard RSA key patterns and custom modulus constructi
 
 ### Signal
 
-
 - Prime generation includes memes, fixed prefixes/suffixes, repeated decimal motifs, deterministic templates.
 
 ### Approach
-
 
 - Extract constraints from RSA key specifications and source material.
 - Use RsaCtfTool scenario-aware attack modes first, then custom scripts if needed.

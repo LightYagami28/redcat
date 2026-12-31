@@ -44,7 +44,7 @@ What are we prioritizing for? What are the constraints (time, budget, capacity)?
 **Effort Distribution**
 
 | Category | Items | Est. Effort % |
-| ----------|-------|---------------|
+| ---------- | ------- | --------------- |
 | Must | X | ≤60% |
 | Should | X | ~20% |
 | Could | X | ~10% |

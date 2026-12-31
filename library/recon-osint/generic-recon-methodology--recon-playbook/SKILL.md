@@ -180,7 +180,7 @@ Use `attack-patterns-reference` to classify observations, then open only the
 skills supported by current evidence. Common routes include:
 
 | Observation | Follow-up skill |
-| ---|---|
+| --- | --- |
 | JavaScript bundles or source maps | `js-secrets-extraction`, `source-leak-hunt` |
 | REST objects and identifiers | `hunt-api-misconfig`, `hunt-idor` |
 | GraphQL endpoint | `hunt-graphql` |

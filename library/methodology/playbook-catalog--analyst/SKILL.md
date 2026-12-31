@@ -42,7 +42,6 @@ into a critical impact chain.
 
 ## Workflow
 
-
 1. `kg_stats` — see what you already know.
 2. Identify the target's language / framework.
 3. Load the matching vuln-class skill (one or two per iteration).

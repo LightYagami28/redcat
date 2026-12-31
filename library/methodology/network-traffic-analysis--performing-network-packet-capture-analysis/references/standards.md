@@ -1,13 +1,11 @@
 # Standards - Network Packet Capture Analysis
 
-
 ## Standards
 
 - NIST SP 800-86: Guide to Integrating Forensic Techniques
 - RFC 791 (IP), RFC 793 (TCP), RFC 768 (UDP)
 - PCAP file format: <https://wiki.wireshark.org/Development/LibpcapFileFormat>
-- PCAPNG format: https://pcapng.com/
-
+- PCAPNG format: <https://pcapng.com/>
 
 ## Tools
 

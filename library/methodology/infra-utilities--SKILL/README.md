@@ -5,7 +5,7 @@
 ## Architecture
 
 | Tier | Tool | Tokens | When |
-|------|------|--------|------|
+| ------ | ------ | -------- | ------ |
 | **1** | `chrome-devtools` CLI | 0 | Multi-step interaction (navigate, click, fill, assert) |
 | **1b** | Headless `google-chrome` direct | 0 | DOM dumps, PDF print (gaps in chrome-devtools) |
 | **2** | BrowserAgent / UIReviewer | ~30K | AI needs to decide what to do next |
@@ -41,13 +41,17 @@ chrome-devtools close_page 1
 ## Key Concepts
 
 ### Single Daemon, Many Pages
+
 The `chrome-devtools` daemon runs once per user. Open multiple pages with `new_page`; switch focus with `select_page`. State (selected page, snapshot UIDs, console buffer) persists across commands. **Always close pages when done — orphaned tabs leak memory.**
 
 ### UID-Based Interaction
+
 `take_snapshot` returns an accessibility tree with UIDs (`1_4`, `1_12`). Use these UIDs for `click`, `fill`, `hover`, `evaluate_script --args` — more reliable than CSS selectors.
 
 ### Zero Custom Code
+
 Zero custom code — no TypeScript wrappers, no custom classes. Everything uses standard CLI tools:
+
 - `chrome-devtools` — daemon, snapshots, UID-based interaction (provided by the `chrome-devtools-mcp` npm package)
 - `google-chrome --headless=new` — DOM dumps, PDF print (gaps in chrome-devtools)
 
@@ -59,7 +63,7 @@ Zero custom code — no TypeScript wrappers, no custom classes. Everything uses 
 ## Files
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `SKILL.md` | Full skill documentation with decision tree and workflow routing |
 | `stories/` | YAML user story definitions for UIReviewer validation |
 | `stories/README.md` | Story format documentation and conventions |

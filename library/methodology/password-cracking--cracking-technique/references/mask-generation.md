@@ -107,7 +107,7 @@ Company?d?d?d?d
 ## Mask vs Dictionary
 
 | Scenario | Prefer | Why |
-| ----------|---------|-----|
+| ---------- | --------- | ----- |
 | Known policy | Mask | Precise structure |
 | Unknown policy | Dict + rules | Better coverage |
 | Fixed-format password | Mask | Known format |
@@ -135,7 +135,7 @@ hashcat -m 0 hashes.txt -a 7 ?u?l?l?l?l?l?l?l wordlist.txt
 ## Tool References
 
 | Tool | When to use |
-| ------|-------------|
+| ------ | ------------- |
 | `hashcat` | Execute mask attacks (-a 3) |
 | `hashcat --increment` | Try multiple lengths efficiently |
 | `hashcat -1` | Custom charset definition |

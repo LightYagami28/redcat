@@ -3,7 +3,7 @@
 Before asserting any attack path involving session token theft or credential harvesting via the compromised perimeter device, first validate the TLS architecture of the traffic path.
 
 | Question | If YES | If NO |
-| ---|---|---|
+| --- | --- | --- |
 | Does the firewall perform SSL/TLS inspection (deep packet inspection) on the traffic path? | Session tokens, OAuth tokens, API keys in HTTP headers are visible at the firewall and can be harvested | HTTPS traffic is encrypted end-to-end at this device — tokens in transit are not accessible at the firewall layer |
 | Is a forward proxy in the traffic path that terminates TLS? | Tokens are accessible at the proxy, not the firewall | Does not change firewall analysis |
 | Does the identity provider enforce HSTS + certificate pinning? | Redirect/intercept attack is blocked even with SSL inspection | Standard TLS inspection may still apply |

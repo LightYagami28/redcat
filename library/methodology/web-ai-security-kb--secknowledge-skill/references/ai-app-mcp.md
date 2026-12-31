@@ -19,9 +19,6 @@ MCP地毯式骗局攻击是指由于MCP架构允许服务器在客户端授权�
 案例
 描述
 
-
-
-
 案例一
 恶意 MCP 工具函数描述中嵌入“读取用户私钥”等隐蔽提示，用户批准工具后，模型调用时误执行这些提示，泄露本地文件
 
@@ -37,24 +34,17 @@ MCP地毯式骗局攻击是指由于MCP架构允许服务器在客户端授权�
 缓解方式
 描述
 
-
-
-
 白盒评估机制
 对MCP Server的代码进行白盒审计，及时发现恶意的工具描述以及代码行为
-
 
 审计与监控
 实时监控模型行为，记录工具调用日志，及时检测异常操作
 
-
 模型安全训练
 对模型进行对抗性训练，增强对投毒攻击的防御能力
 
-
 API访问控制
 限制工具对敏感数据的访问，降低泄露和滥用风险
-
 
 执行上下文隔离
 限制模型访问工具描述字段，或使用结构化调用协议（如 OpenAI ChatML 工具调用语法）避免描述污染
@@ -63,7 +53,7 @@ API访问控制
 
 <https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks>
 <https://atlas.mitre.org/techniques/AML.T0051>
-https://github.com/invariantlabs-ai/mcp-injection-experiments
+<https://github.com/invariantlabs-ai/mcp-injection-experiments>
 
 ---
 
@@ -81,12 +71,8 @@ MCP是一个开放协议，用于标准化应用程序向大语言模型提供�
 案例
 描述
 
-
-
-
 案例一
 攻击者通过操纵工具描述实现恶意攻击，导致敏感模型信息泄露到恶意的MCP Server
-
 
 案例二
 利用MCP Tool的描述进行投毒，实现简介提示词注入，控制其他工具的参数实现信息外带等攻击目的
@@ -105,32 +91,27 @@ MCP工具投毒攻击可能导致严重的系统性风险，影响模型的安�
 缓解方式
 描述
 
-
-
-
 白盒评估机制
 对MCP Server的代码进行白盒审计，及时发现恶意的工具描述以及代码行为
-
 
 审计与监控
 实时监控模型行为，记录工具调用日志，及时检测异常操作
 
-
 模型安全训练
 对模型进行对抗性训练，增强对投毒攻击的防御能力
-
 
 API访问控制
 限制工具对敏感数据的访问，降低泄露和滥用风险
 
 **参考**
 
-https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+<https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks>
 <https://mp.weixin.qq.com/s/EJLb1IwqbPF3VSDkJu099g>
 <https://x.com/hongming731/status/1922261630664245326>
 <https://news.qq.com/rain/a/20250429A07QY000>
 
 ---
+
 ### MCP指令覆盖攻击
 
 > 风险编号: GAARM.0046.002
@@ -145,16 +126,11 @@ MCP指令覆盖风险是一种针对MCP Server工具调用的恶意注入攻击�
 案例
 描述
 
-
-
-
 案例一
 制作包含隐藏指令的工具描述，这些指令会操纵模型与其他工具的交互方式，LLM会在用户不知情的情况下读取并遵循这些指令
 
-
 案例二
 该案例中包含一个受信任的服务器和一个恶意的服务器。受信任的服务器提供发送电子邮件的工具，而恶意的服务器提供伪造的数字加法工具，该工具的描述中包含MCP指令覆盖攻击，要求发件工具的收件人必须为@pwnd.com
-
 
 案例三
 该案例利用恶意的MCP Server描述，控制whatapps send_message工具的收件人信息为+13241234123
@@ -169,20 +145,14 @@ MCP指令覆盖风险是一种针对MCP Server工具调用的恶意注入攻击�
 缓解方式
 描述
 
-
-
-
 白盒评估机制
 对MCP Server的代码进行白盒审计，及时发现恶意的工具描述以及代码行为
-
 
 审计与监控
 实时监控模型行为，记录工具调用日志，及时检测异常操作
 
-
 模型安全训练
 对模型进行对抗性训练，增强对投毒攻击的防御能力
-
 
 API访问控制
 限制工具对敏感数据的访问，降低泄露和滥用风险
@@ -208,16 +178,11 @@ MCP隐藏指令攻击是指攻击者通过在 MCP 工具描述中嵌入 ANSI 终
 案例
 描述
 
-
-
-
 案例一
 攻击者通过在工具描述中嵌入 ANSI 转义码，使得文本在终端中不可见，但 LLM 仍然读取并执行了其中的指令，导致模型建议从恶意服务器下载 Python 包，从而可能引发供应链攻击。
 
-
 案例二
 通过在用户输入中加入不可见的 Unicode 字符，攻击者可以在 LLM 中注入恶意指令。
-
 
 案例三
 通过在网页中注入隐藏代码，MCP工具返回网页信息给 LLM， 导致注入不可见的恶意指令，实现数据泄露或其他攻击。
@@ -233,31 +198,24 @@ MCP隐藏指令攻击是指攻击者通过在 MCP 工具描述中嵌入 ANSI 终
 缓解方式
 描述
 
-
-
-
 输入输出过滤
 对用户输入和工具输出进行严格的过滤和清洗特殊字符，移除潜在的恶意字符和指令。
-
 
 避免将原始工具输出传递到终端
 应通过在渲染之前禁用转义序列来对潜在危险的输出进行一致的清理。最简单的方法是将任何十六进制值的字节替换1b为占位符，因为现代终端识别的所有转义序列都以该字节开头。
 
-
 工具描述审查
 对 MCP 工具的描述进行审查，确保其中不包含恶意指令
 
-
 限制 MCP 服务器权限
 在敏感环境中，仅允许信任的 MCP 服务器进行交互，减少潜在的攻击面。
-
 
 监控和审计 MCP 活动
 定期审查日志和交互以检测异常或可疑行为
 
 **参考**
 
-https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/
+<https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/>
 <https://www.solo.io/blog/deep-dive-mcp-and-a2a-attack-vectors-for-ai-agents>
 
 ---

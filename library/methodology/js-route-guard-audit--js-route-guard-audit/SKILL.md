@@ -27,7 +27,7 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 优先读取 `/js-asset-mapper` 的路由清单，然后检查：
 
 | 框架 | 重点文件/模式 |
-|------|---------------|
+| ------ | --------------- |
 | Vue | `router.beforeEach`、`addRoute(s)`、`meta.requiresAuth`、`meta.roles`、`permission.js`、Pinia/Vuex |
 | React | `PrivateRoute`、`ProtectedRoute`、`RequireAuth`、`react-router` loader/action、Redux/Zustand |
 | Angular | `canActivate`、`canLoad`、`AuthGuard`、`RoleGuard` |
@@ -52,7 +52,7 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 必须识别：
 
 | 项目 | 重点 |
-|------|------|
+| ------ | ------ |
 | 登录表单字段 | `username/account/user/loginName/mobile/email`、`password/pwd/pass`、`captcha/code/verifyCode`、`tenant/org/dept`、`rememberMe` |
 | 登录接口 | `/login`、`/auth/login`、`/api/login`、`/admin/login`、`/oauth/token`、`/sso/login` |
 | 验证码/2FA | 图片验证码优先调用本地 `mmx vision describe` 自动识别（普通文本/算术均可）；识别成功则继续弱口令探测，失败则跳过。滑块/短信/扫码/MFA 跳过自动提交。 |
@@ -65,7 +65,7 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 ### 3. 守卫逻辑审计点
 
 | 风险 | 检查点 |
-|------|--------|
+| ------ | -------- |
 | 本地标志绕过 | `if (localStorage.getItem('isLogin')) next()` |
 | Token 只判存在 | 不校验过期、签名、服务端会话，仅存在即放行 |
 | 角色客户端可信 | `roles.includes('admin')` 来自 localStorage/可改 store |

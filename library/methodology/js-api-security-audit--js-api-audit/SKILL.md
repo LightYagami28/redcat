@@ -85,7 +85,7 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 ## 必须识别的 API 来源
 
 | 类型 | 必须覆盖的模式 |
-|------|----------------|
+| ------ | ---------------- |
 | fetch | `fetch(url, { method, headers, body })` |
 | axios | `axios.get/post/request`、`axios.create` 实例、`service({ url, method })` |
 | request wrapper | `request({...})`、`http.*`、`api.*`、`defHttp.*`、`useRequest`、自定义 SDK |
@@ -272,7 +272,7 @@ baseURL 的解析顺序：
 如果 `runtime_assets/login_flow.md` 或 `/js-route-guard-audit` 表明弱口令/人工辅助登录成功，必须把登录后认证上下文纳入 API 验证输入，并明确区分验证模式：
 
 | 模式 | 用途 |
-|------|------|
+| ------ | ------ |
 | NoAuth | 删除 Cookie、Authorization、X-Token、CSRF、租户头等认证字段 |
 | PostEmptyJsonProbe | 对 `POST` JSON 接口额外发送空 JSON `{}`，确认空体时的鉴权、默认业务响应和错误语义 |
 | WeakCredentialAuth | 使用弱口令成功后获得的 token/cookie/storage/header，验证后台 API 可访问范围 |
@@ -339,7 +339,7 @@ baseURL 的解析顺序：
 对每个候选接口，至少生成并尽量执行以下验证请求；执行后必须记录后端响应摘要：
 
 | 测试 | 目的 |
-|------|------|
+| ------ | ------ |
 | NoAuth | 去掉 Cookie / Authorization / CSRF，验证是否无需认证；无登录态时也必须执行 |
 | PostEmptyJsonProbe | 对 `POST` JSON 接口发送 `{}`，验证空体时是否直接返回业务数据、默认分页结果、业务错误细节或成功状态 |
 | WeakCredentialAuth | 使用弱口令登录后的认证上下文，枚举后台首屏和高价值安全读取 API 的真实可达范围 |

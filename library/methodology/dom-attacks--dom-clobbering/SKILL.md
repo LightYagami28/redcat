@@ -8,7 +8,6 @@ tags: [worker]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 DOM clobbering overrides JS globals by naming injected HTML elements with `id`/`name` attrs that shadow runtime properties. Effective when `<script>` blocked by sanitizer/CSP but HTML attrs allowed — enables XSS, CSP bypass, logic bypass, persistent DoS.
 
 ## Reconnaissance & Detection
@@ -27,7 +26,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | HTML injection allowed; JS references `window.x` or bare `x` (1 level) | Inject `<a id=x href="value">` to clobber global | [dom-clobbering-overview.md](references/dom-clobbering-overview.md) |
 | JS accesses `x.y` (2 levels); `id`/`name` preserved | Dual anchor `<a id=x><a id=x name=y href="...">` or `<form id=x><output id=y>` | [dom-clobbering-overview.md](references/dom-clobbering-overview.md) |
 | JS accesses `x.y.z` (3 levels) | Nested form: `<form id=x name=y><input id=z></form><form id=x></form>` | [dom-clobbering-overview.md](references/dom-clobbering-overview.md) |

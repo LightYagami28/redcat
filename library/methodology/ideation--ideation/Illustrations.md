@@ -6,6 +6,7 @@
 **Expected:** Typical bear story (forest, honey, hibernation)
 
 **deep thinking-Enhanced:**
+
 ```markdown
 ## Instructions
 
@@ -35,6 +36,7 @@ Write a story about a bear.
 **Expected:** Slack, meetings, email guidelines
 
 **deep thinking-Enhanced:**
+
 ```markdown
 ## Instructions
 

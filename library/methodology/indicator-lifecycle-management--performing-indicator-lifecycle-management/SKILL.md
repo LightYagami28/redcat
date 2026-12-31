@@ -37,7 +37,6 @@ mitre_attack:
 
 Indicator lifecycle management tracks IOCs from initial discovery through validation, enrichment, deployment, monitoring, and eventual retirement. This skill covers implementing systematic processes for IOC quality assessment, aging policies, confidence scoring decay, false positive tracking, hit-rate monitoring, and automated expiration to maintain a high-quality, actionable indicator database that minimizes analyst fatigue and maximizes detection efficacy.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing indicator lifecycle management
@@ -55,6 +54,7 @@ Indicator lifecycle management tracks IOCs from initial discovery through valida
 ## Key Concepts
 
 ### Indicator Lifecycle Phases
+
 1. **Discovery**: IOC first identified from threat intelligence, malware analysis, or incident response
 2. **Validation**: IOC verified against enrichment sources (VirusTotal, Shodan)
 3. **Enrichment**: Additional context added (WHOIS, passive DNS, threat actor attribution)
@@ -64,9 +64,11 @@ Indicator lifecycle management tracks IOCs from initial discovery through valida
 7. **Retirement**: IOC expired or removed based on aging policy
 
 ### Confidence Decay
+
 Indicator confidence decreases over time as adversaries rotate infrastructure. A time-based decay function reduces confidence scores automatically, ensuring old indicators do not generate excessive alerts. Typical half-life: IP addresses (30 days), domains (90 days), file hashes (365 days).
 
 ### Quality Metrics
+
 - **Hit Rate**: Percentage of deployed IOCs generating true positive alerts
 - **False Positive Rate**: Percentage of IOC alerts that are benign
 - **Coverage**: Percentage of known threat techniques with IOC coverage

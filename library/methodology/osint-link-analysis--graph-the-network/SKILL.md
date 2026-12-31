@@ -92,7 +92,7 @@ thoroughly becomes the centre of the graph.
 ## Tools
 
 | Situation | Reach for |
-| ---|---|
+| --- | --- |
 | Fewer than ~200 nodes, one analyst, needs to end up in a report | Node and edge tables in a spreadsheet or CSV, rendered with Graphviz or imported to Gephi |
 | Query-driven work: paths, shared attributes, "who connects A and B" | Neo4j with Cypher |
 | Layout, metrics, community detection, presentation | Gephi |
@@ -205,7 +205,7 @@ honest.
 ## Pivots
 
 | New selector from the graph | Skill |
-|---|---|
+| --- | --- |
 | Shared registrant email or personal domain | `who-owns-this-domain`, `what-an-email-reveals` |
 | Shared certificate or subdomain pattern | `find-hidden-subdomains` |
 | Shared IP or hosting artefact | `find-exposed-servers` |

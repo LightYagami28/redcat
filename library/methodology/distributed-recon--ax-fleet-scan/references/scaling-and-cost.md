@@ -1,13 +1,14 @@
 # Horizontal vs Vertical Scaling — and the Cost Model
 
 Sources:
-- https://ax.attacksurge.com/fundamentals/scans/horizontal-vs-vertical-scaling
-- https://ax.attacksurge.com/overview/quickstart-guide-1/list-instances
+
+- <https://ax.attacksurge.com/fundamentals/scans/horizontal-vs-vertical-scaling>
+- <https://ax.attacksurge.com/overview/quickstart-guide-1/list-instances>
 
 ## The two scaling axes
 
 | Axis | What it changes | How to set | Cost effect |
-|------|-----------------|-----------|-------------|
+| ------ | ----------------- | ----------- | ------------- |
 | **Horizontal** (fleet size) | number of instances | `ax fleet -i <n>` or `ax scan ... --spinup <n>` | **linear** — `n×` the hourly burn |
 | **Vertical** (instance size) | CPU/RAM per instance | `ax sizes select <size>` or `ax init --size <size>` | per-instance `$/M` rises with size |
 
@@ -55,7 +56,7 @@ projected_cost_usd = instances × hourly_rate_per_instance × runtime_hours
 Smallest tiers, approximate, USD:
 
 | Provider | Small size | ~$/hr | ~$/M (`$/M` in `ax ls`) |
-|----------|-----------|-------|--------------------------|
+| ---------- | ----------- | ------- | -------------------------- |
 | DigitalOcean | s-1vcpu-1gb | 0.009 | ~6 |
 | DigitalOcean | s-1vcpu-2gb | 0.018 | ~13 |
 | Linode | g6-nanode-1 | 0.0075 | ~5 |
@@ -70,7 +71,7 @@ The binding constraint is the cost formula, not the instance count — a 20-box 
 small droplets for 6h is only ~$2. Examples (all well under $50):
 
 | Instances | $/hr each | Hours | Projected |
-|-----------|-----------|-------|-----------|
+| ----------- | ----------- | ------- | ----------- |
 | 10 | 0.018 | 6 | $1.08 |
 | 20 | 0.018 | 8 | $2.88 |
 | 25 | 0.06 | 6 | $9.00 |
@@ -88,7 +89,7 @@ provider's per-hour minimum. There is **no single fleet:scope ratio** — it is 
 dependent, gated by per-host runtime against the fixed spin-up cost.
 
 | Tool class | Per-host cost | Recommended instances |
-|------------|---------------|-----------------------|
+| ------------ | --------------- | ----------------------- |
 | Passive / fast — subfinder, dnsx, httpx | sub-minute | **1 box / 50–100 hosts** (rarely >3) |
 | Medium — nuclei (tuned), gowitness | 1–5 min | **1 box / 10–20 hosts** |
 | Heavy — ffuf (big wordlist), nuclei (full), `nmap -p-` | 5–30 min | **1 box / 2–5 hosts**, up to 1:1; or go **vertical** (split the wordlist) for one hot host |
@@ -97,7 +98,7 @@ dependent, gated by per-host runtime against the fixed spin-up cost.
 ### Spin-up amortization rule
 
 Spinning up a fleet has a **fixed ~5–6 min provisioning floor** (boot + tool init),
-independent of scan size. **Do not deploy a fleet whose _serialized_ scan time is below
+independent of scan size. **Do not deploy a fleet whose *serialized* scan time is below
 ~2× spin-up (~12 min)** — under that, a single `ax init` box is cheaper and simpler than a
 fleet. Fan out only to beat the clock on genuinely long jobs.
 

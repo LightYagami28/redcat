@@ -3,7 +3,7 @@
 Nine specialized AI agents, each built for exactly one job in the hunt pipeline.
 
 | Agent | Job |
-| :---|:---|
+| :--- | :--- |
 | `recon-agent` | Subdomain enum · live host discovery · URL crawl · fingerprint |
 | `recon-ranker` | Ranks attack surface by highest-value targets first |
 | `report-writer` | Writes impact-first reports that get paid, not N/A'd |

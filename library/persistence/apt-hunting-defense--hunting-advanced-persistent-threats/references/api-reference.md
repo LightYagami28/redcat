@@ -4,7 +4,6 @@
 
 ### attackcti (MITRE ATT&CK CTI Library)
 
-
 - **Install**: `pip install attackcti`
 - **Docs**: <https://attackcti.readthedocs.io/>
 - `attack_client()` -- Initialize the ATT&CK STIX/TAXII client
@@ -15,9 +14,8 @@
 
 ### mitreattack-python (ATT&CK STIX Data)
 
-
 - **Install**: `pip install mitreattack-python`
-- **Docs**: https://mitreattack-python.readthedocs.io/
+- **Docs**: <https://mitreattack-python.readthedocs.io/>
 - `MitreAttackData(stix_filepath)` -- Load ATT&CK STIX bundle
 - `get_groups()` -- All threat groups
 - `get_techniques_used_by_group(group_stix_id)` -- Techniques per group
@@ -35,7 +33,7 @@
 ## Key ATT&CK Technique IDs
 
 | ID | Name | Relevance |
-| ----|------|-----------|
+| ---- | ------ | ----------- |
 | T1059 | Command and Scripting Interpreter | Process-based hunting |
 | T1053 | Scheduled Task/Job | Persistence detection |
 | T1071 | Application Layer Protocol | C2 communication |
@@ -46,12 +44,12 @@
 
 ## Sigma Rule Format
 
-
-- **Spec**: https://sigmahq.io/docs/basics/rules.html
+- **Spec**: <https://sigmahq.io/docs/basics/rules.html>
 - Fields: `title`, `status`, `logsource`, `detection`, `level`
 - Converters: `sigma-cli` converts to Splunk SPL, Elastic EQL, Sentinel KQL
 
 ## External References
+
 - MITRE ATT&CK Groups: <https://attack.mitre.org/groups/>
 - ATT&CK Navigator: <https://mitre-attack.github.io/attack-navigator/>
 - Velociraptor VQL: <https://docs.velociraptor.app/docs/vql/>

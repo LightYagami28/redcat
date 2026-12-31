@@ -71,6 +71,7 @@
 **Format:** `XXXX+XX` (short/local) or `8FVC9G8F+6W` (full/global). Characters from the set `23456789CFGHJMPQRVWX`. The `+` separator is always present.
 
 **Generating a Plus Code:**
+
 1. Find the exact location on Google Maps
 2. Click the map to drop a pin at the precise spot
 3. The Plus Code appears in the location details panel (e.g., `H9G2+47X Handan, Hebei, China`)
@@ -111,10 +112,12 @@ mediainfo video.mp4          # Video metadata
 **Pattern (amnothappyanymore):** Challenge image is a cropped section of a Google Street View panorama. Must identify the exact panorama ID and coordinates.
 
 **Approach:**
+
 1. **Extract visual features:** Identify distinctive landmarks (road type, vehicles, containers, mountain shapes, building styles, vegetation)
 2. **Narrow the region:** Use visual clues to identify country/region (e.g., Greenland landscape, specific road infrastructure)
 3. **Compile candidate panoramas:** Use Google Street View coverage maps to find panoramas in the identified region
 4. **Feature matching:** Compare challenge image features against candidate panoramas:
+
    ```python
    import cv2
    import numpy as np
@@ -137,6 +140,7 @@ mediainfo video.mp4          # Video metadata
 6. **API submission:** Submit panorama ID with coordinates in required format (e.g., `lat/lng/sessionId/nonce`)
 
 **Google Street View API patterns:**
+
 ```python
 # Street View metadata API (check if coverage exists)
 # GET https://maps.googleapis.com/maps/api/streetview/metadata?location=LAT,LNG&key=KEY
@@ -180,7 +184,7 @@ mediainfo video.mp4          # Video metadata
 **General country identification shortcuts:**
 
 | Feature | Country/Region |
-|---------|---------------|
+| --------- | --------------- |
 | Kanji + blue highway signs | Japan |
 | Cyrillic + wide boulevards | Russia/CIS |
 | White X-shape crossing signs | Canada |
@@ -212,6 +216,7 @@ mediainfo video.mp4          # Video metadata
 - Google Maps business search is highly effective for named establishments
 
 **Post-Soviet visual markers:**
+
 - Panel apartment blocks (khrushchyovka/brezhnevka)
 - Wide boulevards with central medians
 - Concrete bus stops
@@ -223,6 +228,7 @@ mediainfo video.mp4          # Video metadata
 ## IP Geolocation and Attribution
 
 **Free geolocation services:**
+
 ```bash
 # IP-API (no key required)
 curl "http://ip-api.com/json/103.150.68.150"
@@ -232,10 +238,12 @@ curl "https://ipinfo.io/103.150.68.150/json"
 ```
 
 **Bangladesh IP ranges (common in KCTF):**
+
 - `103.150.x.x` - Bangladesh ISPs
 - Mobile prefixes: +880 13/14/15/16/17/18/19
 
 **Correlating location with evidence:**
+
 - Windows telemetry (imprbeacons.dat) contains `CIP` field
 - Login history APIs may show IP + OS correlation
 - VPN/proxy detection via ASN lookup
@@ -247,12 +255,14 @@ curl "https://ipinfo.io/103.150.68.150/json"
 **Pattern (W3W1/W3W2):** Challenge image contains multiple elements but only one is useful for identification. Crop to just the relevant portion before searching.
 
 **Technique:**
+
 1. Identify the most distinctive element in the image (shop sign, building facade, landmark)
 2. Crop the image to isolate that element — remove surrounding context that adds noise
 3. Search the cropped region using Google Lens (`lens.google.com` or right-click → "Search image with Google Lens" in Chrome)
 4. Review visually similar results to identify the specific location or business
 
 **When to crop:**
+
 - Shop fronts: crop to just the storefront and signage
 - Landmarks: crop to the distinctive architectural feature
 - Signs: crop to just the sign text
@@ -261,6 +271,7 @@ curl "https://ipinfo.io/103.150.68.150/json"
 **Key insight:** Google Lens performs significantly better on cropped regions than full scene images. A full scene may return generic landscape results, while a cropped shop sign returns the exact business with its address.
 
 **Example workflow (W3W2):**
+
 1. Challenge image shows a street scene with a shop
 2. Crop to just the shop portion
 3. Google Lens identifies the shop and its location
@@ -274,6 +285,7 @@ curl "https://ipinfo.io/103.150.68.150/json"
 **Pattern (W3W3):** Text visible in the image is reflected/mirrored (e.g., sign reflected in water or glass). Must read the text in reverse to identify the location.
 
 **Technique:**
+
 1. Identify reflected text in the image (common in water reflections, glass surfaces, mirrors)
 2. Flip the image horizontally to read the text normally
 3. If text is partially obscured, search for the readable portion as a prefix/suffix:
@@ -281,6 +293,7 @@ curl "https://ipinfo.io/103.150.68.150/json"
 4. Use the identified text to locate the place on Google Maps
 
 **Partial text search strategies:**
+
 ```text
 # Search with wildcards/partial terms
 "Aguas de Lind"           # Quoted partial match
@@ -289,6 +302,7 @@ curl "https://ipinfo.io/103.150.68.150/json"
 ```
 
 **Image flipping for reflected text:**
+
 ```bash
 # Flip image horizontally with ImageMagick
 convert input.jpg -flop flipped.jpg
@@ -310,18 +324,21 @@ img.transpose(Image.FLIP_LEFT_RIGHT).save('flipped.jpg')
 **Pattern (W3W1/W3W2/W3W3):** Photo of a location. Find the exact What3Words address (3-meter precision grid). Flag format: `utflag{word1.word2.word3}`.
 
 **What3Words basics:**
+
 - Divides entire world into 3m x 3m squares, each with a unique 3-word address
 - Words are in a SPECIFIC language (English by default)
 - Adjacent squares have COMPLETELY different addresses (no spatial correlation)
-- Website: https://what3words.com/
+- Website: <https://what3words.com/>
 
 **Workflow:**
+
 1. **Identify the location** using standard geolocation techniques (reverse image search, landmarks, signs, architecture)
 2. **Get precise GPS coordinates** from Google Maps satellite view
 3. **Convert coordinates to W3W** using the website (enter coordinates in search bar)
 4. **Fine-tune:** The exact 3m square matters — shift coordinates by small amounts to check adjacent squares
 
 **Coordinate-to-W3W conversion:**
+
 ```text
 # Navigate to what3words.com and enter coordinates:
 # Format: latitude, longitude (e.g., 30.2870, -97.7415)
@@ -332,12 +349,14 @@ img.transpose(Image.FLIP_LEFT_RIGHT).save('flipped.jpg')
 ```
 
 **Common pitfalls:**
+
 - **3m precision matters:** A building entrance vs. its parking lot may have different W3W addresses. Match the EXACT viewpoint of the photo.
 - **Camera position vs. subject:** The W3W address may refer to where the camera IS, not what it's pointed at.
 - **Satellite vs. street-level:** Google Maps pin may not perfectly align with the actual W3W grid.
 - **Multiple buildings nearby:** Churches, shops, and landmarks may have several candidate squares.
 
 **Tips for accurate pinpointing:**
+
 - Use Google Street View to match the exact camera angle
 - Cross-reference with OpenStreetMap (OSM) for precise building footprints
 - Try 5-10 adjacent W3W addresses around your best guess
@@ -353,12 +372,14 @@ img.transpose(Image.FLIP_LEFT_RIGHT).save('flipped.jpg')
 **Pattern (W3W3):** Photo of large 3D letters spelling a city/location name, often reflected in a pool of water. Common in Latin American cities as tourist landmarks.
 
 **Identification clues:**
+
 - Large colorful 3D block letters
 - Often located in main plaza (praça) or tourist area
 - May include city name in local language
 - Reflection in decorative water pool is a common design
 
 **Search strategy:**
+
 - Google: `"letras monumentales" [city name]` or `"letreiro turístico" [city]`
 - OpenStreetMap: search for nodes tagged as `tourism=attraction` near the city center
 - Google Maps: search `[city name] sign` or `[city name] letters` and check photos
@@ -372,6 +393,7 @@ img.transpose(Image.FLIP_LEFT_RIGHT).save('flipped.jpg')
 **Pattern (Where was Chine):** Verify a candidate location by matching a challenge image against user-submitted Google Maps photos for that place.
 
 **Workflow:**
+
 1. Identify a candidate location name from other OSINT clues (Strava GPS routes, address research, social media posts)
 2. Search the location name on Google Maps
 3. Click the location pin and browse the **Photos** tab (user-submitted images)
@@ -388,9 +410,10 @@ img.transpose(Image.FLIP_LEFT_RIGHT).save('flipped.jpg')
 
 **Pattern (Portrait robot):** Find a specific business (newsagent) near a metro entrance in a known city. Overpass Turbo queries OpenStreetMap data to locate POIs by type within a radius of other POIs.
 
-**Tool:** https://overpass-turbo.eu/
+**Tool:** <https://overpass-turbo.eu/>
 
 **Example — find newsagents within 10m of metro entrances in Barcelona:**
+
 ```text
 [out:json][timeout:25];
 {{geocodeArea:Barcelona}}->.searchArea;
@@ -410,6 +433,7 @@ out skel qt;
 ```
 
 **Common query patterns for OSINT:**
+
 ```text
 # All cafes near train stations in a city
 {{geocodeArea:CityName}}->.a;
@@ -426,7 +450,7 @@ node(around:200,48.8566,2.3522)["tourism"="hotel"];
 **Key OSM tags for OSINT challenges:**
 
 | Tag | Values |
-|-----|--------|
+| ----- | -------- |
 | `shop` | `newsagent`, `kiosk`, `bakery`, `supermarket` |
 | `amenity` | `cafe`, `restaurant`, `bank`, `atm`, `pharmacy` |
 | `tourism` | `hotel`, `attraction`, `museum`, `viewpoint` |
@@ -439,12 +463,14 @@ node(around:200,48.8566,2.3522)["tourism"="hotel"];
 ## Music-Themed Landmark Geolocation with Key Encoding (BSidesSF 2026)
 
 **Pattern (strike-a-coord):** 14 images of music-themed landmarks worldwide. For each location:
+
 1. Identify the landmark via visual clues (signage, architecture, flags, distinctive features)
 2. Each landmark has a musical connection (composer birthplace, concert hall, music museum)
 3. A visual element at each location maps to a specific piano key number
 4. The sequence of piano key numbers encodes the flag
 
 Geolocation techniques used:
+
 - **Signage/text:** Readable signs narrow to city/country (e.g., "BTHVN" = Beethoven birthplace in Bonn)
 - **Architecture style:** Building materials, roof shapes, window designs identify regions
 - **National flags/emblems:** Visible flags or government buildings identify country

@@ -341,9 +341,9 @@ When reviewing a serverless deployment, verify each item:
 
 ## ATT&CK Coverage
 
-_Generated from `secskills-core/ttp-index.json` — edit that file, then run
+*Generated from `secskills-core/ttp-index.json` — edit that file, then run
 `python3 scripts/sync_attack.py --write`. Re-verify IDs against the
-current ATT&CK release before citing them in a report._
+current ATT&CK release before citing them in a report.*
 
 **Execution** (TA0002)
 

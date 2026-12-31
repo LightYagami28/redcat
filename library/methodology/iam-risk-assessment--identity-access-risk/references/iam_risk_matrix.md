@@ -3,7 +3,7 @@
 ## High-Risk IAM Actions (Always Investigate)
 
 | Action | Risk | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `iam:CreateUser` | High | New privileged user creation |
 | `iam:AttachUserPolicy` | High | Adding permissions to user |
 | `iam:AttachRolePolicy` | High | Expanding role permissions |
@@ -18,6 +18,7 @@
 ## AssumeRole Chain Analysis
 
 A suspicious AssumeRole chain has these characteristics:
+
 - More than 2 hops in the role chain
 - Crossing account boundaries to reach a more privileged role
 - Origin principal not in the expected caller list for the target role

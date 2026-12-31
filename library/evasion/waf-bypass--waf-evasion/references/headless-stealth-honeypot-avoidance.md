@@ -9,7 +9,7 @@ Covers: detection signals, stealth plugins, behavior simulation, honeypot avoida
 ## Common Headless Detection Signals
 
 | Signal | Headless Default | Must Be |
-|--------|-----------------|---------|
+| -------- | ----------------- | --------- |
 | `navigator.webdriver` | `true` | `false` or `undefined` |
 | UA contains "HeadlessChrome" | Present | Stripped |
 | `window.chrome` | Missing | Defined |

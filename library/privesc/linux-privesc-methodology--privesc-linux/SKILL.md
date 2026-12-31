@@ -44,7 +44,7 @@ scripts:
 ## Technique Map
 
 | Technique | ATT&CK | CWE | Reference | Script |
-| -----------|--------|-----|-----------|--------|
+| ----------- | -------- | ----- | ----------- | -------- |
 | Automated + manual enumeration (LinPEAS/pspy/LES2) | T1082, T1057 | CWE-200 | references/enumeration-tooling.md | scripts/linpriv_enum.py |
 | Detection-aware / low-noise enumeration | T1082 | CWE-200 | references/enumeration-tooling.md | scripts/linpriv_enum.py |
 | SUID/SGID binary abuse (GTFOBins) | T1548.001 | CWE-269 | references/suid-sudo-capabilities.md | scripts/cap_suid_hunter.sh |
@@ -98,7 +98,7 @@ id; cp /bin/bash /tmp/.b && chmod 4755 /tmp/.b   # only if authorized
 ## OPSEC & Detection (summary)
 
 | Technique | Telemetry / IOC | Detection (Sigma/EDR) | OPSEC note |
-| -----------|-----------------|-----------------------|------------|
+| ----------- | ----------------- | ----------------------- | ------------ |
 | LinPEAS / mass enum | Burst of `find / -perm`, hundreds of reads, `which`/`getcap` spam | auditd `execve` of linpeas; EDR file-scan anomaly | Prefer targeted enum (`linpriv_enum.py --quick`); avoid full FS walks on EDR hosts |
 | SUID/GTFOBins escape | `setuid()` to 0 from non-root parent, shell with `-p` | auditd uid-change without login; Falco `Run shell untrusted` | Use the least-noisy binary; many GTFOBins one-liners are flagged by name |
 | sudo CVE-2025-32463 | syslog `sudo ... CHROOT=`, NSS `libnss_*.so` from world-writable path | Elastic "Potential CVE-2025-32463 Sudo Chroot Execution"; auditd `-R` usage | chroot dir + fake `nsswitch.conf` are durable IOCs — clean the tree |

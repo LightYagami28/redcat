@@ -5,13 +5,13 @@
 ## 工具一览（6 个）
 
 | 工具 | 用途 |
-|---|---|
-| `checklist_render`   | 渲染启动 Checklist（强制 Phase 0 仪式） |
-| `signatures_list`    | 列出 22 个内置签名指纹（可按 category 过滤） |
-| `signatures_scan`    | 对 JS/HTML 文本做正则签名匹配，返回命中样本 |
-| `hook_templates`     | 列出 12 个 hook 模板及其用途 |
-| `hook_render`        | 渲染 hook 模板（`{KEY}` 占位替换）→ 可贴 DevTools 的 IIFE |
-| `case_template`      | 返回 case 库 markdown 模板 |
+| --- | --- |
+| `checklist_render` | 渲染启动 Checklist（强制 Phase 0 仪式） |
+| `signatures_list` | 列出 22 个内置签名指纹（可按 category 过滤） |
+| `signatures_scan` | 对 JS/HTML 文本做正则签名匹配，返回命中样本 |
+| `hook_templates` | 列出 12 个 hook 模板及其用途 |
+| `hook_render` | 渲染 hook 模板（`{KEY}` 占位替换）→ 可贴 DevTools 的 IIFE |
+| `case_template` | 返回 case 库 markdown 模板 |
 
 ## 启动
 

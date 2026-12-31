@@ -139,6 +139,6 @@ CTF/audit hooks:
 
 - Politecnico di Torino MSc thesis 14472, Mohammad Shekasteh, "Automation and PLC-HMI
   Programming & Configuration", supervisor Prof. Luigi Mazza, AY 2019/2020 — Siemens S7-1500
-  + TIA Portal + PLCSim Advanced + Festo FluidSim test bench for pneumatic cylinder lifetime
+  - TIA Portal + PLCSim Advanced + Festo FluidSim test bench for pneumatic cylinder lifetime
   testing (WEAR/LEAK/BOTH modes).
 - Siemens SIMATIC S7-1500 system manual and PLCSim Advanced V2.x function manual.

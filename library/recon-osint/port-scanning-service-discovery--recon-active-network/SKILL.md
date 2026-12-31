@@ -66,6 +66,7 @@ sudo bettercap -iface eth0
 ### LLMNR / NBT-NS / mDNS analyze mode (NO poisoning)
 
 Confirm the protocols are even chatty before deciding to poison later. Analyze mode never replies to anything.
+
 ```bash
 sudo responder -I eth0 -A     # -A = analyze only, never respond
 ```
@@ -80,6 +81,7 @@ ip neigh show        # same idea, modern syntax
 ### Reveal internal IPs from external surface
 
 Before you touch the internal network from outside, mine the external surface for leaked internals:
+
 ```bash
 # HTTP response headers can leak X-Forwarded-For / Via / Server private IPs
 curl -sI https://<external_target>/ | grep -iE 'x-|via|server'
@@ -312,6 +314,7 @@ proxychains nmap -Pn -sT -sV -p 22,80,445,3389 <INTERNAL_TARGET>
 ```
 
 ### Cobalt Strike (one-liner aside)
+>
 > If you have Cobalt Strike: `portscan <range> <ports> <discovery_type>` from the beacon, then `socks <port>` to expose a SOCKS4a listener and `proxychains nmap -Pn -sT` from the team server. Same logical flow as ProxyChains+MSF, different tool.
 
 ---
@@ -354,7 +357,7 @@ nmap --spoof-mac Apple <TARGET>
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-| -----------|-----------|
+| ----------- | ----------- |
 | Network Service Discovery | T1046 |
 | Remote System Discovery | T1018 |
 | OS Fingerprinting | T1082 |
@@ -397,6 +400,7 @@ nmap --spoof-mac Apple <TARGET>
 ## Detection Note (Blue Team)
 
 What a defender with proper tooling sees:
+
 - Firewall logs: bursts of SYN packets to sequential/varied ports from single source
 - IDS (Snort/Suricata): signatures `ET SCAN Nmap Scripting Engine`, `ET SCAN Masscan`
 - SIEM: >20 unique port connections from one IP within 60s = sweep signature

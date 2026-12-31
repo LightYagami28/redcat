@@ -82,7 +82,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: AppleScript - Prompt User for Password
 
 Prompt User for Password (Local Phishing)
-Reference: http://fuzzynop.blogspot.com/2014/10/osascript-for-local-phishing.html
+Reference: <http://fuzzynop.blogspot.com/2014/10/osascript-for-local-phishing.html>
 
 **Supported Platforms:** macos
 
@@ -94,7 +94,7 @@ osascript -e 'tell app "System Preferences" to activate' -e 'tell app "System Pr
 
 Prompt User for Password (Local Phishing) as seen in Stitch RAT. Upon execution, a window will appear for the user to enter their credentials.
 
-Reference: https://github.com/nathanlopez/Stitch/blob/master/PyLib/askpass.py
+Reference: <https://github.com/nathanlopez/Stitch/blob/master/PyLib/askpass.py>
 
 **Supported Platforms:** windows
 
@@ -108,7 +108,7 @@ write-warning $cred.GetNetworkCredential().Password
 ### Atomic Test 3: AppleScript - Spoofing a credential prompt using osascript
 
 Prompt user for password without requiring permissions to send Apple events to System Settings.
-https://embracethered.com/blog/posts/2021/spoofing-credential-dialogs/
+<https://embracethered.com/blog/posts/2021/spoofing-credential-dialogs/>
 
 **Supported Platforms:** macos
 

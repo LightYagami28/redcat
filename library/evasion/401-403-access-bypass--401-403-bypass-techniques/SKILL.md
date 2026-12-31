@@ -8,7 +8,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 - [authbypass-authentication-flaws](../authbypass-authentication-flaws/SKILL.md) — broader auth bypass (login flaws, session handling)
@@ -245,7 +244,7 @@ X-Forwarded-For: 127.0.0.1
 ## 6. TECHNOLOGY-SPECIFIC BYPASSES
 
 | Server | Key Tricks |
-|---|---|
+| --- | --- |
 | **Apache** | `/admin/` (trailing slash), `/.admin` (dot prefix), `/admin%0d` (CR) |
 | **Nginx** | `/Admin` (case), `/admin../` (normalization), `X-Original-URL: /admin` |
 | **IIS/ASP.NET** | `/admin;.css` (path param+ext), `/admin\` (backslash), `/admin::$DATA` (ADS), `/admin%20` |
@@ -257,7 +256,7 @@ X-Forwarded-For: 127.0.0.1
 ## 7. AUTOMATED TOOLS
 
 | Tool | Purpose | URL |
-|---|---|---|
+| --- | --- | --- |
 | **byp4xx** | Comprehensive 403 bypass scanner | github.com/lobuhi/byp4xx |
 | **403bypasser** | Automated header/path/method bypass | github.com/sting8k/403bypasser |
 | **dirsearch** | Directory brute-force with encoding variants | github.com/maurosoria/dirsearch |

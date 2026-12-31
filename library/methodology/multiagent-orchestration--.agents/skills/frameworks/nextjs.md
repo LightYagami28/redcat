@@ -62,12 +62,14 @@ Object.keys(process.env).filter(k => k.startsWith('NEXT_PUBLIC_'))
 ```
 
 **Build Artifacts**
+
 ```
 GET /_next/static/<buildId>/_buildManifest.js
 GET /_next/static/<buildId>/_ssgManifest.js
 GET /_next/static/chunks/pages/
 GET /_next/static/chunks/app/
 ```
+
 Chunk filenames map to routes (e.g., `admin.js` → `/admin`).
 
 **Source Maps**
@@ -98,19 +100,23 @@ Inspect Network tab for POST requests with `Next-Action` header. Extract action 
 - Look for 307 + `x-middleware-rewrite`/`x-nextjs-redirect` headers
 
 **Path Normalization**
+
 ```
 /api/users
 /api/users/
 /api//users
 /api/./users
 ```
+
 Middleware may normalize differently than route handlers. Test double slashes, trailing slashes, dot segments.
 
 **Parameter Pollution**
+
 ```
 ?id=1&id=2
 ?filter[]=a&filter[]=b
 ```
+
 Middleware checks first value, handler uses last or array.
 
 ### Server Actions
@@ -171,10 +177,12 @@ Server-fetched data passed to client but not rendered:
 - Inconsistent serialization logic across environments
 
 **Props Inspection**
+
 ```javascript
 // Check for sensitive data in page props
 JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props
 ```
+
 Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive objects.
 
 ### Image Optimizer SSRF
@@ -185,12 +193,14 @@ Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive obje
 - Test: internal hosts, IPv4/IPv6 variants, DNS rebinding
 
 **Custom Loaders**
+
 - Protocol smuggling via redirect chains
 - Cache poisoning via URL normalization differences affecting other users
 
 ### Runtime Divergence
 
 **Edge vs Node**
+
 - Defenses relying on Node-only modules skipped on Edge
 - Header trust differs (`x-forwarded-*` handling)
 - Same route may behave differently across runtimes
@@ -198,6 +208,7 @@ Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive obje
 ### Client-Side
 
 **XSS Vectors**
+
 - `dangerouslySetInnerHTML`
 - Markdown renderers
 - User-controlled href/src attributes

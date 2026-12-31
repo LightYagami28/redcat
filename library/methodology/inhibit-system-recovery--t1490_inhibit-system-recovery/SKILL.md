@@ -65,7 +65,7 @@ A number of native Windows utilities have been used by adversaries to disable or
 
 On network devices, adversaries may leverage Disk Wipe to delete backup firmware images and reformat the file system, then System Shutdown/Reboot to reload the device. Together this activity may leave network devices completely inoperable and inhibit recovery operations.
 
-On ESXi servers, adversaries may delete or encrypt snapshots of virtual machines to support Data Encrypted for Impact, preventing them from being leveraged as backups (e.g., via ` vim-cmd vmsvc/snapshot.removeall`).
+On ESXi servers, adversaries may delete or encrypt snapshots of virtual machines to support Data Encrypted for Impact, preventing them from being leveraged as backups (e.g., via `vim-cmd vmsvc/snapshot.removeall`).
 
 Adversaries may also delete “online” backups that are connected to their network – whether via network storage media or through folders that sync to cloud services. In cloud environments, adversaries may disable versioning and backup policies and delete snapshots, database backups, machine images, and prior versions of objects designed to be used in disaster recovery scenarios.
 
@@ -97,7 +97,7 @@ execution, if no shadow volumes exist the message "No items found that satisfy t
 will delete them without printing output to the screen. This is because the /quiet parameter was passed which also suppresses the y/n
 confirmation prompt. Shadow copies can only be created on Windows server or Windows 8.
 
-https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc788055(v=ws.11)
+<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc788055(v=ws.11)>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

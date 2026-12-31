@@ -62,7 +62,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 A phishing reporting button empowers users to flag suspicious emails directly from their email client, creating a critical feedback loop between end users and the security operations center. Microsoft's built-in Report button is now the recommended approach, replacing the deprecated Report Message and Report Phishing add-ins. When combined with automated triage using SOAR platforms, reported emails can be classified, IOCs extracted, and remediation actions taken within minutes. Organizations with effective phishing reporting programs see 70%+ report rates in phishing simulations.
 
-
 ## When to Use
 
 - When deploying or configuring building phishing reporting button workflow capabilities in your environment
@@ -71,7 +70,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 - When conducting security assessments that require this implementation
 
 ## Prerequisites
-
 
 - Microsoft 365 or Google Workspace with administrative access
 - SOAR platform or automation capability (Microsoft Sentinel, Splunk SOAR, Cortex XSOAR)
@@ -83,7 +81,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 
 ### Step 1: Deploy Phishing Report Button
 
-
 - Enable Microsoft built-in Report button via Security & Compliance Center
 - Configure user reported settings: route to reporting mailbox and Microsoft
 - For third-party: deploy KnowBe4 Phish Alert Button or Cofense Reporter
@@ -91,7 +88,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 - Configure report options: Report Phishing, Report Junk, Report Not Junk
 
 ### Step 2: Build Automated Triage Pipeline
-
 
 - Configure reporting mailbox monitored by SOAR platform
 - Auto-extract IOCs from reported emails: URLs, attachments, sender info, headers
@@ -102,7 +98,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 
 ### Step 3: Implement Response Actions
 
-
 - Confirmed phishing: auto-retract from all inboxes, block sender domain
 - Confirmed spam: move to junk for all recipients
 - Simulation email: mark as correctly reported, credit user
@@ -111,7 +106,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 
 ### Step 4: Create Feedback Loop
 
-
 - Send automated thank-you response to reporter within 5 minutes
 - Include classification result when analysis completes
 - Track reporter accuracy and engagement metrics
@@ -119,7 +113,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 - Feed reporting metrics into security awareness training program
 
 ### Step 5: Measure and Optimize
-
 
 - Track mean time to triage (target: under 10 minutes automated)
 - Monitor report volume trends and false positive rates
@@ -136,7 +129,6 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 - **Proofpoint CLEAR**: Closed-loop email analysis and response
 
 ## Validation
-
 
 - Report button visible and functional across all Outlook platforms
 - Reported email arrives in dedicated mailbox within 60 seconds

@@ -284,7 +284,6 @@ When code is obfuscated (SwiftShield, iXGuard, etc.):
 
 ### What does NOT get obfuscated
 
-
 - **String literals** — URLs, keys, error messages remain readable
 - **UIKit/SwiftUI class names** — `UIViewController`, `View`, `Button` keep their names
 - **System framework APIs** — Foundation, UIKit, etc. retain names
@@ -320,7 +319,7 @@ Result: `LoginViewController → LoginViewModel → AuthService → POST /auth/l
 ## 13. Tools and Commands Summary
 
 | Goal | Command |
-| ---|---|
+| --- | --- |
 | Find entry point | `grep -rn 'AppDelegate\|@main' output/` |
 | Find lifecycle methods | `grep -rn 'viewDidLoad\|viewWillAppear' output/` |
 | Find button handlers | `grep -rn 'addTarget\|@IBAction\|#selector' output/` |

@@ -51,6 +51,7 @@ As of recent CE releases, when both an AD domain and its synced Entra ID tenant 
 - A foothold: any valid domain user (for SharpHound) and/or valid Entra credentials or a token (for AzureHound)
 - Docker + Docker Compose on the analysis workstation
 - The collectors:
+
   ```bash
   # Deploy BloodHound CE (pulls Postgres, Neo4j, and the BloodHound API)
   curl -L https://ghst.ly/getbhce -o docker-compose.yml
@@ -79,7 +80,7 @@ As of recent CE releases, when both an AD domain and its synced Entra ID tenant 
 ## MITRE ATT&CK Mapping
 
 | ID | Technique | Application in this skill |
-|----|-----------|---------------------------|
+| ---- | ----------- | --------------------------- |
 | T1069 | Permission Groups Discovery | Enumerating AD/Entra group memberships and the permissions between principals to build the attack graph |
 | T1087 | Account Discovery | SharpHound/AzureHound enumeration of users, computers, and service principals |
 | T1482 | Domain Trust Discovery | Collecting and analyzing domain/forest trust relationships as graph edges |
@@ -98,6 +99,7 @@ docker compose logs bloodhound 2>&1 | grep -i "Initial Password"
 ```
 
 ### Step 2: Collect on-prem AD data with SharpHound
+
 On a domain-joined Windows host (or via `runas`/token of a domain user), run the CE collector. `-c All` gathers every collection method; `--outputdirectory` controls where the ZIP lands.
 
 ```powershell
@@ -119,6 +121,7 @@ bloodhound-ce-python -u 'jdoe' -p 'Passw0rd!' -d corp.local -ns 10.0.0.10 -c All
 ```
 
 ### Step 3: Collect Entra ID / Azure data with AzureHound
+
 Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a single JSON file.
 
 ```bash
@@ -133,6 +136,7 @@ Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a sin
 ```
 
 ### Step 4: Ingest data into BloodHound CE
+
 Upload the SharpHound ZIP and the AzureHound JSON through **Administration -> File Ingest**, or POST to the API.
 
 ```bash
@@ -157,6 +161,7 @@ curl -s -X POST "http://localhost:8080/api/v2/file-upload/$JOB/end" \
 In the UI, search for each compromised account/computer, open the node, and toggle **Mark as Owned**. Owned principals seed pathfinding queries (`{owned:true}`).
 
 ### Step 6: Run built-in analysis queries
+
 Open the **Cypher** tab or use the pre-built queries in the search panel:
 
 - Shortest Path to Domain Admins
@@ -167,6 +172,7 @@ Open the **Cypher** tab or use the pre-built queries in the search panel:
 - Computers with unconstrained delegation
 
 ### Step 7: Author custom Cypher for bespoke paths
+
 Use Cypher for paths the built-ins do not cover, including hybrid AD-to-Entra chains.
 
 ```cypher
@@ -195,23 +201,24 @@ RETURN p
 ```
 
 ### Step 8: Prioritize and document
+
 Rank paths by hop count, stealth (avoid noisy edges like HasSession requiring host touch), and tooling availability. Record each path with the principals, edges, required actions, and a remediation note (e.g., remove the abusable ACL, tier the account).
 
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| BloodHound CE | Graph attack-path platform (Docker stack) | https://github.com/SpecterOps/BloodHound |
-| SharpHound (CE) | On-prem AD collector | https://github.com/SpecterOps/SharpHound |
-| AzureHound | Entra ID / Azure RM collector | https://github.com/SpecterOps/AzureHound |
-| bloodhound-ce-python | Linux Python AD collector | https://github.com/dirkjanm/BloodHound.py |
-| CE Quickstart | Official deployment docs | https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart |
-| BloodHound Cypher refs | Edge/query documentation | https://bloodhound.specterops.io/ |
+| ------ | --------- | -------- |
+| BloodHound CE | Graph attack-path platform (Docker stack) | <https://github.com/SpecterOps/BloodHound> |
+| SharpHound (CE) | On-prem AD collector | <https://github.com/SpecterOps/SharpHound> |
+| AzureHound | Entra ID / Azure RM collector | <https://github.com/SpecterOps/AzureHound> |
+| bloodhound-ce-python | Linux Python AD collector | <https://github.com/dirkjanm/BloodHound.py> |
+| CE Quickstart | Official deployment docs | <https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart> |
+| BloodHound Cypher refs | Edge/query documentation | <https://bloodhound.specterops.io/> |
 
 ## Key Edge / Path Types
 
 | Edge / Path | Meaning | Escalation example |
-|-------------|---------|--------------------|
+| ------------- | --------- | -------------------- |
 | MemberOf | Group membership | Nested group reaches Domain Admins |
 | GenericAll / WriteDacl | Full/ACL control over an object | Reset a privileged user's password |
 | ForceChangePassword | Can reset another principal's password | Take over a Tier-0 account |

@@ -63,7 +63,7 @@ git diff --name-status $(git merge-base HEAD origin/master)..origin/master
 把用户给的资料当作原始材料，而不是最终文本。先回答这几个问题：
 
 | 问题 | 目的 |
-|---|---|
+| --- | --- |
 | 资料属于哪个攻击阶段/安全主题？ | 决定 skill 归属 |
 | 是方法论、工具说明、payload 清单、漏洞 PoC、还是案例？ | 决定放 SKILL.md 还是 references/ |
 | 哪些内容是 AboutSecurity 已有的？ | 避免重复 |

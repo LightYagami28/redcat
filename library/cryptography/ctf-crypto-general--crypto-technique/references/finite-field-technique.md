@@ -14,12 +14,14 @@ over `GF(p)`. Any `k` distinct evaluations allow exact reconstruction via Lagran
 ### 1.1 Recognizing Shamir-Style Problems
 
 **Symptoms:**
+
 - Problem provides `n` tuples `(x_i, y_i)` where `x_i` are small integers and `y_i` are large field elements.
 - Description mentions "shares", "threshold", or "secret splitting".
 - The prime modulus `p` is provided or easily inferred from share magnitudes.
 - Polynomial degree is stated (e.g., "any 3 shares reconstruct the secret") → degree = threshold - 1.
 
 **Disambiguation:**
+
 - If `x_i` are the indices 1, 2, ..., n with `y_i` as evaluations: direct Shamir.
 - If `y_i = f(x_i)` where `f` is defined over `GF(p)` (not ZZ): use `GF(p)` field arithmetic.
 - If `x_i` are elements of `GF(p^k)`: the polynomial is over the extension field.
@@ -62,6 +64,7 @@ print(f"As hex: {hex(secret)}")
 ```
 
 **Validate reconstruction:**
+
 ```python
 # Re-evaluate polynomial at all share x-values to confirm correctness
 all_valid = True
@@ -146,6 +149,7 @@ print(f"Integer form: {int(a)}")
 ```
 
 **Shares over GF(p^k):**
+
 ```python
 from sage.all import *
 

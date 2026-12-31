@@ -42,7 +42,7 @@ Bad: `Test more endpoints for bugs.`
 ### 4. Save Tool State
 
 | Tool | State to Record | Location |
-| ---|---|---|
+| --- | --- | --- |
 | Caido | Project name, active filters, replay tabs with pending tests | Session log |
 | Nuclei | Scan results file path, templates used, targets completed | Session log |
 | JXScout | Output directory, targets scanned | Session log |

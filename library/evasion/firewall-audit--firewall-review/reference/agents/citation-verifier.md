@@ -34,6 +34,7 @@ The script is deterministic Python — no LLM. You wrap it in a Task call so the
 ## Output
 
 Write two files:
+
 - `findings.verified.jsonl` — findings that passed both quote-match and framework-version check
 - `quarantine.jsonl` — findings that failed, each annotated with the failure reason
 

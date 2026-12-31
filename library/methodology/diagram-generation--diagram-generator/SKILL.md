@@ -7,7 +7,6 @@ description: generate, refine, validate, and render diagrams from natural langua
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-
 ## ACTION REQUIRED（读完后立刻执行）
 
 1. `NOW`：确认当前任务是否命中本 skill 的适用范围
@@ -35,7 +34,7 @@ Do not over-ask for clarification. If the request is underspecified, make reason
 Use Mermaid unless another language is clearly better.
 
 | User wants | Prefer | Why |
-|---|---|---|
+| --- | --- | --- |
 | process flow, decision tree, simple swimlane | Mermaid flowchart | readable and easy to paste into Markdown |
 | sequence of system/user interactions | Mermaid sequenceDiagram or PlantUML sequence | Mermaid for docs; PlantUML for UML formality |
 | lifecycle, state machine, transitions | Mermaid stateDiagram-v2 or PlantUML state | compact transition syntax |
@@ -67,6 +66,7 @@ Use Mermaid unless another language is clearly better.
 Consult `references/diagram-patterns.md` for compact templates.
 
 General Mermaid rules:
+
 - Start with the correct diagram directive, for example `flowchart TD`, `sequenceDiagram`, `erDiagram`, `gantt`, `mindmap`, or `journey`.
 - For flowcharts, use `flowchart TD` unless the user asks for left-to-right; use `flowchart LR` for architecture and pipelines.
 - Use subgraphs for swimlanes or architecture layers. Name subgraphs with readable labels.
@@ -144,9 +144,11 @@ Use this structure for most diagram answers:
 ```
 
 Assumptions:
+
 - [only if needed]
 
 Rendered file: [link] [only if generated]
+
 ```
 
 For English user requests, respond in English. For Chinese user requests, respond in Chinese unless they ask otherwise.

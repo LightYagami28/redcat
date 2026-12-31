@@ -20,6 +20,7 @@ Camoufox is a Firefox fork patched at the C++ implementation level to spoof `nav
 Always manage the server via `../../tools/camofox_ctl.sh`. Never shell-juggle `nohup`/`pkill` directly.
 
 At the start of your task:
+
 ```bash
 ../../tools/camofox_ctl.sh status
 # if "stopped":
@@ -27,6 +28,7 @@ At the start of your task:
 ```
 
 At the end of your task, if no follow-up agent needs the server:
+
 ```bash
 ../../tools/camofox_ctl.sh stop
 ```
@@ -59,7 +61,6 @@ curl -sS "http://localhost:9377/tabs/$TAB/screenshot?userId=hunter&fullPage=true
 
 ### Reflected XSS verification
 
-
 1. Create tab, navigate to the vulnerable URL with the payload embedded
 2. Snapshot — look for the injected sink
 3. If the payload requires execution (alert, console.log, fetch), check the snapshot for the result marker (e.g. a text node written by the payload)
@@ -67,13 +68,11 @@ curl -sS "http://localhost:9377/tabs/$TAB/screenshot?userId=hunter&fullPage=true
 
 ### Stored XSS verification in a victim context
 
-
 1. Import the victim's cookies via `POST /sessions/:userId/cookies` (see `docs/stealth-browsing.md` for the JSON shape)
 2. Navigate to the page where the payload is stored and rendered
 3. Snapshot + screenshot showing the payload's effect (DOM change, sensitive data leak, etc.)
 
 ### Multi-step auth flow through CF-protected login
-
 
 1. Navigate to login page, snapshot to get element refs for username/password fields
 2. `POST /tabs/:id/type` with ref and credentials
@@ -84,6 +83,7 @@ curl -sS "http://localhost:9377/tabs/$TAB/screenshot?userId=hunter&fullPage=true
 ### GeoIP-gated content
 
 Before `../../tools/camofox_ctl.sh start`, set the real `PROXY_*` env vars that `lib/config.js` reads:
+
 ```bash
 export PROXY_STRATEGY="rotating"
 export PROXY_HOST="proxy.provider.com"
@@ -94,6 +94,7 @@ export PROXY_COUNTRY="US"   # ISO code; enables GeoIP locale/timezone match
 ```
 
 Then start the server and verify the proxy took effect:
+
 ```bash
 curl -sS http://localhost:9377/health | jq '.proxyMode, .proxyServer'
 ```
@@ -111,7 +112,7 @@ This framework enforces **NEVER HALLUCINATE FILES** and **WRITE FILES, DON'T JUS
 ## Choosing Between `browser-agent` and `browser-stealth-agent`
 
 | If you need to... | Use |
-| ---|---|
+| --- | --- |
 | Intercept / modify HTTP traffic, replay requests with tweaks | `browser-agent` (Burp MCP) |
 | Extract OAuth flow from proxy history, forge requests with stolen tokens | `browser-agent` (Burp MCP) |
 | Test CSRF by crafting an attacker page and HTTP-posting to it | `browser-agent` (Burp MCP) |

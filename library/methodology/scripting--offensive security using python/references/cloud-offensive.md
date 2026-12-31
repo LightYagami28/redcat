@@ -50,7 +50,7 @@ def list_s3_buckets(session: boto3.Session) -> list[dict]:
 Common misconfiguration checks:
 
 | Check | boto3 call |
-| ---|---|
+| --- | --- |
 | Public S3 bucket ACL | `s3.get_bucket_acl` |
 | S3 public access block disabled | `s3.get_public_access_block` |
 | Security group with 0.0.0.0/0 inbound | `ec2.describe_security_groups` |

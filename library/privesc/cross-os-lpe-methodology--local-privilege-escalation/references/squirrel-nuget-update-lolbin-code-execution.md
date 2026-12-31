@@ -30,6 +30,7 @@ sha1sum Exploit-1.5.60-full.nupkg && wc -c < Exploit-1.5.60-full.nupkg
 ```
 
 `RELEASES` file (hash uppercased, space-delimited):
+
 ```text
 FA8B87F0B995498A6E890C832DCAF968997608D4  Exploit-1.5.60-full.nupkg  4695
 ```
@@ -41,6 +42,7 @@ python3 -m http.server 8080
 ```
 
 Directory:
+
 ```
 ./
 ├── Exploit-1.5.60-full.nupkg

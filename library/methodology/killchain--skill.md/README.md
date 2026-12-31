@@ -7,7 +7,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
 
 > 专为 **Claude Code** 打造的专业渗透测试技能包。覆盖信息收集 → 漏洞发现 → 漏洞利用 → 后渗透 → 免杀全流程。对 Claude 说出目标，自动弹出方向键交互面板，即刻开始实战测试。
-> 
+>
 > 💡 仓库里的 `CLAUDE.md` 是独立提示词文件，不想装 Skill 的话可以直接拿去用，按需自取。
 
 ## ⭐ 支持项目
@@ -65,6 +65,7 @@ SecSkills/
 ## 🎯 覆盖范围
 
 ### 🔍 信息收集
+
 - 端口扫描 + 服务识别 (Nmap)
 - 子域名枚举（字典+证书透明度+搜索引擎）
 - 目录/文件爆破（Gobuster/ffuf）
@@ -73,7 +74,7 @@ SecSkills/
 ### 🎯 Web 漏洞（19 类）
 
 | 漏洞类型 | 包含内容 |
-|---------|---------|
+| --------- | --------- |
 | SQL 注入 | Union/报错/盲注/DNS外带/堆叠/二次注入/Header注入/NoSQL |
 | XSS | 反射/存储/DOM/CSP绕过/Mutation XSS |
 | 命令执行 | 命令拼接/绕过/参数注入/代码执行 |
@@ -95,6 +96,7 @@ SecSkills/
 | WAF 绕过 | 编码/分块/HPP/协议走私 |
 
 ### ⚔️ 后渗透
+
 - **Linux 提权**: SUID/Capabilities/Cron/内核Exploit
 - **Windows 提权**: Token窃取/服务提权/UAC绕过/PrintSpoofer
 - **凭据窃取**: Mimikatz/内存转储/DPAPI/浏览器密码
@@ -102,6 +104,7 @@ SecSkills/
 - **域渗透**: Kerberoasting/AS-REP/DCSync/Golden Ticket/PetitPotam
 
 ### 🛡️ 免杀规避
+
 - Shellcode 混淆 + 多语言加载器
 - MSFvenom 生成 + 编码器链
 
@@ -144,7 +147,7 @@ Claude: ✅ 开始标准渗透测试 →
 ## 📌 适用场景
 
 | 场景 | 支持 |
-|------|------|
+| ------ | ------ |
 | Web 应用渗透测试 | ✅ |
 | API 安全测试 | ✅ |
 | 内网渗透 | ✅ |

@@ -282,7 +282,7 @@ Analysis should document:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **Hybrid Encryption** | Combining symmetric (AES) for fast file encryption with asymmetric (RSA) for secure key wrapping; the standard ransomware approach |
 | **Key Wrapping** | Encrypting the per-file symmetric key with the attacker's RSA public key so only the attacker's private key can decrypt it |
 | **ECB Mode** | Electronic Codebook mode encrypts each block independently; preserves patterns in plaintext, a critical weakness enabling partial recovery |

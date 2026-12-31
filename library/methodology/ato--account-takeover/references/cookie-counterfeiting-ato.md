@@ -18,6 +18,7 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
 
 1. Obtain script execution on any subdomain (`sub.target.example.com`).
 2. Set same-name cookie at more specific path than legitimate cookie:
+
    ```javascript
    document.cookie = "session=ATTACKER_CONTROLLED_VALUE; path=/payment; domain=.target.example.com";
    ```
@@ -29,10 +30,12 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
 
 1. Identify cookie carrying auth state (`role`, `isPremium`, `isAdmin`).
 2. From subdomain gadget, set cookie with desired value at matching path:
+
    ```javascript
    document.cookie = "role=admin; path=/admin; domain=.target.example.com";
    document.cookie = "isPremium=true; path=/; domain=.target.example.com";
    ```
+
 3. Victim visits `/admin/dashboard` → injected `role=admin` sent first → server grants admin access.
 
 ### Pattern 3: Session Fixation via Cookie Injection
@@ -45,7 +48,7 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
 ### Attacker Gadgets
 
 | Gadget type | Requirement |
-| -------------|-------------|
+| ------------- | ------------- |
 | Subdomain XSS | Stored or reflected XSS on any subdomain |
 | Subdomain takeover | Dangling DNS pointing to attacker-controlled host |
 | Header reflection | Server reflects request header into `Set-Cookie` |

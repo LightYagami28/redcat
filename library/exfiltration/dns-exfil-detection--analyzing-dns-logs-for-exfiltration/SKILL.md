@@ -41,6 +41,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - SOC teams suspect data exfiltration through DNS tunneling to bypass firewall/proxy controls
 - Threat intelligence indicates adversaries using DNS-based C2 channels (e.g., Cobalt Strike DNS beacon)
 - UEBA detects anomalous DNS query volumes from specific hosts
@@ -252,7 +253,7 @@ index=dns src_ip="192.168.1.105" query="*.evil-tunnel.com" earliest=-24h
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------ | ----------- |
 | **DNS Tunneling** | Technique encoding data within DNS queries/responses to exfiltrate data or establish C2 channels through DNS |
 | **DGA** | Domain Generation Algorithm — malware technique generating pseudo-random domain names for C2 resilience |
 | **Shannon Entropy** | Mathematical measure of randomness in a string — high entropy (>3.5) in domain names indicates DGA or tunneling |

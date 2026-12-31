@@ -3,7 +3,7 @@
 ## Common Mobile Auth Endpoints
 
 | Endpoint | Method | Purpose |
-| ----------|--------|---------|
+| ---------- | -------- | --------- |
 | /api/v1/login | POST | Username/password authentication |
 | /api/v1/register | POST | New account creation |
 | /api/v1/token | POST | OAuth token exchange |
@@ -15,7 +15,7 @@
 ## Mobile-Specific JWT Claims
 
 | Claim | Purpose | Security Impact |
-| -------|---------|-----------------|
+| ------- | --------- | ----------------- |
 | device_id / did | Bind token to device | Prevents token theft across devices |
 | platform | iOS/Android identifier | Enables platform-specific policy |
 | app_version | Client version tracking | Version-gated feature access |
@@ -24,7 +24,7 @@
 ## Test Categories
 
 | Test | Severity | Description |
-| ------|----------|-------------|
+| ------ | ---------- | ------------- |
 | No auth access | Critical | Endpoints accessible without token |
 | IDOR | Critical | Access other users' resources |
 | Weak JWT secret | Critical | Brute-force HMAC signing key |
@@ -35,7 +35,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | `requests` | >=2.28 | HTTP API testing |
 | `base64` | stdlib | JWT decoding |
 | `hmac` | stdlib | HMAC signature verification |

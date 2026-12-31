@@ -9,7 +9,7 @@ Full details on the scaffold system at `AdaptixC2-Template-Generators/`.
 All must be substituted — zero survivors in output:
 
 | Placeholder | Value | Context |
-| -------------|-------|---------|
+| ------------- | ------- | --------- |
 | `__NAME__` | lowercase name | All files |
 | `__NAME_CAP__` | Capitalized | Class names |
 | `__WATERMARK__` | 8-char hex | Agent config |
@@ -36,6 +36,7 @@ Protocols live in `protocols/<name>/` and can override plugin templates:
 Default safe toolchains: Go → `go-standard`, C++ → `mingw`, Rust → `cargo`.
 
 Toolchain YAML format:
+
 ```yaml
 name: go-standard
 language: go

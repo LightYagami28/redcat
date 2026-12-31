@@ -94,7 +94,7 @@ State is derived from the latest verdict of each hypothesis. The `SessionStart` 
 **Level 1 — router.** Read one technique file by asset signal. Run `scripts/route.py --hint "<task>"` for a deterministic PRIMARY / ALT + library candidates. The table below matches route.py. `verify_index.py` checks consistency in CI.
 
 | Signal | Read |
-| ------|------|
+| ------ | ------ |
 | Information gathering / CDN / DNS / ASN / subdomains / cloud storage / dorking / cyberspace mapping / China asset mapping | `techniques/recon.md` |
 | Domains / front-end / Web / API / GraphQL / WebSocket / WAF | `techniques/web.md` |
 | AD / internal network / credentials (**only explicitly authorized internal-network tasks**) | `techniques/ad.md` |
@@ -142,7 +142,7 @@ Within each technique, the root agent SHOULD spawn **sub/background lanes** for 
 ### Platform support for background lanes
 
 | Platform | Tool | Background lane support | Fallback |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Zed | `spawn_agent` | Yes | — |
 | Claude Code | `Task` (`run_in_background=true`) | Yes | — |
 | opencode | `task` | Yes | — |
@@ -180,7 +180,7 @@ Background lane dispatch is optional when overhead exceeds task cost (e.g., a si
 Detect the platform before you run commands (`os.name` / `$env:OS` / `uname -s`). All technique commands use Unix form by default. Map them to the platform at execution time.
 
 | Unix form | Windows equivalent |
-|---|---|
+| --- | --- |
 | `dig` / `nslookup` | `Resolve-DnsName` / `nslookup.exe` |
 | `curl` / `wget` | `curl.exe` (Win10 2004+) / `Invoke-WebRequest` |
 | `grep` | `Select-String` / `findstr` |
@@ -238,7 +238,7 @@ IDLE → RECON ⇄ ENUMERATE ⇄ VALIDATE → EXPLOIT → POST-EXPLOIT → REPOR
 ```
 
 | State | Minimum output | Exit / fallback |
-|------|---------|-----------|
+| ------ | --------- | ----------- |
 | IDLE | Authorization gate confirmed; scope and time budget set | → RECON |
 | RECON | Initialize ledger; append attack-surface signals as hypothesis/evidence | Signal → ENUMERATE; not enough → keep RECON |
 | ENUMERATE | ≥2 Active hypotheses (signal + disproof condition); Pass 0/1/2 order | Pick candidate → VALIDATE; none → RECON |

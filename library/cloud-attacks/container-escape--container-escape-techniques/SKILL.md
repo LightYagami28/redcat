@@ -8,7 +8,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -20,6 +19,7 @@ Before going deep, consider loading:
 ### Advanced Reference
 
 Also load [DOCKER_ESCAPE_CHAINS.md](./DOCKER_ESCAPE_CHAINS.md) when you need:
+
 - Step-by-step escape chains for common misconfigurations
 - Docker-in-Docker escape scenarios
 - Kubernetes-specific escape paths with full command sequences
@@ -276,7 +276,7 @@ Overwrites host runc binary when `docker exec` is used.
 ## 9. KUBERNETES POD ESCAPE
 
 | Dangerous Pod Spec | Escape |
-|---|---|
+| --- | --- |
 | `hostPID: true` | `nsenter -t 1 -m -u -i -n -p -- bash` |
 | `hostNetwork: true` | Access node services (Kubelet, etcd) directly |
 | `hostPath: {path: /}` | `chroot /host bash` |
@@ -290,7 +290,7 @@ See [kubernetes-pentesting](../kubernetes-pentesting/SKILL.md) for full K8s atta
 ## 10. TOOLS
 
 | Tool | Purpose | URL/Command |
-|---|---|---|
+| --- | --- | --- |
 | **deepce** | Docker enumeration + exploit suggestions | `./deepce.sh` |
 | **CDK** | Container/K8s exploitation toolkit | `./cdk evaluate` |
 | **amicontained** | Show container runtime, caps, seccomp | `./amicontained` |

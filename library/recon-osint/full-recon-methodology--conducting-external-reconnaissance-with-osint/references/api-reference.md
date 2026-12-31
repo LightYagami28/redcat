@@ -51,7 +51,7 @@ Consolidates all OSINT findings into a structured JSON report.
 ## External APIs Used
 
 | API | Endpoint | Auth | Purpose |
-| -----|----------|------|---------|
+| ----- | ---------- | ------ | --------- |
 | crt.sh | `https://crt.sh/?q=...&output=json` | None | Certificate transparency |
 | Google DNS | `https://dns.google/resolve` | None | DNS record lookup |
 | Shodan | `api.shodan.io` | API key | Host/service discovery |

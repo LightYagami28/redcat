@@ -28,7 +28,7 @@ Threat profiling defines **who** the red team is emulating. Without a clear prof
 Ask the user which tier fits. If they're unsure, recommend based on engagement type:
 
 | Tier | Actor Type | Sophistication | Best For |
-| ------|-----------|---------------|----------|
+| ------ | ----------- | --------------- | ---------- |
 | 1 | Opportunistic attacker | Low | Vulnerability assessment, external scan |
 | 2 | Targeted cybercriminal | Medium | Penetration test, focused engagement |
 | 3 | APT / nation-state | High | Full red team, advanced simulation |
@@ -50,7 +50,7 @@ Gather or derive these fields — see `references/adversary-archetypes.md` for p
 The profile must be consistent with what the RoE allows. There's no point emulating spearphishing if social engineering isn't authorized.
 
 | RoE Constraint | Profile Implication |
-| ---|---|
+| --- | --- |
 | External only, no social engineering | Focus on T1190, T1595, T1133 |
 | Phishing authorized | Include T1566, T1598 |
 | Internal assumed breach | Start from T1078 (Valid Accounts) |

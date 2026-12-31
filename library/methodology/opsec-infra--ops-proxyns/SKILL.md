@@ -15,7 +15,7 @@ tags: [ops, proxyns, redteam, infrastructure]
 ## Why proxy-ns Over proxychains
 
 | Feature | proxychains | proxy-ns |
-| ---------|-------------|----------|
+| --------- | ------------- | ---------- |
 | Covers Go/Rust static binaries | NO (LD_PRELOAD fails) | YES (kernel namespace) |
 | DNS leak protection | Partial | Complete |
 | UDP isolation | NO | YES |
@@ -166,7 +166,7 @@ def stealth_get(url, session=None, min_delay=2, max_delay=6):
 ## Real Exposure Risks
 
 | Risk | How It Happens | Consequence |
-| ------|---------------|-------------|
+| ------ | --------------- | ------------- |
 | **Leaked IP** | Server logs, WebRTC, DNS leaks | Blocking, tracking |
 | **Fingerprinting** | User-Agent, TLS fingerprint (JA3), headers | Identified as bot |
 | **Rate Limit** | Too many requests in a short period | IP permanently blocked |
@@ -251,7 +251,7 @@ print(r.status_code, len(r.text))
 ## Common Pitfalls
 
 | Issue | Solution |
-| -------|----------|
+| ------- | ---------- |
 | `sudo: proxy-ns: command not found` | Rebuild: `cd /tmp/proxy-ns && sudo make install` |
 | Tor not running | `sudo systemctl start tor` or `sudo tor &` |
 | `Connection refused` on port 9050 | Check `sudo netstat -tlnp | grep 9050` |
@@ -281,11 +281,13 @@ proxychains4 curl ifconfig.me
 ## Verification
 
 1. **Proxy test** — confirm proxy connectivity:
+
    ```bash
    curl --max-time 30 --connect-timeout 10 -s --proxy "http://127.0.0.1:8080" "https://httpbin.org/ip" 2>/dev/null | python3 -m json.tool 2>/dev/null || echo "NOTE: no proxy configured locally"
    ```
 
 2. **DNS leak test** — verify DNS resolution path:
+
    ```bash
    dig +short example.com 2>/dev/null | head -1 && echo "PASS: DNS resolution works" || echo "FAIL: dig not available"
    ```
@@ -296,10 +298,8 @@ All tests verify proxy readiness.
 
 ## Pitfalls
 
-
 - **Proxy not rotating** — if the same IP is used for all requests, rate limiting and IP bans are inevitable. Verify rotation is actually working.
 - **Proxy logs containing credentials** — HTTP proxies log full request URLs. Ensure proxy logs are sanitized before sharing.
 - **DNS leaks through proxy** — some proxy configurations leak DNS. Test with `dnsleaktest.com`-equivalent before running sensitive operations.
 - **Proxy chain latency** — multi-hop proxy chains add latency that breaks timing-based attacks. Test throughput before running time-sensitive probes.
 - **SOCKS vs HTTP proxy confusion** — SOCKS5 proxies tunnel TCP; HTTP proxies only tunnel HTTP. Use the right proxy for the protocol.
-

@@ -138,7 +138,7 @@ npx -y tsx caido-client.ts edit <id> --path /api/user/1001 --session <session-id
 ```
 
 | Option | Description |
-| --------|-------------|
+| -------- | ------------- |
 | `--method <METHOD>` | Change HTTP method |
 | `--path <path>` | Change request path |
 | `--set-header <Name: Value>` | Add or replace a header (repeatable) |
@@ -431,7 +431,7 @@ npx -y tsx caido-client.ts health
 Works with `get`, `get-response`, `replay`, `send-raw`, `edit`, `get-session`, `replay-entries`, `edit-session`:
 
 | Flag | Description |
-|------|-------------|
+| ------ | ------------- |
 | `--max-body <n>` | Max response body lines (default: 200, 0=unlimited) |
 | `--max-body-chars <n>` | Max body chars (default: 5000, 0=unlimited) |
 | `--no-request` | Skip request raw in output |

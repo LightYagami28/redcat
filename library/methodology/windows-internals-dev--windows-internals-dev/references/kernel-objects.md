@@ -7,7 +7,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `nt!_EPROCESS` is the kernel's per-process control block. Field offsets shift build to build — use `dt nt!_EPROCESS` in WinDbg against the live kernel for ground truth. The following fields are the load-bearing ones for offensive/defensive work:
 
 | Field | Semantic |
-| ---|---|
+| --- | --- |
 | `Pcb` (KPROCESS) | Scheduler state: `DirectoryTableBase` (CR3 physical), thread list heads, affinity, ready queue |
 | `ProcessLock` (EX_PUSH_LOCK) | Protects EPROCESS mutations |
 | `UniqueProcessId` | PID (`HANDLE`) |
@@ -34,7 +34,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `MitigationFlags` bits (offensive-relevant):
 
 | Bit | Name | Effect |
-| ---|---|---|
+| --- | --- | --- |
 | `ControlFlowGuardEnabled` | 0 | CFG enforces valid indirect-call targets |
 | `ControlFlowGuardExportSuppressionEnabled` | 1 | Export suppression |
 | `ControlFlowGuardStrict` | 2 | Strict CFG (fail on unknown targets) |
@@ -71,7 +71,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `MitigationFlags2` (newer, partial):
 
 | Bit | Name |
-|---|---|
+| --- | --- |
 | 0 | `EnableRopStackPivot` (audit/enforce) |
 | 1 | `AuditRopStackPivot` |
 | 2 | `EnableRopCallerCheck` |
@@ -87,7 +87,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `nt!_ETHREAD` per-thread control block:
 
 | Field | Semantic |
-|---|---|
+| --- | --- |
 | `Tcb` (KTHREAD) | Scheduler state — TEB pointer, StackBase/StackLimit, InitialStack, Affinity, State, Priority, Context switches |
 | `CreateTime` | KeQueryPerformanceCounter at thread creation |
 | `ExitTime` / `ExitStatus` | Populated on exit |
@@ -110,7 +110,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `KTHREAD` sub-fields worth knowing:
 
 | Field | Semantic |
-|---|---|
+| --- | --- |
 | `InitialStack`, `StackBase`, `StackLimit`, `KernelStack` | Kernel stack bounds — used by KASLR, stack walks |
 | `Teb` | User-mode TEB (NULL for system threads) |
 | `TrapFrame` (`_KTRAP_FRAME*`) | Saved user-mode register context on kernel entry |
@@ -148,7 +148,7 @@ On ARM64, `KPCR` is reached via `TPIDR_EL1`. Same logical layout, different arch
 `_HANDLE_TABLE`:
 
 | Field | Semantic |
-|---|---|
+| --- | --- |
 | `NextHandleNeedingPool` | ULONG, hands out next index |
 | `ExtraInfoPages` | Aux state |
 | `TableCode` | Pointer to level-0 array — low bits encode depth (0=single, 1=two-level, 2=three-level) |
@@ -205,7 +205,7 @@ struct _OBJECT_HEADER {
 `InfoMask` controls which optional headers exist immediately BEFORE `_OBJECT_HEADER` in memory (reverse-stacked):
 
 | Bit | Optional header | Offset (negative from `_OBJECT_HEADER`) |
-|---|---|---|
+| --- | --- | --- |
 | 0x01 | `_OBJECT_HEADER_CREATOR_INFO` | size 0x20 |
 | 0x02 | `_OBJECT_HEADER_NAME_INFO` | size 0x20 |
 | 0x04 | `_OBJECT_HEADER_HANDLE_INFO` | size 0x10 |
@@ -235,7 +235,7 @@ Common type names (in `\ObjectTypes` namespace): `Process`, `Thread`, `Job`, `To
 `OBJECT_TYPE` carries a `_OBJECT_TYPE_INITIALIZER` with method pointers:
 
 | Hook | Purpose |
-|---|---|
+| --- | --- |
 | `DumpProcedure` | Debug dump |
 | `OpenProcedure` | Fired on handle open — object-type-specific |
 | `CloseProcedure` | Fired on user-mode `NtClose` |
@@ -252,7 +252,7 @@ Process/Thread objects also carry `CallbackList` head used by `ObRegisterCallbac
 Kernel objects form a hierarchy under `\`:
 
 | Path | Contents |
-|---|---|
+| --- | --- |
 | `\ObjectTypes` | Type objects themselves |
 | `\GLOBAL??` | DOS device-name symlinks (`C:`, `HarddiskVolume1`, …) |
 | `\Device` | Device objects |
@@ -383,7 +383,7 @@ Full FltMgr-based filesystem filtering. Driver registers via `FltRegisterFilter`
 Altitudes (decimal strings 0-429999) enforce load order:
 
 | Range | Class |
-|---|---|
+| --- | --- |
 | 420000-429999 | Filter |
 | 400000-409999 | Anti-virus |
 | 380000-389999 | Replication |
@@ -409,7 +409,7 @@ Defender runs at altitude `328010` (WdFilter). Enumerate loaded minifilters: `fl
 ### Other callback surfaces
 
 | Registration | Fires on |
-|---|---|
+| --- | --- |
 | `PsSetBoostPriorityFromKernelProcessor` | Priority boosts (rare EDR usage) |
 | `PsSetCreatePartitionNotifyRoutine` | Partition object creation |
 | `KeRegisterBugCheckCallback` / `KeRegisterBugCheckReasonCallback` | BSOD context capture |
@@ -512,7 +512,7 @@ for (i = 0; i < 64; i++) {
 ## Practical cheat sheet
 
 | Defender vantage | Offensive blind spot |
-|---|---|
+| --- | --- |
 | `PsSetCreateProcessNotifyRoutineEx2` — sees every spawn | Direct syscall `NtCreateUserProcess` does NOT bypass it — the callback fires in kernel post-creation regardless. Bypass needs callback removal. |
 | `PsSetCreateThreadNotifyRoutine` | Fires on `NtCreateThreadEx` and remote thread creation equally. Thread hijacking (existing thread, `NtSetContextThread`) does NOT fire because no new thread. |
 | `PsSetLoadImageNotifyRoutine` | Fires on SEC_IMAGE mappings only. Manual PE loading via `NtAllocateVirtualMemory` + relocation + IAT fixup is invisible here. |

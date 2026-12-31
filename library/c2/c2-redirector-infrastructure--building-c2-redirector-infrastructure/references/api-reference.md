@@ -3,7 +3,7 @@
 ## nginx reverse-proxy directives
 
 | Directive | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `location ~ ^/regex` | Match profile C2 URIs |
 | `proxy_pass https://TEAMSERVER;` | Forward matched traffic to team server |
 | `proxy_ssl_verify off;` | Skip cert verification to backend |
@@ -14,7 +14,7 @@
 ## Apache mod_rewrite directives
 
 | Directive | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `RewriteEngine On` | Enable rewriting |
 | `SSLProxyEngine On` | Allow HTTPS proxying |
 | `RewriteCond %{HTTP_USER_AGENT} "..."` | Match implant User-Agent |
@@ -37,7 +37,7 @@ python3 cs2nginx.py -i PROFILE.profile -c https://TEAMSERVER \
 ```
 
 | Flag | Meaning |
-|------|---------|
+| ------ | --------- |
 | `-i` | Input Cobalt Strike malleable profile |
 | `-c` | C2 team server URL (proxy target) |
 | `-r` | Redirect URL for non-matching requests |
@@ -60,6 +60,6 @@ certbot renew --dry-run
 
 ## External References
 
-- mod_rewrite flags ([P], [R], [L]): https://httpd.apache.org/docs/current/rewrite/flags.html
-- nginx proxy module: https://nginx.org/en/docs/http/ngx_http_proxy_module.html
-- cs2modrewrite: https://github.com/threatexpress/cs2modrewrite
+- mod_rewrite flags ([P], [R], [L]): <https://httpd.apache.org/docs/current/rewrite/flags.html>
+- nginx proxy module: <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
+- cs2modrewrite: <https://github.com/threatexpress/cs2modrewrite>

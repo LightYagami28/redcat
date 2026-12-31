@@ -3,7 +3,7 @@
 ## Libraries Used
 
 | Library | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `requests` | HTTP client for CT log, WHOIS, and DNS APIs |
 | `dns.resolver` | DNS record lookups for impersonation detection |
 | `json` | Parse API responses and certificate data |
@@ -19,6 +19,7 @@ pip install requests dnspython
 ## Certificate Transparency Log Monitoring
 
 ### Search CT Logs via crt.sh
+
 ```python
 import requests
 
@@ -44,6 +45,7 @@ def search_ct_logs(domain):
 ```
 
 ### Detect Suspicious Look-alike Domains
+
 ```python
 import re
 
@@ -76,6 +78,7 @@ def generate_typosquat_variants(domain):
 ```
 
 ### Check Domain Registration
+
 ```python
 def check_domain_whois(domain):
     """Check WHOIS data for a suspicious domain."""
@@ -96,6 +99,7 @@ def check_domain_whois(domain):
 ```
 
 ### DNS Record Check
+
 ```python
 import dns.resolver
 
@@ -117,6 +121,7 @@ def check_dns_records(domain):
 ```
 
 ### Monitor for Brand Mentions
+
 ```python
 def scan_for_impersonation(brand_domain, ct_results):
     """Identify certificates that may indicate impersonation."""

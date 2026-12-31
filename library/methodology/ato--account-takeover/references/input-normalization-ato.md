@@ -23,7 +23,7 @@ Input normalization mismatches between app components are reliable ATO source. C
 Some Unicode normalization routines perform case folding mapping non-ASCII characters to ASCII equivalents. If app lowercases user-supplied email for DB lookup but sends reset token to supplied (non-lowercased) address, attacker can register Unicode variant that folds to victim's email and receive victim's reset token.
 
 | Unicode Char | Code Point | Lowercases/Folds To |
-| ---|---|---|
+| --- | --- | --- |
 | `ı` (dotless i) | U+0131 | `i` |
 | `İ` (dotted capital I) | U+0130 | `i` |
 | `ſ` (long s) | U+017F | `s` |
@@ -202,6 +202,7 @@ xn--svg/-9x6 → <svg/
 ```
 
 Attack chain (Punycode → CSS injection → CSRF → RCE):
+
 ```
 1. Register with: foo@xn--style-d0c...  → stored as foo@<style...
 2. Register second account w/ CSS exfiltration payload in name
@@ -265,6 +266,7 @@ Gmail ignores dots: `victim@gmail.com` == `v.ictim@gmail.com`. App not normalizi
 5. Reset email arrives in attacker's Gmail inbox
 
 **Combined: Token Not Invalidated After Email Change:**
+
 ```
 1. Register w/ throwaway email: attacker_temp@mail.com
 2. Request password reset → token T1 sent to attacker_temp@mail.com
@@ -286,6 +288,7 @@ Apps trimming whitespace during password reset but not during registration → c
 ```
 
 **Whitespace variants to test:**
+
 ```
 "admin "      # trailing ASCII space
 " admin"      # leading space

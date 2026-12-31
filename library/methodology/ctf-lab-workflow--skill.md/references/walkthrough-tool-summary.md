@@ -129,5 +129,3 @@ For DVWA Brute Force, use this order:
 4. Burp Intruder only for low/medium or with a token-refresh macro on high/impossible.
 5. ffuf only as an exported artifact demonstration for low/medium; it is not the preferred Brute Force solver because high/impossible need per-request token handling.
 6. Do not use sqlmap or IDA for Brute Force.
-
-

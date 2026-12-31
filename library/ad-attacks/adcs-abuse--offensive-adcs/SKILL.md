@@ -28,7 +28,7 @@ certipy find -u user@corp.local -p pass -dc-ip 10.0.0.1 -vulnerable -stdout
 ### Common ESC map
 
 | ID | Misconfig | Abuse |
-|----|-----------|-------|
+| ---- | ----------- | ------- |
 | ESC1 | Client Auth + ENROLLEE_SUPPLIES_SUBJECT | Cert with arbitrary UPN |
 | ESC2 | Any Purpose EKU | Flexible usage |
 | ESC3 | Enrollment Agent | On-behalf-of requests |

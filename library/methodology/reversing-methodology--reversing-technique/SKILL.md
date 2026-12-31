@@ -74,7 +74,7 @@ Before diving deep, classify the artifact and the operator objective so the work
 Quick assessment to decide approach:
 
 | Check | Tool reference | What to look for |
-| -------|-----------------|-------------|
+| ------- | ----------------- | ------------- |
 | File type | `file`, `detect-it-easy` | PE/ELF/Mach-O/.NET, arch, bits |
 | Packers/obfuscation | `Detect It Easy`, `binwalk` | UPX, ASPack, ConfuserEx, high entropy |
 | Strings | `strings`, `radare2` (`iz`) | URLs, IPs, registry keys, crypto constants |
@@ -111,7 +111,7 @@ Quick assessment to decide approach:
 Prefer CLI/scriptable tooling for triage, batch work, and repeatable evidence. Move to GUI decompilers/debuggers when semantics, types, or interaction speed justify it.
 
 | Need | Prefer first | GUI/decompiler escalation |
-| ---|---|---|
+| --- | --- | --- |
 | File metadata, imports, sections, strings | `rabin2`, `radare2`, `objdump`, `readelf`, `strings` | Ghidra/Binary Ninja project when structure matters |
 | Fast static triage | `radare2` (`aaa`, `afl`, `iz`, `ii`, `iS`), `capa` | Ghidra for decompilation and type recovery |
 | Linux dynamic behavior | `strace`, `ltrace`, `gdb` | Ghidra debugger only if needed |
@@ -128,6 +128,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Understand behavior, extract IOCs, identify C2, assess threat.
 
 **Operator flow:**
+
 ```
 1. Triage: strings, imports, VirusTotal, Any.Run sandbox report.
 2. Static: Load in `ghidra` or `radare2` → auto-analysis.
@@ -161,6 +162,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Understand license/protection checks, emulate validation, and produce authorized proof of bypass or key-generation logic.
 
 **Operator flow:**
+
 ```
 1. Triage: Identify protection (ASProtect, Themida, custom).
 2. Static: Load in `ghidra` → find protection strings, error messages.
@@ -200,6 +202,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Extract filesystem, analyze embedded binaries, find backdoors.
 
 **Operator flow:**
+
 ```
 1. Triage: Identify firmware type (router, IoT, BIOS, etc.).
    - Check magic bytes: uImage (0x27051956), vmlinux, squashfs, etc.
@@ -214,18 +217,21 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Firmware often has: Telnet backdoors, hardcoded SNMP community strings, private keys.
 - Web interfaces: check for command injection (ping, traceroute), path traversal.
 - Embedded binaries may be stripped → use `radare2` zignatures or `ghidra` function ID.
 - Check `/etc/passwd`, `/etc/shadow`, SSH keys, certificate files.
 
 **Tool citations:**
+
 - `binwalk` — signature scan, extraction, entropy analysis.
 - `ghidra` — analyze MIPS/ARM binaries, recover structs.
 - `radare2` — headless analysis, scripting for batch processing.
 - `frida` — dynamic analysis if firmware runs on emulated device.
 
 **Common pitfalls:**
+
 - Wrong architecture → decompilation nonsense.
 - Wrong base address → function calls go to invalid addresses.
 - Ignoring filesystem configs → missing high-value IOCs.
@@ -253,6 +259,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Reconstruct proprietary protocol, understand message format.
 
 **Operator flow:**
+
 ```
 1. Capture traffic: Wireshark, tcpdump, or `frida` SSL pinning bypass.
 2. Triage: Identify protocol type (text, binary, encrypted).
@@ -266,18 +273,21 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Text protocols: look for delimiters (`\n`, `|`, `;`) and command keywords.
 - Binary protocols: look for length fields, magic bytes, checksums (CRC32, Adler32).
 - Encryption: check for TLS, or custom crypto (XOR, AES) in binary.
 - Use `frida` to intercept before encryption/after decryption.
 
 **Tool citations:**
+
 - `ghidra` — analyze protocol handlers, recover structs.
 - `frida` — hook send/recv, bypass SSL pinning.
 - `wireshark` — (external) packet analysis.
 - `radare2` — headless protocol analysis scripting.
 
 **Common pitfalls:**
+
 - Assuming protocol is text → it's binary with magic bytes.
 - Ignoring encryption → can't read payload without key.
 - Not correlating static + dynamic → missing protocol state machine.
@@ -289,6 +299,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Find bugs (buffer overflow, use-after-free, etc.) in closed-source.
 
 **Operator flow:**
+
 ```
 1. Recon: Identify attack surface, input channels, and hardening context.
    - Parsers, network listeners, IPC, config importers, update handlers.
@@ -304,6 +315,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Focus on input parsers: file format readers, network packet handlers.
 - Look for: integer overflows (size calculations), off-by-one errors.
 - Use `checksec` (in `gdb`+`pwndbg`) to see mitigations (NX, PIE, CANARY).
@@ -312,6 +324,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - Write proof requirements early: what would count as a validated primitive vs a suspicious crash?
 
 **Tool citations:**
+
 - `ghidra`, `binaryninja` — static analysis, decompilation.
 - `gdb`+`pwndbg`/`gef` — crash analysis, exploit debugging.
 - `frida` — runtime analysis, hooking.
@@ -319,6 +332,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - AFL++, LibFuzzer — fuzzing (see `offensive-tools/fuzzing/`).
 
 **Common pitfalls:**
+
 - Fuzzing without understanding input format → low coverage.
 - Ignoring mitigations → exploit harder than expected.
 - Not verifying exploitability → crash ≠ vulnerability.
@@ -332,6 +346,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Transform a validated memory-corruption primitive into reproducible control and impact evidence.
 
 **Operator flow:**
+
 ```
 1. Primitive confirmation: prove what is controlled (PC, stack pivot, arbitrary read/write, object type confusion).
 2. Deterministic reproduction: stabilize crashes with fixed input path, environment, and symbolized traces.
@@ -348,6 +363,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Separate exploitability from severity: first prove control, then prove business impact.
 - Prefer architecture-appropriate calling convention and stack alignment checks before blaming payload quality.
 - Keep a strict chain ledger: each stage must depend only on prior validated primitives.
@@ -355,12 +371,14 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - Use reversible, low-noise proof actions; avoid destructive state mutation.
 
 **Tool citations:**
+
 - `gdb`+`pwndbg`/`gef`, `x64dbg`, `windbg` — register/stack/heap control validation.
 - `checksec`, module header inspection — mitigation inventory.
 - `angr` — path and constraint assistance for difficult trigger gating.
 - `radare2`, `ghidra`, `binaryninja` — gadget/function reachability and semantic verification.
 
 **Common pitfalls:**
+
 - Jumping directly to payload engineering without proving a stable primitive.
 - Using non-deterministic environments, then misclassifying flaky behavior as bypass failure.
 - Ignoring modern control-flow protections (CFG/CET) when selecting chain style.
@@ -377,6 +395,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Recover hardcoded keys, passwords, tokens, C2 addresses.
 
 **Operator flow:**
+
 ```
 1. Triage: Strings (`strings`, `radare2` `iz`), look for:
    - Crypto constants (AES S-box, RSA magic, base64 patterns).
@@ -391,18 +410,21 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Secrets often: XORed with single byte, or AES with embedded key.
 - C2 config: may be JSON/XML in resources, or encrypted blob.
 - API keys/tokens: search for common patterns (`Bearer`, `api_key`, `secret`).
 - Use `radare2` to search for crypto constants: `/R opcode` for ROP, but for crypto search bytes.
 
 **Tool citations:**
+
 - `ghidra` — identify crypto algorithms, recover keys.
 - `radare2` — search patterns, script analysis.
 - `x64dbg` — runtime memory dump after decryption.
 - `frida` — hook crypto APIs, log plaintext.
 
 **Common pitfalls:**
+
 - Assuming strings are plaintext → they're decrypted at runtime.
 - Not checking resources → secrets hidden in embedded data.
 - Ignoring TLS traffic → C2 communication encrypted.
@@ -414,6 +436,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Goal**: Understand web application logic, browser extensions, or obfuscated JS payloads.
 
 **Operator flow:**
+
 ```
 1. Triage: Is it a browser extension (zip/crx), single-page app bundle, or obfuscated script?
 2. Extract:
@@ -434,12 +457,14 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Webpack bundles expose `__webpack_require__` — iterate module map to enumerate all modules.
 - Chrome extension background workers: debug via `chrome://extensions` → inspect background page.
 - Eval-hidden payloads: override `eval` at load time to log all executed strings.
 - API key extraction: search for `Authorization`, `api_key`, `Bearer`, `X-Api-Key`.
 
 **Tool citations:**
+
 - Browser DevTools — primary debugger and network inspector.
 - `frida` — inject into Electron/Node.js apps using the browser engine.
 - `mitmproxy` (`offensive-tools/network/mitmproxy/`) — intercept and replay browser-initiated requests.
@@ -452,7 +477,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ### Common techniques and countermeasures
 
 | Technique | What it does | Bypass method | Tool reference |
-|------------|--------------|---------------|-----------------|
+| ------------ | -------------- | --------------- | ----------------- |
 | PEB.BeingDebugged | Checks PEB flag | Patch byte at PEB+0x02 to 0 | `x64dbg`, `ScyllaHide` |
 | NtGlobalFlag | Sets heap flags for debugging | Clear flag at PEB+0x68 (32-bit) | `x64dbg`, `ScyllaHide` |
 | RDTSC timing | Measures CPU cycles for debugger | Patch or emulate | `frida` hook |
@@ -500,7 +525,7 @@ Each objective workflow in §1–9 plus §7b contains a full step-by-step flow. 
 ## Tool selection quick reference
 
 | Objective | Primary tools (see `offensive-tools/rev/`) | Environment |
-|-----------|------------------------------------------|------------|
+| ----------- | ------------------------------------------ | ------------ |
 | Malware (Windows) | `ghidra`, `x64dbg`, `frida`, `capa` | Windows VM |
 | Malware (Linux) | `ghidra`, `gdb`+`pwndbg`, `radare2`, `capa` | Linux VM/WSL |
 | Software protection (Windows) | `ghidra`, `x64dbg`, `dnspy` (.NET) | Windows |
@@ -541,4 +566,3 @@ Each objective workflow in §1–9 plus §7b contains a full step-by-step flow. 
 - [references/in-memory-loading.md](references/in-memory-loading.md) — Linux fileless loading via memfd_create + dlopen: detection, runtime dump, layer separation.
 
 - `offensive-tools/forensic/capa/` — capability-based binary classification (TTP/family detection).
-

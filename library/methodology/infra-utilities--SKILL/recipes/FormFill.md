@@ -23,6 +23,7 @@ defaults:
 {PROMPT}
 
 **Output:**
+
 - Screenshot of filled form (before submit)
 - Screenshot of result (after submit, if applicable)
 - List of fields filled with their values

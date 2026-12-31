@@ -46,7 +46,6 @@
 2. Attempt traversal and wrapper payloads and record rejection.
 3. Report strict allowlisting as the effective control.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -95,7 +94,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub file-inclusion 9](./images/github-09.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa23.png
-
 
 ## Source-Specific Files
 

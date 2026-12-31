@@ -7,7 +7,7 @@
 ```
 
 | Type | Purpose | Example |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | `feature/` | New functionality | `feature/add-ssti-agent` |
 | `bugfix/` | Bug fixes | `bugfix/fix-port-detection` |
 | `docs/` | Documentation | `docs/update-readme` |

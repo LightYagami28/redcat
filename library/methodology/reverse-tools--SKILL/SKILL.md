@@ -36,7 +36,7 @@ Do not use Unicorn as a shortcut for real userland execution. If the target need
 ## Hook strategy
 
 | Hook | Use |
-| ---|---|
+| --- | --- |
 | basic block | coverage, control-flow sketch, custom VM dispatch |
 | instruction | exact trace, self-modifying code, privileged instruction stop |
 | memory read/write | watchpoints, decrypted output, MMIO discovery |
@@ -71,4 +71,3 @@ Keep hooks narrow. Broad instruction hooks over large regions can make emulation
 - exact stubs used for external calls
 
 State clearly that the proof is CPU-level unless OS or board behavior was validated elsewhere.
-

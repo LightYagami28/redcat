@@ -13,7 +13,7 @@ Cookies and auth tokens are huge. Instead of copy-pasting 2KB of session cookies
 ## What's Covered
 
 | Category | Commands |
-| ----------|----------|
+| ---------- | ---------- |
 | **HTTP History** | `search`, `recent`, `get`, `get-response`, `export-curl` |
 | **Edit & Replay** | `edit`, `replay`, `send-raw`, `edit-session` |
 | **Replay Tab Lookup** | `get-session`, `replay-entries`, `session-entries` |
@@ -236,7 +236,7 @@ npx tsx caido-client.ts intercept-disable
 ### Output Control
 
 | Flag | Default | Description |
-| ------|---------|-------------|
+| ------ | --------- | ------------- |
 | `--max-body <n>` | 200 | Max response body lines (0 = unlimited) |
 | `--max-body-chars <n>` | 5000 | Max response body chars (0 = unlimited) |
 | `--no-request` | off | Skip request raw in output |

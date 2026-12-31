@@ -42,7 +42,7 @@ Email addresses MUST use OpenHunt-controlled domains. Verification mail for all 
 `{username}` is your bug-bounty platform username, derived from the research handle you set with `openhunt new` (stored in `${user_config.workspace}/config/compliance-headers.json` as the research-identity header value — e.g. `Bugcrowd-jsmith` → `jsmith`). A leading `Platform-` prefix is stripped; whatever remains is the email local-part.
 
 | Platform | Email Format | Example |
-|---|---|---|
+| --- | --- | --- |
 | Bugcrowd | `{username}+{alias}{usertype}{n}@bugcrowdninja.com` | `jsmith+newrelicfree1@bugcrowdninja.com` |
 | HackerOne | `{username}+{alias}{usertype}{n}@wearehackerone.com` | `jsmith+newrelicfree1@wearehackerone.com` |
 | Intigriti | `{username}+{alias}{usertype}{n}@intigriti.me` | `jsmith+newrelicfree1@intigriti.me` |
@@ -52,12 +52,13 @@ Email addresses MUST use OpenHunt-controlled domains. Verification mail for all 
 Do not invent email addresses or domains beyond the formats in the table above. Known platform local parts (`hackerone`, `bugcrowd`, `intigriti`, `yeswehack`) route into matching folders when the sender classifier recognizes the platform; otherwise mail lands in `inbox-unprocessed/`.
 
 | Component | Valid Values | Example |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `{alias}` | First segment of program URL slug (before first hyphen), lowercase | `newrelic` from `newrelic-mbb-og-public` |
 | `{usertype}` | `free`, `pro`, `admin`, `member` | `free` |
 | `{n}` | Sequential integer | `1`, `2`, `3` |
 
 **Invalid patterns (NEVER use)**:
+
 - `{alias}user{n}` — "user" not valid usertype
 - `openhunt-test@domain` — no `+` subaddress
 - Any email whose local-part is not your `{username}` (from the research handle) followed by `+` (Bugcrowd/HackerOne/Intigriti)
@@ -154,7 +155,7 @@ Some identity SDKs maintain internal registration state model **not** backed by 
 Known-affected frameworks:
 
 | Framework | Detection | Approach | Reference |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Gigya / SAP Customer Data Cloud | `window.gigya`, `cdns.gigya.com`, `apiKey=<uuid>` in requests | Call `gigya.accounts.initRegistration` → `register` → `finalizeRegistration` via `evaluate_script` | `references/gigya-sap-cdc.md` |
 | Auth0 Lock | `window.Auth0Lock`, `*.auth0.com` | Use Lock widget's `signup({email, password})` method | — |
 | Firebase Auth | `window.firebase.auth`, `identitytoolkit.googleapis.com` | Call `firebase.auth().createUserWithEmailAndPassword(...)` | — |
@@ -208,7 +209,7 @@ Field evidence: account-provisioner skipped 2nd-account creation on multiple eng
 After login with existing primary-tester credentials, search common locations:
 
 | Surface class | Common paths / UI labels | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Team / workspace invite | `/settings/team`, `/settings/members`, `/workspace/members`, `/admin/users/invite`, `/organization/invite` — UI: "Invite member", "Add teammate", "Invite to workspace" | B2B SaaS standard. Often role-aware (member/admin/viewer) — pick role matching test plan. |
 | Referral program | `/referrals`, `/refer`, `/invite-friends`, `/account/referrals`, `/settings/referrals` — UI: "Refer a friend", "Earn credits" | Consumer apps. Issues unique referral link or code. |
 | Generic invite link | `/invite`, `/account/invite`, `/settings/invitations` — UI: "Send invite", "+ Invite" button in nav | Single-tenant apps. Often email-only with no role selector. |
@@ -216,12 +217,15 @@ After login with existing primary-tester credentials, search common locations:
 | Beta / waitlist invite | `/beta/invite`, `/invite-codes` | Early-access products. |
 
 Discovery procedure:
+
 1. Read existing `credentials.json`, log in as `primary-tester` via Caido (Step 6 login flow).
 2. Walk authenticated UI: settings, account, profile, billing, team/workspace menus. Use Chrome DevTools `take_snapshot` per page to capture link inventory.
 3. Search Caido HTTP history for invite-shaped paths:
+
    ```bash
    caido-client search "req.host.cont:\"<host>\" AND (req.path.cont:\"invite\" OR req.path.cont:\"refer\" OR req.path.cont:\"member\")" --limit 20
    ```
+
 4. Inspect page source for invite-related form action URLs, JS API calls (e.g. `POST /api/v1/team/invitations`), or hidden referral codes embedded in account settings.
 5. If multiple surfaces exist, prefer team-invite over referral — referrals often require email round-trip + reward conditions; team-invite usually generates link with `regToken` directly.
 
@@ -233,6 +237,7 @@ Once invite endpoint identified:
 2. **Submit invite** — POST invite endpoint with new account email. Two common shapes:
 
    **Email-only invite** (recipient completes registration via email link):
+
    ```bash
    cat > ${user_config.workspace}/ccurl/body-files/invite.json <<'JSON'
    {"email":"jsmith+sluguser2@bugcrowdninja.com","role":"member"}
@@ -244,6 +249,7 @@ Once invite endpoint identified:
    ```
 
    **Link-generating invite** (response contains `invite_url` / `accept_url` / `token`):
+
    ```bash
    ccurl api POST "https://target.com/api/v1/invites" \
      --body-file ${user_config.workspace}/ccurl/body-files/invite.json \
@@ -258,6 +264,7 @@ Once invite endpoint identified:
 Two paths depending on invite shape:
 
 **Path A — email-link invite**:
+
 1. Poll `openhunt mail list` (or `openhunt mail search invite`) for the invitation email (subject patterns: "You're invited", "<inviter> invited you to <workspace>", "Join <workspace> on <product>").
 2. Extract the accept URL from `openhunt mail read <id>` (grep the decoded body, as in Step 3).
 3. Visit accept URL via Chrome DevTools (fresh session) — most invite-accept pages prompt for password + display name without re-asking for email (email is bound to invite token).
@@ -265,6 +272,7 @@ Two paths depending on invite shape:
 5. Email is typically pre-verified by virtue of accepting the invite — skip Step 3's separate verification poll unless target explicitly requires it.
 
 **Path B — link-generating invite** (response had `invite_url` in API response):
+
 1. Open `invite_url` in fresh Chrome DevTools session.
 2. Complete registration form (password + display name).
 3. Pre-verified, proceed.
@@ -328,6 +336,7 @@ openhunt mail read <id>
 ```
 
 If no email after 60 seconds, check:
+
 - Correct email address used?
 - Email domain correct for platform?
 - Did registration succeed? (check error responses)
@@ -339,12 +348,14 @@ Read full email output, use judgement to identify activation content. Do NOT rel
 `openhunt mail read <id>` prints the decoded text body (HTML is stripped to text automatically) — read it directly, or pipe it through `grep` to pull URLs (see below).
 
 **How to identify right link:**
+
 - Read email body text around each link for context (e.g., "click here to verify", "reset your password")
 - Ignore social media, unsubscribe, privacy policy, company website links
 - Activation link may use any path — `/verify`, `/callback`, `/magic`, `/sso`, `/link`, `/confirm`, `/auth`, or opaque paths
 - Tracking-wrapped URLs (e.g., `click.sendgrid.net/...`) valid — follow with `-L` (curl follows redirects)
 
 **How to identify OTP codes:**
+
 - Read body for prominently displayed numeric code (typically 4-8 digits)
 - Don't rely on grep patterns — some OTPs styled with per-digit HTML elements
 - Parsed `openhunt mail read` output renders these correctly as contiguous digits
@@ -404,11 +415,14 @@ Some targets require MFA or phone verification after registration. Pick the opti
    - Plaintext Base32 secret displayed alongside QR code
    - "can't scan?" link revealing secret
 3. Persist secret immediately so Step 5 + Step 6 can use it (read-modify-write, chmod 600). Run AFTER the account row exists in `credentials.json` (Step 5 creates it; for MFA-at-signup, write the account row first with `otp_secret: null`, then `add`):
+
    ```bash
    openhunt totp add <label> --uri "otpauth://totp/..."   # preferred — preserves non-default params
    openhunt totp add <label> --secret "<base32>"          # plain Base32, default 6/30/SHA1
    ```
+
 4. Generate enrollment-verify code, submit to the MFA verify endpoint:
+
    ```bash
    openhunt totp gen <label> | jq -r .code
    ```
@@ -420,19 +434,25 @@ Some targets require MFA or phone verification after registration. Pick the opti
 Target prompts for a phone number (signup field, SMS-OTP MFA, or post-login mobile challenge) → enroll a configured CrazyTel virtual mobile. Inbound SMS received via CrazyTel through `openhunt sms`.
 
 1. List your account's CrazyTel number(s), then pick one:
+
    ```bash
    openhunt sms numbers        # {"numbers":[...]} — auto-detected from your CrazyTel API key
    ```
+
    Empty `numbers` → none available (no API key / none on the account); skip SMS verification (manual-intervention path). Submit the chosen number in the format the form wants — E.164 `+61…`, national (AU) `0…`, or digits-only `61…`.
 2. Trigger send. Read the inbound code:
+
    ```bash
    openhunt sms read latest        # latest 10 inbound across your mobiles, compact {timestamp, did, body}
    ```
+
    Match the row whose `did` = the number you enrolled, parse the OTP (4-8 digit run) from its newest `body`. Submit to the verify endpoint.
 3. Code not arrived → block for the next NEW inbound on the enrolled number, returns extracted `code`:
+
    ```bash
    openhunt sms wait --did <enrolled-number> --timeout 120 | jq -r .code   # --did the number you enrolled
    ```
+
 4. No code after 120s → Step 7 MANUAL INTERVENTION webhook, `BLOCKER="SMS OTP not received on <enrolled number> after 120s"`.
 
 Numbers share one CrazyTel account/key — one in-flight verification per number; read newest `body` by timestamp for the matching `did`, ignore older codes. No secret to persist (no `otp_secret`); record `"mfa": "sms:<enrolled E.164>"` in the account `notes`.
@@ -481,7 +501,7 @@ Read existing file, append new account to `accounts` array, write back. Never ov
 Assign labels by purpose:
 
 | Account # | Label | Role | Purpose |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1st account | `primary-tester` | `free` or default tier | General testing |
 | 2nd account | `secondary-tester` | Same as 1st | IDOR / horizontal access control |
 | Admin account | `team-admin` | `admin` | Privilege escalation testing |
@@ -517,7 +537,7 @@ WEBHOOK="${DISCORD_WEBHOOK_ACCOUNT_PROVISIONER:-$DISCORD_WEBHOOK_URL}"
 Notification is non-optional — humans operating the hunt must see registration outcomes immediately. Pick exactly one of three types based on outcome:
 
 | Outcome | Type | Embed Color | Mention | When |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Account created + email verified + login confirmed | **SUCCESS** | `3066993` (green) | none | After Step 6 succeeds |
 | Account created but email verification failed (openhunt mail timeout, no message after retries) | **HARD BLOCKER** | `15158332` (red) | `@everyone` | After Step 3 exhausts retries |
 | Account created + email verified, but login blocked by factors outside this skill (MFA OTP secret missing, mobile-number challenge, KYC, region block, manual approval) | **MANUAL INTERVENTION** | `15844367` (orange) | `@everyone` | After Step 6 fails troubleshooting |
@@ -564,6 +584,7 @@ curl -s -X POST "$WEBHOOK" \
 Discord webhook host exempt from ccurl chokepoint (`director-compliance-guard.py` allowlists `discord.com/api/webhooks`). Raw `curl` here is intentional — payload is dynamic shell var, ccurl `--body-file` requires path under `${user_config.workspace}/ccurl/body-files/`.
 
 Required env vars:
+
 - `TARGET` — registration page URL (e.g., `https://target.com/signup`)
 - `USERNAME` — display name / username on the target (NOT email)
 - `EMAIL` — the registered email address
@@ -608,6 +629,7 @@ curl -s -X POST "$WEBHOOK" \
 ```
 
 `REASON` examples (wrap any email address, URL, mailbox name, or path token in backticks for Discord-readable formatting):
+
 - `` "No verification email received for `<email>` after 180s and 1 resend attempt" ``
 - `` "`openhunt mail list` returned non-zero / CLI error: <stderr snippet>" ``
 - `"openhunt mail read <id> contained no activation URL after retries"`
@@ -652,6 +674,7 @@ curl -s -X POST "$WEBHOOK" \
 ```
 
 `BLOCKER` examples (same backtick rule — wrap emails, URLs, error strings, codes):
+
 - `"Invalid MFA OTP — TOTP secret was not surfaced on enrollment page; manual MFA setup required."`
 - `"Sign-in flow demands a mobile phone number for SMS OTP — no OpenHunt number available."`
 - `"KYC document upload prompted before first authenticated request."`
@@ -680,6 +703,7 @@ When test plan requires multiple accounts (e.g., IDOR testing, privilege escalat
 5. Verify each account logs in independently
 
 For **different roles** (admin vs member), target may require:
+
 - Separate registration flows (admin invite vs self-service)
 - Team creation followed by member invitation
 - Manual role assignment after registration
@@ -726,7 +750,7 @@ scope.json + program-policy.json → determine platform + target
 ## Tool Usage
 
 | Tool | When to Use |
-|---|---|
+| --- | --- |
 | `chrome-devtools` CLI | Fill registration forms on JS-heavy SPAs |
 | `Bash` (`ccurl` via Caido) | API-based registration, visiting activation links |
 | `Bash` (`openhunt mail list [N]`) | List newest message headers (Nylas ids) |

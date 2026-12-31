@@ -21,7 +21,7 @@ Defaults if not stated: required=false, caseExact=false, mutability=readWrite, r
 ### 2.3. Data Types
 
 | SCIM Data Type | "type" | JSON Type |
-| ---|---|---|
+| --- | --- | --- |
 | String | "string" | String |
 | Boolean | "boolean" | true/false |
 | Decimal | "decimal" | Number |
@@ -77,7 +77,6 @@ Schema: `urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig`. All mutab
 
 ### mutability
 
-
 - **readOnly**: SHALL NOT be modified
 - **readWrite**: MAY be updated/read (DEFAULT)
 - **immutable**: MAY be set at creation; SHALL NOT be updated afterward
@@ -85,14 +84,12 @@ Schema: `urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig`. All mutab
 
 ### returned
 
-
 - **always**: Always returned (e.g., "id")
 - **never**: Never returned (e.g., passwords)
 - **default**: Returned by default (DEFAULT)
 - **request**: Returned only if modified or explicitly requested
 
 ### uniqueness
-
 
 - **none**: No uniqueness enforced (DEFAULT)
 - **server**: SHOULD be unique within SCIM endpoint/tenancy

@@ -94,7 +94,7 @@ for subkey in key.subkeys():
 Autopsy's Email Parser module handles:
 
 | Format | Container | Key data |
-| --------|-----------|---------|
+| -------- | ----------- | --------- |
 | Outlook | `.pst` / `.ost` | From, To, Subject, Body, Attachments |
 | Mozilla | `.mbox` | Raw RFC822 messages |
 | Thunderbird | `prefs.js` + mail dir | Account info + messages |
@@ -197,7 +197,7 @@ mount -o ro,offset=$((2048*512)) /mnt/vss/vss1 /mnt/shadow1
 ## Browser Artifact Locations
 
 | Browser | Profile path | Key artifacts |
-| ---------|-------------|---------------|
+| --------- | ------------- | --------------- |
 | Chrome | `Users\<user>\AppData\Local\Google\Chrome\User Data\Default\` | History, Cookies, Login Data, Downloads |
 | Firefox | `Users\<user>\AppData\Roaming\Mozilla\Firefox\Profiles\*.default\` | places.sqlite, cookies.sqlite, logins.json |
 | Edge | `Users\<user>\AppData\Local\Microsoft\Edge\User Data\Default\` | History, Cookies, Login Data |

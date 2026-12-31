@@ -7,7 +7,6 @@ description: Hunt authentication/authorization bypass in route guards, role chec
 
 ## Targets
 
-
 - Endpoints with role-based access
 - Admin-only routes
 - Tenant-scoped resources
@@ -15,14 +14,12 @@ description: Hunt authentication/authorization bypass in route guards, role chec
 
 ## Common failure patterns
 
-
 - Missing middleware on one route variant
 - Trusting client-controlled role/tenant fields
 - TOCTOU between check and action
 - Alternate API versions lacking guard checks
 
 ## Validation
-
 
 - Positive: low-priv session performs high-priv action.
 - Negative: same request with expected guard path should deny.

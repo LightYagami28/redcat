@@ -11,7 +11,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > Sleep. Sub registered overnight. Discord pings. You hunt it before everyone else.
 
 ## When to invoke
@@ -26,7 +25,7 @@ metadata:
 ## What we monitor
 
 | Signal | Why it matters | Frequency |
-| ---|---|---|
+| --- | --- | --- |
 | New subdomains | New attack surface, often less tested | Nightly |
 | Subdomain takeover candidates | Free critical if found early | Nightly |
 | JS file hash changes | New endpoints, removed mitigations | Daily |
@@ -204,6 +203,7 @@ certstream.listen_for_events(callback, url='wss://certstream.calidog.io/')
 ```
 
 Run as systemd service:
+
 ```ini
 # /etc/systemd/system/certstream-monitor.service
 [Unit]

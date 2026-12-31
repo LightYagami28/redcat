@@ -44,7 +44,7 @@ In tools, `runtime` gives:
 
 ## Source links
 
-- Agents docs: https://docs.langchain.com/oss/python/langchain/agents
-- Tools docs: https://docs.langchain.com/oss/python/langchain/tools
-- Middleware docs: https://docs.langchain.com/oss/python/langchain/middleware
-- create_agent reference: https://reference.langchain.com/python/langchain/agents/factory/create_agent
+- Agents docs: <https://docs.langchain.com/oss/python/langchain/agents>
+- Tools docs: <https://docs.langchain.com/oss/python/langchain/tools>
+- Middleware docs: <https://docs.langchain.com/oss/python/langchain/middleware>
+- create_agent reference: <https://reference.langchain.com/python/langchain/agents/factory/create_agent>

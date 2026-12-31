@@ -1,4 +1,5 @@
 # 端口扫描与服务识别实战参考
+
 - Nmap 高级用法 → `tools-nmap.md`
 - Web 指纹识别 → `info-fingerprint.md`
 
@@ -30,7 +31,7 @@ nmap -sS -sV -sC -O -p- -T4 --script=default,safe,vuln -oA nmap_deep <target>
 ### 1.2 参数速查
 
 | 参数 | 含义 |
-|------|------|
+| ------ | ------ |
 | `-sS` | TCP SYN 扫描 (默认, 需root) |
 | `-sT` | TCP Connect 扫描 (无需root) |
 | `-sU` | UDP 扫描 |
@@ -130,7 +131,7 @@ nmap --script=ssl-heartbleed <target>                     # Heartbleed
 ### 3.2 常用脚本速查
 
 | 脚本 | 用途 |
-|------|------|
+| ------ | ------ |
 | `http-enum` | 目录枚举 |
 | `http-title` | Web 标题 |
 | `http-headers` | HTTP 头分析 |
@@ -190,7 +191,7 @@ ssh -L 4450:target:445 user@jumphost
 ## 5. 常用端口+对应攻击方向
 
 | 端口 | 服务 | 优先检查 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | **21** | FTP | 匿名登录 `ftp anonymous@<target>` |
 | **22** | SSH | 弱口令、私钥泄露 |
 | **23** | Telnet | 弱口令 |
@@ -250,7 +251,9 @@ for host in tree.findall('.//host'):
 ```
 
 ---
+
 ## 相关参考
+
 - Nmap 高级用法 → `tools-nmap.md`
 - Web 指纹识别 → `info-fingerprint.md`
 

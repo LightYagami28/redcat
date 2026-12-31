@@ -130,7 +130,7 @@ certipy auth -pfx forged.pfx -domain domain.local -dc-ip <dc_ip>
 ## Persistence comparison matrix
 
 | Technique | Survives reboot | Survives password reset | Detection difficulty | Requirements |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | AdminSDHolder | Yes | Yes | Medium | WriteDacl on AdminSDHolder |
 | Skeleton Key | No | N/A | Low-Medium | LSASS access on DC |
 | SSP (memssp) | No | N/A | Low | LSASS access on DC |

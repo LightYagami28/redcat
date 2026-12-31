@@ -10,7 +10,7 @@ Use this contract before validation and reporting. A technically plausible state
 ## Evidence states
 
 | State | Meaning | Allowed report wording | Typical evidence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `confirmed-static` | Directly present in the supplied configuration | “Policy 89 is enabled and uses service ALL.” | Exact source file, line/offset, quoted stanza, input hash |
 | `derived-static` | Reproducible conclusion from parsed configuration | “Policies 12 and 18 have identical normalized match/action tuples.” | Both quoted rules, normalized fields, detector/version, deterministic comparison |
 | `conservative-candidate` | Static evidence suggests a condition, but parser context or platform semantics are incomplete | “Potential shadowing candidate; validate with Policy Lookup before change.” | Candidate and related rule, compared dimensions, missing dimensions |
@@ -38,7 +38,7 @@ If any claim word exceeds the evidence, narrow the claim. Do not compensate with
 ## Prohibited inferences
 
 | Available evidence | Do not claim | Safe conclusion |
-|---|---|---|
+| --- | --- | --- |
 | Configuration only; no counters or logs | “Unused rule” or “zero hits” | Usage not assessed; request counters/logs for a defined window |
 | `status disable`, expired schedule, or names such as `temp` / `old` | Unused, obsolete, or safe to delete | Lifecycle review candidate; obtain owner and change history |
 | Object names containing UAT, DEV, PROD, PCI, CDE, or DMZ | Confirmed prohibited inter-environment flow | Candidate classification; validate the authoritative zone/asset matrix |

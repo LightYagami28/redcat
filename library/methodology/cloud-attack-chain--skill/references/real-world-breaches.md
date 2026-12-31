@@ -6,7 +6,6 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ## Table of Contents
 
-
 1. [IMDS / Metadata Service Exploitation](#imds-breaches)
 2. [Public Storage (S3/GCS/Blob)](#public-storage-breaches)
 3. [Overpermissioned IAM / Wildcard Policies](#overperm-iam-breaches)
@@ -26,7 +25,6 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ### Capital One Breach (2019)
 
-
 - **Pattern**: SSRF → IMDSv1 → SA/role credential theft → S3 data exfil
 - **Root cause**: WAF misconfiguration allowed SSRF on EC2 running with overpermissioned IAM role.
   IMDSv2 not enforced. Instance role had `s3:GetObject` + `s3:ListBucket` on sensitive data buckets.
@@ -39,7 +37,6 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ### F5 Labs IMDS Campaign (March 2025)
 
-
 - **Pattern**: Automated large-scale SSRF scanning targeting IMDS endpoints
 - **Attack**: 4-day campaign using common SSRF parameters (url, dest, file, redirect, target, uri)
   systematically targeting EC2 IMDS at scale
@@ -47,7 +44,6 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Lesson**: IMDS exploitation is now automated and commodity — not targeted, not sophisticated
 
 ### CVE-2025-53767 — Azure IMDS Cross-Tenant
-
 
 - **Pattern**: SSRF → Azure IMDS → Managed Identity token → cross-tenant lateral movement
 - **Attack**: SSRF in Azure OpenAI service exploited to retrieve MI tokens, then used for
@@ -61,14 +57,12 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ### Twitch Source Code Leak (2021)
 
-
 - **Pattern**: Misconfigured server/storage access controls
 - **Attack**: Entire Twitch source code, internal tools, creator payment data exfiltrated
 - **Impact**: 125GB of data including source code, payment records for streamers, internal security tools
 - **Lesson**: Storage access controls must be audited continuously, not set-and-forget
 
 ### Uber S3 Data Exposure (2016)
-
 
 - **Pattern**: Hardcoded AWS keys in GitHub repo → S3 access → 57M records
 - **Root cause**: Developers committed AWS access keys to a public GitHub repository.
@@ -80,13 +74,11 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ### Booz Allen Hamilton S3 Exposure (2017)
 
-
 - **Pattern**: Public S3 bucket containing classified defense data
 - **Impact**: 60,000+ classified DoD files publicly accessible. Top Secret/SCI clearance data exposed.
 - **Lesson**: S3 bucket ACLs defaulted to public. No bucket policy enforcement.
 
 ### LA Times Cryptomining via Public S3 (2018)
-
 
 - **Pattern**: Writable public S3 bucket hosting website assets
 - **Attack**: Attackers found public-writable S3 bucket → injected cryptomining JavaScript →
@@ -97,13 +89,13 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ### Numerous GCS Public Bucket Exposures
 
-
 - **Pattern**: `allUsers` with storage roles on GCS buckets
 - Multiple documented cases of patient health records, financial data, and PII exposed
   through misconfigured GCS bucket permissions
 - **Map to findings**: Any `allUsers` or `allAuthenticatedUsers` binding on storage roles
 
 ### BlueBleed — Microsoft Azure Blob Storage Exposure (October 2022)
+
 - **Pattern**: Misconfigured Azure Blob Storage → public unauthenticated access to massive B2B dataset
 - **Root cause**: Microsoft's own Azure Blob Storage endpoint was misconfigured, leaving it publicly
   accessible without authentication. The bucket was publicly indexed and appeared in search engines
@@ -133,6 +125,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
   access logging, delayed incident response, insufficient customer notification processes.
 
 ### Power Apps Portal Default Config Exposure (2021)
+
 - **Pattern**: Microsoft Power Apps portals using default configurations exposed millions of records
 - **Root cause**: Default settings in Power Apps portals left OData APIs publicly accessible
 - **Impact**: 38 million records across 47 organizations exposed, including COVID vaccination data,
@@ -145,6 +138,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## Overpermissioned IAM / Wildcard Policies
 
 ### SolarWinds / SUNBURST (2020)
+
 - **Pattern**: Compromised supply chain → overpermissioned service accounts → Golden SAML →
   full cloud access across multiple organizations
 - **Root cause**: Malicious update in SolarWinds Orion → backdoor (SUNBURST) → access to AD FS →
@@ -158,6 +152,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Map to findings**: Any service account/SA/SP with admin/owner/editor role at broad scope
 
 ### Tesla Kubernetes Cryptojacking (2018)
+
 - **Pattern**: Exposed Kubernetes dashboard → no authentication → access to cloud credentials
 - **Attack**: Kubernetes dashboard exposed to internet without auth → attackers accessed pod
   with AWS credentials → cryptomining on Tesla's AWS infrastructure
@@ -169,12 +164,14 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## Credential Exposure / Leaked Keys
 
 ### Samsung GitHub Key Leak (2019)
+
 - **Pattern**: AWS keys committed to public GitLab/GitHub repositories
 - **Attack**: Samsung developers committed private keys, AWS credentials, and source code
   to public repositories. Internal credentials for Samsung's SmartThings platform exposed.
 - **Impact**: Access to internal AWS infrastructure, potential customer data exposure
 
 ### Codecov Supply Chain → Customer AWS Keys (2021)
+
 - **Pattern**: CI/CD supply chain compromise → credential exfiltration
 - **Attack**: Codecov bash uploader modified to exfiltrate environment variables from CI
   environments of all Codecov customers → AWS keys, Azure tokens, GCP SA keys harvested
@@ -183,6 +180,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Map to findings**: Any credential in environment variables, CI/CD configs, or repos
 
 ### CircleCI Breach (2023)
+
 - **Pattern**: Stolen SSO session → internal systems → customer secret exfiltration
 - **Attack**: Employee SSO session stolen via malware → accessed internal CircleCI systems →
   exfiltrated customer secrets and environment variables stored in CircleCI
@@ -194,6 +192,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## Cross-Account / Cross-Tenant Trust Abuse
 
 ### Midnight Blizzard → Microsoft (January 2024)
+
 - **Pattern**: Password spray on legacy tenant → OAuth app cross-tenant trust → email exfil
 - **Root cause**: Legacy test tenant without MFA. OAuth application in test tenant had
   cross-tenant access to Microsoft corporate production tenant.
@@ -207,6 +206,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
   accounts without MFA
 
 ### Numerous AWS Cross-Account Role Chain Incidents
+
 - **Pattern**: Overly permissive `sts:AssumeRole` trust policies allowing chain escalation
 - Multiple documented pentests and incidents where Organization management account access
   led to full child account compromise via `OrganizationAccountAccessRole`
@@ -219,6 +219,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ### Codecov (2021) — see Credential Exposure section
 
 ### tj-actions/changed-files GitHub Action Compromise (2025)
+
 - **Pattern**: Trusted third-party GitHub Action compromised → customer CI/CD pipelines poisoned
 - **Attack**: Widely-used GitHub Action compromised → malicious code injected → exfiltrated
   secrets from all repositories using the action
@@ -228,11 +229,13 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ### SolarWinds Build System (2020) — see SolarWinds above
 
 ### Event-Stream npm Package (2018)
+
 - **Pattern**: Trusted open source package maintainer social engineered → malicious update
 - **Impact**: Targeted cryptocurrency wallet theft via supply chain
 - **Lesson**: Dependencies in build pipelines are attack surface
 
 ### whoAMI — AMI Name Confusion Attack (fwd:cloudsec 2025)
+
 - **Pattern**: Attacker publishes AMI matching victim's internal naming convention → automation pulls
   wrong AMI → EC2 launches with attacker-controlled OS
 - **Root cause**: When Terraform, launch templates, or scripts use AMI name filters (e.g., `name =
@@ -255,9 +258,10 @@ that caused [breach] affecting [N] records with [M] financial impact."
 
 ## Identity & Federation Abuse
 
-### SolarWinds Golden SAML (2020) — see SolarWinds above. The defining case.
+### SolarWinds Golden SAML (2020) — see SolarWinds above. The defining case
 
 ### Entra ID Actor Token Vulnerability (2025)
+
 - **Pattern**: Identity platform authentication bypass → any-user impersonation
 - **Attack**: Flaw in Actor Token (on-behalf-of) handling → impersonate ANY user in ANY tenant
   including Global Administrators. Zero MFA, zero CA, zero alerts, zero logs.
@@ -265,6 +269,7 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Map to findings**: Defense-in-depth gaps in identity configurations
 
 ### Okta Breach via Lapsus$ (2022)
+
 - **Pattern**: Third-party support contractor compromise → identity platform access
 - **Attack**: Lapsus$ compromised Sitel (Okta support contractor) → accessed Okta's internal
   support tools → could view/modify customer Okta tenants
@@ -278,18 +283,21 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ### Tesla K8s Dashboard (2018) — see Overpermissioned IAM section
 
 ### IngressNightmare — CVE-2025-1974 (2025)
+
 - **Pattern**: Unauthenticated RCE in Kubernetes Ingress NGINX Controller
 - **Attack**: No authentication required → RCE → access to ALL secrets across ALL namespaces
 - **Impact**: 48% of cloud environments affected. Full cluster compromise.
 - **Map to findings**: K8s ingress configurations, NGINX ingress controller versions
 
 ### Siloscape (2021)
+
 - **Pattern**: First known malware targeting Windows containers → escape to K8s node
 - **Attack**: SQL injection in containerized app → container escape via known Windows vuln →
   K8s node access → cluster compromise
 - **Map to findings**: Privileged containers, Windows containers without security controls
 
 ### EKS Pod Identity Credential Interception (Wiz, 2025)
+
 - **Pattern**: Pod Identity Agent unencrypted HTTP → credential sniffing
 - **Attack**: Containers with `hostNetwork: true` sniff IAM credentials of other pods
 - **Map to findings**: EKS Pod Identity configurations, pods with hostNetwork
@@ -299,13 +307,16 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## Logging & Detection Gaps
 
 ### Multiple Breaches With Delayed Detection
+
 Common pattern across breaches: organizations without proper cloud logging detect breaches
 months to years after initial compromise.
+
 - Capital One: months of undetected exfiltration
 - SolarWinds: 9+ months of undetected presence
 - Midnight Blizzard: detected only after email exfil was noticed
 
 ### CloudTrail/Logging Manipulation in the Wild
+
 - JavaGhost (2024-2025): Enabled all 13 disabled AWS regions to deploy resources where monitoring
   didn't exist. Used `GetFederationToken` to avoid standard authentication logging patterns.
 - Multiple documented incidents of attackers using `PutEventSelectors` to silently disable
@@ -318,6 +329,7 @@ months to years after initial compromise.
 ## Cloud Ransomware
 
 ### Codefinger S3 SSE-C Ransomware (January 2025)
+
 - **Pattern**: Stolen AWS keys → re-encrypt S3 with SSE-C (customer-provided key) → ransom demand
 - **Attack**: Obtain AWS credentials → re-encrypt all S3 objects using SSE-C with attacker's key →
   AWS does NOT store the key (only irreversible HMAC) → set 7-day lifecycle deletion → ransom note
@@ -326,6 +338,7 @@ months to years after initial compromise.
 - **Map to findings**: Any credential with `s3:PutObject` + `s3:GetObject` on sensitive buckets
 
 ### Azure Blob Ransomware Campaigns (2025)
+
 - **Pattern**: Stolen storage account keys → encrypt/delete blob data → ransom demand
 - Microsoft Security Blog (October 2025) documented attack chains targeting Azure Blob Storage
 - **Map to findings**: Storage accounts with shared key access enabled, broad blob data access
@@ -335,6 +348,7 @@ months to years after initial compromise.
 ## Serverless / Cloud Function Abuse
 
 ### Denonia Cryptominer (2022)
+
 - **Pattern**: First known malware specifically targeting AWS Lambda
 - **Attack**: Custom Go-based cryptominer designed to run within Lambda execution environment,
   using DNS over HTTPS to communicate with mining pool to evade VPC network restrictions
@@ -342,6 +356,7 @@ months to years after initial compromise.
 - **Map to findings**: Lambda functions with broad permissions, no VPC configuration
 
 ### Cloud Function Admin → Project Takeover (R3d Buck3T, 2025)
+
 - **Pattern**: Cloud Functions Admin role → rebind function SA → steal Owner token
 - **Attack**: Enumerate SAs → find one with Owner → deploy function bound to Owner SA →
   exfiltrate token → full project takeover
@@ -352,6 +367,7 @@ months to years after initial compromise.
 ## DNS & Subdomain Takeover
 
 ### Microsoft Subdomain Takeovers (Ongoing)
+
 - **Pattern**: Dangling DNS records pointing to decommissioned Azure resources
 - Multiple researchers have documented hundreds of Microsoft-owned subdomains vulnerable to takeover
   via unclaimed Azure resources (Web Apps, Cloud Services, Traffic Manager)
@@ -359,6 +375,7 @@ months to years after initial compromise.
 - **Map to findings**: CNAME records pointing to Azure/AWS/GCP services that no longer exist
 
 ### S3 Subdomain Takeover → Cookie Theft (Multiple)
+
 - **Pattern**: CNAME to deleted S3 bucket → attacker claims bucket name → serves content on
   victim's domain → steal cookies set for parent domain
 - **Map to findings**: DNS records pointing to S3 buckets that don't exist in the account
@@ -368,6 +385,7 @@ months to years after initial compromise.
 ## GCP-Specific Incidents
 
 ### Sys:All — GKE RBAC Misconfiguration (Orca Security, Jan 2024)
+
 - **Pattern**: `system:authenticated` RBAC group (all Google account holders) given overpermissive roles
 - **Impact**: 250,000+ internet-exposed GKE clusters affected. A publicly traded company had immediate
   cluster-admin compromise possible from any Gmail account.
@@ -375,6 +393,7 @@ months to years after initial compromise.
 - **Map to findings**: GKE clusters with `system:authenticated` in ClusterRoleBindings
 
 ### GCP Cryptomining Campaigns (Google Threat Horizons, 2021–2026)
+
 - **Pattern**: Compromised GCP instances used for cryptocurrency mining
 - **Impact**: 86% of compromised instances used for cryptomining. Miners deployed within 1 hour of
   instance creation. In H1 2024, 59% of intrusions were cryptomining-motivated.
@@ -382,12 +401,14 @@ months to years after initial compromise.
 - **Map to findings**: Default SA with broad permissions, publicly exposed SSH, no MFA
 
 ### North Korean UNC4899 GCP Targeting (Google TAG / Mandiant, 2024–2025)
+
 - **Pattern**: Cryptocurrency theft using Google Cloud CLI over anonymous VPN, Kubernetes container breakout
 - **Attack**: Compromised developer → privileged K8s container → breakout → cloud API access via gcloud CLI
 - **Impact**: QUIETVAULT (Nx NPM supply chain) → GitHub PAT theft → downstream cloud compromise
 - **Map to findings**: K8s pods with excessive privileges, missing Workload Identity
 
 ### DeleFriend — Domain-Wide Delegation Exploitation (Hunters, Nov 2023)
+
 - **Pattern**: DWD config bound to SA OAuth ID, not to specific keys → anyone with `iam.serviceAccountKeys.create`
   can exploit existing delegation
 - **Impact**: Full Google Workspace takeover — impersonate any user, access Gmail, Drive, Admin SDK.
@@ -395,6 +416,7 @@ months to years after initial compromise.
 - **Map to findings**: Any SA with DWD enabled + any principal with `iam.serviceAccountKeys.create` on that SA
 
 ### ConfusedFunction Supply Chain (Tenable, July 2024)
+
 - **Pattern**: Cloud Function creation triggers hidden Cloud Build instance with Editor-equivalent SA
 - **Impact**: Dependency confusion → RCE as Cloud Build SA → Editor-level access to entire project.
   **Legacy instances (pre-June 2024) remain vulnerable.**
@@ -407,7 +429,7 @@ months to years after initial compromise.
 Use this table to quickly find precedents when analyzing configs:
 
 | Misconfiguration Pattern | Key Breach Precedent | Impact Scale |
-|---|---|---|
+| --- | --- | --- |
 | SSRF + IMDSv1/metadata without protection | Capital One (106M records, $80M) | Catastrophic |
 | Public S3/GCS/Blob with sensitive data | BlueBleed/Microsoft (2.4TB, 65K entities, 111 countries) | Catastrophic |
 | Public Azure Blob Storage misconfiguration | BlueBleed (335K emails, 548K users exposed) | Catastrophic |

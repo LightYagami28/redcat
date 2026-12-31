@@ -3,6 +3,7 @@
 ## LLM Guard
 
 ### Pipeline functions
+
 | Function | Signature | Returns |
 |----------|-----------|---------|
 | `scan_prompt` | `scan_prompt(scanners, prompt)` | `(sanitized_prompt, results_valid: dict, results_score: dict)` |
@@ -13,11 +14,13 @@
 `Anonymize`, `BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Code`, `Gibberish`, `InvisibleText`, `Language`, `PromptInjection`, `Regex`, `Secrets`, `Sentiment`, `TokenLimit`, `Toxicity`
 
 ### Output scanners (20)
+
 `BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Bias`, `Code`, `Deanonymize`, `JSON`, `Language`, `LanguageSame`, `MaliciousURLs`, `NoRefusal`, `ReadingTime`, `FactualConsistency`, `Gibberish`, `Regex`, `Relevance`, `Sensitive`, `Sentiment`, `Toxicity`, `URLReachability`
 
 ### Common scanner parameters
+
 | Scanner | Key params |
-|---------|-----------|
+| --------- | ----------- |
 | `PromptInjection` | `threshold=0.5`, `match_type=MatchType.FULL\|SENTENCE` |
 | `Toxicity` | `threshold=0.5` |
 | `Secrets` | `redact_mode="all"\|"partial"\|"hash"` |
@@ -28,7 +31,7 @@
 ## Llama Guard 3 (transformers)
 
 | Operation | Call |
-|-----------|------|
+| ----------- | ------ |
 | Load tokenizer | `AutoTokenizer.from_pretrained("meta-llama/Llama-Guard-3-8B")` |
 | Load model | `AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")` |
 | Build prompt | `tokenizer.apply_chat_template(chat, return_tensors="pt")` |
@@ -40,6 +43,7 @@ Role of last message determines mode: last turn `user` = prompt classification; 
 ## NeMo Guardrails
 
 ### Config structure
+
 ```
 config/
   config.yml      # models, rails, prompts
@@ -50,21 +54,23 @@ config/
 ### config.yml key sections
 
 | Section | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `models:` | list of `{type, engine, model}`; `type: main` is the app LLM, `type: content_safety` for Llama Guard |
 | `rails.input.flows` | input-stage flows e.g. `self check input`, `content safety check input $model=content_safety` |
 | `rails.output.flows` | output-stage flows e.g. `self check output` |
 | `prompts:` | task templates (`self_check_input`, `self_check_output`) |
 
 ### Python API
+
 | Call | Purpose |
-|------|---------|
+| ------ | --------- |
 | `RailsConfig.from_path("./config")` | Load configuration |
 | `LLMRails(config)` | Instantiate rails engine |
 | `rails.generate(messages=[...])` | Run input rails → LLM → output rails |
 | `rails.generate_async(...)` | Async variant |
 
 ### CLI
+
 | Command | Purpose |
 |---------|---------|
 | `nemoguardrails chat --config=./config` | Interactive chat with rails applied |

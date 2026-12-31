@@ -1,13 +1,14 @@
 <!-- ../compliance/cis-controls-v8.1.md -->
 ---
+
 name: cis-controls-v8.1
-description: CIS Critical Security Controls, version 8.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v8.0 May 2021 safeguards) is a citation-verifier quarantine reason.
+description: CIS Critical Security Controls, version 8.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v8.0 May 2021 safeguards) is a citation-verifier quarantine reason
 ---
 
 # CIS Critical Security Controls v8.1
 
 **Published:** June 2024 (minor revision of v8.0, which was May 2021)
-**Source:** https://www.cisecurity.org/controls
+**Source:** <https://www.cisecurity.org/controls>
 **Pinned version:** 8.1
 
 ## Controls cited by our detectors
@@ -15,7 +16,7 @@ description: CIS Critical Security Controls, version 8.1, published June 2024. U
 Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any safeguard NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
-|---|---|---|
+| --- | --- | --- |
 | 4.1 | Establish and maintain a secure configuration process | any-any-broadness, allow-any-protocol, admin-services, default-deny-presence, rules-no-comments, duplicate-rule, shadow-rule, contradicting-rule, object-group-expansion, port-range-too-broad, unused-rule |
 | 4.4 | Implement and manage a firewall on servers | any-any-broadness, allow-any-ip, allow-any-protocol, port-range-too-broad, risky-service |
 | 4.7 | Manage default accounts on enterprise assets and software | rules-no-comments |

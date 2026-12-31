@@ -143,4 +143,3 @@ def safe_file_access(user_input, base_dir):
 关键原则: 路径规范化(realpath/normpath) -> 目录边界校验 -> 白名单验证 -> 最小权限运行
 
 ---
-

@@ -24,7 +24,7 @@ build, installed .NET runtime, patch level, and what RPC/COM endpoints are still
 ## Modern 2024-2026 variant matrix (verified)
 
 | Variant | Coercion surface | Coverage | When to use |
-|---------|------------------|----------|-------------|
+| --------- | ------------------ | ---------- | ------------- |
 | **GodPotato** | DCOM/OXID resolver (local) | Server 2012–2022, Win8–11; **no outbound** | Default modern choice; pick the `-NET2/-NET35/-NET4` exe matching installed .NET |
 | **SigmaPotato** | GodPotato fork + .NET reflection | Win8–11, Server 2012–2022 | Fileless (load-from-memory), built-in `--revshell`, bypasses 1024-char cmd limit |
 | **PrintNotifyPotato** | PrintNotify/Print Workflow COM | Win10/11, Server 2012–2022 | Pure COM, no RPC redirector → drop-in when Defender blocks RoguePotato's RPC bind; survives PrintNightmare hardening |
@@ -138,7 +138,6 @@ IOCs: SYSTEM-integrity `cmd/powershell` whose parent is a service worker (`w3wp`
 - Clean up: remove any dropped `*Potato*.exe`, kill orphaned pipe servers, delete added local users.
 
 ## References
-
 
 - BeichenDream/GodPotato; tylerdotrar/SigmaPotato; itm4n/PrintSpoofer & FullPowers
 - antonioCoco/JuicyPotatoNG & RoguePotato; zcgonvh/EfsPotato; bugch3ck/PrintNotifyPotato; DCOMPotato

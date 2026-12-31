@@ -3,6 +3,7 @@
 ## Shannon Entropy Calculation
 
 ### Python Implementation
+
 ```python
 import math
 from collections import Counter
@@ -16,7 +17,7 @@ def shannon_entropy(text):
 ### Threshold Values
 
 | Entropy | Classification |
-|---------|---------------|
+| --------- | --------------- |
 | < 2.5 | Normal domain (e.g., "google") |
 | 2.5 - 3.5 | Borderline (monitor) |
 | > 3.5 | Suspicious (likely DGA/tunneling) |
@@ -25,6 +26,7 @@ def shannon_entropy(text):
 ## Splunk DNS Queries
 
 ### Tunneling Detection
+
 ```spl
 index=dns sourcetype="stream:dns"
 | eval subdomain_len=len(mvindex(split(query,"."),0))
@@ -33,6 +35,7 @@ index=dns sourcetype="stream:dns"
 ```
 
 ### DGA Detection
+
 ```spl
 index=dns
 | eval sld=mvindex(split(query,"."), -2)
@@ -41,6 +44,7 @@ index=dns
 ```
 
 ### Volume Anomaly
+
 ```spl
 index=dns earliest=-24h
 | bin _time span=1h
@@ -51,6 +55,7 @@ index=dns earliest=-24h
 ```
 
 ### TXT Record Abuse
+
 ```spl
 index=dns query_type="TXT"
 | stats count AS txt_queries by src_ip
@@ -60,8 +65,9 @@ index=dns query_type="TXT"
 ## Zeek DNS Log Format
 
 ### Log Fields (dns.log)
+
 | Column | Field | Description |
-| --------|-------|-------------|
+| -------- | ------- | ------------- |
 | 0 | ts | Timestamp |
 | 2 | id.orig_h | Source IP |
 | 4 | id.resp_h | DNS server IP |
@@ -71,6 +77,7 @@ index=dns query_type="TXT"
 | 21 | answers | Response answers |
 
 ### Zeek CLI Analysis
+
 ```bash
 cat dns.log | zeek-cut query qtype_name id.orig_h | sort | uniq -c | sort -rn
 ```
@@ -78,7 +85,7 @@ cat dns.log | zeek-cut query qtype_name id.orig_h | sort | uniq -c | sort -rn
 ## DNS Tunneling Tools (Detection Signatures)
 
 | Tool | DNS Pattern |
-|------|-------------|
+| ------ | ------------- |
 | iodine | `*.pirate.sea` (TXT/NULL records) |
 | dnscat2 | `*.dnscat.` prefix in queries |
 | dns2tcp | `*.dns2tcp.` pattern |
@@ -87,12 +94,14 @@ cat dns.log | zeek-cut query qtype_name id.orig_h | sort | uniq -c | sort -rn
 ## Passive DNS Lookup APIs
 
 ### Farsight DNSDB
+
 ```bash
 curl -H "X-API-Key: $KEY" \
   "https://api.dnsdb.info/dnsdb/v2/lookup/rrset/name/evil.com/A"
 ```
 
 ### VirusTotal Domain Resolutions
+
 ```bash
 curl -H "x-apikey: $KEY" \
   "https://www.virustotal.com/api/v3/domains/evil.com/resolutions"
@@ -101,12 +110,14 @@ curl -H "x-apikey: $KEY" \
 ## Cisco Umbrella (OpenDNS) Investigate API
 
 ### Domain Categorization
+
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
   "https://investigate.api.umbrella.com/domains/categorization/evil.com"
 ```
 
 ### Security Information
+
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
   "https://investigate.api.umbrella.com/security/name/evil.com"

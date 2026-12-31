@@ -294,7 +294,7 @@ I can implement the global version — just confirm.
 ## Anti-Patterns Summary
 
 | Principle | Anti-Pattern | Fix |
-| ---|---|---|
+| --- | --- | --- |
 | Think Before Coding | Silently assumes file format, fields, scope | List assumptions explicitly; ask for clarification |
 | Simplicity First | Strategy pattern for a single discount calculation | One function until complexity is actually needed |
 | Surgical Changes | Reformats quotes, adds type hints while fixing a bug | Only change lines that fix the reported issue |

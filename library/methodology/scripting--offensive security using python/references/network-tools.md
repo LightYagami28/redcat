@@ -12,7 +12,7 @@
 ## Library selection
 
 | Need | Library |
-| ---|---|
+| --- | --- |
 | Packet crafting, ARP, ICMP, raw layer work | `scapy` |
 | High-level TCP/UDP sockets | `socket` (stdlib) |
 | Nmap integration from Python | `python-nmap` |

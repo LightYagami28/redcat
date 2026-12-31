@@ -28,7 +28,6 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > **Authorized Use Only:** Build timelines only from evidence you are authorized to analyze. Work from forensic images/copies and preserve chain of custody.
 
 ## Overview
@@ -52,17 +51,21 @@ The resulting timeline is enormous, so analysts triage it in **Timesketch** — 
 ## Prerequisites
 
 - Install Plaso (Docker is the supported, reproducible method):
+
   ```bash
   docker pull log2timeline/plaso
   # Run a tool, mounting your evidence/output directory
   docker run -v /cases:/data log2timeline/plaso log2timeline.py --version
   ```
+
   Alternatively on Ubuntu via the GIFT PPA:
+
   ```bash
   sudo add-apt-repository ppa:gift/stable
   sudo apt-get update && sudo apt-get install -y plaso-tools
   ```
-- A Timesketch instance (docker-compose deployment from https://github.com/google/timesketch) for triage.
+
+- A Timesketch instance (docker-compose deployment from <https://github.com/google/timesketch>) for triage.
 - A forensic image (E01/raw) or mounted file system.
 
 ## Objectives
@@ -83,23 +86,31 @@ Plaso is a defensive forensics engine; the mapping reflects the anti-forensic ad
 ## Workflow
 
 ### 1. Extract events into a storage file
+
 `log2timeline.py` writes a `.plaso` file from a source. `--storage-file` names the output; the source can be an `.E01`, raw image, mount point, or directory.
+
 ```bash
 log2timeline.py --storage-file timeline.plaso /cases/greendale/image.E01
 ```
+
 Scope parsers for speed/relevance with `--parsers` (presets like `win7`, `webhist`, or explicit parser names):
+
 ```bash
 log2timeline.py --parsers "win7,!filestat" --storage-file timeline.plaso /cases/image.E01
 ```
 
 ### 2. Inspect the storage file
+
 `pinfo.py` reports source, parsers used, event counts, and any warnings.
+
 ```bash
 pinfo.py timeline.plaso
 ```
 
 ### 3. Export a filtered super timeline (CSV)
+
 `psort.py` selects an output module with `-o`, writes with `-w`, normalizes the timezone with `--output-time-zone`, and accepts an event filter expression to scope a date range.
+
 ```bash
 psort.py --output-time-zone 'UTC' \
   -o l2tcsv \
@@ -107,19 +118,25 @@ psort.py --output-time-zone 'UTC' \
   timeline.plaso \
   "date > datetime('2026-01-01T00:00:00') AND date < datetime('2026-01-27T00:00:00')"
 ```
+
 For Timesketch-friendly JSON lines, use the `json_line` output module:
+
 ```bash
 psort.py --output-time-zone 'UTC' -o json_line -w supertimeline.jsonl timeline.plaso
 ```
 
 ### 4. One-step extraction + export with psteal
+
 `psteal.py` runs extraction and CSV export together for quick triage.
+
 ```bash
 psteal.py --source /cases/greendale/image.E01 -o l2tcsv -w supertimeline.csv
 ```
 
 ### 5. Import into Timesketch
+
 Use the official `timesketch_importer` CLI to upload the `.plaso` (or CSV/JSONL) into a sketch. Timesketch chunks/reassembles and indexes the file.
+
 ```bash
 timesketch_importer \
   --host http://127.0.0.1:5000 \
@@ -130,29 +147,32 @@ timesketch_importer \
 ```
 
 ### 6. Triage in Timesketch
+
 In the sketch UI:
+
 - Filter to a suspicious window or `data_type` (e.g. `windows:evtx:record`, `fs:stat`).
 - Star/tag events of interest and add comments for collaboration.
 - Save searches and run analyzers (e.g. browser timeframe, similarity, sigma) over the timeline.
 - Build a narrative from corroborating events across artifact sources.
 
 ### 7. Hunt for anti-forensics
+
 Look for MACB timestamps that disagree with $UsnJrnl entries (timestomping), gaps or `EventLog cleared` (1102) records, and deleted-then-recreated files — all visible on the unified timeline.
 
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| Plaso (log2timeline) | Timeline engine + tools | https://github.com/log2timeline/plaso |
-| Plaso documentation | Tool usage and parsers | https://plaso.readthedocs.io/ |
-| Timesketch | Timeline analysis platform | https://github.com/google/timesketch |
-| Timesketch docs | Deployment, importer, analyzers | https://timesketch.org/ |
-| Plaso Docker image | Reproducible runtime | https://hub.docker.com/r/log2timeline/plaso |
+| ---------- | --------- | ------ |
+| Plaso (log2timeline) | Timeline engine + tools | <https://github.com/log2timeline/plaso> |
+| Plaso documentation | Tool usage and parsers | <https://plaso.readthedocs.io/> |
+| Timesketch | Timeline analysis platform | <https://github.com/google/timesketch> |
+| Timesketch docs | Deployment, importer, analyzers | <https://timesketch.org/> |
+| Plaso Docker image | Reproducible runtime | <https://hub.docker.com/r/log2timeline/plaso> |
 
 ## Key Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `log2timeline.py --storage-file out.plaso <source>` | Extract events |
 | `log2timeline.py --parsers <preset> ...` | Scope parsers |
 | `pinfo.py out.plaso` | Inspect storage file |

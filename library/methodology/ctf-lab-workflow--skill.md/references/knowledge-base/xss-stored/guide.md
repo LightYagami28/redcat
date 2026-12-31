@@ -45,7 +45,6 @@
 2. Submit representative payloads and show safe rendering.
 3. Report effective output encoding.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -70,7 +69,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub xss-stored 3](./images/github-03.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa65.png
-
 
 ## Source-Specific Files
 

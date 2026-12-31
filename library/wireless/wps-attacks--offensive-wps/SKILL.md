@@ -7,7 +7,6 @@ description: "WPS (Wi-Fi Protected Setup) PIN attack methodology — Pixie Dust 
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 WPS converts an 8-digit PIN into the network PSK via the M3/M4 message exchange. The PIN is split into 4-digit + 3-digit halves (the 8th digit is a checksum), giving only 11,000 effective combinations — and on vulnerable chipsets, the offline Pixie Dust attack recovers the PIN in seconds without ever sending an online attempt.
 
 ## Quick Workflow
@@ -46,7 +45,7 @@ sudo bully -b AA:BB:CC:DD:EE:FF -d -v 3 wlan0mon
 ```
 
 | Chipset | Vulnerable? |
-| ---|---|
+| --- | --- |
 | Ralink (RT chipsets) | Yes — most older D-Link, TP-Link, Edimax |
 | Realtek (RTL8xxx) | Yes — many TRENDnet, Belkin |
 | Broadcom (older firmware) | Often yes — specific model + firmware revs |
@@ -129,7 +128,7 @@ Hit rate is high on certain Belkin, ZyXEL, and Linksys models.
 ## Detection Considerations
 
 | Signal | Defender View |
-|---|---|
+| --- | --- |
 | Reaver/bully traffic pattern | WIPS rule: rapid WPS exchange attempts |
 | PIN failures spike | WPS `Locked` flag flip |
 | Vendor PSK leaked offline | Undetectable — Pixie Dust is offline |

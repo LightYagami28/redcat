@@ -118,6 +118,6 @@ On Windows 10, enable Attack Surface Reduction (ASR) rules to block unsigned/unt
 
 - [Windows Malware Infecting Android](https://www.computerworld.com/article/2486903/windows-malware-tries-to-infect-android-devices-connected-to-pcs.html)
 - [iPhone Charging Cable Hack](https://techcrunch.com/2019/08/12/iphone-charging-cable-hack-computer-def-con/)
-- [Exploiting Smartphone USB ](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.226.3427&rep=rep1&type=pdf)
+- [Exploiting Smartphone USB](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.226.3427&rep=rep1&type=pdf)
 - [Atomic Red Team - T1091](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1091)
 - [MITRE ATT&CK - T1091](https://attack.mitre.org/techniques/T1091)

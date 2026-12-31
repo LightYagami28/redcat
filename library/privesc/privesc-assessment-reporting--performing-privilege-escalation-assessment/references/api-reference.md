@@ -3,7 +3,7 @@
 ## Linux Enumeration Commands
 
 | Command | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | `id && whoami` | Current user and group memberships |
 | `uname -a` | Kernel version for exploit matching |
 | `sudo -l` | Sudo permissions for current user |
@@ -16,7 +16,7 @@
 ## Windows Enumeration Commands
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `whoami /priv` | User privileges (SeImpersonate, SeDebug) |
 | `systeminfo` | OS version and hotfix level |
 | `wmic service get name,pathname,startmode` | Unquoted service paths |
@@ -26,7 +26,7 @@
 ## MITRE ATT&CK Techniques
 
 | Technique | ID | Description |
-| -----------|----|-------------|
+| ----------- | ---- | ------------- |
 | Sudo Abuse | T1548.003 | Exploiting sudo misconfiguration |
 | SUID/SGID Abuse | T1548.001 | Abusing setuid/setgid binaries |
 | Scheduled Task | T1053.003 | Cron job manipulation |
@@ -36,7 +36,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | `subprocess` | stdlib | Execute system enumeration commands |
 | `pathlib` | stdlib | File system permission checks |
 | `os` | stdlib | Access and write permission verification |

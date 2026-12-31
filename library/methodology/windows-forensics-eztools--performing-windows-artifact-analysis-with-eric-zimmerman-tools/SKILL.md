@@ -43,7 +43,6 @@ mitre_attack:
 
 Eric Zimmerman's EZ Tools suite is a collection of open-source forensic utilities that have become the global standard for Windows digital forensics investigations. Originally developed by a former FBI agent and current SANS instructor, these tools parse and analyze critical Windows artifacts including the Master File Table ($MFT), registry hives, prefetch files, event logs, shortcut (LNK) files, and jump lists. The suite integrates with KAPE (Kroll Artifact Parser and Extractor) for automated artifact collection and processing, producing structured CSV output that can be ingested into Timeline Explorer for visual analysis. EZ Tools are widely used by law enforcement, corporate incident responders, and forensic consultants worldwide.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing windows artifact analysis with eric zimmerman tools
@@ -114,7 +113,7 @@ MFTECmd.exe -f "C:\Cases\Evidence\$SDS" --csv C:\Cases\Output --csvf SDS_output.
 **Key Fields in MFT Output:**
 
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | EntryNumber | MFT record number |
 | ParentEntryNumber | Parent directory MFT record |
 | InUse | Whether the record is active or deleted |
@@ -248,7 +247,7 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 ## Forensic Artifacts Reference
 
 | Tool | Artifact | Location |
-| ------|----------|----------|
+| ------ | ---------- | ---------- |
 | MFTECmd | $MFT | Root of NTFS volume |
 | MFTECmd | $J (USN Journal) | $Extend\$UsnJrnl:$J |
 | PECmd | Prefetch files | C:\Windows\Prefetch\*.pf |
@@ -264,6 +263,7 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 ## Common Investigation Scenarios
 
 ### Malware Execution Evidence
+
 1. Parse Prefetch with PECmd to identify executed binaries
 2. Cross-reference with MFT for file creation timestamps
 3. Check Amcache.hve with RECmd for SHA1 hashes of executables
@@ -271,14 +271,12 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 
 ### Data Exfiltration Investigation
 
-
 1. Parse USN Journal with MFTECmd for file rename/delete operations
 2. Analyze LNK files with LECmd for recently accessed documents
 3. Review Shellbags with SBECmd for directory browsing activity
 4. Check for USB device connections in SYSTEM registry with RECmd
 
 ### Lateral Movement Detection
-
 
 1. Parse Security.evtx with EvtxECmd for logon events (4624, 4625)
 2. Analyze RDP-related event logs (Microsoft-Windows-TerminalServices)

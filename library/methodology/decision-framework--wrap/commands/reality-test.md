@@ -17,7 +17,7 @@ Identify key assumptions underlying your decision and design ways to test them w
 **What are you assuming to be true?**
 
 | Assumption | Confidence | Importance |
-|------------|------------|------------|
+| ------------ | ------------ | ------------ |
 | [assumption 1] | High/Med/Low | High/Med/Low |
 | [assumption 2] | High/Med/Low | High/Med/Low |
 | [assumption 3] | High/Med/Low | High/Med/Low |
@@ -29,7 +29,7 @@ Identify key assumptions underlying your decision and design ways to test them w
 For each key assumption, what would convince you it's wrong?
 
 | Assumption | What Would Change My Mind |
-|------------|--------------------------|
+| ------------ | -------------------------- |
 | [assumption] | [disconfirming evidence] |
 | [assumption] | [disconfirming evidence] |
 
@@ -59,7 +59,7 @@ If yes, what specifically makes us different?
 **Can we test this with a small experiment before fully committing?**
 
 | What to Test | The "Ooch" | What We'd Learn | Cost/Time |
-|--------------|-----------|-----------------|-----------|
+| -------------- | ----------- | ----------------- | ----------- |
 | [assumption] | [small test] | [insight] | [cost] |
 | [assumption] | [small test] | [insight] | [cost] |
 

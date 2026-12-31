@@ -47,7 +47,7 @@ tcpdump -l -n -s 5655 -i eth0 udp port 53
 ### DNS 模式选择
 
 | 模式 | 适用场景 | 代价 |
-|---|---|---|
+| --- | --- | --- |
 | `mode dns-txt` | 默认数据通道，容量相对更高 | TXT 查询特征更明显 |
 | `mode dns` | 只允许 A 记录查询的网络 | 带宽更低 |
 | `mode dns6` | IPv6/AAAA 查询可用的环境 | 依赖目标网络 IPv6 行为 |
@@ -68,7 +68,7 @@ jump <exec> <host> <pipe>
 常见错误可以直接指导下一步排查：
 
 | 错误码 | 含义 | 排查方向 |
-|---|---|---|
+| --- | --- | --- |
 | `2` | File Not Found | 目标上没有可连接的 Beacon，或 pipe name 错误 |
 | `5` | Access is denied | 凭据无效、权限不足，或令牌未正确切换 |
 | `53` | Bad Netpath | 主机不可达、名称解析失败，或双方没有可用信任路径 |
@@ -102,7 +102,7 @@ rportfwd
 Arsenal Kit 解决的是“生成物、内存特征、后渗透模块”如何适配目标环境的问题。它不能替代授权、网络路径和权限前提判断。
 
 | Kit | 解决的问题 | 适用时机 |
-|---|---|---|
+| --- | --- | --- |
 | Elevate Kit | 扩展 UAC bypass / 本地提权选项 | 内置 `elevate` / `runasadmin` 不满足目标版本时 |
 | Resource Kit | 修改 HTA、PowerShell、Python、VBA、VBS 模板 | 默认脚本模板被检测或需贴近目标业务样式时 |
 | Artifact Kit | 修改 EXE/DLL 生成模板 | 生成物落地即被静态查杀时 |

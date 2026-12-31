@@ -4,9 +4,8 @@
 
 ## Core Workflow
 
-
 | Command | What It Does |
-| :---|:---|
+| :--- | :--- |
 | `/recon` | Full recon pipeline — subdomain enum, live hosts, URL crawl, nuclei sweep |
 | `/hunt` | Vulnerability testing — IDOR, SSRF, XSS, SQLi, auth bypass, logic flaws |
 | `/validate` | 7-Question Gate + 4 pre-submission gates on the current finding |

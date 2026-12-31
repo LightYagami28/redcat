@@ -114,6 +114,7 @@ grep -rn "isNeedLogin\|wx\.request" unpacked/components/ 2>/dev/null | head -20
 **追踪规则**：每发现新页面路径 → 检查该页面对应的 JS 是否在分包中 → 对分包重复 Step 1-4。
 
 > ⛔ **进入 Step 1 前自问**
+>
 > ```
 > □ 是否获取到 app-service.js（主包）？
 > □ app.json 中声明的所有分包是否单独解包？
@@ -149,7 +150,7 @@ grep -n "wx\.request\b" app-service.js | grep -v "isNeedLogin" | head -20
 ### isNeedLogin:false 危险度分级
 
 | 场景 | 危险度 | 说明 |
-| ------|--------|------|
+| ------ | -------- | ------ |
 | `isNeedLogin:false` + 写操作（recharge/submit/update/add/delete） | P0 | 未认证写操作，最高优先 |
 | `isNeedLogin:false` + body 含用户标识符（pin/userId/openId/accountId） | P0 | IDOR 候选，优先验证 |
 | `isNeedLogin:false` + 读取个人数据（address/member/order/balance） | P1 | 未授权读取 |
@@ -169,6 +170,7 @@ grep -n "openId\|unionId" app-service.js | grep -v "getStorage\|wx\.\|Storage"
 ```
 
 > ⛔ **进入 Step 2 前自问**
+>
 > ```
 > □ 主包 + 所有分包的 isNeedLogin:false 是否全量扫描？
 > □ 每个命中行是否查看了前后 15 行（确认 url/functionId/data）？
@@ -215,6 +217,7 @@ grep -n "Jnos-User-\|X-Shop-\|X-Account-\|X-Tenant-\|X-User-\|client-id\|merchan
 ```
 
 **每个 Header 必须记录：**
+
 ```
 Header 名: client-id / Jnos-User-AccountId
 值来源: extConfig.merchantCode / wx.getStorageSync("jnos-account-id")
@@ -225,6 +228,7 @@ SQLi 风险: 若值可控且进入 DB 查询 → 高（⚠️ 别忽略 Header �
 ```
 
 > ⛔ **进入 Step 3 前自问**
+>
 > ```
 > □ 认证体系类型确认（JD SSO / 微信 openId / 自建 token / 签名机制）？
 > □ 签名机制是否存在（grep client-sign/sign/hmac）？
@@ -292,6 +296,7 @@ Step E: 枚举所有已知服务路径
 ```
 
 **每个发现必须记录：**
+
 ```
 类型: 请求签名密钥
 值: c21a0fd9369afd36c94221e3744e65d3
@@ -303,6 +308,7 @@ SQLi候选矩阵: 已建立（端点7个，字符串参数14个）
 ```
 
 > ⛔ **进入 Step 4 前自问**
+>
 > ```
 > □ 所有 grep 命令是否执行（不只执行部分）？
 > □ 发现 AK/SK → 是否立即测试权限？
@@ -327,6 +333,7 @@ sed -n '8840,8900p' app-service.js  # 替换为实际行号
 ```
 
 extConfig 常见隐藏字段：
+
 ```
 key / secretKey / sign_key     → 签名密钥（直接进 Step 3 利用链）
 merchantCode / merchant_code   → 商户号（签名组件）
@@ -347,6 +354,7 @@ curl -s -X POST "https://target.com/endpoint" \
 ```
 
 **常见隐藏参数名模式（必须全量尝试）：**
+
 ```
 身份类:  open_id / openid / union_id / unionid / user_id / member_id
          account_id / wechat_id / wx_id / phone / mobile / card_no
@@ -392,6 +400,7 @@ grep -n "if.*false\|if.*0 ==" app-service.js | head -10
 ```
 
 > ⛔ **进入 Step 4 前必答**
+>
 > ```
 > □ extConfig 所有字段是否提取完毕？
 > □ 至少对 3 个端点发送空 body 并记录了错误信息中的参数名？
@@ -475,6 +484,7 @@ done
 ```
 
 > ⛔ **进入 Step 5 前自问**
+>
 > ```
 > □ 主包 + 所有分包端点合并完成？
 > □ 每个发现的服务，同服务 CRUD 是否全量枚举？
@@ -532,6 +542,7 @@ curl -s 'https://{gateway}/?functionId={functionId}' \
 ### 5.4 值域变体（每个关键参数 ≥ 20 变体）
 
 **用户标识符类（pin/userId/openId/accountId/unionId）：**
+
 ```
 变体1:  自己的 ID（baseline）
 变体2:  他人 ID（IDOR 核心）
@@ -577,7 +588,7 @@ ID 值  → 记入IDOR候选池
 ### 5.6 响应判断
 
 | 响应 | 含义 | 下一步 |
-| ------|------|--------|
+| ------ | ------ | -------- |
 | `code:0` + 业务数据（无认证时） | 后端无独立鉴权 | P0/P1，立即进 validate |
 | `code:0` + 他人数据（换 ID 后） | IDOR 确认 | 多ID验证（≥3个），进 validate |
 | `code:504 "token失效"` + `isFromGateway:true` | 网关层已修复 | 记录已修复，存档 |
@@ -620,6 +631,7 @@ curl -s -X POST "https://target.com/endpoint" \
 ```
 
 **闭合信号判断（不只看 HTTP 状态码）：**
+
 ```
 □ HTTP 400 / 500 → 明显语法错误信号
 □ code/errorCode 字段值变化（例：200→400 / 0→1001）← 高频隐性信号
@@ -655,6 +667,7 @@ done
 ### Phase C: WAF 系统性绕过（SLEEP 和 BENCHMARK 都被拦时）
 
 **第一步：诊断被拦的最小单元（30秒定方向）**
+
 ```
 逐一发送：
   '           被拦？→ 单引号本身被过滤（换编码层）
@@ -754,6 +767,7 @@ print(f"database: '{result}'")
 ```
 
 > ⛔ **进入 Step 6 前自问**
+>
 > ```
 > □ SQLi 矩阵中每个参数都已执行 Phase A（JSON + form 两种格式）？
 > □ 有信号的参数是否执行了 Phase B BENCHMARK 验证（3次重复测量）？
@@ -879,7 +893,7 @@ print(f"database: '{result}'")
 ## 平台认证速查表
 
 | 平台 | 主认证 Token | 网关模式 | isNeedLogin:false 时丢弃的字段 | 签名机制 |
-|------|-------------|---------|-------------------------------|---------|
+| ------ | ------------- | --------- | ------------------------------- | --------- |
 | 京东系 | `pt_key`（JD SSO） | CBFF（functionId 路由） | pt_key / lsySession / lsyPin / x-jnos-token | 无（网关级认证） |
 | 微信自有 | `session_key` + `openId` | 直连 REST | Authorization / custom-token | 无或自建 |
 | 自建签名系 | 无session，仅签名 | 直连 REST | 无（签名本身就是认证） | MD5/HMAC(merchantCode+ts+key+body) |

@@ -66,6 +66,7 @@ Format the final output based on the target platform. Default to Generic if no p
 {Specific, actionable remediation. Reference exact line or function.}
 
 ---
+
 ```markdown
 
 ---
@@ -206,6 +207,7 @@ Format the final output based on the target platform. Default to Generic if no p
 
 **References:**
 {Prior audits, similar bugs, relevant EIPs or standards}
+
 ```
 
 ---

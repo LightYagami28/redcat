@@ -74,7 +74,7 @@ CSRF          : check token presence + validation + SameSite + method downgrade
 ### Likely-vuln-by-feature
 
 | Feature | Likely class |
-| ---------|---|
+| --------- | --- |
 | Login / auth | SQLi, brute force, timing |
 | Search | SQLi, XSS |
 | Comments / UGC | Stored XSS, CSRF |
@@ -89,7 +89,7 @@ CSRF          : check token presence + validation + SameSite + method downgrade
 ## Encoding by Context
 
 | Context | Encoding | Example |
-| ---|---|---|
+| --- | --- | --- |
 | URL parameter | URL | `?search=%3Cscript%3E` |
 | HTML body | HTML entities | `<div>&#60;script&#62;</div>` |
 | JS string | Unicode escape | `var x='<script>';` |

@@ -24,7 +24,7 @@ Every SPL token has four authority fields. Each retained authority = a rug vecto
 ### Authority Matrix
 
 | Authority | What It Does | Rug Vector | How to Check |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | **Mint Authority** | Can mint new tokens | Infinite mint → dump on LP | `spl-token display <mint>` → mint_authority |
 | **Freeze Authority** | Can freeze any token account | Freeze buyer accounts → honeypot | `spl-token display <mint>` → freeze_authority |
 | **Update Authority** | Can change metadata | Change name/symbol/image to scam | Metaplex metadata account → update_authority |
@@ -70,7 +70,6 @@ grep -rn "AuthorityType::FreezeAccount" src/ --include="*.rs"
 
 ### Red Flags
 
-
 - `mint_authority = Some(deployer_pubkey)` after token launch
 - `freeze_authority = Some(any_pubkey)` on a meme coin (legitimate use is rare)
 - No `set_authority(..., None)` call anywhere in the codebase
@@ -85,7 +84,7 @@ Token-2022 (SPL Token 2022) adds extensions that create NEW rug vectors not poss
 ### Extension Risk Matrix
 
 | Extension | Risk Level | Rug Vector |
-| ---|---|---|
+| --- | --- | --- |
 | **Transfer Hook** | CRITICAL | Hook program can block transfers → honeypot |
 | **Permanent Delegate** | CRITICAL | Delegate can transfer/burn ANY holder's tokens |
 | **Transfer Fee** | HIGH | Fee can be set to 100% on sells |
@@ -164,7 +163,6 @@ grep -rn "spl_token_2022\|token_2022\|Token2022" src/ --include="*.rs"
 
 ### Kill Signals (Safe)
 
-
 - No transfer hook extension on the mint
 - No permanent delegate extension
 - Transfer fee is 0 or reasonable (< 5%) and immutable
@@ -190,6 +188,7 @@ pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding c
 ### Attack Vectors
 
 **Vector 1: Graduation Sniping**
+
 ```
 // The graduation transaction is visible in the mempool
 // Attackers watch for tokens approaching the $69K threshold
@@ -201,6 +200,7 @@ pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding c
 ```
 
 **Vector 2: Bundled Launch Buys**
+
 ```
 // Creator launches token AND buys with multiple wallets in same block
 // Creator owns 20-50% of supply at launch price
@@ -211,6 +211,7 @@ pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding c
 ```
 
 **Vector 3: Creator Fee Extraction (pump.fun Advanced)**
+
 ```
 // pump.fun takes 1% fee on trades
 // Some clone platforms modify the fee structure:
@@ -267,6 +268,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 ### Attack Vectors
 
 **Vector 1: LP Burn vs Lock**
+
 ```
 // Raydium CPMM: LP tokens minted to creator on pool creation
 // SAFE: LP tokens burned (sent to 1111...1111 address)
@@ -280,6 +282,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 ```
 
 **Vector 2: Pool Creation with Skewed Ratio**
+
 ```
 // Creator adds liquidity with extreme token/SOL ratio
 // Example: 1B tokens + 0.1 SOL
@@ -293,6 +296,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 ```
 
 **Vector 3: Concentrated Liquidity Position Manipulation (Orca Whirlpools)**
+
 ```
 // Orca uses concentrated liquidity (like Uniswap V3)
 // Creator opens position in very narrow range
@@ -302,6 +306,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 ```
 
 ### Grep Patterns
+
 ```bash
 # Raydium pool interactions
 grep -rn "raydium\|RaydiumSwap\|raydium_amm\|raydium_cp" src/ --include="*.rs"
@@ -326,6 +331,7 @@ Jupiter is Solana's dominant aggregator. Meme coin attacks can exploit Jupiter's
 ### Attack Vectors
 
 **Fake Pool Injection**
+
 ```
 // Attacker creates a fake pool on an obscure DEX
 // Pool has favorable price (lower than real pools)
@@ -338,6 +344,7 @@ Jupiter is Solana's dominant aggregator. Meme coin attacks can exploit Jupiter's
 ```
 
 **Price Oracle Manipulation via Jupiter**
+
 ```
 // Some protocols use Jupiter quotes as price oracle
 // Attacker manipulates a small pool → distorts Jupiter quote
@@ -381,6 +388,7 @@ pub fn transfer_authority_to_pda(ctx: Context<TransferAuth>) -> Result<()> {
 ```
 
 ### Grep Patterns
+
 ```bash
 # PDA derivation (check what PDAs control)
 grep -rn "find_program_address\|Pubkey::find_program_address" src/ --include="*.rs"
@@ -463,6 +471,7 @@ pub fn calculate_output(input: u64, reserve_in: u64, reserve_out: u64) -> Result
 ```
 
 ### Grep Patterns
+
 ```bash
 # Missing signer checks
 grep -rn "AccountInfo<'info>" src/ --include="*.rs" | grep -v "Signer\|/// \|//\|CHECK:"

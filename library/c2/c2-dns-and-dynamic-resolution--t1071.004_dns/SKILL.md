@@ -128,7 +128,7 @@ The following blogs have more information.
 
 <https://github.com/iagox86/dnscat2>
 
-https://github.com/lukebaggett/dnscat2-powershell
+<https://github.com/lukebaggett/dnscat2-powershell>
 
 **Supported Platforms:** windows
 

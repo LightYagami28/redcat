@@ -36,7 +36,6 @@ severity_boost: {}
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## High-Level Description
 
 Adversaries may search network shares on computers they have compromised to find files of interest. Sensitive data can be collected from remote systems via shared network drives (host shared directory, network file server, etc.) that are accessible from the current system prior to Exfiltration. Interactive command shells may be in use, and common functionality within cmd may be used to gather information.
@@ -81,7 +80,7 @@ copy \\#{remote}\C$\#{share_file} %TEMP%\#{local_file}
 ### Atomic Test 2: Copy a sensitive File over Administrative share with Powershell
 
 Copy from sensitive File from the c$ of another LAN computer with powershell
-https://twitter.com/SBousseaden/status/1211636381086339073
+<https://twitter.com/SBousseaden/status/1211636381086339073>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

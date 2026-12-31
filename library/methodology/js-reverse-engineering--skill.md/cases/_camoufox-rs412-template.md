@@ -11,7 +11,7 @@ success_score: n/a
 ## 基本信息
 
 | 字段 | 值 |
-| ---|---|
+| --- | --- |
 | 目标 URL | <https://example-rs-protected.com/api/v1/data> |
 | 加密参数 | FSSBBIl1UgzbN7N (cookie), x-bbf-token (header) |
 | 技术栈 | 瑞数 5/6 (RS), webpack, JSVMP 解释器, sdenv*.js |
@@ -137,7 +137,7 @@ mcp__reverse-skill__algo_translate_hint(by_object_summary=<minimize 输出>)
 ## 踩坑记录
 
 | # | 坑 | 症状 | 修复 |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 直接用 chrome-devtools-mcp navigate | 412 → 跳验证页 → 永远拿不到业务接口 | 切 camoufox-reverse-mcp |
 | 2 | navigator.webdriver = true (chromium 默认) | RS 第一波 JS 直接 reject | camoufox 默认就是 false（C++ 层） |
 | 3 | compare_env 输出 200+ 项, 全补一遍 stub | 还是 412, 不知哪个不对 | 用 `trace_property_access` 拿真读列表, 只补 30 个 |
@@ -156,7 +156,7 @@ mcp__reverse-skill__algo_translate_hint(by_object_summary=<minimize 输出>)
 ## 签名字段映射表
 
 | Header | 字段 | 来源 | 实测值 | 动态性 | 失效信号 |
-| ---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | FSSBBIl1UgzbN7N (cookie) | 全段 | sdenv 计算 | base64 串 ~200B | 动 | sdenv 主版本升级 |
 | x-bbf-token | nav.ua | navigator.userAgent | "Mozilla/5.0..." | 静 | UA 改 |
 | x-bbf-token | nav.plat | navigator.platform | "Win32" | 静 | 设备类型变 |

@@ -7,7 +7,6 @@ description: "Create, validate, and structure CodeMachine AI orchestrator workfl
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Overview
 
 CodeMachine is a CLI orchestrator that wraps AI coding engines (Claude Code, Codex, Cursor, etc.) into structured multi-agent workflows defined as JavaScript ES modules. This skill guides creation of correct, production-quality CodeMachine workflow packages from scratch.
@@ -214,7 +213,7 @@ description: "Creates implementation plan from requirements"
 **Directive actions:**
 
 | `action` | Effect |
-| ----------|--------|
+| ---------- | -------- |
 | `complete` / `continue` | Advance to next step |
 | `loop` | Return N steps back (requires module with `loopSteps`) |
 | `checkpoint` | Pause and await user confirmation |
@@ -246,7 +245,7 @@ Use in prompts as `{{placeholder_name}}` — expands to full file contents at ru
 **Built-in runtime placeholders** (no registration needed, always available):
 
 | Placeholder | Value |
-| -------------|-------|
+| ------------- | ------- |
 | `{{date}}` | Current date |
 | `{{project_name}}` | Active project name |
 | `{{selected_track}}` | User's selected track ID |
@@ -349,14 +348,12 @@ codemachine run "backend-dev[input:.codemachine/artifacts/plan.md,tail:100]"
 
 ### references/
 
-
 - `references/workflow-schema.md` — complete TypeScript WorkflowTemplate interface + all option types; load when writing complex workflows or debugging validation errors
 - `references/agent-config-schema.md` — full AgentDefinition, ModuleDefinition, SubAgentDefinition schemas; load when agent config has unusual requirements (conditional chains, MCP, nested conditions)
 - `references/prompt-patterns.md` — prompt structure patterns, XML-style controller prompts, directive variants, artifact hierarchy conventions; load when writing or reviewing prompt files
 - `references/orchestration-patterns.md` — interactive/autonomous/continuous/hybrid patterns, controller pattern, engine registry, CLI reference; load when designing the overall workflow execution model
 
 ### assets/
-
 
 - `assets/codemachine.json` — manifest template
 - `assets/main.agents.js` — annotated agent config template

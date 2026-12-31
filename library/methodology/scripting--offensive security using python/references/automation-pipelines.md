@@ -73,7 +73,7 @@ api_key = os.environ["VIRUSTOTAL_API_KEY"]  # not hardcoded
 Common security APIs and their primary use in pipelines:
 
 | API | Use case | Key rate limit |
-| ---|---|---|
+| --- | --- | --- |
 | VirusTotal | File/URL/IP reputation | 4 requests/min (free) |
 | AbuseIPDB | IP reputation, abuse score | 1 000/day (free) |
 | Shodan | Host exposure, open ports | 1 req/s (free) |

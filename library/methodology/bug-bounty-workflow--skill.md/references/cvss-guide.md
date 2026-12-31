@@ -12,9 +12,8 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 
 ### Attack Vector (AV)
 
-
 | Value | Code | When to use |
-| -------|------|-------------|
+| ------- | ------ | ------------- |
 | Network | N | Exploitable remotely over the internet / blockchain |
 | Adjacent | A | Requires access to the same network segment |
 | Local | L | Requires local access to the machine |
@@ -34,7 +33,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ### Privileges Required (PR)
 
 | Value | Code | When to use |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | None | N | No auth required |
 | Low | L | Normal user account |
 | High | H | Admin / privileged role required |
@@ -57,9 +56,8 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 
 ### Confidentiality (C)
 
-
 | Value | Code | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | None | N | No confidentiality impact |
 | Low | L | Limited info disclosure |
 | High | H | Full disclosure of sensitive data |
@@ -67,7 +65,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ### Integrity (I)
 
 | Value | Code | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | None | N | No integrity impact |
 | Low | L | Some data can be modified |
 | High | H | Complete loss of integrity / funds drained |
@@ -75,7 +73,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ### Availability (A)
 
 | Value | Code | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | None | N | No availability impact |
 | Low | L | Reduced performance, partial DoS |
 | High | H | Complete DoS, contract bricked |
@@ -85,7 +83,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ## Common Patterns
 
 | Finding Type | Typical Vector | Score Range |
-| ---|---|---|
+| --- | --- | --- |
 | Flash loan + fund drain | `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N` | 7.5 |
 | Single attester compromise (bridge) | `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H` | 9.1 |
 | Upgrade bypass (no timelock) | `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H` | 9.1 |
@@ -111,6 +109,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 4. In the report, show: vector string, numerical score, and a one-line justification for each metric selection.
 
 **Example:**
+
 ```
 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H → 10.0
 AV:N — exploitable from the internet via any RPC node

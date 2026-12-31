@@ -56,7 +56,7 @@ result. Rewrite the request until it has a subject, a decision it feeds, and a
 condition that would settle it.
 
 | Vague | Answerable |
-| ---|---|
+| --- | --- |
 | Investigate this company | Does this supplier have an undisclosed owner subject to sanctions, and does it operate from the address on the invoice? |
 | Who is this account | Is the operator of `@handle` the same person as the named ex-employee, or someone else? |
 | Look into this domain | Is `example.com` operated by the same party as the phishing domain, on shared infrastructure? |
@@ -88,7 +88,7 @@ first/fallback order.
 Type the workflow skill's name.
 
 | You have | Run |
-|---|---|
+| --- | --- |
 | A person's name or real identity | `find-anyone` |
 | A company, brand, or invoice entity | `x-ray-a-company` |
 | A domain, website, or IP | `recon-a-domain-passively` |

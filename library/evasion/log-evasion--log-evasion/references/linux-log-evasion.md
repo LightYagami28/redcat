@@ -500,7 +500,7 @@ struct dirent *readdir(DIR *dirp) {
 ## 五、对照表
 
 | 蓝队监控 | 触发条件 | 红队对策 |
-|----------|---------|---------|
+| ---------- | --------- | --------- |
 | auth.log SSH 记录 | SSH 登录 | 避免 SSH，用 Web Shell / C2 |
 | auth.log sudo 记录 | sudo 执行 | 直接 root session / 内核提权 |
 | auditd execve | 命令执行 | 禁用规则 / memfd_create |

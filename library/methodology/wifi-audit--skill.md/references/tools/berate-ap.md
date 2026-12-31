@@ -101,7 +101,7 @@ dhclient wlan3 -v
 ## Archivos de Estado del Relay
 
 | Archivo | Contenido |
-| ---------|-----------|
+| --------- | ----------- |
 | `/tmp/SYCOPHANT_STATE` | Estado: I=Idle, C=Challenge, Z=Complete |
 | `/tmp/CHALLENGE` | MSCHAPv2 challenge del AP real |
 | `/tmp/RESPONSE` | NT-Response de la victima |
@@ -111,7 +111,7 @@ dhclient wlan3 -v
 ## Flags Criticos de berate_ap
 
 | Flag | Efecto | Obligatorio |
-| ------|--------|-------------|
+| ------ | -------- | ------------- |
 | `--eap` | Modo Enterprise (EAP) | Si |
 | `--mana-wpe` | Captura credenciales WPE | Si |
 | `--wpa-sycophant` | Activa relay (`enable_sycophant=1`) | Si para relay |

@@ -35,7 +35,7 @@ Parameters are resolved by simple string replacement. Unresolved parameters (no 
 ## Frontmatter Fields
 
 | Field | Required | Description |
-|-------|----------|-------------|
+| ------- | ---------- | ------------- |
 | `name` | Yes | Human-readable recipe name |
 | `description` | Yes | What the recipe does (one sentence) |
 | `tool` | Yes | Which tool executes: `chrome-devtools`, `BrowserAgent`, or `UIReviewer` |
@@ -44,7 +44,7 @@ Parameters are resolved by simple string replacement. Unresolved parameters (no 
 ## Tool Selection
 
 | Tool | When to Use |
-|------|------------|
+| ------ | ------------ |
 | `chrome-devtools` | Deterministic steps, no AI reasoning needed |
 | `BrowserAgent` | Needs AI to decide what to do based on page content |
 | `UIReviewer` | Structured validation with assertions |

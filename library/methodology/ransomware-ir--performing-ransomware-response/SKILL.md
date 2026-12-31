@@ -144,7 +144,7 @@ OFAC Screening:         LockBit - not currently sanctioned entity (verify with c
 Evaluate recovery options in consultation with legal, executive leadership, and cyber insurance:
 
 | Option | Pros | Cons | Recommended When |
-| --------|------|------|-----------------|
+| -------- | ------ | ------ | ----------------- |
 | Restore from backup | No payment, no legal risk | Recovery time may be days | Clean backups available |
 | Free decryptor | No payment, fast | Rare availability | Variant has published decryptor |
 | Negotiate and pay | Potentially faster | No guarantee, legal risk, funds threat actors | No backups, business survival at stake |
@@ -185,7 +185,7 @@ Implement controls to prevent recurrence:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **Double Extortion** | Ransomware tactic combining file encryption with data exfiltration and threat to publish stolen data |
 | **Immutable Backup** | Backup storage that cannot be modified or deleted for a defined retention period, protecting against ransomware targeting backups |
 | **OFAC Sanctions** | U.S. Office of Foreign Assets Control restrictions that may prohibit ransom payments to sanctioned entities or jurisdictions |

@@ -80,7 +80,7 @@ Ask the tester to provide:
 Use the observations from Phase 1 to answer:
 
 | Question | What to look for |
-| ---|---|
+| --- | --- |
 | Does the value appear in the response? | Reflection = potential XSS/SSTI/header injection |
 | Does changing the value change response length/time? | Data-driven = potential SQLi/IDOR/logic flaw |
 | Does the value appear in an error message? | Stack trace, DB error, path disclosure |
@@ -123,7 +123,7 @@ Read the behavioral fingerprints file for detailed classification trees:
 **Quick classification guide:**
 
 | Observed behavior | Primary vector(s) to classify |
-|---|---|
+| --- | --- |
 | Value reflected in HTML body | XSS (reflected), SSTI |
 | Value reflected in JS context | DOM XSS, JS injection |
 | Value reflected in HTML attribute | Attribute injection, XSS |
@@ -241,6 +241,7 @@ After each phase, prompt the tester to record:
 - **Phase 5:** "Payload [X] triggered [Y response] — escalate and screenshot for PoC"
 
 All PoC requests and payloads should be documented with:
+
 1. Raw request (Burp Suite format preferred)
 2. Raw response (relevant excerpt)
 3. Payload used

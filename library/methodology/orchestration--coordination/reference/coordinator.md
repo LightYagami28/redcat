@@ -35,7 +35,7 @@ P6: Emit PHASE3_SUMMARY + exit
 ## Routing rules — when to spawn which role
 
 | Trigger | Role | File |
-| ---------|------|------|
+| --------- | ------ | ------ |
 | Broad recon needed; no clear theory yet | `executor-explore` | [executor-role.md](executor-role.md) |
 | Confirmed theory; ready for end-to-end exploit | `executor-exploit` | [executor-role.md](executor-role.md) |
 | At experiment count 5, 15, 25 (mandatory) | `skeptic` | [skeptic-role.md](skeptic-role.md) |

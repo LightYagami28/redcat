@@ -5,6 +5,7 @@
 ### Building Timing Profiles
 
 For each path group with 3+ requests, compute:
+
 - **Mean**: Average roundtrip time
 - **Median**: Middle value (less affected by outliers)
 - **Std Dev**: Variance measure
@@ -14,7 +15,7 @@ For each path group with 3+ requests, compute:
 ### Anomaly Thresholds
 
 | Ratio (max/min) | Std Dev / Mean | Classification |
-|-----------------|---------------|----------------|
+| ----------------- | --------------- | ---------------- |
 | > 5x | > 0.8 | Strong anomaly — likely application-level |
 | 3x - 5x | 0.5 - 0.8 | Moderate — investigate |
 | < 3x | < 0.5 | Likely network variance — ignore |
@@ -22,6 +23,7 @@ For each path group with 3+ requests, compute:
 ### Filtering Out Noise
 
 **Exclude:**
+
 1. First request to any endpoint: cold start (DNS, TLS, connection) inflates timing.
 2. Responses > 10 seconds: likely timeouts, not oracles.
 3. Groups with < 3 requests: insufficient data.
@@ -30,24 +32,28 @@ For each path group with 3+ requests, compute:
 ### Common Timing Oracle Patterns
 
 #### 1. User Enumeration via Login
+
 ```
 POST /api/auth/login (valid username, wrong password)   → 340ms (DB lookup + bcrypt compare)
 POST /api/auth/login (invalid username)                  → 45ms  (early return, no DB lookup)
 ```
 
 #### 2. Resource Enumeration
+
 ```
 GET /api/users/123 (existing user)    → 120ms (DB fetch + serialization)
 GET /api/users/999 (non-existing)     → 15ms  (early 404 return)
 ```
 
 #### 3. Blind SQL Injection
+
 ```
 GET /api/search?q=normal              → 80ms
 GET /api/search?q=normal' AND SLEEP(5)--  → 5080ms
 ```
 
 #### 4. Conditional Processing
+
 ```
 POST /api/password-reset (valid email)     → 2100ms (generate token + send email)
 POST /api/password-reset (invalid email)   → 30ms   (early return)
@@ -86,7 +92,7 @@ req.host.eq:"TARGET" AND req.path.regex:"/(auth|login|reset)(/|$)" AND resp.roun
 ### Impact Assessment
 
 | Oracle Type | What It Enables | Priority |
-|------------|----------------|----------|
+| ------------ | ---------------- | ---------- |
 | User enumeration (login) | Credential stuffing target list | P3 |
 | User enumeration (password reset) | Account targeting | P3 |
 | Resource enumeration (404 timing) | ID discovery for IDOR | P3 |

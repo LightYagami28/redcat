@@ -1,6 +1,5 @@
 # Dylib Hijacking & XPC Exploitation — Step-by-Step Techniques
 
-
 ---
 
 ## 1. DYLIB HIJACKING METHODOLOGY
@@ -85,7 +84,7 @@ codesign -s "Developer ID Application: ..." hijacked.dylib
 ### 1.6 Dylib Hijacking Priority Matrix
 
 | Hijack Type | Reliability | Stealth | Persistence | Prerequisite |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Weak dylib (missing) | High | High | Per-launch | Writable target path |
 | @rpath (writable prefix) | High | High | Per-launch | Writable rpath dir |
 | Proxy (replace existing) | High | Medium | Per-launch | Writable dylib location + re-export |
@@ -360,7 +359,7 @@ print(result["result"]["result"]["value"])
 ## 5. INJECTION TECHNIQUE COMPARISON MATRIX
 
 | Technique | Root Required | SIP Bypass Needed | Survives Reboot | TCC Inheritance | Stealth |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | DYLD_INSERT_LIBRARIES | No | No (if entitled) | No | Yes | Low |
 | Weak dylib hijack | No | No | Yes (per-launch) | Yes | High |
 | @rpath hijack | No | No | Yes (per-launch) | Yes | High |

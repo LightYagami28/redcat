@@ -4,7 +4,6 @@ Use this reference for framework-, library-, and product-specific web vulnerabil
 
 ## Table of Contents
 
-
 - [When to use this file](#when-to-use-this-file)
 - [High-value targets](#high-value-targets)
 - [Common exploit classes](#common-exploit-classes)
@@ -123,7 +122,7 @@ route the loot into the AD phase (`active-directory-technique`).
 
 Primary external anchors for current RSC/Next.js issues:
 
-- React advisory: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+- React advisory: <https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components>
 - Next.js advisory: <https://github.com/vercel/next.js/security/advisories/GHSA-9qr9-h5gf-34mp>
 
 ## See also

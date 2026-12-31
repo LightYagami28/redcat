@@ -27,6 +27,7 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 [Brief description of what we're analyzing]
 
 **Key Assumptions**
+
 - [Assumption 1]
 - [Assumption 2]
 
@@ -35,6 +36,7 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 ## Attack Surface Analysis
 
 **Entry Points / Vulnerabilities**
+
 | Vector | Description | Severity |
 |--------|-------------|----------|
 | [attack vector] | [how it could be exploited] | Critical/High/Med/Low |
@@ -44,11 +46,13 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 ## Failure Mode Analysis
 
 ### Technical/Operational Failures
+
 | Failure Mode | Trigger | Impact |
 |--------------|---------|--------|
 | [what could fail] | [what causes it] | [effect] |
 
 ### Human Failures
+
 | Failure Mode | Trigger | Impact |
 |--------------|---------|--------|
 | [human error] | [situation] | [consequence] |
@@ -60,6 +64,7 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 **If I wanted this to fail, I would...**
 
 ### Scenario 1: [Attack Name]
+
 - **Attack method**: [how they'd do it]
 - **Likelihood of success**: [High/Med/Low]
 - **Impact if successful**: [consequences]
@@ -83,10 +88,12 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 ## Blind Spot Analysis
 
 **What are we not seeing?**
+
 - [Blind spot 1]
 - [Blind spot 2]
 
 **What are we too optimistic about?**
+
 - [Over-optimism 1]
 
 ---
@@ -94,11 +101,13 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 ## Red Team Findings
 
 ### Critical Vulnerabilities (Must Address)
+
 | Vulnerability | Risk | Mitigation |
 |---------------|------|-----------|
 | [vulnerability] | [risk level] | [how to fix] |
 
 ### High-Priority Concerns
+
 | Concern | Recommendation |
 |---------|----------------|
 | [concern] | [recommendation] |
@@ -108,10 +117,12 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 ## Hardening Recommendations
 
 **Immediate actions**:
+
 1. [Action 1]
 2. [Action 2]
 
 **Ongoing monitoring**:
+
 1. [What to watch]
 
 ---

@@ -75,7 +75,7 @@ Attacker registers with `feedback@slack.com` on support portal → uses `support
 ### Issue Tracker Platforms
 
 | Platform | Email-In Format |
-| ---|---|
+| --- | --- |
 | GitLab Issues | `incoming+namespace/project@gitlab.com` |
 | GitHub Issues | Notification reply address |
 | Jira Service Management | `project@company.atlassian.net` |
@@ -134,7 +134,7 @@ Common vulnerable: `support@`, `contact@`, `info@`, `media@`, `brand@`, `team@`
 ## Attack Class Comparison
 
 | Attack | Prerequisite | What Intercepted | Impact |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Helpdesk email spoofing | DMARC `p=none`/missing | Support ticket | Account deletion, email change, 2FA removal |
 | Ticket Trick (issue tracker) | Public issue tracker w/ email-in | Verification email as issue | Join workspace, bypass domain verification |
 | Ticket Trick (support desk SSO) | Support portal w/o email verification | Verification email as ticket | Join workspace |

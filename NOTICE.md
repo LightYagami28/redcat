@@ -6,9 +6,9 @@ Upstream works retain their own licenses and usage terms.
 
 ## Framework
 
-- **Black-cat** — https://github.com/0rangec3t/Black-cat (v1.1.0)
+- **Black-cat** — <https://github.com/0rangec3t/Black-cat> (v1.1.0)
   - Source of adapted methodology: authorization gate, hypothesis-driven state machine, case ledger, evidence chain, decision gates, and runtime adaptation.
-- **reverse-skill** — https://github.com/zhaoxuya520/reverse-skill
+- **reverse-skill** — <https://github.com/zhaoxuya520/reverse-skill>
   - Engineering patterns: deterministic routing, entry gate, routing-coherence checks, RFC 2119 semantics, and tool-index discipline.
   - License evidence: MIT; see `library/upstream-licenses/zhaoxuya520__reverse-skill.txt`.
 

@@ -59,7 +59,7 @@ pip install requests beautifulsoup4 urllib3 lxml
 **When the user asks to assess for OWASP Top 10 vulnerabilities:**
 
 | # | Vulnerability | Claude's Assessment Approach |
-| ---|--------------|------------------------------|
+| --- | -------------- | ------------------------------ |
 | A01 | Broken Access Control | Test IDOR, path traversal, forced browsing, privilege escalation |
 | A02 | Cryptographic Failures | Audit TLS, check sensitive data exposure, weak algorithms |
 | A03 | Injection | Test all inputs for SQLi, NoSQLi, OS command, LDAP, SSTI |
@@ -76,6 +76,7 @@ pip install requests beautifulsoup4 urllib3 lxml
 **When the user asks to test for injection vulnerabilities:**
 
 **Input Discovery — Map all injection points:**
+
 ```
 GET/POST parameters
 URL path segments (/users/INJECT/profile)
@@ -87,6 +88,7 @@ File upload names and metadata
 ```
 
 **SQL Injection Testing Methodology:**
+
 ```
 Step 1: Detection — Test for error-based confirmation
   ' → SQL error = likely vulnerable
@@ -104,6 +106,7 @@ Step 3: Extraction (authorized PoC only)
 ```
 
 **SQLi Payload Library:**
+
 ```sql
 -- Basic detection
 '
@@ -138,6 +141,7 @@ Step 3: Extraction (authorized PoC only)
 ```
 
 **XSS Testing Methodology:**
+
 ```
 Step 1: Find reflection points
   Input: test123  →  Search in source for "test123"
@@ -162,6 +166,7 @@ Step 3: Bypass filters
 ```
 
 **Command Injection Testing:**
+
 ```bash
 # Linux injection separators
 ; id
@@ -188,6 +193,7 @@ $(id)
 ```
 
 **SSRF Testing Methodology:**
+
 ```
 Step 1: Find URL input points
   - Import functionality (import from URL)
@@ -217,6 +223,7 @@ Step 4: SSRF filter bypass techniques
 ```
 
 **SSTI Testing:**
+
 ```
 # Universal detection probes
 {{7*7}}           → 49 (Jinja2, Twig, Freemarker)
@@ -238,6 +245,7 @@ ${7*7}            → 49 (FreeMarker, Velocity, Mako)
 **When the user asks to test API security:**
 
 **API Test Checklist:**
+
 ```
 Authentication:
 [ ] Endpoints accessible without token? (missing auth)
@@ -267,6 +275,7 @@ Data Exposure:
 ```
 
 **GraphQL-specific tests:**
+
 ```graphql
 # Introspection — should be disabled in production
 { __schema { types { name fields { name } } } }
@@ -281,6 +290,7 @@ Data Exposure:
 ```
 
 **JWT Analysis:**
+
 ```bash
 # Decode JWT without verification
 jwt_tool JWT_TOKEN_HERE -d
@@ -300,6 +310,7 @@ jwt_tool JWT_TOKEN_HERE -C -d /usr/share/wordlists/rockyou.txt
 **When the user asks to test authentication:**
 
 **Session Token Analysis:**
+
 ```
 Entropy check:
 [ ] Token length sufficient? (≥128 bits recommended)
@@ -323,6 +334,7 @@ Password security:
 ```
 
 **OAuth 2.0 Testing:**
+
 ```
 [ ] State parameter present and validated? (CSRF in OAuth flow)
 [ ] Redirect URI strictly validated? (open redirect)
@@ -351,6 +363,7 @@ headers_to_check = {
 ```
 
 **CORS Misconfiguration Tests:**
+
 ```python
 # Test 1: Arbitrary origin reflected
 requests.get(url, headers={"Origin": "https://evil.com"})
@@ -390,11 +403,13 @@ requests.get(url, headers={"Origin": "https://evil.target.com"})
 1. Navigate to `https://target.com/api/endpoint`
 2. Send the following request:
    ```
+
    POST /api/endpoint HTTP/1.1
    Host: target.com
    Content-Type: application/json
 
    {"id": "1' OR '1'='1"}
+
    ```
 3. Observe the response contains [evidence of vulnerability]
 
@@ -430,7 +445,7 @@ python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-| -----------|---------------|
+| ----------- | --------------- |
 | Web apps discovered during recon | ← Skill 01 (Recon & OSINT) |
 | Vulnerable components identified | → Skill 02 (Vulnerability Scanner) |
 | Develop PoC for confirmed vuln | → Skill 03 (Exploit Development) |
@@ -446,7 +461,6 @@ python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security)
 - [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)
 - [HackTricks Web Pentesting](https://book.hacktricks.xyz/pentesting-web)
-
 
 ---
 

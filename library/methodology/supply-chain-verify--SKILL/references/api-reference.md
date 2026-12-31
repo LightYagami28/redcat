@@ -2,14 +2,14 @@
 
 Sources:
 
-- https://github.com/sigstore/cosign
+- <https://github.com/sigstore/cosign>
 - <https://github.com/slsa-framework/slsa-verifier>
 - <https://docs.sigstore.dev/cosign/verifying/verify/>
 
 ## cosign — verification commands
 
 | Command | Purpose |
-| ---------|---------|
+| --------- | --------- |
 | `cosign verify <image>` | Verify image signature(s) |
 | `cosign verify-attestation <image>` | Verify in-toto attestation attached to image |
 | `cosign verify-blob <file>` | Verify a detached signature on a blob |
@@ -20,7 +20,7 @@ Sources:
 ## cosign — key verification flags
 
 | Flag | Meaning |
-| ------|---------|
+| ------ | --------- |
 | `--certificate-oidc-issuer <url>` | Required keyless: OIDC issuer that minted the cert |
 | `--certificate-identity <san>` | Exact certificate identity (workflow SAN) |
 | `--certificate-identity-regexp <re>` | Regex form of identity |
@@ -39,7 +39,7 @@ https://token.actions.githubusercontent.com
 ## slsa-verifier
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `slsa-verifier verify-artifact <artifact>` | Verify provenance for a binary/artifact |
 | `slsa-verifier verify-image <image>` | Verify provenance for a container image |
 | `slsa-verifier verify-npm-package <tarball>` | Verify npm package provenance |
@@ -47,7 +47,7 @@ https://token.actions.githubusercontent.com
 ### slsa-verifier flags
 
 | Flag | Meaning |
-|------|---------|
+| ------ | --------- |
 | `--provenance-path <file>` | Path to provenance (.intoto.jsonl / .sigstore) |
 | `--source-uri <repo>` | Expected source repository (GitHub URIs) |
 | `--source-tag <tag>` | Expected git tag |

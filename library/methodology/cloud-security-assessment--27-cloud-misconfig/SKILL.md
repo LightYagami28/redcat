@@ -12,7 +12,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > Leaked AWS keys + missing IAM check = full account take.
 
 ## When to invoke
@@ -38,6 +37,7 @@ Cloud assets belong to the target — confirm scope:
 ### 1. Public S3 / GCS / Azure Blob buckets
 
 Common naming guesses:
+
 ```
 {target}
 {target}-backup
@@ -59,6 +59,7 @@ Common naming guesses:
 ```
 
 Tools:
+
 ```bash
 # s3scanner
 pip install s3scanner
@@ -73,6 +74,7 @@ python3 cloud_enum.py -k target
 ```
 
 For found buckets, test access:
+
 ```bash
 # Anonymous list
 aws s3 ls s3://bucket-name/ --no-sign-request
@@ -100,6 +102,7 @@ aws cognito-identity get-credentials-for-identity --identity-id us-east-1:xxx --
 ```
 
 If credentials work, enumerate permissions:
+
 ```bash
 # What can this identity do?
 enumerate-iam --access-key X --secret-key Y --session-token Z --region us-east-1
@@ -149,6 +152,7 @@ curl "https://firestore.googleapis.com/v1/projects/{project_id}/databases/(defau
 ```
 
 Also test `.well-known/firebase`:
+
 ```bash
 curl https://target.com/.well-known/firebase-config.json
 curl https://target.com/__/firebase/init.json
@@ -177,6 +181,7 @@ curl -k https://target.com:10250/runningpods
 ### 6. Elastic / Kibana / Mongo / Redis public
 
 Find via shodan / port scan:
+
 ```bash
 # Naabu / nmap of target IP ranges
 naabu -host target.com -p 9200,5601,27017,6379,8086,5984,9000,15672
@@ -193,6 +198,7 @@ If unauth access → potentially CRITICAL.
 ### 7. GitHub Actions secrets leakage
 
 If target has public repos:
+
 ```bash
 # Search for secret leaks across all repo history
 trufflehog github --org target-inc --json
@@ -207,6 +213,7 @@ trufflehog github --repo https://github.com/target-inc/some-repo
 ### 8. CloudFront / Cloudflare origin IP disclosure
 
 If they're behind CF but you can find origin IP, you can bypass WAF:
+
 ```bash
 # Censys / Shodan for cert search
 censys search "names: target.com" --index-type certificates
@@ -254,7 +261,9 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 ### Steps to reproduce
 1. Identified bucket via JS bundle on `https://app.target.com/static/main.js`:
    ```
+
    uploadEndpoint: "<https://target-uploads.s3.amazonaws.com>"
+
    ```
 2. Test anonymous list:
    ```bash
@@ -265,19 +274,21 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
    # ...
    ```
 
-3. Test anonymous read of a single object:
+1. Test anonymous read of a single object:
+
    ```bash
    aws s3 cp s3://target-uploads/12345-passport.jpg /tmp/sample.jpg --no-sign-request
    # Successfully downloaded — file is a user's passport photo
    ```
+
 2. ACL confirmation:
+
    ```bash
    aws s3api get-bucket-acl --bucket target-uploads --no-sign-request
    # Includes: "URI": "http://acs.amazonaws.com/groups/global/AllUsers" with READ permission
    ```
 
 ### Impact
-
 
 - 12M+ files exposed, including:
   - Passport scans
@@ -290,17 +301,17 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 
 ### Suggested fix
 
-
 1. Set bucket ACL to private:
+
    ```
    aws s3api put-bucket-acl --bucket target-uploads --acl private
    ```
+
 2. Use presigned URLs for downloads (5-minute TTL, scoped to user)
 3. Block public access at the account level
 4. Audit other buckets for the same issue (see attached list of suspected siblings)
 
 ### What we did
-
 
 - Listed bucket via `--no-sign-request` (anonymous)
 - Downloaded ONE sample file to confirm readability

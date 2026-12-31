@@ -3,6 +3,7 @@
 A portable, self-contained receipt that lets a third party re-prove a VERIFIED finding against the live target **without trusting your tooling**. If it cannot be replayed by someone else, it is not a proof capsule.
 
 ## Contents
+
 - [Required fields](#required-fields)
 - [Schema](#schema)
 - [Replay contract](#replay-contract)

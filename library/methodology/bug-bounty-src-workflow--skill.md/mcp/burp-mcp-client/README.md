@@ -46,6 +46,7 @@ The extension listens on `http://127.0.0.1:9876` by default. Confirm in the **MC
 ### Step 4: Configure your MCP client
 
 **Claude Code** — add to `~/.claude/settings.json`:
+
 ```json
 {
   "mcpServers": {
@@ -58,6 +59,7 @@ The extension listens on `http://127.0.0.1:9876` by default. Confirm in the **MC
 ```
 
 **OpenCode** — merge into `opencode.json` (project root) or `~/.config/opencode/config.json`:
+
 ```json
 {
   "mcp": {
@@ -93,7 +95,7 @@ All commands work without Burp MCP. The tool falls back to:
 ## Troubleshooting
 
 | Problem | Fix |
-| ---|---|
+| --- | --- |
 | "Burp MCP not connected" | Check Burp is running with the extension loaded and SSE server enabled |
 | "Connection refused on 9876" | Check the MCP tab in Burp — toggle the server off/on |
 | "java not found" | Ensure Java is in your PATH: `java --version` |

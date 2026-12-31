@@ -53,7 +53,7 @@ Compared to static cheat sheets, RevShellGen provides:
 ## Payload Family Selection
 
 | Target runtime | Suggested payload |
-| ---|---|
+| --- | --- |
 | Linux with bash + /dev/tcp | bash |
 | Python available, shell constrained | python |
 | Netcat with mkfifo possible | netcat mkfifo |

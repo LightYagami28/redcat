@@ -12,7 +12,7 @@ CWE-209 (Information Exposure Through Error Message).
 ## 1. Theory / mechanism
 
 | Misuse | Why it breaks |
-|--------|---------------|
+| -------- | --------------- |
 | **ECB** | Deterministic per-block: identical plaintext blocks → identical ciphertext blocks → structure leak, cut-and-paste forgery. |
 | **CBC padding oracle** | If the server reveals (via error/timing) whether PKCS#7 padding is valid after decryption, an attacker decrypts ciphertext byte-by-byte by manipulating the previous block: 256·blocksize queries per block. |
 | **CTR/GCM nonce reuse** | Keystream `= E_k(nonce‖counter)`. Reuse the nonce and `C1 ⊕ C2 = P1 ⊕ P2` (XOR of plaintexts). For **GCM** it is worse: reuse leaks the GHASH key `H`, enabling **tag forgery for arbitrary messages** ("forbidden attack"). |
@@ -63,6 +63,7 @@ def recover_H_candidates(c1, t1, c2, t2):
     diff = _poly_add(p1, p2)     # XOR of the two GHASH polynomials -> known poly in H
     return _poly_roots_gf2_128(diff)   # roots = H candidates (forge tags with each)
 ```
+
 The script includes a complete GF(2^128) implementation (carry-less multiply, modular
 reduction by the GCM polynomial `x^128 + x^7 + x^2 + x + 1`) and a root-finder, so it runs
 standalone. CBC oracle driver (live HTTP):
@@ -76,6 +77,7 @@ python3 scripts/padding_oracle.py encrypt --url ... --plaintext '{"admin":true}'
 ```
 
 ### ECB / nonce-reuse quick checks
+
 ```bash
 # ECB detection: hex-dump ciphertext, look for repeated 16-byte blocks
 python3 scripts/gcm_nonce_reuse.py ecb-detect ciphertext.bin --block 16
@@ -99,6 +101,7 @@ detection:
   condition: burst and cond
 level: high
 ```
+
 - **Padding oracle:** ~256×blocks×messages requests to one decrypt endpoint, alternating
   4xx/2xx — classic burst signature; Sigma on the rate is reliable.
 - **Nonce reuse / GCM:** offline once two ciphertexts are captured; defensive detection is
@@ -124,8 +127,8 @@ level: high
 
 ## 6. References
 
-- "Invisible Salamanders Are Not What You Think" — https://soatok.blog/2024/09/10/invisible-salamanders-are-not-what-you-think/
-- Len, Grubbs, Ristenpart, "Partitioning Oracle Attacks", USENIX Security 2021 — https://www.usenix.org/system/files/sec21-len.pdf
+- "Invisible Salamanders Are Not What You Think" — <https://soatok.blog/2024/09/10/invisible-salamanders-are-not-what-you-think/>
+- Len, Grubbs, Ristenpart, "Partitioning Oracle Attacks", USENIX Security 2021 — <https://www.usenix.org/system/files/sec21-len.pdf>
 - Menda, Len, Grubbs, Ristenpart (2023), "Context Discovery and Commitment Attacks…"
 - NIST CSRC, "Practical Challenges with AES-GCM"
 - Joux, "Authentication Failures in NIST version of GCM" (forbidden attack, 2006)

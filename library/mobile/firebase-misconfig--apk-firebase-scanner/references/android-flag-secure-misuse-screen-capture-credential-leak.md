@@ -14,6 +14,7 @@
 ## Exploitation Methodology
 
 1. Decompile and check for incomplete `FLAG_SECURE` coverage:
+
    ```bash
    apktool d target.apk -o decompiled/
 
@@ -28,6 +29,7 @@
    ```
 
 2. Use Frida to verify FLAG_SECURE gaps at runtime:
+
    ```javascript
    // Hook WindowManager.addView to log security flags on all window additions
    Java.perform(function() {
@@ -48,7 +50,7 @@
 
 4. Trigger sensitive UI flows:
 
- - Password display: "Show password" toggle → credentials in Dialog/Fragment
+- Password display: "Show password" toggle → credentials in Dialog/Fragment
 - Copy-to-clipboard confirmations: Toast echoing credential value
 - Key material display: "reveal" views in Fragment overlay
 - Auto-complete dropdowns: Spinners/PopupWindows listing stored credentials
@@ -56,6 +58,7 @@
 1. Review recording — sensitive data visible confirms vulnerability.
 
 2. Verify via `adb` screenshot:
+
    ```bash
    # Take screenshot while sensitive UI component is visible
    adb shell screencap /sdcard/test_capture.png

@@ -52,7 +52,6 @@ Coordinate compensating controls for zero-day risk. This skill governs how the z
 
 ## Keywords
 
-
 - usap
 - security-agent
 - mcp
@@ -69,7 +68,6 @@ python scripts/zero-day-response_tool.py --output json
 
 ## Core Workflows
 
-
 1. Validate input context and required fields.
 2. Apply deterministic and policy-aligned reasoning for agent zero-day-response.
 3. Emit structured recommendation payloads for orchestrator processing.
@@ -82,7 +80,7 @@ python scripts/zero-day-response_tool.py --output json
 A vulnerability is classified as a true zero-day when ALL three conditions are met:
 
 | Condition | Assessment Method |
-|---|---|
+| --- | --- |
 | No vendor patch or official mitigation available | Check vendor advisory, NVD, vendor security portal |
 | Active exploitation confirmed in the wild | CISA KEV, threat intel feeds, ISAC reports, vendor confirmation |
 | The organization uses the affected product version | CMDB query, software inventory, cloud asset registry |
@@ -90,7 +88,7 @@ A vulnerability is classified as a true zero-day when ALL three conditions are m
 Classification matrix:
 
 | Patch Available | Exploited in Wild | Classification |
-| ---|---|---|
+| --- | --- | --- |
 | No | Yes | True Zero-Day — activate this playbook |
 | No | No (PoC only) | N-Day / Pre-Patch — monitor; reduced urgency |
 | Yes | Yes | Critical Patch — vulnerability management process |
@@ -185,7 +183,7 @@ Control options (0 = Immediate Traffic Controls, 1 = WAF Rule, 2 = Network Block
 ## Intent Classification
 
 | Action | Intent Class | Approval Required |
-|---|---|---|
+| --- | --- | --- |
 | Query asset inventory for affected systems | read_only | None |
 | Search telemetry for exploitation indicators | read_only | None |
 | Review vendor advisories and CVE details | read_only | None |
@@ -205,6 +203,7 @@ Control options (0 = Immediate Traffic Controls, 1 = WAF Rule, 2 = Network Block
 ---
 
 ## Validation Checklist
+
 - [ ] SKILL.md frontmatter is valid
 - [ ] Script runs with --help
 - [ ] references/ has at least one guide
@@ -212,4 +211,5 @@ Control options (0 = Immediate Traffic Controls, 1 = WAF Rule, 2 = Network Block
 - [ ] Runtime contract link points to ../../agents/zero-day-response.yaml
 
 ## Runtime Contract
+
 - ../../agents/zero-day-response.yaml

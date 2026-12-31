@@ -11,7 +11,7 @@ Consequence: **cost routing = routing to the agent whose pinned model fits the j
 ## The three tiers
 
 | Tier | Who | Model policy |
-| ---|---|---|
+| --- | --- | --- |
 | Brain | the supervisor | Strongest available. Often best to **leave `model` unset** so it inherits the model the user picks with `/models` — run the brain on whatever top model is selected. |
 | Specialist | domain subagents | A capable mid model with strong tool-calling. These do the real reasoning + tool use; do not downgrade to free models. |
 | Utility | helper subagents | Free or very cheap models for token-heavy, low-judgement work. |

@@ -60,7 +60,7 @@ Claude directly reads and analyzes logs to extract security-relevant events.
 **Windows Event Log — Critical Event IDs:**
 
 | Event ID | Log | Description |
-| ----------|-----|-------------|
+| ---------- | ----- | ------------- |
 | 4624 | Security | Successful logon — Logon Type 3 (network) is interesting |
 | 4625 | Security | Failed logon — track source IP for brute force |
 | 4648 | Security | Logon with explicit credentials (RunAs) |
@@ -79,6 +79,7 @@ Claude directly reads and analyzes logs to extract security-relevant events.
 | 4103/4104 | PowerShell | PowerShell module/script block logging |
 
 **Linux Log Analysis — Key Patterns:**
+
 ```bash
 # Failed SSH logins
 grep "Failed password" /var/log/auth.log | awk '{print $1,$2,$3,$11}' | sort | uniq -c | sort -rn
@@ -100,6 +101,7 @@ grep "su\b" /var/log/auth.log
 ```
 
 **Log parsing script:**
+
 ```bash
 python scripts/log_parser.py --input /var/log/auth.log --format json --output parsed.json
 python scripts/log_parser.py --input events.evtx --normalize ecs --output normalized.json
@@ -265,7 +267,7 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 **Anomaly Categories:**
 
 | Category | Indicators |
-| ----------|-----------|
+| ---------- | ----------- |
 | Volume spike | 10x normal event rate in 5 minutes |
 | Off-hours activity | Admin access at 03:00 local time |
 | New geography | Login from country with no prior history |
@@ -314,6 +316,7 @@ level: high
 ```
 
 **Sigma rule conversion to SIEM platforms:**
+
 ```bash
 # Install sigma-cli
 pip install sigma-cli
@@ -349,6 +352,7 @@ Step 3: Watch for successful login from same IP within 10 minutes
 Step 4: If successful login → escalate to HIGH severity
 Step 5: Watch for lateral movement from the successfully logged-in host
 Step 6: Declare incident if all 3 events observed
+
 ```
 
 **Splunk Correlation (corr_rule.conf):**
@@ -410,7 +414,7 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-| -----------|---------------|
+| ----------- | --------------- |
 | Anomaly found → escalate to SOC | → Skill 11 (CSOC Automation) |
 | Anomaly is a hunt lead | → Skill 06 (Threat Hunting) |
 | Build timeline from logs for IR | → Skill 07 (Incident Response) |
@@ -427,7 +431,6 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 - [Windows Security Audit Policy](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/)
 - [OCSF Schema](https://schema.ocsf.io/)
 - [SANS Windows Logging Cheat Sheet](https://www.malwarearchaeology.com/cheat-sheets)
-
 
 ---
 

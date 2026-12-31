@@ -57,7 +57,7 @@ zeek -r capture.pcap local
 After running Zeek, logs appear in the current directory:
 
 | Log file | Content |
-| ----------|---------|
+| ---------- | --------- |
 | `conn.log` | All TCP/UDP/ICMP connections: IPs, ports, bytes, duration, state |
 | `dns.log` | DNS queries and responses — domains, record types, answers |
 | `http.log` | HTTP requests/responses — method, URI, host, user-agent, status, mime |
@@ -241,6 +241,7 @@ cat smtp.log | zeek-cut mailfrom rcptto | grep -v "^-"
 ## Common Field Reference
 
 **conn.log key fields:**
+
 ```text
 ts            - timestamp
 uid           - unique connection ID (pivot key)
@@ -259,7 +260,7 @@ conn_state    - S1/SF/S0/REJ/RSTO etc
 **conn_state values:**
 
 | State | Meaning |
-| -------|---------|
+| ------- | --------- |
 | `SF` | Normal established + closed |
 | `S0` | SYN sent, no response (host down/filtered) |
 | `S1` | Established, not closed (ongoing or truncated) |
@@ -316,7 +317,7 @@ cat dns.log | zeek-cut query | sort -u > all_domains.txt
 ## Integration
 
 | Tool | Use case |
-| ------|---------|
+| ------ | --------- |
 | `wireshark` / `tshark` | Deep packet inspection after Zeek identifies the session |
 | `tcpdump` | Initial PCAP acquisition |
 | `strings` / `binwalk` | Analyze extracted files from `files.log` |

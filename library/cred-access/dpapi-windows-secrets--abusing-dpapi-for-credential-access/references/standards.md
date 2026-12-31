@@ -9,7 +9,7 @@
 ## MITRE ATT&CK
 
 | Technique ID | Name | Tactic | Rationale |
-|--------------|------|--------|-----------|
+| -------------- | ------ | -------- | ----------- |
 | T1555.004 | Credentials from Password Stores: Windows Credential Manager | Credential Access | DPAPI protects Credential Manager/Vault entries; decrypting them recovers stored credentials. |
 | T1555.003 | Credentials from Password Stores: Credentials from Web Browsers | Credential Access | SharpChrome decrypts DPAPI-protected browser logins/cookies. |
 | T1003 | OS Credential Dumping | Credential Access | Extracting master keys and the domain backup key dumps credential material. |
@@ -22,9 +22,9 @@
 
 ## Official Resources
 
-- SharpDPAPI / SharpChrome: https://github.com/GhostPack/SharpDPAPI
-- Mimikatz: https://github.com/gentilkiwi/mimikatz
-- Impacket: https://github.com/fortra/impacket
-- DonPAPI: https://github.com/login-securite/DonPAPI
-- HackTricks DPAPI: https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html
-- SpecterOps "Operational Guidance for Offensive User DPAPI Abuse": https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107
+- SharpDPAPI / SharpChrome: <https://github.com/GhostPack/SharpDPAPI>
+- Mimikatz: <https://github.com/gentilkiwi/mimikatz>
+- Impacket: <https://github.com/fortra/impacket>
+- DonPAPI: <https://github.com/login-securite/DonPAPI>
+- HackTricks DPAPI: <https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html>
+- SpecterOps "Operational Guidance for Offensive User DPAPI Abuse": <https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107>

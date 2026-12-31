@@ -1,4 +1,5 @@
 # XSS 跨站脚本实战参考
+
 - CORS 配置错误可组合窃取数据 → `web-cors.md`
 - WAF 绕过 Payload 编码 → `web-waf-bypass.md`
 
@@ -287,7 +288,9 @@ curl -I https://target.com | grep -i content-security-policy
 ```
 
 ---
+
 ## 相关参考
+
 - CORS 配置错误可组合窃取数据 → `web-cors.md`
 - WAF 绕过 Payload 编码 → `web-waf-bypass.md`
 

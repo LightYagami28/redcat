@@ -19,6 +19,7 @@ objdump -d -M intel sample.elf # Disassemble (Intel syntax)
 ```
 
 If `readelf`/`objdump` are unavailable, use `scripts/triage.py` for basic ELF header parsing, or Python `lief`:
+
 ```python
 import lief
 binary = lief.parse("sample.elf")

@@ -160,6 +160,7 @@ level: high
 ```
 
 **auditd:**
+
 ```text
 -a always,exit -F arch=b64 -S mount -k mount_event            # catch mounts missing nosuid
 -w /etc/passwd  -p wa -k passwd_change
@@ -194,9 +195,9 @@ level: high
 
 ## References
 
-- Qualys TRU, **CVE-2025-6018/6019 (PAM→udisks chain)** — https://blog.qualys.com/vulnerabilities-threat-research/2025/06/17/qualys-tru-uncovers-chained-lpe-suse-15-pam-to-full-root-via-libblockdev-udisks
-- Ubuntu/Canonical advisory (udisks/libblockdev LPE) — https://ubuntu.com/blog/udisks-libblockdev-lpe-vulnerability-fixes-available
-- SecureLayer7, CVE-2025-6019 analysis — https://blog.securelayer7.net/cve-2025-6019-local-privilege-escalation/
-- Qualys, **Looney Tunables CVE-2023-4911** — https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so
-- Qualys / Kudelski, **PwnKit CVE-2021-4034** — https://kudelskisecurity.com/research/pwnkit-local-privilege-escalation-lpe-in-polkits-pkexec
-- GTFOBins (cron/tar wildcard, writable-file primitives) — https://gtfobins.github.io
+- Qualys TRU, **CVE-2025-6018/6019 (PAM→udisks chain)** — <https://blog.qualys.com/vulnerabilities-threat-research/2025/06/17/qualys-tru-uncovers-chained-lpe-suse-15-pam-to-full-root-via-libblockdev-udisks>
+- Ubuntu/Canonical advisory (udisks/libblockdev LPE) — <https://ubuntu.com/blog/udisks-libblockdev-lpe-vulnerability-fixes-available>
+- SecureLayer7, CVE-2025-6019 analysis — <https://blog.securelayer7.net/cve-2025-6019-local-privilege-escalation/>
+- Qualys, **Looney Tunables CVE-2023-4911** — <https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so>
+- Qualys / Kudelski, **PwnKit CVE-2021-4034** — <https://kudelskisecurity.com/research/pwnkit-local-privilege-escalation-lpe-in-polkits-pkexec>
+- GTFOBins (cron/tar wildcard, writable-file primitives) — <https://gtfobins.github.io>

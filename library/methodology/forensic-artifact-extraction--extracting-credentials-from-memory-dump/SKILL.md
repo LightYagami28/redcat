@@ -66,6 +66,7 @@ nist_csf:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
 - During incident response to determine what credentials an attacker had access to
 - When assessing the scope of credential compromise after a breach
 - For identifying accounts that need immediate password resets
@@ -73,6 +74,7 @@ nist_csf:
 - For recovering encryption keys or authentication tokens from process memory
 
 ## Prerequisites
+
 - Memory dump in raw, ELF, or crash dump format
 - Volatility 3 with Windows symbol tables
 - Mimikatz (for offline analysis of extracted LSASS dumps)
@@ -307,7 +309,7 @@ PYEOF
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | LSASS (Local Security Authority) | Windows process managing authentication, storing credentials in memory |
 | NTLM hash | NT LAN Manager hash of user password used for authentication |
 | Kerberos TGT | Ticket Granting Ticket allowing request of service tickets |
@@ -320,7 +322,7 @@ PYEOF
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | Volatility 3 | Memory forensics framework with hashdump, lsadump, cachedump plugins |
 | pypykatz | Python implementation of Mimikatz for cross-platform LSASS analysis |
 | Mimikatz | Windows credential extraction tool (used offline against dumps) |

@@ -26,6 +26,7 @@ Victim visits main app → browser sends attacker's session (recently set) → v
 ```javascript
 document.cookie = "csrf_token=ATTACKER_KNOWN_VALUE; Domain=.example.com; Path=/";
 ```
+
 Attacker crafts form w/ matching hidden field → double-submit pattern validates (tokens match) → CSRF succeeds.
 
 ### OAuth State Parameter Manipulation
@@ -33,6 +34,7 @@ Attacker crafts form w/ matching hidden field → double-submit pattern validate
 ```javascript
 document.cookie = "oauth_state=ATTACKER_STATE; Domain=.example.com; Path=/";
 ```
+
 Attacker sets known state, initiates OAuth w/ same state → victim's OAuth callback accepts attacker's code.
 
 ## Prerequisites
@@ -40,7 +42,7 @@ Attacker sets known state, initiates OAuth w/ same state → victim's OAuth call
 Any subdomain control:
 
 | Source | Difficulty |
-| --------|-----------|
+| -------- | ----------- |
 | XSS on any subdomain | Low — single XSS suffices |
 | Subdomain takeover (dangling CNAME) | Medium |
 | Legitimate low-privilege app | Low |

@@ -274,7 +274,7 @@ Throughout: SOC monitoring on high alert
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **DSRM** | Directory Services Restore Mode: special boot mode for domain controllers that allows AD database restoration |
 | **krbtgt Reset** | Resetting the krbtgt account password twice invalidates all Kerberos tickets, defeating Golden Ticket persistence |
 | **Instant Recovery** | Backup technology that boots a VM directly from backup storage for immediate availability while migrating data in background |
@@ -297,6 +297,7 @@ Throughout: SOC monitoring on high alert
 **Context**: A manufacturer with 300 servers has 80% of infrastructure encrypted by LockBit. Immutable backups from 48 hours ago are verified clean. Production lines are down, costing $500K/day.
 
 **Approach**:
+
 1. Establish recovery VLAN (10.99.0.0/24) isolated from compromised network
 2. Restore 2 domain controllers from immutable backup using Veeam Instant Recovery (2 hours)
 3. Reset krbtgt password twice with 12-hour gap, reset all admin passwords
@@ -308,6 +309,7 @@ Throughout: SOC monitoring on high alert
 9. Total recovery: 72 hours (within 96-hour RTO commitment)
 
 **Pitfalls**:
+
 - Rushing to reconnect systems without validating absence of persistence mechanisms, causing re-infection
 - Restoring from the most recent backup without verifying it predates the compromise (attacker may have poisoned recent backups)
 - Not resetting the krbtgt password twice, allowing attackers to maintain Golden Ticket access

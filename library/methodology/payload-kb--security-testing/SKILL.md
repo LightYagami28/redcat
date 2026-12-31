@@ -117,7 +117,7 @@ payloader/
 ### 按漏洞类型
 
 | 漏洞类型 | 目录 | WAF绕过 | 攻击链 | 详细分类 |
-| ----------|------|---------|----------|----------|
+| ---------- | ------ | --------- | ---------- | ---------- |
 | SQL注入 | `web/sqli/` | `waf-bypass.md` | `attack-chain.md` | `time-blind.md`, `error-based.md`, `blind.md` |
 | XSS | `web/xss/` | `waf-bypass.md` | `attack-chain.md` | `xss-detail.md` |
 | SSRF | `web/ssrf/` | `waf-bypass.md` | `attack-chain.md` | `ssrf-detail.md` |
@@ -145,7 +145,7 @@ payloader/
 ### 按内网渗透阶段
 
 | 阶段 | 目录 | 详细分类 |
-| ------|------|----------|
+| ------ | ------ | ---------- |
 | 信息收集 | `intranet/recon/` | `intranet-detail.md` |
 | 凭证窃取 | `intranet/cred theft/` | `credential-theft-detail.md` |
 | 横向移动 | `intranet/lateral/` | `lateral-detail.md` |

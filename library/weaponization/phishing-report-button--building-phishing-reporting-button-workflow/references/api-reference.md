@@ -1,6 +1,7 @@
 # API Reference: Phishing Reporting Button Workflow
 
 ## Email Parsing (Python email module)
+
 ```python
 from email import policy
 from email.parser import BytesParser
@@ -15,9 +16,8 @@ headers = {
 
 ## Phishing Indicators
 
-
 | Indicator | Weight | Description |
-| -----------|--------|-------------|
+| ----------- | -------- | ------------- |
 | Reply-To mismatch | 20 | From and Reply-To differ |
 | SPF/DKIM fail | 25 | Authentication failure |
 | Suspicious language | 10 | Urgency/credential patterns |
@@ -30,13 +30,13 @@ headers = {
 GET https://www.virustotal.com/api/v3/urls/{url_id}
 x-apikey: YOUR_KEY
 ```
+
 URL ID = base64url(url) or sha256(url)
 
 ## Dangerous File Extensions
 
-
 | Category | Extensions |
-| ----------|-----------|
+| ---------- | ----------- |
 | Executables | `.exe`, `.scr`, `.bat`, `.cmd` |
 | Scripts | `.js`, `.vbs`, `.ps1`, `.hta` |
 | Disk images | `.iso`, `.img`, `.vhd` |
@@ -45,9 +45,8 @@ URL ID = base64url(url) or sha256(url)
 
 ## Verdict Classification
 
-
 | Score | Verdict | Action |
-| -------|---------|--------|
+| ------- | --------- | -------- |
 | >= 50 | Phishing | Block sender, quarantine, create ticket |
 | 25-49 | Suspicious | Analyst review required |
 | < 25 | Benign | Close report, notify user |

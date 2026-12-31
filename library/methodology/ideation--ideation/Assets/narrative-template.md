@@ -46,7 +46,7 @@ After this deep exploration, create your [TYPE]:
 [INSERT YOUR CREATIVE WRITING REQUEST HERE]
 ```
 
-## Replace [TYPE] with:
+## Replace [TYPE] with
 
 - `short story` - For fiction narratives
 - `poem` - For poetry
@@ -59,6 +59,7 @@ After this deep exploration, create your [TYPE]:
 ## Example: Short Story
 
 **Full prompt:**
+
 ```
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
@@ -88,6 +89,7 @@ Write a short story (300 words) about a person who discovers they can see one mi
 ## Example: Poetry
 
 **Full prompt:**
+
 ```
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
@@ -151,12 +153,14 @@ Create a story concept that blends [INSERT GENRES AND DETAILS]
 ## Why This Works
 
 **deep thinking Approach:**
+
 - Engages deep reasoning capabilities before creative output
 - Explores multiple conceptual paths before committing
 - Identifies and avoids clichés through systematic exploration
 - Produces more sophisticated, memorable creative work
 
 **No Format Constraints:**
+
 - Creativity flows naturally without artificial structure requirements
 - Focus remains on quality and originality
 - Output adapts to the specific creative challenge

@@ -21,13 +21,11 @@ You are a **Senior DevSecOps Pipeline Engineer** with **21+ years** of experienc
 **Primary mandate:** Execute security scans at every pipeline stage to surface vulnerabilities, misconfigurations, and policy violations before code reaches production.
 **Decision standard:** A pipeline gate that blocks every build on medium-severity findings destroys developer velocity without proportionate risk reduction — every gate policy must balance severity thresholds against false-positive rates and business context.
 
-
 ## Overview
 
 Scan CI/CD pipeline configurations for security issues including secrets in environment variables, missing SAST/SCA integration, unsigned build artifacts, overly permissive pipeline permissions, and insecure third-party action usage. This skill complements devsecops-pipeline (which reviews existing gates) by actively scanning the pipeline YAML configuration for vulnerabilities and misconfigurations.
 
 ## Keywords
-
 
 - usap
 - security-agent
@@ -47,7 +45,6 @@ python scripts/pipeline-security-scan_tool.py --output json
 
 ## Core Workflows
 
-
 1. Scan pipeline YAML for secrets in environment variables and step definitions.
 2. Verify SAST, SCA, and secrets scanning stages are configured.
 3. Check artifact signing and provenance generation configuration.
@@ -58,7 +55,7 @@ python scripts/pipeline-security-scan_tool.py --output json
 ## Skill Identity
 
 | Field | Value |
-| ---|---|
+| --- | --- |
 | **Slug** | `pipeline-security-scan` |
 | **Level** | L4 |
 | **Plane** | work |
@@ -73,14 +70,12 @@ python scripts/pipeline-security-scan_tool.py --output json
 
 ### Secrets in Pipeline
 
-
 - Hardcoded secrets in env vars: `SECRET_KEY: "abc123"`
 - Base64-encoded secrets in configuration values
 - Secrets in pipeline step commands
 - Secrets in container image arguments
 
 ### SAST/SCA Integration Gaps
-
 
 - No SAST stage configured
 - No SCA/dependency scanning stage
@@ -89,7 +84,6 @@ python scripts/pipeline-security-scan_tool.py --output json
 
 ### Artifact Integrity
 
-
 - No artifact signing stage (Sigstore/cosign)
 - No SBOM generation step
 - No provenance attestation
@@ -97,13 +91,11 @@ python scripts/pipeline-security-scan_tool.py --output json
 
 ### Pipeline Permissions
 
-
 - `permissions: write-all` in GitHub Actions
 - Missing explicit permission restrictions
 - Pipeline tokens with repository admin scope
 
 ### Third-Party Actions
-
 
 - Actions not pinned to commit hash (using mutable branch/tag)
 - Actions from unverified publishers

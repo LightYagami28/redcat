@@ -54,9 +54,8 @@ dns = IP(dst="8.8.8.8") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="example.com"
 
 ### TCP Flags
 
-
 | Flag | Value | Meaning |
-| ------|-------|---------|
+| ------ | ------- | --------- |
 | S | 0x02 | SYN |
 | SA | 0x12 | SYN-ACK |
 | A | 0x10 | ACK |
@@ -66,9 +65,8 @@ dns = IP(dst="8.8.8.8") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="example.com"
 
 ### ICMP Types
 
-
 | Type | Meaning |
-| ------|---------|
+| ------ | --------- |
 | 0 | Echo Reply |
 | 3 | Destination Unreachable |
 | 8 | Echo Request |

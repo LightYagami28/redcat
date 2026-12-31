@@ -58,7 +58,7 @@ Before touching any tool:
 #### 2. Multi-Perspective (multiple angles)
 
 | Perspective | What to check |
-| ------------|---------------|
+| ------------ | --------------- |
 | Horizontal (same role) | User A's token + User B's ID -> IDOR |
 | Vertical (different role) | Regular user -> `/admin/deleteUser` |
 | Data flow (proxy view) | Hidden params in JSON: `debug=false`, `discount_rate` |
@@ -105,7 +105,7 @@ High-signal prompts:
 ### Amateur vs Pro: 7-Phase Comparison
 
 | Phase | Amateur | Pro |
-| -------|---------|-----|
+| ------- | --------- | ----- |
 | Recon | Main domain only | Shadow IT, dev environments, all assets |
 | Discovery | Look for errors | Look for design contradictions, business logic flaws |
 | Exploit | Give up when blocked | Build filter-bypass payloads |
@@ -169,7 +169,7 @@ High-signal prompts:
 **Route selection -- Wide or Deep?**
 
 | Signal | Wide (recon sweep) | Deep (focused testing) |
-| --------|-------------------|----------------------|
+| -------- | ------------------- | ---------------------- |
 | New program, first day | X | |
 | Wildcard scope `*.target.com` | X | |
 | Main webapp, been here >3 days | | X |
@@ -182,17 +182,19 @@ High-signal prompts:
 **Goal**: Maximize attack surface. Find what others missed.
 
 **Wide approach** (initial sweep):
+
 ```
 Subdomain enum -> DNS resolution -> HTTP probing -> Port scan -> Tech detect
 ```
 
 **Deep approach** (targeted):
+
 ```
 Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 ```
 
 | What you find | Next action |
-| --------------|-------------|
+| -------------- | ------------- |
 | Live subdomains with tech stack | Phase 2 (Mapping) |
 | Known software (WordPress, Jira) | Check CVEs + defaults immediately |
 | Cloud resources (S3, Firebase) | Test permissions (read/write/list) |
@@ -215,7 +217,7 @@ Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 - [ ] Note "weird" behaviors (anomalies in naming, errors, timing)
 
 | What you find | Next action |
-|--------------|-------------|
+| -------------- | ------------- |
 | JS files with interesting code | Taint analysis (Sink -> Source) |
 | OAuth/SAML authentication | OAuth/SAML checklist |
 | API with ID parameters | Phase 3, target IDOR |
@@ -260,7 +262,7 @@ What input are you testing?
 4. Still nothing? Boolean (`AND 1=1` vs `AND 1=0`) -- watch content-length diff
 
 | What you find | Next action |
-|--------------|-------------|
+| -------------- | ------------- |
 | Low-impact behavior (redirect, self-XSS, cookie injection) | Chain it -- find a connector gadget |
 | Confirmed vuln (XSS, IDOR, SQLi) | Phase 4 (Prove and Escalate) |
 | Blocked by WAF/CSP/403 **or soft-block 200** | `/bypass-403 <url>` → check verdict (not just status) → `tools/waf_encoder.py "<payload>"` → if upload: `tools/multipart_mutator.py` → 5 min, kill |
@@ -272,6 +274,7 @@ What input are you testing?
 **Goal**: Prove maximum business impact. Turn Low into Critical.
 
 **Escalation decision:**
+
 ```
 What did you find?
 +-- XSS
@@ -310,6 +313,7 @@ What did you find?
 **Goal**: Get paid. Make triager's job easy.
 
 **Pre-report gate:**
+
 ```
 Run /validate (7-Question Gate)
 +-- All 7 pass? -> Write report
@@ -318,6 +322,7 @@ Run /validate (7-Question Gate)
 ```
 
 **Report:**
+
 ```
 Run /report
 +-- Platform-specific format (H1/Bugcrowd/Intigriti/Immunefi)
@@ -341,7 +346,7 @@ Run /report
 ### Non-Linear Navigation Quick Reference
 
 | I'm stuck because... | Go to... |
-| ----------------------|----------|
+| ---------------------- | ---------- |
 | Can't find any subdomains | Phase 1: Try different recon sources, Google Dorks |
 | Found subdomain but don't know what to test | Phase 2: Map the app, download JS, understand auth |
 | Testing but nothing works | Phase 3: Switch vuln class (20-min rotation rule) |
@@ -362,7 +367,7 @@ Every 20 minutes ask yourself: **"Am I making progress?"**
 ### Tool Routing by Phase
 
 | Phase | Tools | Why this order |
-|-------|-------|----------------|
+| ------- | ------- | ---------------- |
 | Recon: Subdomains | `subfinder` -> `amass` -> `puredns` -> `httpx` | Passive first (no detection) -> resolve DNS -> probe HTTP + tech stack |
 | Recon: URLs | `gau` + `waymore` -> `katana` -> `uro` | Archive (forgotten endpoints) -> active crawl (JS-rendered) -> deduplicate |
 | Recon: JS | `jsluice` + `mantra` + `trufflehog --only-verified` | Extract URLs/secrets -> find API keys -> verify keys actually work |

@@ -39,7 +39,7 @@ python scripts/red-team-operations_tool.py --output json
 ### Intent Classification
 
 | Action Type | Classification | Approval Required |
-| ---|---|---|
+| --- | --- | --- |
 | Generate operational execution plan | read_only | No |
 | Document C2 infrastructure design | read_only | No |
 | Produce IOC management checklist | read_only | No |
@@ -53,7 +53,7 @@ python scripts/red-team-operations_tool.py --output json
 ### Cyber Kill Chain Phase Responsibility Matrix
 
 | Kill Chain Phase | Operator Responsibility | Key Decisions |
-|---|---|---|
+| --- | --- | --- |
 | 1 — Reconnaissance | Define passive and active recon scope | OSINT vs active scanning; stealth vs speed |
 | 2 — Weaponization | Specify payload type and evasion requirements | Staged vs stageless; obfuscation level |
 | 3 — Delivery | Select delivery mechanism | Phishing, drive-by, supply chain, physical |
@@ -65,7 +65,7 @@ python scripts/red-team-operations_tool.py --output json
 ### OPSEC Risk Classification
 
 | OPSEC Category | Risk Level | Mitigation |
-|---|---|---|
+| --- | --- | --- |
 | Using attacker-owned infrastructure from same IP as previous ops | CRITICAL | Rotate infrastructure per campaign |
 | Reusing C2 domain across multiple targets | HIGH | Single-use domains per engagement |
 | Executing noisy scans during business hours | HIGH | Schedule scans during off-hours |
@@ -77,7 +77,7 @@ python scripts/red-team-operations_tool.py --output json
 ### Lateral Movement Technique Reference
 
 | Technique | MITRE ID | Prerequisite | Detection Risk |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Pass-the-Hash | T1550.002 | NTLM hash of target account | Medium — SIEM alert on unusual auth |
 | Pass-the-Ticket | T1550.003 | Valid Kerberos TGT or service ticket | Medium — Kerberos event log artifacts |
 | DCSync | T1003.006 | Domain Admin or replication rights | High — specific AD replication calls |
@@ -105,7 +105,7 @@ Execute 8 steps in order: (1) Validate campaign plan from red-team-planner — c
 ## Cascade Intelligence
 
 | Downstream Agent | Trigger Condition | Data Passed |
-|---|---|---|
+| --- | --- | --- |
 | safe-exploitation | Exploitation phase approved and ready | `exploitation_targets[]`, `technique_ids[]`, `roe_ref`, `abort_conditions[]` |
 | attack-path-analysis | Lateral movement planning requires path refinement | `current_position`, `target_assets[]`, `available_credentials` |
 | findings-tracker | Any successful exploitation or finding generated | `finding_record`, `campaign_id`, `evidence_artifacts[]` |

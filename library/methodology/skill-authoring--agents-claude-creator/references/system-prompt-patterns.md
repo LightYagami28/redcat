@@ -4,7 +4,6 @@ How to write the two parts of an agent that decide whether it works: the **`desc
 
 ## Contents
 
-
 - [Writing the description (the router)](#writing-the-description-the-router)
 - [Writing the body (the system prompt)](#writing-the-body-the-system-prompt)
 - [Degrees of freedom](#degrees-of-freedom)
@@ -23,7 +22,7 @@ Claude picks an agent by reading every agent's `description`. It is the single m
 - **Keep it sharp and single-purpose.** A description covering five jobs routes to none reliably.
 
 | Weak (never triggers) | Strong (routes reliably) |
-| ---|---|
+| --- | --- |
 | `Helps with code` | `Expert code-review specialist. Proactively reviews changes for quality, security, and maintainability. Use immediately after writing or modifying code.` |
 | `Database stuff` | `Executes read-only SQL/BigQuery queries and summarizes results. Use proactively for data-analysis tasks and reporting.` |
 | `Fixes bugs` | `Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issue or stack trace.` |

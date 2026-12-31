@@ -31,7 +31,7 @@
 ## Tabla Comparativa de Chipsets
 
 | Chipset | Banda | WiFi | Driver Linux | Kernel | Mon | Inj | Active Mon |
-|---------|-------|------|-------------|--------|-----|-----|-----------|
+| --------- | ------- | ------ | ------------- | -------- | ----- | ----- | ----------- |
 | Atheros AR9271 | 2.4 | n | ath9k_htc | 2.6+ | Si | Si | Si |
 | Ralink RT3070 | 2.4 | n | rt2800usb | 2.6+ | Si | Si | Si |
 | Ralink RT5370 | 2.4 | n | rt2800usb | 2.6+ | Si | Si | Si |
@@ -120,7 +120,7 @@
 ## Tier 3 — Opciones Economicas
 
 | Adaptador | Chipset | Banda | Driver | Precio | Nota |
-| -----------|---------|-------|--------|--------|------|
+| ----------- | --------- | ------- | -------- | -------- | ------ |
 | TP-Link TL-WN722N **v1** | AR9271 | 2.4 | ath9k_htc | ~$15 | SOLO version 1. v2/v3 NO funcionan |
 | Panda PAU09 N600 | RT5572 | 2.4+5 | rt2800usb | ~$25 | Dual-band economico |
 | Alfa AWUS036AXM | MT7921AU | 2.4+5+6 | mt7921u | ~$33 | WiFi 6E compacto, mismas limitaciones que AXML |
@@ -132,7 +132,7 @@
 ### Drivers in-kernel (recomendados — plug and play)
 
 | Driver | Chipsets | Kernel minimo | Estado |
-| --------|----------|---------------|--------|
+| -------- | ---------- | --------------- | -------- |
 | ath9k_htc | AR9271 | 2.6+ | Maduro, estable |
 | rt2800usb | RT3070, RT5370, RT5572 | 2.6+ | Maduro, estable |
 | mt76 | MT7610U, MT7612U | 4.19+ | Estable, recomendado |
@@ -186,7 +186,7 @@ ethtool -i wlan0 | grep driver
 ## Donde Comprar
 
 | Tienda | Region | URL |
-| --------|--------|-----|
+| -------- | -------- | ----- |
 | Amazon | Global | amazon.com |
 | Rokland | EEUU (distribuidor Alfa oficial) | store.rokland.com |
 | Lab401 | Europa (especializado pentesting) | lab401.com |

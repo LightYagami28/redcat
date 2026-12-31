@@ -33,7 +33,7 @@ App 逆向：抓包（Burp/Charles）| APK 反编译搜索 URL 字符串
 ## Phase 2: 认证机制测试
 
 | 认证方式 | 特征 | 攻击方向 |
-| ----------|------|----------|
+| ---------- | ------ | ---------- |
 | JWT | `Bearer eyJ...` | `jwt-attack-methodology` |
 | API Key | `X-API-Key` | 泄露检测 |
 | OAuth | `/oauth/token` | `oauth-sso-attack` |

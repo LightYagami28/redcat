@@ -3,6 +3,7 @@
 ## 1. 高风险字段名
 
 ### 认证与凭证
+
 - `token`
 - `accessToken`
 - `refreshToken`
@@ -24,6 +25,7 @@
 - `sessionId`
 
 ### 账号与口令
+
 - `username`
 - `userName`
 - `user`
@@ -43,6 +45,7 @@
 - `szPassword`
 
 ### 路径与附件
+
 - `path`
 - `url`
 - `file`
@@ -55,6 +58,7 @@
 - `baseURL`
 
 ### 权限与业务关键字段
+
 - `role`
 - `permission`
 - `tenant`
@@ -82,6 +86,7 @@
 ## 3. 弱格式但必须保留
 
 ### 明文账号口令值
+
 - `admin`
 - `Aa123456@`
 - `smallwei`
@@ -100,11 +105,13 @@
 - `web_user`
 
 ### 弱 token / 控制字段
+
 - `delimiter`
 - `attribute`
 - `showEnumMembers`
 
 ### 疑似摘要 / 固定值
+
 - `^[a-fA-F0-9]{16}$`
 - `^[a-fA-F0-9]{32}$`
 - `^[a-fA-F0-9]{40}$`
@@ -136,6 +143,7 @@
 ## 6. 降噪规则
 
 ### 可降噪词
+
 - `example`
 - `sample`
 - `dummy`
@@ -144,6 +152,7 @@
 - `your_key_here`
 
 ### 不可直接降噪的场景
+
 - 命中出现在生产 bundle 或 source map
 - 命中出现在 webpack runtime 引用、server_present_unloaded、orphan/stale 独立 chunk 或旧 chunk 中
 - 命中出现在请求头、登录参数、下载接口、初始化配置附近

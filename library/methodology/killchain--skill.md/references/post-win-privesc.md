@@ -1,4 +1,5 @@
 # Windows 提权实战参考
+
 - 提权后凭据获取 → `post-credentials.md`
 - 域渗透横向移动 → `post-ad.md`
 
@@ -246,7 +247,7 @@ wmic qfe get Caption,Description,HotFixID,InstalledOn   # 更详细
 ### 8.2 经典 CVE 速查
 
 | CVE | 影响 | 利用 |
-|-----|------|------|
+| ----- | ------ | ------ |
 | MS16-032 (CVE-2016-0099) | Win7-Win10, Server2008-2012R2 | Secondary Logon Handle |
 | MS17-010 | Win7-Win8, Server2008-2012 (SMB) | EternalBlue → SYSTEM |
 | CVE-2019-0841 | Win7-Win10 < 1803 | AppX Deployment Service |
@@ -272,7 +273,9 @@ icacls C:\Windows\System32\config\SAM
 ```
 
 ---
+
 ## 相关参考
+
 - 提权后凭据获取 → `post-credentials.md`
 - 域渗透横向移动 → `post-ad.md`
 

@@ -147,14 +147,17 @@ Improper file path handling and dynamic inclusion enable sensitive file disclosu
 ### RFI Conditions
 
 **Requirements**
+
 - Remote includes (`allow_url_include`/`allow_url_fopen` in PHP)
 - Custom fetchers that eval/execute retrieved content
 - SSRF-to-exec bridges
 
 **Protocol Handlers**
+
 - http, https, ftp; language-specific stream handlers
 
 **Exploitation**
+
 - Host a minimal payload that proves code execution
 - Prefer OAST beacons or deterministic output over heavy shells
 - Chain with upload or log poisoning when remote includes are disabled

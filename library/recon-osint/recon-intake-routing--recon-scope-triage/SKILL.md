@@ -34,7 +34,7 @@ The two failure modes this skill prevents:
 ## The collision sources (where keyword-matching lies)
 
 | Recon source | How it collides | Verify ownership by |
-| ---|---|---|
+| --- | --- | --- |
 | **GitHub repos** | Search matched the brand word in repo name / topic / a string | Repo owner is the org's GH org; commits from org emails; code references the org's real domains/infra. A repo named `<word>-backend` by a random user = noise. |
 | **Cloud buckets** (S3/GCS) | Bucket names are a **global namespace**; `<word>-static`, `<word>-data`, `<word>-public` exist for *someone* | Bucket content references the target; bucket name correlates with a *confirmed* target subdomain (`x.target.com` ↔ `x-public`) AND content matches; ACL/owner metadata. Generic content (other-language, other-industry) = not theirs. |
 | **Mobile apps** | Store search matched the brand word in app name / package | Publisher account = the org; package reverse-DNS = an owned domain (`com.<owneddomain>.app`); dev cert; app calls owned API hosts. Mature ASM tools emit an "apps_accepted=0" / ownership-confidence field — read it. |
@@ -47,6 +47,7 @@ The two failure modes this skill prevents:
 ## Web "Critical" triage — the soft-404 control
 
 Automated `.env` / `.git` / `actuator` / admin-panel "Criticals" are overwhelmingly **soft-404s**: SPA/framework catch-alls returning HTTP 200 (or 403) for *every* path. Verify EACH before believing it:
+
 ```bash
 # the "finding"
 curl -s -o /tmp/a -w "%{http_code} %{size_download}\n" https://host.target.com/.env
@@ -83,6 +84,7 @@ Real exposures have a content-type + signature that differs from the catch-all (
 ## Why this matters (calibration)
 
 For a target whose brand is a common word, expect the bulk of automated "owned" assets to be collisions:
+
 - **Repos** that are unrelated open-source projects (ad-block lists, scrapers, student projects, a different company's SDK) merely containing the word.
 - **Mobile apps** published by entirely different companies that share the name — banks, credit unions, dating apps, dispensaries, home-care services are all real-world collision categories. (Good ASM tooling will tell you it accepted *zero* as owned.)
 - **Cloud buckets** in the global namespace holding some unrelated org's content (other-language documents, demo/sample data, another industry's files).

@@ -11,7 +11,7 @@ Other agents cover injection, access control, and browser automation. You own: e
 Pick the right provider based on the target's requirements:
 
 | Requirement | Provider | API |
-| -------------|----------|-----|
+| ------------- | ---------- | ----- |
 | Quick inbox, no signup | Guerrilla Mail | `https://api.guerrillamail.com/ajax.php?f=get_email_address` |
 | Public inboxes, any address | Mailinator | `https://www.mailinator.com/api/v2/domains/public/inboxes/{name}` |
 | Gmail-style, longer-lived | Emailnator | Web interface |
@@ -20,6 +20,7 @@ Pick the right provider based on the target's requirements:
 | Temporary, mobile app | Temp-Mail | `https://api.temp-mail.org/request/mail/md5/{hash}` |
 
 **Programmatic workflow:**
+
 ```bash
 # Guerrilla Mail — create inbox
 EMAIL=$(curl -s "https://api.guerrillamail.com/ajax.php?f=get_email_address" | jq -r '.email_addr')
@@ -33,6 +34,7 @@ curl -s "https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=EMAIL_ID"
 ```
 
 **Gmail alias trick:**
+
 ```bash
 # Create N test accounts using + alias
 for i in $(seq 1 10); do
@@ -122,7 +124,7 @@ curl -X POST "https://target.com/reset-password" \
 ### Temp Phone Numbers (for SMS verification)
 
 | Service | API | Notes |
-| ---------|-----|-------|
+| --------- | ----- | ------- |
 | SMSPool | `https://api.smspool.net` | Paid, reliable, 100+ countries |
 | 5SIM | `https://5sim.net/api` | Paid, per-activation |
 | TextVerified | Web | US numbers, per-verification |
@@ -150,7 +152,6 @@ sms_provider: <provider used>
 ```
 
 ## Rules
-
 
 - Use different email providers for Account A and B to avoid cross-contamination
 - Save all account credentials in session notes — needed for PoC

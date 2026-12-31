@@ -3,7 +3,7 @@
 Single normative grid for every agent role. When a behavior is unclear, this table is authoritative — not the prose elsewhere.
 
 | Role | Spawned by | When | Context received | Context withheld | Files written | Files forbidden | Exit criterion |
-| ------|-----------|------|------------------|------------------|---------------|-----------------|----------------|
+| ------ | ----------- | ------ | ------------------ | ------------------ | --------------- | ----------------- | ---------------- |
 | **Orchestrator** | User / harness | Engagement start | OUTPUT_DIR scope, target metadata, env vars (via env-reader) | n/a | OUTPUT_DIR root, queue state | n/a | All coordinators completed and Phase 3 (skill-update + Slack) run for each |
 | **Coordinator** | Orchestrator | One per target | Scope, OUTPUT_DIR, target list/IDs, mounted skills (lazy) | env vars not set (orchestrator handles) | `attack-chain.md`, `experiments.md`, `findings/`, `artifacts/`, `tools/`, `reports/`, `PHASE3_SUMMARY` | `AskUserQuestion`, `/skill-update`, `/slack-send`, anything outside OUTPUT_DIR | PHASE3_SUMMARY emitted; coordinator exits |
 | **Executor — explore** | Coordinator | P1 broad recon, or P3 wildcard | CHAIN_CONTEXT, OUTPUT_DIR, EXPERIMENT_ID, 1-2 skill files, OBJECTIVE | RESEARCH_BRIEF (not yet relevant), scenarios/* | `recon/`, `tools/`, `experiments.md` (own row only), `logs/mission-{ID}.md` | `findings/` (cannot claim), other agents' rows | Recon written + experiments row updated |

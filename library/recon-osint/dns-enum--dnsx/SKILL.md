@@ -30,7 +30,7 @@ cat subs.txt | dnsx -a -resp
 ## Core Flags
 
 | Flag | Description |
-| ------|-------------|
+| ------ | ------------- |
 | `-l <file>` | Input list of hosts/subdomains |
 | `-d <domain>` | Target domain (for brute-force) |
 | `-w <wordlist>` | Wordlist for brute-force |

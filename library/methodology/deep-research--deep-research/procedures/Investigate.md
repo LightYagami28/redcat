@@ -28,7 +28,7 @@ Before launching researchers, use deep thinking to generate targeted queries for
 **Example for "FusionAuth v1.47":**
 
 | Lane | Query |
-|------|-------|
+| ------ | ------- |
 | Exploit Intelligence | "FusionAuth CVE exploit proof of concept" + "FusionAuth security vulnerability disclosure" |
 | RFC & Specification | "OAuth 2.0 PKCE implementation edge cases" + "FusionAuth SAML assertion validation" |
 | Vendor Documentation | "FusionAuth v1.47 API reference authentication endpoints" + "FusionAuth security configuration hardening guide" |
@@ -40,6 +40,7 @@ Before launching researchers, use deep thinking to generate targeted queries for
 Launch ALL researchers in a single message using the Agent tool. Each researcher gets one focused lane.
 
 **Agent 1 — Exploit Intelligence Researcher:**
+
 ```
 You are a security researcher focused on KNOWN EXPLOITS for [TECHNOLOGY] [VERSION].
 
@@ -61,6 +62,7 @@ Return structured findings. Be thorough — check multiple sources. Do NOT fabri
 ```
 
 **Agent 2 — RFC & Specification Researcher:**
+
 ```
 You are a protocol and specification analyst researching [TECHNOLOGY] [VERSION].
 
@@ -81,6 +83,7 @@ Focus on ACTIONABLE spec violations, not theoretical concerns.
 ```
 
 **Agent 3 — Vendor Documentation Researcher:**
+
 ```
 You are a vendor documentation analyst researching [TECHNOLOGY] [VERSION].
 
@@ -103,6 +106,7 @@ Focus on DEFAULT configurations and documented security features — these revea
 ```
 
 **Agent 4 — Prior Disclosures Researcher:**
+
 ```
 You are a vulnerability disclosure researcher focused on [TECHNOLOGY].
 
@@ -126,6 +130,7 @@ Focus on PATTERNS, not just individual bugs. If 3 researchers found IDOR in the 
 ```
 
 **Agent 5 — Architecture & Internals Researcher:**
+
 ```
 You are a software architecture analyst researching [TECHNOLOGY] [VERSION].
 
@@ -160,6 +165,7 @@ Focus on TRUST BOUNDARIES — where one component trusts another's output withou
 After results arrive, synthesize into the Technical Briefing format defined in SKILL.md.
 
 **Synthesis priorities:**
+
 1. **Cross-lane confirmation**: If exploit intelligence AND prior disclosures both flag the same attack vector, it's HIGH confidence and HIGH priority
 2. **Spec vs implementation**: If RFC researcher found a MUST requirement and vendor docs show the feature is optional/configurable, that's a HIGH priority test
 3. **Default-insecure patterns**: If vendor hardening guide says "disable X in production" and architecture researcher confirms X is enabled by default, that's MEDIUM-HIGH priority
@@ -167,6 +173,7 @@ After results arrive, synthesize into the Technical Briefing format defined in S
 5. **Gaps in knowledge**: If a research lane returned nothing, note what we DON'T know — this is as important as what we do know
 
 **Do NOT:**
+
 - Fabricate findings that no researcher returned
 - Include URLs without verification
 - Rate everything as high priority — force-rank and justify
@@ -183,6 +190,7 @@ curl -s -o /dev/null -w "%{http_code}" -L "URL"
 ```
 
 If a URL fails verification:
+
 - Remove it from the briefing
 - Keep the finding if supported by other evidence
 - Mark findings supported only by unverified URLs as LOW confidence
@@ -190,6 +198,7 @@ If a URL fails verification:
 ### Step 6: Write Technical Briefing
 
 Write the synthesized briefing to:
+
 ```bash
 mkdir -p ${user_config.workspace}/research
 ```

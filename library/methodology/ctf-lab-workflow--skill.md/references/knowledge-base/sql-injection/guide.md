@@ -52,7 +52,6 @@
 
 Export an authenticated request and run sqlmap conservatively only against the DVWA route. Preserve cookies and security level. Include the sqlmap command and key findings in the report, but still explain the manual proof path.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -149,7 +148,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub sql-injection 21](./images/github-21.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa57.png
-
 
 ## Source-Specific Files
 

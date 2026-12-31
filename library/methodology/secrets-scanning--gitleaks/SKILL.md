@@ -14,12 +14,10 @@ commits.
 
 ## When to reach for it
 
-
 - Whitebox secret sweep of the connected repo.
 - To check git history (not just HEAD) for leaked keys/tokens/passwords.
 
 ## Pick the mode by what's on disk (IMPORTANT)
-
 
 - **`gitleaks dir <path>`** scans the **working tree** — it ALWAYS works,
   including uploads that have **no `.git`**. Make this your default.
@@ -30,7 +28,6 @@ commits.
   actually scans the source. Run `git` mode ADDITIONALLY only if `.git` exists.
 
 ## Key flags
-
 
 - `gitleaks dir <path>` (working tree) / `gitleaks git <repo>` (history).
   (Older syntax: `detect --source`.)
@@ -54,12 +51,10 @@ gitleaks dir /path/to/repo --report-format json \
 
 ## Evidence to capture
 
-
 - Per-leak: rule id, file, line, commit, author, and the **redacted** match.
 - Map to CWE-798 (hardcoded credentials); cross-check trufflehog for live-verified hits.
 
 ## Scope & rate caveats
-
 
 - Source/history only — no target rate or egress concern.
 - ALWAYS `--redact` (or redact before storing); never write raw secrets into a

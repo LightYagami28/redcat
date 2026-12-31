@@ -45,12 +45,15 @@ This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographi
 ## Prerequisites
 
 - OpenSSL **3.5.0 or later**, which ships native ML-KEM, ML-DSA, and SLH-DSA support:
+
   ```bash
   openssl version            # expect 3.5.0+
   openssl list -kem-algorithms | grep -i mlkem
   openssl list -signature-algorithms | grep -i mldsa
   ```
+
 - For OpenSSL 3.0–3.4, the Open Quantum Safe **oqs-provider** plus **liboqs**:
+
   ```bash
   git clone https://github.com/open-quantum-safe/liboqs && \
     cmake -S liboqs -B liboqs/build && cmake --build liboqs/build && \
@@ -60,10 +63,13 @@ This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographi
     cmake --build oqs-provider/_build && \
     sudo cmake --install oqs-provider/_build
   ```
+
 - Python 3.8+ for the inventory helper:
+
   ```bash
   python3 -m pip install cryptography
   ```
+
 - (Optional) A CBOM generator: CycloneDX `cdxgen`, or `cbomkit-theia` for container/directory crypto discovery.
 
 ## Objectives
@@ -77,7 +83,7 @@ This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographi
 ## MITRE ATT&CK Mapping
 
 | ID | Official Technique Name | Relevance |
-|----|------------------------|-----------|
+| ---- | ------------------------ | ----------- |
 | T1573 | Encrypted Channel | Migration secures the encrypted channels (TLS/VPN/SSH) that protect data in transit; cryptographic inventory of these channels also underpins detection of adversary-controlled encrypted C2. |
 | T1573.002 | Encrypted Channel: Asymmetric Cryptography | RSA/ECDH key exchange — the exact asymmetric primitives broken by a CRQC and replaced by ML-KEM hybrids. |
 | T1573.001 | Encrypted Channel: Symmetric Cryptography | AES and other symmetric ciphers; quantum-weakened by Grover, mitigated by 256-bit keys rather than replacement. |
@@ -85,6 +91,7 @@ This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographi
 ## Workflow
 
 ### 1. Confirm PQC algorithm availability
+
 ```bash
 openssl version
 # List quantum-safe KEMs and signatures available in this OpenSSL build
@@ -92,7 +99,9 @@ openssl list -kem-algorithms | grep -Ei 'mlkem|kyber'
 openssl list -signature-algorithms | grep -Ei 'mldsa|dilithium|slhdsa|sphincs'
 openssl list -tls-groups 2>/dev/null | grep -Ei 'mlkem'
 ```
+
 If using oqs-provider on OpenSSL 3.0–3.4, activate it in `openssl.cnf`:
+
 ```ini
 [provider_sect]
 default = default_sect
@@ -104,22 +113,28 @@ activate = 1
 ```
 
 ### 2. Build a cryptographic inventory (CBOM)
+
 Generate a CycloneDX CBOM from a code repo or container with `cbomkit-theia` / `cdxgen`:
+
 ```bash
 # Directory / container image crypto discovery
 cbomkit-theia dir ./myapp --output cbom.json
 # or with cdxgen (Java keystores, certs, source-level algorithms)
 cdxgen -t java --include-crypto -o cbom.json ./myapp
 ```
+
 Enumerate TLS algorithms and certificate signature schemes across live endpoints with the helper `agent.py scan` (below), and the public-key strength of any certificate:
+
 ```bash
 openssl x509 -in server.crt -noout -text | grep -E 'Signature Algorithm|Public Key'
 ```
 
 ### 3. Classify and prioritize by HNDL exposure
+
 For each inventoried asset, record: algorithm, key size, where the key lives, data sensitivity, and **data lifetime**. Prioritize migration where `data_lifetime_years + migration_time > years_until_CRQC` (Mosca's inequality). Long-lived confidential data over public networks ranks highest; ephemeral internal traffic ranks lower. Hash-based signature roots-of-trust (firmware signing) are also high priority because they protect long-lived trust anchors.
 
 ### 4. Generate ML-KEM and ML-DSA key material
+
 ```bash
 # ML-KEM-768 (key establishment) keypair
 openssl genpkey -algorithm ML-KEM-768 -out mlkem768.key
@@ -132,6 +147,7 @@ openssl pkey -in mldsa65.key -pubout -out mldsa65.pub
 ```
 
 ### 5. Issue a PQC (ML-DSA) certificate
+
 ```bash
 # Self-signed ML-DSA-65 certificate for testing
 openssl req -new -x509 -key mldsa65.key -out mldsa65.crt -days 365 \
@@ -140,6 +156,7 @@ openssl x509 -in mldsa65.crt -noout -text | grep -A1 'Signature Algorithm'
 ```
 
 ### 6. Sign and verify with ML-DSA
+
 ```bash
 echo "firmware-image-v2.bin" > artifact.txt
 openssl dgst -sign mldsa65.key -out artifact.sig artifact.txt
@@ -148,7 +165,9 @@ openssl dgst -verify mldsa65.pub -signature artifact.sig artifact.txt
 ```
 
 ### 7. Deploy and test hybrid TLS key exchange
+
 Run a TLS 1.3 server and force the hybrid group `X25519MLKEM768` (classical X25519 + ML-KEM-768):
+
 ```bash
 # Server (use a classical or ML-DSA cert/key)
 openssl s_server -accept 4433 -www -tls1_3 \
@@ -158,13 +177,17 @@ openssl s_server -accept 4433 -www -tls1_3 \
 openssl s_client -connect localhost:4433 -tls1_3 -groups X25519MLKEM768 \
   </dev/null 2>/dev/null | grep -E 'Negotiated|Server Temp Key|Cipher'
 ```
+
 For external endpoints, confirm support against a public PQC test server:
+
 ```bash
 openssl s_client -groups X25519MLKEM768 -tls1_3 -connect pq.cloudflareresearch.com:443 </dev/null
 ```
 
 ### 8. Enable hybrid PQC on production TLS terminators
+
 Configure the web server / load balancer to offer the hybrid group while keeping classical fallback for old clients. NGINX with OpenSSL 3.5+:
+
 ```nginx
 server {
     listen 443 ssl;
@@ -174,28 +197,30 @@ server {
     ssl_certificate_key /etc/nginx/certs/server.key;
 }
 ```
+
 Reload and verify with the s_client command from step 7 against the live host.
 
 ### 9. Establish crypto-agility and a rotation plan
+
 Centralize algorithm selection (config, not code), record key/cert expiry, and schedule re-keying. Re-run the inventory (step 2) on a cadence to confirm no quantum-vulnerable-only algorithms remain on prioritized assets, and track residual RSA/ECDH usage to zero on high-HNDL paths.
 
 ## Tools and Resources
 
 | Tool / Resource | Purpose | Link |
-|-----------------|---------|------|
-| FIPS 203 (ML-KEM) | KEM standard | https://csrc.nist.gov/pubs/fips/203/final |
-| FIPS 204 (ML-DSA) | Signature standard | https://csrc.nist.gov/pubs/fips/204/final |
-| FIPS 205 (SLH-DSA) | Hash-based signature standard | https://csrc.nist.gov/pubs/fips/205/final |
-| NIST SP 1800-38 | Migration practice guide / crypto discovery | https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms |
-| OpenSSL 3.5 | Native ML-KEM/ML-DSA/SLH-DSA + hybrid groups | https://www.openssl.org |
-| oqs-provider / liboqs | PQC for OpenSSL 3.0–3.4 | https://github.com/open-quantum-safe/oqs-provider |
-| CycloneDX CBOM | Cryptography Bill of Materials spec | https://cyclonedx.org/capabilities/cbom/ |
-| CBOMkit / cbomkit-theia | Crypto discovery & CBOM generation | https://github.com/cbomkit/cbomkit-theia |
+| ----------------- | --------- | ------ |
+| FIPS 203 (ML-KEM) | KEM standard | <https://csrc.nist.gov/pubs/fips/203/final> |
+| FIPS 204 (ML-DSA) | Signature standard | <https://csrc.nist.gov/pubs/fips/204/final> |
+| FIPS 205 (SLH-DSA) | Hash-based signature standard | <https://csrc.nist.gov/pubs/fips/205/final> |
+| NIST SP 1800-38 | Migration practice guide / crypto discovery | <https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms> |
+| OpenSSL 3.5 | Native ML-KEM/ML-DSA/SLH-DSA + hybrid groups | <https://www.openssl.org> |
+| oqs-provider / liboqs | PQC for OpenSSL 3.0–3.4 | <https://github.com/open-quantum-safe/oqs-provider> |
+| CycloneDX CBOM | Cryptography Bill of Materials spec | <https://cyclonedx.org/capabilities/cbom/> |
+| CBOMkit / cbomkit-theia | Crypto discovery & CBOM generation | <https://github.com/cbomkit/cbomkit-theia> |
 
 ## Algorithm Reference
 
 | Classical (broken/weakened) | Quantum-safe replacement | Standard | Use |
-| -----------------------------|--------------------------|----------|-----|
+| ----------------------------- | -------------------------- | ---------- | ----- |
 | RSA / ECDH / DH key exchange | ML-KEM-512/768/1024 (hybrid: X25519MLKEM768) | FIPS 203 | Key establishment |
 | RSA / ECDSA / EdDSA signatures | ML-DSA-44/65/87 | FIPS 204 | General signatures |
 | (backup signature) | SLH-DSA (SPHINCS+) | FIPS 205 | Conservative/firmware signing |

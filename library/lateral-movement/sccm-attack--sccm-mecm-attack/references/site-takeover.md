@@ -198,7 +198,7 @@ sccmhunter.py admin -u "$USER" -p "$PASSWORD" -ip "$SITE_SERVER_IP"
 在 admin 会话中可用命令:
 
 | 命令 | 说明 |
-|------|------|
+| ------ | ------ |
 | `help` | 显示可用命令 |
 | `interact $RESOURCE_ID` | 与指定设备交互 |
 | `ps` | 列出进程 |
@@ -278,7 +278,7 @@ remove_admin $DOMAIN\\$USER
 ### 检测指标
 
 | 指标 | 说明 |
-|------|------|
+| ------ | ------ |
 | RBAC_Admins 表异常插入 | SQL 审计日志 |
 | AdminService POST SMS_Admin | IIS 日志 / HTTP 审计 |
 | 异常应用部署 | SCCM 状态消息 |

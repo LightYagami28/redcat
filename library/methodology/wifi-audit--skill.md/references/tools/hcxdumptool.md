@@ -36,9 +36,11 @@ hcxpcapngtool -E ssids.txt -I bssids.txt dump.pcapng
 ## Flags
 
 ```
+
 -i [iface]              interfaz en modo monitor
 -o [archivo]            salida .pcapng
 --filterlist_ap=[file]  BSSIDs objetivo
 --filtermode=2          solo APs en la lista
 --enable_status=[1-3]   verbosidad (3=maximo)
+
 ```

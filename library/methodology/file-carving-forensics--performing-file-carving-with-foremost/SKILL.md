@@ -34,6 +34,7 @@ mitre_attack:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
 - When recovering files from unallocated disk space or corrupted file systems
 - For extracting evidence from formatted or wiped storage media
 - When file system metadata is unavailable but raw data sectors contain evidence
@@ -41,6 +42,7 @@ mitre_attack:
 - As a complement to file system-based recovery for maximum evidence extraction
 
 ## Prerequisites
+
 - Foremost installed on forensic workstation
 - Forensic disk image in raw (dd) format
 - Sufficient output storage (potentially larger than source)
@@ -274,7 +276,7 @@ PYEOF
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | File carving | Recovering files by searching for known header/footer byte sequences in raw data |
 | File signature | Unique byte pattern at the start (header) or end (footer) identifying a file type |
 | Unallocated space | Disk sectors not assigned to any file; primary target for carving |
@@ -287,7 +289,7 @@ PYEOF
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | Foremost | Original header-footer file carving tool developed for US Air Force OSI |
 | Scalpel | High-performance file carver with configurable signatures |
 | PhotoRec | Signature-based file recovery supporting 300+ formats |

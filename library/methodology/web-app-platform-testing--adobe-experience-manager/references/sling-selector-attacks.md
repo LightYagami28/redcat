@@ -9,7 +9,7 @@ Each selector is backed by a servlet registered against `cq:Page` + selector + e
 ## CVE-2022-30677 — `rawcontent` selector → XSS
 
 | | |
-| ---|---|
+| --- | --- |
 | Affected | AMS + CS |
 | AMS fixed | 6.5.18 |
 | CS fixed | 2022.4.0 |
@@ -63,7 +63,7 @@ Fix replaced the HTML serializer with `html5-serializer`. The `rawcontent` selec
 ## CVE-2022-42351 — `listParagraphs` selector → internal-resource invocation
 
 | | |
-|---|---|
+| --- | --- |
 | Affected | AMS + CS |
 | AMS fixed | 6.5.15 |
 | CS fixed | 2022.10.0 |
@@ -103,7 +103,7 @@ Reaches `/bin/querybuilder.json` even when that path is ACL/dispatcher-blocked �
 ### CVE-2022-42348 — reflected XSS via `path`
 
 | | |
-|---|---|
+| --- | --- |
 | AMS fixed | 6.5.15 |
 | CS fixed | 2022.10.0 |
 | Bulletin | APSB22-59 |

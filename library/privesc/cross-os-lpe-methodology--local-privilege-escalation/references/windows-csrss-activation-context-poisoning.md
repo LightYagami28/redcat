@@ -84,6 +84,7 @@ Get-HotFix | Where-Object {$_.HotFixID -match "KB5017308|KB5017328|KB5020435"}
 ```
 
 **Post-patch residual surfaces (require prior System-integrity exec):**
+
 - `Dnscache` service: NETWORK SERVICE w/ System integrity in session 0 → compromise enables cache poisoning against SYSTEM services
 - `dwm.exe`: interactive user w/ System integrity in interactive session → enables poisoning against SYSTEM processes
 

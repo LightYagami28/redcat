@@ -1,6 +1,5 @@
 # Block Cipher Attacks — Detailed Scripts & Walkthrough
 
-
 ---
 
 ## 1. PADDING ORACLE — FULL WALKTHROUGH
@@ -128,6 +127,7 @@ changes = [
 ### 2.2 Dealing with Corrupted Block
 
 The previous block gets corrupted. Strategies:
+
 - If corrupted block is IV: server may not validate IV content
 - If corrupted block is a "don't care" field: acceptable corruption
 - Two-block technique: use padding oracle to fix the corrupted block
@@ -354,7 +354,7 @@ def gcm_nonce_reuse_recover_H(aad1, c1, t1, aad2, c2, t2):
 ## 8. PRACTICAL TIPS
 
 | Scenario | Common Mistake | Correct Approach |
-|---|---|---|
+| --- | --- | --- |
 | Padding oracle timing | Not accounting for network jitter | Use statistical threshold (multiple requests per guess) |
 | ECB byte-at-a-time | Wrong block alignment with prefix | Measure prefix length first, add compensating padding |
 | CBC bit flip | Forgetting IV is block -1 | If flipping block 0 content, modify IV bytes |

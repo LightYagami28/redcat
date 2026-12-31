@@ -71,7 +71,7 @@ bundle = Bundle(objects=[indicator])
 ## Rate Limits
 
 | API | Free Tier | Enterprise |
-| -----|-----------|------------|
+| ----- | ----------- | ------------ |
 | VirusTotal | 4 req/min | 500 req/min |
 | AbuseIPDB | 1000 req/day | 5000 req/day |
 | Shodan | 1 req/sec | 10 req/sec |

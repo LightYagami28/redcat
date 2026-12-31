@@ -14,8 +14,9 @@ when-to-use: "Use when: proving runtime behavior — x64dbg/WinDbg breakpoints, 
 Attach: `File → Attach/Open`. Keys: `F9 run · F8 step over · F7 step into · F4 run to cursor · F2 bp · Ctrl+F9 run to return · Alt+F9 run to user code`.
 
 ### Breakpoints
+
 | Type | Use when | Command |
-|------|----------|---------|
+| ------ | ---------- | --------- |
 | Software (int3) | normal stop points | `bp addr` / F2 |
 | Hardware (DR0-3) | anti-int3, data watch | Debug → Hardware BP |
 | Memory (page guard) | catch who writes region X | `bpm addr, w` |
@@ -24,8 +25,10 @@ Attach: `File → Attach/Open`. Keys: `F9 run · F8 step over · F7 step into ·
 **Catch "who writes to X":** hardware/memory BP write on X → stops at the exact writing instruction → Call Stack to trace the deciding function.
 
 ### Tracing & scripting
+
 - **Run trace**: per-step log with registers, filtered, stop on expression — walk obfuscation without manual stepping
 - Script `.txt`:
+
 ```
 bp 0x140001234
 run
@@ -35,6 +38,7 @@ run
 ```
 
 ### Dump + fix IAT after unpack
+
 Scylla → IAT Autosearch → Get Imports → fix invalid entries → Dump → Fix Dump. Plugins: **ScyllaHide** (patches user-mode anti-debug), **x64dbgpy** (Python scripting).
 
 ## 2. WinDbg (kernel + user + .NET + TTD)
@@ -59,7 +63,7 @@ k                          call stack
 ## 3. Anti-debug — detect & bypass
 
 | Technique | Bypass |
-|-----------|--------|
+| ----------- | -------- |
 | `IsDebuggerPresent` / PEB.BeingDebugged | patch PEB byte / hook return 0 |
 | `NtQueryInformationProcess(ProcessDebugPort)` | hook return 0 |
 | Hardware BP detection (DR != 0) | clear DR / hook `NtGetContextThread` |
@@ -83,11 +87,11 @@ Decide: patch file / runtime hook / keygen / drop
 ```
 
 ## 5. Debug anti-patterns
+
 - Manual stepping through obfuscation → run-trace with filters
 - bp by absolute VA with ASLR on → use RVA/symbol
 - Forgetting to pass exceptions to the app (SEH anti-debug)
 - Using x64dbg for kernel/.NET dumps → WinDbg
 - Tracing the whole process without filters → unreadable logs
-
 
 ---

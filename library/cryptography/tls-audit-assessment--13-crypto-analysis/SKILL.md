@@ -19,6 +19,7 @@ Enable Claude to assist with cryptographic security assessments including SSL/TL
 ## Activation Triggers
 
 This skill activates when the user asks about:
+
 - Auditing SSL/TLS configuration of a server or service
 - Evaluating cipher suites for security strength
 - Identifying hash algorithms from hash values or code
@@ -39,6 +40,7 @@ pip install cryptography requests pyOpenSSL
 ```
 
 **Recommended tools:**
+
 - `sslyze` — Python TLS scanner
 - `testssl.sh` — Comprehensive TLS testing
 - `openssl` — Command-line TLS operations
@@ -54,6 +56,7 @@ pip install cryptography requests pyOpenSSL
 **When the user asks to audit TLS for a server or paste a TLS configuration:**
 
 **Command-line audit approach:**
+
 ```bash
 # Quick TLS check using openssl
 openssl s_client -connect example.com:443 -tls1_2 2>/dev/null | grep -E "Protocol|Cipher"
@@ -74,8 +77,9 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 ```
 
 **TLS Version Support Ratings:**
+
 | Protocol | Status | Action |
-|----------|--------|--------|
+| ---------- | -------- | -------- |
 | SSLv2 | Critically broken | Block immediately |
 | SSLv3 | Broken (POODLE) | Block immediately |
 | TLS 1.0 | Deprecated (PCI-DSS violation) | Disable — BEAST, POODLE |
@@ -84,6 +88,7 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 | TLS 1.3 | Current standard | Enable and prefer |
 
 **TLS Vulnerability Checklist:**
+
 ```
 [ ] Heartbleed (CVE-2014-0160): openssl s_client + heartbleed test
 [ ] POODLE: SSLv3 enabled?
@@ -104,15 +109,17 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 **When the user asks about cipher suite security:**
 
 **TLS 1.3 Cipher Suites (All Secure — Use These):**
+
 | Cipher Suite | Key Exchange | Auth | Encryption | MAC | Rating |
-|-------------|-------------|------|------------|-----|--------|
+| ------------- | ------------- | ------ | ------------ | ----- | -------- |
 | TLS_AES_256_GCM_SHA384 | ECDHE | RSA/ECDSA | AES-256-GCM | SHA-384 | A+ |
 | TLS_CHACHA20_POLY1305_SHA256 | ECDHE | RSA/ECDSA | ChaCha20 | Poly1305 | A+ |
 | TLS_AES_128_GCM_SHA256 | ECDHE | RSA/ECDSA | AES-128-GCM | SHA-256 | A |
 
 **TLS 1.2 Cipher Suite Ratings:**
+
 | Cipher Suite | Rating | Notes |
-|-------------|--------|-------|
+| ------------- | -------- | ------- |
 | ECDHE-ECDSA-AES256-GCM-SHA384 | A+ | Perfect — AEAD, PFS |
 | ECDHE-RSA-AES256-GCM-SHA384 | A+ | Perfect — AEAD, PFS |
 | ECDHE-RSA-AES128-GCM-SHA256 | A | Good — AEAD, PFS |
@@ -125,6 +132,7 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 | EXPORT-RC4-MD5 | F | FREAK vulnerable |
 
 **Recommended nginx TLS Configuration (Mozilla Modern Profile):**
+
 ```nginx
 ssl_protocols TLSv1.2 TLSv1.3;
 ssl_prefer_server_ciphers off;  # TLS 1.3 ignores this; client order for TLS 1.2
@@ -150,6 +158,7 @@ resolver 1.1.1.1 8.8.8.8 valid=300s;
 ```
 
 **Generate DH parameters:**
+
 ```bash
 # 4096-bit DH parameters (do this once, takes a few minutes)
 openssl dhparam -out /etc/nginx/dhparam.pem 4096
@@ -160,8 +169,9 @@ openssl dhparam -out /etc/nginx/dhparam.pem 4096
 **When the user provides a hash value or asks to identify hash algorithms:**
 
 **Hash Identification by Format:**
+
 | Hash Format / Length | Algorithm | Security Status |
-|----------------------|-----------|----------------|
+| ---------------------- | ----------- | ---------------- |
 | 32 hex chars | MD5 | Broken — collision attacks exist |
 | 40 hex chars | SHA-1 | Deprecated — SHAttered collision |
 | 56 hex chars | SHA-224 | Acceptable (limited use) |
@@ -208,6 +218,7 @@ Avoid:
 Claude reads the code directly and flags these patterns:
 
 **Python Crypto Anti-Patterns:**
+
 ```python
 # INSECURE: Hardcoded encryption key
 key = b"mysecretkey12345"  # ← NEVER hardcode keys
@@ -232,6 +243,7 @@ requests.get(url, verify=False)  # ← Never do this in production
 ```
 
 **Secure Python Crypto Patterns:**
+
 ```python
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -271,6 +283,7 @@ ph.verify(hashed, password)  # Verify with timing-safe comparison
 ```
 
 **Code Review Checklist:**
+
 ```
 Encryption:
 [ ] No hardcoded keys (check for key = b"...", SECRET_KEY = "...", etc.)
@@ -298,7 +311,7 @@ Randomness:
 **Key Length Recommendations (2025):**
 
 | Algorithm | Minimum | Recommended | Notes |
-|-----------|---------|-------------|-------|
+| ----------- | --------- | ------------- | ------- |
 | RSA | 2048-bit | 3072-bit | NIST recommends 3072+ post-2030 |
 | ECC (ECDSA) | P-256 | P-384 | P-256 OK through 2030 |
 | AES | 128-bit | 256-bit | 128-bit adequate; use 256 for high-value |
@@ -309,6 +322,7 @@ Randomness:
 **Post-Quantum Cryptography Transition:**
 
 NIST finalized PQC standards in 2024:
+
 - **ML-KEM** (CRYSTALS-Kyber) — Key encapsulation mechanism (replaces RSA/ECDH for key exchange)
 - **ML-DSA** (CRYSTALS-Dilithium) — Digital signature (replaces RSA/ECDSA)
 - **SLH-DSA** (SPHINCS+) — Stateless hash-based signature (conservative fallback)
@@ -316,8 +330,9 @@ NIST finalized PQC standards in 2024:
 For systems expected to protect data beyond 2030, begin PQC migration planning.
 
 **Key Rotation Schedule:**
+
 | Key Type | Recommended Rotation |
-|----------|---------------------|
+| ---------- | --------------------- |
 | TLS certificates | Annual (or use 90-day Let's Encrypt) |
 | Signing keys (JWT/API) | 90 days |
 | Encryption keys (data at rest) | Annual |
@@ -330,6 +345,7 @@ For systems expected to protect data beyond 2030, begin PQC migration planning.
 ## Script Reference
 
 ### `tls_auditor.py`
+
 ```bash
 python scripts/tls_auditor.py --host example.com --port 443 --output report.json
 python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
@@ -340,7 +356,7 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-|-----------|---------------|
+| ----------- | --------------- |
 | TLS audit for web application | ← Skill 09 (Web Security) |
 | Cloud service encryption assessment | ← Skill 10 (Cloud Security) |
 | Weak crypto findings → hardening recommendations | → Skill 15 (Blue Team Defense) |

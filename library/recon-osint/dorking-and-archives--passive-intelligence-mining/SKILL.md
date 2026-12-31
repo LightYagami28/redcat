@@ -32,6 +32,7 @@ description: "Use for each new host/ip added. Google, Bing, Yandex, DuckDuckGo a
 - **Verify** — run at minimum these dork categories:
 
 **Sensitive files and backups:**
+
 ```text
 site:target.com filetype:env OR filetype:yml OR filetype:yaml OR filetype:toml OR filetype:ini OR filetype:conf
 site:target.com filetype:sql OR filetype:bak OR filetype:backup OR filetype:dump OR filetype:old
@@ -40,6 +41,7 @@ site:target.com filetype:pdf OR filetype:doc OR filetype:xls intext:"confidentia
 ```
 
 **Admin panels and dev/staging environments:**
+
 ```
 site:target.com inurl:admin OR inurl:manager OR inurl:console OR inurl:dashboard OR inurl:portal
 site:target.com inurl:dev OR inurl:staging OR inurl:test OR inurl:uat OR inurl:preprod
@@ -47,6 +49,7 @@ site:target.com intitle:"index of" OR intitle:"directory listing"
 ```
 
 **Exposed source and configuration:**
+
 ```
 site:target.com filetype:git OR inurl:.git OR inurl:.svn OR inurl:.env
 site:target.com inurl:swagger OR inurl:api-docs OR inurl:openapi OR inurl:graphql
@@ -54,6 +57,7 @@ site:target.com inurl:phpinfo OR inurl:server-status OR inurl:server-info
 ```
 
 **Credentials in cached/indexed content:**
+
 ```
 site:target.com intext:"api_key" OR intext:"apiKey" OR intext:"access_token" OR intext:"client_secret"
 site:target.com intext:"AWS_SECRET" OR intext:"AKIA" OR intext:"sk_live" OR intext:"ghp_"
@@ -73,32 +77,40 @@ site:target.com intext:"AWS_SECRET" OR intext:"AKIA" OR intext:"sk_live" OR inte
 - **Verify** — run these Bing-exclusive checks:
 
 **`ip:` co-hosting discovery (Bing-exclusive):**
+
 ```
 ip:<target-IP>
 ```
+
 Find all domains on the same IP. Reveals co-hosted apps, virtual hosts, and shared infrastructure that subdomain enumeration misses.
 
 **`instreamset:` targeted stream search (Bing-exclusive):**
+
 ```
 instreamset:(url):admin site:target.com
 instreamset:(title body):password site:target.com
 ```
 
 **`hasfeed:` / `feed:` RSS discovery (Bing-exclusive):**
+
 ```
 hasfeed:target.com
 feed:target.com
 ```
+
 Reveals CMS installations, blog engines, and monitoring dashboards with RSS/Atom feeds.
 
 **`language:` / `loc:` localized content (Bing-exclusive):**
+
 ```
 site:target.com language:ru
 site:target.com loc:cn
 ```
+
 Find dev notes, internal wikis, and error messages in non-default languages.
 
 **Standard Bing dorks (different index = different results):**
+
 ```
 site:target.com filetype:env
 site:target.com filetype:config
@@ -119,14 +131,17 @@ site:target.com filetype:ashx OR filetype:asmx OR filetype:svc
 - **Verify** — run these Yandex-exclusive checks:
 
 **`rhost:` reverse-host wildcard (Yandex-exclusive):**
+
 ```
 rhost:com.target.*
 rhost:com.target.dev.*
 rhost:com.target.staging.*
 ```
+
 Reversed hostname with wildcard catches subdomains that passive DNS and CT logs missed.
 
 **`mime:` file type search (Yandex uses `mime:` not `filetype:`):**
+
 ```
 site:target.com mime:pdf
 site:target.com mime:xls
@@ -135,12 +150,14 @@ site:target.com mime:sql
 ```
 
 **`host:` exact host match (no subdomain bleed):**
+
 ```
 host:admin.target.com
 host:api.target.com
 ```
 
 **`title:` operator:**
+
 ```
 title:"index of" host:target.com
 title:login host:target.com
@@ -188,6 +205,7 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 3. Compare current JS bundles with archived versions. Secrets removed from the current version may still be valid.
 
 **Archived API documentation:**
+
 1. Check Wayback for `target.com/swagger`, `target.com/api-docs`, `target.com/openapi.json`. API docs are often published and then retracted — the archive preserves them.
 
 **archive.today (archive.ph):**
@@ -223,7 +241,7 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 For every sensitive finding from §1–§6:
 
 1. **Check live access.** Cached/archived content may point to pages now removed. Fetch the URL and confirm it still responds.
-2. **Verify credentials.** Use safe, non-destructive verification (KeyHacks: https://github.com/streaak/keyhacks). Report validity status: `valid`, `expired`, `unknown`.
+2. **Verify credentials.** Use safe, non-destructive verification (KeyHacks: <https://github.com/streaak/keyhacks>). Report validity status: `valid`, `expired`, `unknown`.
 3. **Tag the source.** Every finding MUST include which engine or archive surfaced it.
 
 ---
@@ -246,7 +264,7 @@ Dorking and archive mining for an assigned host is complete when ALL of the foll
 ## Operator quick reference
 
 | Operator | Google | Bing | Yandex | DDG |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Site restrict | `site:` | `site:` | `site:` / `host:` | `site:` |
 | File type | `filetype:` / `ext:` | `filetype:` / `ext:` | `mime:` | `filetype:` |
 | In URL | `inurl:` | (use `site:` + keywords) | `inurl:` | `inurl:` |

@@ -13,6 +13,7 @@ metadata:
 Elasticsearch 默认监听 9200 端口且无认证保护，暴露在网络上时面临大量敏感数据泄露和潜在的 RCE 风险。
 
 ## ⛔ 深入参考（必读）
+
 - 完整利用命令和 payload → 读 [references/attack-techniques.md](references/attack-techniques.md)
 
 ---
@@ -41,6 +42,7 @@ nmap -p 9200 --script http-title,http-headers TARGET
 ```
 
 **关键判断**：
+
 - 返回 JSON 含 `cluster_name` / `version.number` → 无认证，直接进入 Phase 3
 - 返回 401 / 403 → 有认证，进入 Phase 2
 - `version.number` < 1.2 → MVEL RCE 可用（CVE-2014-3120）
@@ -277,7 +279,7 @@ curl -X DELETE http://TARGET:9200/INDEX_NAME
 ## 工具速查
 
 | 工具 | 用途 |
-|------|------|
+| ------ | ------ |
 | curl | ES REST API 交互（所有操作的基础） |
 | elasticsearch-head | 集群管理 Web UI 插件 |
 | Kibana | ES 数据可视化和 Dev Tools 查询 |

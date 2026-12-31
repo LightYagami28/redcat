@@ -29,9 +29,8 @@ python -m netflow.analyzer -f /tmp/flows/*.json     # Analyzer
 
 ## NetFlow v9 Field Types
 
-
 | Field | ID | Description |
-| -------|-----|-------------|
+| ------- | ----- | ------------- |
 | IN_BYTES | 1 | Input bytes |
 | IN_PKTS | 2 | Input packets |
 | PROTOCOL | 4 | IP protocol |
@@ -45,9 +44,8 @@ python -m netflow.analyzer -f /tmp/flows/*.json     # Analyzer
 
 ## Detection Algorithms
 
-
 | Pattern | Method | Threshold |
-| ---------|--------|-----------|
+| --------- | -------- | ----------- |
 | Port scan | Unique dst_ports per src-dst pair | >20 ports |
 | Network sweep | Unique dst_ips per source | >50 hosts |
 | Exfiltration | Total bytes per src-dst pair | >100MB |

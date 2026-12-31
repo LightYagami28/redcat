@@ -8,7 +8,7 @@ execution entirely with a **data-only** attack.
 ## Theory / Mechanism
 
 | Mitigation | Protects | Mechanism | Enforced by |
-|------------|----------|-----------|-------------|
+| ------------ | ---------- | ----------- | ------------- |
 | DEP/NX | data pages | NX bit: stack/heap pages non-executable, #PF on execute | CPU + PTE |
 | ASLR | base addresses | Randomize image/stack/heap/PEB bases | loader |
 | HEASLR | 64-bit images | High-entropy bottom-up randomization (~24 bits) | loader |
@@ -147,6 +147,7 @@ concern today.
    (VirtualProtect is a valid CFG target)
 4. Jump to buffer / run data-only payload         -> objective
 ```
+
 A data-only variant skips step 3–4: corrupt application state (auth flag, command buffer, token
 pointer) so no executable memory is ever needed — the most mitigation-agnostic option.
 
@@ -173,6 +174,7 @@ fields: [SourceImage, TargetImage, CallTrace]
 falsepositives: [JIT engines (.NET, V8, Java), legitimate packers]
 level: medium
 ```
+
 Concrete telemetry/IOCs: WER/crash dumps from failed attempts; CPU `#CP` (Control-Protection,
 vector 21) and `#PF` events; EDR stack-walks on `VirtualProtect`/`VirtualAlloc`/
 `NtProtectVirtualMemory` showing an unbacked (non-image) return address; CET audit-mode logs
@@ -192,8 +194,8 @@ vector 21) and `#PF` events; EDR stack-walks on `VirtualProtect`/`VirtualAlloc`/
 
 ## References
 
-- Offensive Security — *eXtended Flow Guard Under The Microscope* (XFG type-hash, vtable bypass): https://www.offsec.com/blog/extended-flow-guard/
-- meekolab — *Control-Flow Enforcement on Windows With CFG and Intel CET*: https://research.meekolab.com/control-flow-enforcement-on-windows-with-cfg-and-intel-cet
-- Synacktiv — *Analyzing the Windows kernel shadow stack mitigation* (SSTIC, 2025-06-05): https://www.synacktiv.com/sites/default/files/2025-06/sstic_windows_kernel_shadow_stack_mitigation.pdf
-- Intel — *Complex Shadow-Stack Updates (CET)*: https://www.intel.com/content/www/us/en/content-details/785687/
-- Microsoft Learn — *Kernel-mode Hardware-enforced Stack Protection*: https://learn.microsoft.com/en-us/windows-server/security/kernel-mode-hardware-stack-protection
+- Offensive Security — *eXtended Flow Guard Under The Microscope* (XFG type-hash, vtable bypass): <https://www.offsec.com/blog/extended-flow-guard/>
+- meekolab — *Control-Flow Enforcement on Windows With CFG and Intel CET*: <https://research.meekolab.com/control-flow-enforcement-on-windows-with-cfg-and-intel-cet>
+- Synacktiv — *Analyzing the Windows kernel shadow stack mitigation* (SSTIC, 2025-06-05): <https://www.synacktiv.com/sites/default/files/2025-06/sstic_windows_kernel_shadow_stack_mitigation.pdf>
+- Intel — *Complex Shadow-Stack Updates (CET)*: <https://www.intel.com/content/www/us/en/content-details/785687/>
+- Microsoft Learn — *Kernel-mode Hardware-enforced Stack Protection*: <https://learn.microsoft.com/en-us/windows-server/security/kernel-mode-hardware-stack-protection>

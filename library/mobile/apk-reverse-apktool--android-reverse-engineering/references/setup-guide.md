@@ -256,6 +256,7 @@ What it does:
 7. Tests connectivity with `frida-ps -U`
 
 If no frida-server exists on the device:
+
 ```bash
 bash scripts/setup-frida.sh --install-server
 ```
@@ -296,6 +297,7 @@ frida-ps -U
 ```
 
 To match a specific frida-server version:
+
 ```bash
 # Check server version on device
 adb shell /data/local/tmp/frida-server --version
@@ -366,7 +368,7 @@ The `frida-run.sh` script handles this automatically — it uses the venv withou
 ## Troubleshooting
 
 | Problem | Solution |
-| ---|---|
+| --- | --- |
 | `jadx: command not found` | Ensure the jadx `bin/` directory is in your `$PATH` |
 | `Error: Could not find or load main class` | Java is missing or wrong version — verify with `java -version` |
 | jadx runs out of memory on large APKs | Increase heap: `jadx -Xmx4g -d output app.apk` or set `JAVA_OPTS="-Xmx4g"` |

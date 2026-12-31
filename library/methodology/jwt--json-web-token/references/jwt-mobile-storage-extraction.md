@@ -74,7 +74,7 @@ run app.provider.read content://com.target.app.provider/auth
 IOS Keychain entries carry accessibility attribute that controls *when* entry is decryptable. Several values expose tokens to attackers with brief device access:
 
 | Attribute | Decryptable when | Risk |
-|-----------|------------------|------|
+| ----------- | ------------------ | ------ |
 | `kSecAttrAccessibleAlways` | Anytime, even locked | Extractable by any process while device is on; *deprecated, still seen* |
 | `kSecAttrAccessibleAlwaysThisDeviceOnly` | Anytime, locked | Survives backup restore restrictions but still always readable |
 | `kSecAttrAccessibleAfterFirstUnlock` | After first unlock since boot | Readable for entire uptime once user unlocks once — typical "background sync" tokens |

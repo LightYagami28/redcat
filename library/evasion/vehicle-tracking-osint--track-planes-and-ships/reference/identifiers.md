@@ -7,7 +7,7 @@ entities — or worse, merges it with somebody else's.
 ## Aircraft
 
 | Identifier | Format | Assigned by | Changes when | Durability |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | ICAO 24-bit address | Six hex characters | State of registry, from a country-allocated block | Re-registration, including to a new country; temporarily, under a privacy-address scheme | **High.** The selector to build on |
 | Registration ("tail number") | Country prefix plus letters/digits, e.g. `N` for the US, `G-` UK, `D-` Germany, `VP-` various British overseas territories, `M-` Isle of Man, `P4-` Aruba, `T7-` San Marino | National civil aviation authority | Sale, export, owner request; and marks are released and reissued to other airframes | **Medium.** Correct at a point in time; always date it |
 | Callsign | Airline three-letter designator plus flight number, or the registration, or an operator designator | Operator, per flight | Every flight | **None.** Never a long-term selector |
@@ -31,7 +31,7 @@ Key relationships:
 ## Vessels
 
 | Identifier | Format | Assigned by | Changes when | Durability |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | IMO number | `IMO` plus seven digits, last digit a check digit | IMO scheme administrator, at build | Never, for the life of the hull | **Highest.** The anchor for maritime work |
 | MMSI | Nine digits; first three are the Maritime Identification Digits identifying the flag state | Flag state's radio authority | Reflagging, and reissue of the number to another vessel later | **Low.** A new MMSI against a constant IMO is a reflag event with a date |
 | Vessel name | Free text | Owner, with flag-state approval | Any time; renaming is routine and is also an evasion technique | **None.** Names are not unique |
@@ -53,7 +53,7 @@ Two things worth knowing about these:
 ## What each identifier is good for
 
 | Question | Use |
-|---|---|
+| --- | --- |
 | Follow this specific aircraft over time | ICAO hex, verified against serial number |
 | Prove two registrations are the same airframe | Serial number |
 | Find who owns it today | Current registration, in the national registry |

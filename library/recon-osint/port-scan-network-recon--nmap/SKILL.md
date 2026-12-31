@@ -30,10 +30,10 @@ nmap-output/
 **IMPORTANT**: Unless the user explicitly requests a different scan type, ALWAYS use this two-phase approach:
 
 ### Phase 1: Fast Port Discovery (Root SYN Scan)
+
 ```bash
 sudo nmap -p- <target> -oA <output-dir>/nmap-portscan
 ```
-
 
 - **Why sudo**: Running as root enables fast SYN scan (-sS is implicit)
 - **Why -p-**: Scans all 65535 ports quickly
@@ -42,6 +42,7 @@ sudo nmap -p- <target> -oA <output-dir>/nmap-portscan
 
 **Host Down Detection**:
 If the scan output contains "Note: Host seems down", automatically retry with:
+
 ```bash
 sudo nmap -p- -Pn <target> -oA <output-dir>/nmap-portscan
 ```
@@ -52,6 +53,7 @@ sudo nmap -p- -Pn <target> -oA <output-dir>/nmap-portscan
 ### Phase 2: Targeted Service Detection
 
 After Phase 1 completes, parse the open ports and run:
+
 ```bash
 nmap -p <OPEN_PORT_LIST> -sV -sC <target> -oA <output-dir>/nmap-services
 ```
@@ -71,12 +73,14 @@ nmap -p <OPEN_PORT_LIST> -sV -sC <target> -oA <output-dir>/nmap-services
 ### Parsing Open Ports
 
 After Phase 1, extract open ports using:
+
 ```bash
 # Extract open ports from .gnmap file
 grep "Ports:" <output-dir>/nmap-portscan.gnmap | sed 's/.*Ports: //' | tr ',' '\n' | grep '/open/' | cut -d'/' -f1 | tr -d ' ' | tr '\n' ',' | sed 's/,$//'
 ```
 
 Or parse from .nmap file (matches the STATE column exactly, so `open|filtered` ports are excluded):
+
 ```bash
 awk '$2=="open"{split($1,p,"/"); ports=ports sep p[1]; sep=","} END{print ports}' <output-dir>/nmap-portscan.nmap
 ```
@@ -86,17 +90,20 @@ awk '$2=="open"{split($1,p,"/"); ports=ports sep p[1]; sep=","} END{print ports}
 When the nmap-scan skill is invoked:
 
 1. **Create output directory**
+
    ```bash
    OUTPUT_DIR="./nmap-output"
    mkdir -p "$OUTPUT_DIR"
    ```
 
 2. **Run Phase 1: Fast port discovery**
+
    ```bash
    sudo nmap -p- <target> -oA "$OUTPUT_DIR/nmap-portscan"
    ```
 
 3. **Check for "Host seems down" error**
+
    ```bash
    if grep -q "Host seems down" "$OUTPUT_DIR/nmap-portscan.nmap"; then
        echo "Host appears down, retrying with -Pn flag..."
@@ -105,11 +112,13 @@ When the nmap-scan skill is invoked:
    ```
 
 4. **Parse open ports from results**
+
    ```bash
    OPEN_PORTS=$(awk '$2=="open"{split($1,p,"/"); ports=ports sep p[1]; sep=","} END{print ports}' "$OUTPUT_DIR/nmap-portscan.nmap")
    ```
 
 5. **Run Phase 2: Service detection on open ports**
+
    ```bash
    if [ -n "$OPEN_PORTS" ]; then
        nmap -p "$OPEN_PORTS" -sV -sC <target> -oA "$OUTPUT_DIR/nmap-services"
@@ -119,6 +128,7 @@ When the nmap-scan skill is invoked:
    ```
 
 6. **Report results location**
+
    ```bash
    echo "Scan complete. Results saved to: $OUTPUT_DIR"
    ```
@@ -128,6 +138,7 @@ When the nmap-scan skill is invoked:
 ### Quick Scan (Top 1000 Ports)
 
 Use for initial reconnaissance, when time is limited, or only when the user explicitly requests a quick/fast scan instead of the default two-phase strategy:
+
 ```bash
 nmap -sV -sC <target> -oA <output-prefix>
 ```
@@ -142,9 +153,11 @@ nmap -sV -sC <target> -oA <output-prefix>
 ### Comprehensive Scan (All Ports)
 
 Use for thorough assessment when all ports must be checked:
+
 ```bash
 nmap -sV -sC -p- <target> -oA <output-prefix>
 ```
+
 - `-p-`: Scan all 65535 ports
 - Significantly longer duration (5-30+ minutes depending on target)
 - Use only when comprehensive coverage is required
@@ -152,6 +165,7 @@ nmap -sV -sC -p- <target> -oA <output-prefix>
 ### Stealth SYN Scan
 
 Use when trying to avoid detection (requires root/sudo):
+
 ```bash
 sudo nmap -sS -sV -sC <target> -oA <output-prefix>
 ```
@@ -163,6 +177,7 @@ sudo nmap -sS -sV -sC <target> -oA <output-prefix>
 ### UDP Scan
 
 Use when UDP services need to be enumerated:
+
 ```bash
 sudo nmap -sU --top-ports 100 <target> -oA <output-prefix>
 ```
@@ -175,16 +190,20 @@ sudo nmap -sU --top-ports 100 <target> -oA <output-prefix>
 ### Aggressive Scan
 
 Use for maximum information gathering (noisy):
+
 ```bash
 nmap -A -T4 <target> -oA <output-prefix>
 ```
+
 - `-A`: Enable OS detection, version detection, script scanning, traceroute
 - `-T4`: Aggressive timing template (faster but more detectable)
 - Very noisy - will be detected by IDS/IPS
 - Use only with authorization
 
 ### Vulnerability Scan
+
 Use to check for known vulnerabilities:
+
 ```bash
 nmap -sV --script vuln <target> -oA <output-prefix>
 ```
@@ -196,6 +215,7 @@ nmap -sV --script vuln <target> -oA <output-prefix>
 ### OS Detection
 
 Use to identify operating system:
+
 ```bash
 sudo nmap -O <target> -oA <output-prefix>
 ```
@@ -223,25 +243,28 @@ Run Phase 1 (port discovery) and Phase 2 (service detection) per the Default Sca
 Based on service detection results, run specialized scans:
 
 **If web services found (80, 443, 8080, etc.)**:
+
 ```bash
 nmap -p 80,443,8080,8443 --script http-* <target> -oA <output-dir>/nmap-web
 ```
 
 **If SSH found**:
+
 ```bash
 nmap -p 22 --script ssh-* <target> -oA <output-dir>/nmap-ssh
 ```
 
 **If RTSP found (554)**:
+
 ```bash
 nmap -p 554 --script rtsp-* <target> -oA <output-dir>/nmap-rtsp
 ```
 
 **If ONVIF/camera suspected**:
+
 ```bash
 nmap -p 80,554,8000,8080 --script http-methods,http-headers <target> -oA <output-dir>/nmap-onvif
 ```
-
 
 ## Output Management
 
@@ -252,7 +275,6 @@ Always use `-oA <prefix>` to generate all three formats:
 - `.nmap` - Normal human-readable format
 - `.xml` - XML format for parsing/importing into tools
 - `.gnmap` - Grepable format for command-line processing
-
 
 ## Timing and Performance
 
@@ -273,7 +295,6 @@ Use `-T<0-5>` to control scan speed:
 
 ### Timeout Considerations
 
-
 - Phase 1 Port Discovery (sudo nmap -p-): 180-300 seconds timeout (3-5 minutes)
 - Phase 2 Service Detection (nmap -p <ports> -sV -sC): 120-180 seconds timeout (2-3 minutes)
 - UDP scan: 600+ seconds timeout (very slow)
@@ -287,21 +308,25 @@ nmap <ip-address>
 ```
 
 ### CIDR Notation
+
 ```bash
 nmap 192.168.1.0/24
 ```
 
 ### IP Range
+
 ```bash
 nmap 192.168.1.1-254
 ```
 
 ### Multiple Hosts
+
 ```bash
 nmap 192.168.1.1 192.168.1.10 192.168.1.100
 ```
 
 ### Exclude Hosts
+
 ```bash
 nmap 192.168.1.0/24 --exclude 192.168.1.1,192.168.1.254
 ```
@@ -309,6 +334,7 @@ nmap 192.168.1.0/24 --exclude 192.168.1.1,192.168.1.254
 ## NSE Scripts
 
 ### Common Script Categories
+
 ```bash
 # Authentication scripts
 nmap --script auth <target>
@@ -330,6 +356,7 @@ nmap --script "http-*" <target>
 ```
 
 ### IoT-Specific Scripts
+
 ```bash
 # RTSP enumeration
 nmap -p 554 --script rtsp-methods,rtsp-url-brute <target>
@@ -369,16 +396,19 @@ nmap -p 502 --script modbus-discover <target>
 ### Parsing Nmap Output
 
 **Extract open ports**:
+
 ```bash
 grep "^[0-9]" nmap-output.nmap | grep "open"
 ```
 
 **Extract service versions**:
+
 ```bash
 grep -E "^[0-9]+/tcp.*open" nmap-output.nmap
 ```
 
 **Check for vulnerabilities in NSE output**:
+
 ```bash
 grep -i "vuln\|cve\|exploit" nmap-output.nmap
 ```
@@ -388,7 +418,7 @@ grep -i "vuln\|cve\|exploit" nmap-output.nmap
 When scanning IoT devices, pay special attention to:
 
 | Port | Service | Description |
-|------|---------|-------------|
+| ------ | --------- | ------------- |
 | 21 | FTP | File transfer (often misconfigured) |
 | 22 | SSH | Remote administration |
 | 23 | Telnet | Insecure remote access |
@@ -405,7 +435,9 @@ When scanning IoT devices, pay special attention to:
 ## Best Practices
 
 ### 1. Always Save Output
+
 Never run nmap without saving output:
+
 ```bash
 # GOOD
 nmap -p <ports> -sV -sC <target> -oA output/nmap-services
@@ -415,10 +447,13 @@ nmap -sV -sC <target>
 ```
 
 ### 2. Always Use Two-Phase Strategy
+
 Use the default two-phase strategy (see the Default Scanning Strategy section) unless the user explicitly requests a different scan type.
 
 ### 3. Use Appropriate Timing
+
 Match timing to your needs:
+
 ```bash
 # Pentest with authorization: Fast
 nmap -sV -sC -T4 <target>
@@ -428,13 +463,16 @@ nmap -sV -sC -T2 <target>
 ```
 
 ### 4. Document Scan Parameters
+
 Always document:
+
 - What scan type was used?
 - What date/time was scan performed?
 - What were the scan results?
 - Any anomalies or errors?
 
 ### 5. Respect Authorization
+
 - Only scan systems you have permission to scan
 - Respect scope limitations
 - Be aware of scan impact on production systems
@@ -443,36 +481,44 @@ Always document:
 ## Integration with IoT Testing Workflow
 
 ### For IoT Pentests
+
 1. Run default two-phase scan (port discovery + service detection)
 2. Run wsdiscovery if ONVIF suspected based on open ports
 3. Run onvifscan if port 80/554 open on camera
 4. Run targeted HTTP scripts if web interface found
 
 ### Output Directory Usage
+
 Always save to an organized output directory (default `./nmap-output/`). See the Implementation Workflow section for the full command sequence.
 
 ## Troubleshooting
 
 ### Scan Taking Too Long
+
 - Use `-T4` for faster scanning
 - Limit port range: `-p 1-1000` instead of `-p-`
 - Use `--top-ports 100` instead of all ports
 
 ### No Results / Firewalled
+
 - Try different scan types: `-sS`, `-sT`, `-sA`
 - Use `-Pn` to skip host discovery
 - Try `-f` for fragmented packets
 - Consider using `--source-port 53` or other trusted ports
 
 ### Requires Root/Sudo
+
 These scan types require root:
+
 - `-sS` (SYN scan)
 - `-sU` (UDP scan)
 - `-O` (OS detection)
 - Raw packet features
 
 ### Permission Denied Errors
+
 If you see "Permission denied" or "Operation not permitted":
+
 ```bash
 # Run with sudo
 sudo nmap <options> <target>
@@ -481,6 +527,7 @@ sudo nmap <options> <target>
 ## Example Workflows
 
 ### Workflow 1: Standard Single Target Scan (Default)
+
 ```bash
 TARGET="192.168.1.100"
 OUTPUT_DIR="./nmap-output"
@@ -504,7 +551,9 @@ fi
 ```
 
 ### Workflow 2: IoT Camera Testing
+
 Run the default two-phase scan from Workflow 1, then add camera-specific checks:
+
 ```bash
 TARGET="192.168.1.100"
 OUTPUT_DIR="./nmap-output"
@@ -517,6 +566,7 @@ nmap -p 554 --script rtsp-methods $TARGET -oA "$OUTPUT_DIR/nmap-rtsp"
 ```
 
 ### Workflow 3: Additional UDP/OS Detection
+
 ```bash
 OUTPUT_DIR="./nmap-output"
 

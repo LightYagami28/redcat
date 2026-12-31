@@ -29,7 +29,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | HMAC-signed JWT (HS256/HS384/HS512) | Brute-force weak secret with hashcat `-m 16500` or `jwt_tool -C -d` | [jwt-overview.md](references/jwt-overview.md) |
 | Framework is ASP.NET Boilerplate or ASP.Net Zero | Predict secret: `<ProjectName>_C421AAEE0D114E9C`; forge admin token | [hardcoded-default-jwt-secret-forgery.md](references/hardcoded-default-jwt-secret-forgery.md) |
 | Framework is Flask; app from tutorial or scaffold | Test known defaults (`SomethingNotEntirelySecret`, etc.) with flask-unsign | [hardcoded-default-jwt-secret-forgery.md](references/hardcoded-default-jwt-secret-forgery.md) |
@@ -91,7 +91,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Signature Bypass and Forgery
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [jwt-signature-verification-bypass.md](references/jwt-signature-verification-bypass.md) | Missing verification: session tokens, invite/email flows, SPAs, email link context |
 | [jwt-alg-none-uuid-prng-privilege-escalation.md](references/jwt-alg-none-uuid-prng-privilege-escalation.md) | alg:none acceptance combined with Math.random() UUID PRNG prediction |
 | [ecdsa-jwt-signature-attacks.md](references/ecdsa-jwt-signature-attacks.md) | Java ECDSA null signature (CVE-2022-21449), nonce reuse private key recovery |
@@ -113,7 +113,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Platform and Cryptographic Attacks
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [aws-alb-shared-jwk-jwt-forgery.md](references/aws-alb-shared-jwk-jwt-forgery.md) | AWS ALB shared regional JWK — forge JWT via attacker-owned ALB |
 | [oidc-issuer-email-claim-not-validated-forgery.md](references/oidc-issuer-email-claim-not-validated-forgery.md) | OIDC issuer accepts arbitrary email claim in token request |
 | [azure-ad-saml-persistence-oauth-obo.md](references/azure-ad-saml-persistence-oauth-obo.md) | Azure AD OBO flow returns SAML token bypassing app access controls |
@@ -130,7 +130,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Modern Protocol & Implementation Attacks
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [jwt-crit-header-bypass.md](references/jwt-crit-header-bypass.md) | RFC 7515 `crit` header ignored / processed before sig verify / type confusion; `b64:false` mode |
 | [jwt-hmac-timing-attack.md](references/jwt-hmac-timing-attack.md) | Non-constant-time HMAC comparison → byte-by-byte signature recovery; statistical noise reduction |
 | [jwt-mobile-storage-extraction.md](references/jwt-mobile-storage-extraction.md) | Android SharedPreferences/Keystore, iOS Keychain accessibility, AsyncStorage, flutter_secure_storage |
@@ -140,7 +140,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Standards & Specifications
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [rfc7515-jws.md](references/rfc7515-jws.md) | JSON Web Signature — JWS structure, header parameters (alg, jku, jwk, kid, x5c), serialization |
 | [rfc7516-jwe.md](references/rfc7516-jwe.md) | JSON Web Encryption — JWE structure, key management, encryption process |
 | [rfc7517-jwk.md](references/rfc7517-jwk.md) | JSON Web Key — JWK format, key types, JWK Set, key identification |

@@ -37,6 +37,7 @@ reg query "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\KernelSha
 A signed driver with an unvalidated `MmMapIoSpace` / `ZwMapViewOfSection` / physical-memory IOCTL
 gives arbitrary read/write. Classic example, RTCore64.sys (MSI Afterburner): IOCTL `0x80002048`
 reads, `0x8000204C` writes via MSR/virtual addresses. Generic flow:
+
 ```text
 1. Drop signed vulnerable .sys to disk
 2. Create + start service:  sc create drv binPath= C:\path\drv.sys type= kernel & sc start drv
@@ -69,6 +70,7 @@ python scripts/check_driver_blocklist.py mydriver.sys \
   --blocklist driversipolicy.json --loldrivers loldrivers.json
 # reports: in MS blocklist? in LOLDrivers (by sha256/authentihash)? + HVCI/SecureBoot caveat
 ```
+
 **HVCI / Secure Boot can block a driver even when the blocklist doesn't** — they enforce stricter
 signing/integrity (e.g., reject WHQL-only or hypervisor-incompatible drivers, or page-hash
 mismatches). So a driver absent from the blocklist may still fail to load under HVCI. Always test
@@ -82,11 +84,13 @@ just load an unsigned driver outright (test-signing / no SKCI gate).
    execute unsigned kernel code, so HVCI is irrelevant. KDP-protected regions (e.g.,
    `g_CiOptions`) are the exception — read-only in VTL1, can't be flipped that way.
 2. **Disable VBS via boot config (admin + reboot — loud).**
+
    ```cmd
    bcdedit /set hypervisorlaunchtype off
    reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard" /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 0 /f
    :: requires reboot; generates boot-config + DeviceGuard registry change events
    ```
+
 3. **Hypervisor / Secure-Kernel vulnerabilities (rare, high impact).** A guest-to-host or
    VTL0-to-VTL1 escape defeats VBS wholesale; class includes historical Hyper-V vmswitch RCE
    (CVE-2021-28476). Treat as opportunistic, not a reliable engagement primitive.
@@ -123,6 +127,7 @@ fields: [ImageLoaded, Signature, Hashes, TargetObject, Details]
 falsepositives: [legitimate vendor driver installs, OC/monitoring tools]
 level: high
 ```
+
 IOCs: Sysmon EID 6 driver load whose signer is a third party (not Microsoft) + matching service
 ImagePath registry write (EID 13); a `.sys` dropped to a user-writable/temp path then loaded;
 `bcdedit hypervisorlaunchtype off` or DeviceGuard registry writes; EDR self-protection /
@@ -146,9 +151,9 @@ silence** (telemetry stops) is itself a detection — monitor agent health out-o
 
 ## References
 
-- Check Point Research — *Chasing the Silver Fox: Cat & Mouse in Kernel Shadows* (amsdk.sys, unblocked BYOVD, 2025): https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/
-- Check Point Research — *Breaking Boundaries: Investigating Vulnerable Drivers* (2024 scale, YARA retrohunt): https://research.checkpoint.com/2024/breaking-boundaries-investigating-vulnerable-drivers-and-mitigating-risks/
-- BlackSnufkin — *BYOVD* (weaponized-driver PoCs / recent CVEs): https://github.com/BlackSnufkin/BYOVD
-- Microsoft Learn — *Microsoft recommended driver block rules*: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules
-- Synacktiv — *Analyzing the Windows kernel shadow stack mitigation* (SSTIC 2025): https://www.synacktiv.com/sites/default/files/2025-06/sstic_windows_kernel_shadow_stack_mitigation.pdf
-- Microsoft — *Strategies to monitor and prevent vulnerable driver attacks* (MDE hunting, LOLDrivers+MVDL): https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/strategies-to-monitor-and-prevent-vulnerable-driver-attacks/4103985
+- Check Point Research — *Chasing the Silver Fox: Cat & Mouse in Kernel Shadows* (amsdk.sys, unblocked BYOVD, 2025): <https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/>
+- Check Point Research — *Breaking Boundaries: Investigating Vulnerable Drivers* (2024 scale, YARA retrohunt): <https://research.checkpoint.com/2024/breaking-boundaries-investigating-vulnerable-drivers-and-mitigating-risks/>
+- BlackSnufkin — *BYOVD* (weaponized-driver PoCs / recent CVEs): <https://github.com/BlackSnufkin/BYOVD>
+- Microsoft Learn — *Microsoft recommended driver block rules*: <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules>
+- Synacktiv — *Analyzing the Windows kernel shadow stack mitigation* (SSTIC 2025): <https://www.synacktiv.com/sites/default/files/2025-06/sstic_windows_kernel_shadow_stack_mitigation.pdf>
+- Microsoft — *Strategies to monitor and prevent vulnerable driver attacks* (MDE hunting, LOLDrivers+MVDL): <https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/strategies-to-monitor-and-prevent-vulnerable-driver-attacks/4103985>

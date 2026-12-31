@@ -1,4 +1,5 @@
 # Web Cache Poisoning (缓存投毒) 实战参考
+
 - HTTP 请求走私配合投毒 → `web-http-smuggling.md`
 - Host 头注入投毒 → `web-host-header.md`
 
@@ -184,7 +185,9 @@ curl -b "unkeyed_cookie=<script>alert(1)</script>" "https://target.com/page"
 ```
 
 ---
+
 ## 相关参考
+
 - HTTP 请求走私配合投毒 → `web-http-smuggling.md`
 - Host 头注入投毒 → `web-host-header.md`
 

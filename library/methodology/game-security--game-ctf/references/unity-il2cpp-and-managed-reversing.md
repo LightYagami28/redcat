@@ -27,6 +27,7 @@ strings binary | grep -i "godot\|GDScript"
 `Assembly-CSharp.dll` is a plain .NET assembly — decompile directly.
 
 **Tool priority:**
+
 1. `dnSpyEx` — decompile + debug + patch; supports breakpoints and Edit Method
 2. `ILSpy` / `ilspycmd` — read-only decompile on Linux or when dnSpy is unavailable
 3. `dotPeek` — export full decompiled project as `.cs` files for text search
@@ -38,15 +39,18 @@ grep -r "flag{\|flag\|win\|score\|complete\|cheat\|unlock\|GetFlag\|CheckScore" 
 ```
 
 **Patching in dnSpyEx:**
+
 - Right-click any class or method → Edit Method (or Edit Class)
 - Rewrite the logic (e.g., force `return true` on a check, skip an `if` block)
 - Compile → File → Save Module → run the patched `.dll`
 
 **Key Unity lifecycle methods:**
+
 - `Start()` — runs once at spawn; inject one-shot actions here (e.g., `SceneManager.LoadScene(N)`)
 - `Update()` — runs every frame; patch movement checks, score validation, or key detection here
 
 **Runtime plugin loader (for live object inspection):**
+
 1. Install MelonLoader (0.6.x stable; 0.7.x adds Unity 6000+ / CoreCLR support) pointing at the game `.exe`; for BepInEx-only games use BepInEx 5.x (Mono) or 6.x (IL2CPP) instead
 2. Install UnityExplorer (`sinai-dev/UnityExplorer` for Unity ≤2021; `originalnicodr/CinematicUnityExplorer` fork adds newer Unity + free-cam) — Mono or IL2CPP variant → extract to game root
 3. Launch → inspect objects, force field values, call methods at runtime
@@ -123,7 +127,7 @@ gdscript-decompiler / gdsdecomp (https://github.com/GDRETools/gdsdecomp)
 ## Asset extraction
 
 | Tool | Use |
-|---|---|
+| --- | --- |
 | AssetRipper | Export full Unity project from a build folder |
 | UABE (Unity Assets Bundle Extractor) | Inspect/modify `.assets` and AssetBundles |
 | UnityPy (Python) | Parse and dump `.assets` files programmatically |

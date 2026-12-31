@@ -74,7 +74,7 @@ vulncheck index browse <index-name>                          # interactive docum
 **Common indices:**
 
 | Index | Contents |
-| -------|----------|
+| ------- | ---------- |
 | `vulncheck-nvd2` | NVD CVE data enriched by VulnCheck |
 | `vulncheck-kev` | VulnCheck Known Exploited Vulnerabilities |
 | `cisa-kev` | CISA KEV catalog |

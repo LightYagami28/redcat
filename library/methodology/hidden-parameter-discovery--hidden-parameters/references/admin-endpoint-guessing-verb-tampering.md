@@ -6,6 +6,7 @@
 ## Discovery: Response Code Fingerprinting
 
 Different status codes fingerprint endpoint existence:
+
 - **404:** Endpoint doesn't exist
 - **405 Method Not Allowed:** Endpoint exists, wrong HTTP method
 
@@ -19,10 +20,12 @@ GET /api/v2/user/     → 405  (EXISTS)
 
 1. Identify API prefix from existing authenticated requests (e.g., `/api/v2/search/suggestion/counterparty/`)
 2. Fuzz common admin endpoints:
+
    ```
    /api/v2/member/  /api/v2/members/  /api/v2/users/
    /api/v2/user/    /api/v2/admin/    /api/v2/roles/
    ```
+
 3. 405 responses → endpoint exists → switch to POST/PUT
 4. Read error messages for missing parameters (API returned: "missing required parameters in body")
 5. Infer param names from existing API requests, error messages, or JS source

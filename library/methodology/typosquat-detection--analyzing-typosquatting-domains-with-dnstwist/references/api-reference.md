@@ -17,9 +17,8 @@ dnstwist --nameservers 8.8.8.8 example.com  # Custom DNS
 
 ### Fuzzing Techniques
 
-
 | Technique | Description |
-| -----------|-------------|
+| ----------- | ------------- |
 | Addition | Append character: `examplea.com` |
 | Bitsquatting | Bit-flip: `dxample.com` |
 | Homoglyph | Lookalike chars: `examp1e.com` |
@@ -34,9 +33,8 @@ dnstwist --nameservers 8.8.8.8 example.com  # Custom DNS
 
 ### Output Fields
 
-
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | `fuzzer` | Technique used |
 | `domain` | Permuted domain |
 | `dns_a` | A record IP addresses |

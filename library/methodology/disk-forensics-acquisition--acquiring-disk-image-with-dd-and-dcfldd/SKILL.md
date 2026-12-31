@@ -28,8 +28,8 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
+
 - When you need to create a forensic copy of a suspect drive for investigation
 - During incident response when preserving volatile disk evidence before analysis
 - When law enforcement or legal proceedings require a verified bit-for-bit copy
@@ -37,6 +37,7 @@ mitre_attack:
 - When acquiring images from physical drives, USB devices, or memory cards
 
 ## Prerequisites
+
 - Linux-based forensic workstation (SIFT, Kali, or any Linux distro)
 - `dd` (pre-installed on all Linux systems) or `dcfldd` (enhanced forensic version)
 - Write-blocker hardware or software write-blocking configured
@@ -194,7 +195,7 @@ tar -czf /cases/case-2024-001/acquisition_package.tar.gz \
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | Bit-for-bit copy | Exact replica of source including unallocated space and slack space |
 | Write blocker | Hardware or software mechanism preventing writes to evidence media |
 | Hash verification | Cryptographic hash comparing source and image to prove integrity |
@@ -207,7 +208,7 @@ tar -czf /cases/case-2024-001/acquisition_package.tar.gz \
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | dd | Standard Unix disk duplication utility for raw imaging |
 | dcfldd | DoD Computer Forensics Laboratory enhanced version of dd with hashing |
 | dc3dd | Another forensic dd variant from the DoD Cyber Crime Center |

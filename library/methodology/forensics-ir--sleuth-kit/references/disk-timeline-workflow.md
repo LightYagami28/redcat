@@ -25,7 +25,7 @@ fsstat -o 2048 disk.img
 ## File System Type Reference
 
 | FS type | fsstat output | Notes |
-|---------|---------------|-------|
+| --------- | --------------- | ------- |
 | NTFS | `File System Type: NTFS` | Windows; use inode 0 for $MFT |
 | ext4 | `File System Type: Ext4` | Linux; root inode = 2 |
 | FAT32 | `File System Type: FAT32` | USB/SD; no inode concept |
@@ -190,7 +190,7 @@ mount /dev/mapper/unlocked_vol /mnt/luks
 ## Quick Reference: Common Inodes
 
 | NTFS Inode | Object |
-|-----------|--------|
+| ----------- | -------- |
 | 0 | `$MFT` — master file table |
 | 1 | `$MFTMirr` — MFT backup |
 | 2 | `$LogFile` — NTFS transaction log |
@@ -201,7 +201,7 @@ mount /dev/mapper/unlocked_vol /mnt/luks
 | 10 | `$UpCase` — uppercase table |
 
 | ext2/3/4 Inode | Object |
-|---------------|--------|
+| --------------- | -------- |
 | 1 | bad blocks |
 | 2 | root directory |
 | 8 | journal |

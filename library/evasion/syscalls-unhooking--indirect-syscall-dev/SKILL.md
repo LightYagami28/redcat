@@ -14,7 +14,7 @@ metadata:
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Invoke an NT API by executing the `syscall` instruction from inside an unmodified module (ntdll), without calling the hooked Nt* / Zw* stub prologue. The result: a call stack that ends in `ntdll!<some Nt function>+0x12` instead of `yourloader!your_trampoline`, and no inline-hook byte-pattern detection on your dispatch path.
+Invoke an NT API by executing the `syscall` instruction from inside an unmodified module (ntdll), without calling the hooked Nt*/ Zw* stub prologue. The result: a call stack that ends in `ntdll!<some Nt function>+0x12` instead of `yourloader!your_trampoline`, and no inline-hook byte-pattern detection on your dispatch path.
 
 This skill is the dispatch companion to `stack-spoofing`. It assumes you understand ntdll stub layout and the syscall ABI at the level of `windows-internals/references/syscalls.md`. It focuses on **implementing** the dispatcher correctly.
 
@@ -35,7 +35,7 @@ If the question is "what does `mov r10, rcx` mean" → wrong skill, read `window
 ## The five SSN resolution strategies
 
 | Strategy | Works when stub byte 0 is hooked | Works against IAT hook only | SSN accuracy | Runtime cost |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Hell's Gate** | No | Yes | Exact | Low (one stub read) |
 | **Halo's Gate** | Yes (±N neighbor walk) | Yes | Exact if neighbor unhooked | Low (walk up to 32 neighbors) |
 | **Tartarus' Gate** | Yes (multi-pattern match incl. `jmp` hooks) | Yes | Exact | Medium |
@@ -47,7 +47,7 @@ If the question is "what does `mov r10, rcx` mean" → wrong skill, read `window
 Keep the five classic strategies above as baseline literacy, then model modern implementations as a resolver stack:
 
 | Resolver family | Core idea | Typical strength | Typical cost |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **FreshyCalls** | Sort `Zw*` exports by VA; sorted index = SSN | High against inline hooks | Medium init, low lookup |
 | **RecycledGate** | FreshyCalls + clean-stub opcode cross-check + ntdll gadget reuse | Very high practical reliability | Medium init |
 | **SyscallsFromDisk / KnownDlls** | Resolve SSNs from clean mapped `\\KnownDlls\\ntdll.dll` | Max resilience to in-memory hook tampering | Slowest init |
@@ -59,7 +59,7 @@ For day-to-day development, default to **RecycledGate-style resolution + indirec
 
 ### Why the "read the stub" strategies lose on modern EDRs
 
-Hell's Gate reads byte `+4` of the Nt* stub expecting `B8 <ssn:4>`. Modern inline hooks replace the stub with `E9 <jmp>` at byte 0, making byte `+4` garbage. Halo's/Tartarus walk to neighbor stubs hoping they are unhooked — this fails on EDRs that hook *all* Nt* stubs (Defender for Endpoint on Server 2022 does this by default). FreshyCalls sorts stub addresses — fine in theory, but the sort order assumption breaks on Kaspersky-style hooks that relocate stubs.
+Hell's Gate reads byte `+4` of the Nt*stub expecting `B8 <ssn:4>`. Modern inline hooks replace the stub with `E9 <jmp>` at byte 0, making byte `+4` garbage. Halo's/Tartarus walk to neighbor stubs hoping they are unhooked — this fails on EDRs that hook *all* Nt* stubs (Defender for Endpoint on Server 2022 does this by default). FreshyCalls sorts stub addresses — fine in theory, but the sort order assumption breaks on Kaspersky-style hooks that relocate stubs.
 
 RecycledGate sidesteps all of this: it enumerates ntdll's **export table** (a read-only data structure in `.edata`, not modified by stub hooks), extracts only `Zw*` exports, sorts them by address, and derives SSN from position in the sorted list. This is a structural property of how Windows ntdll is built, not of what the stubs look like.
 
@@ -79,7 +79,7 @@ ntdll!NtSomeCleanStub+0x12    (syscall;ret gadget from another Nt* stub)
 
 From an EDR's perspective: "syscall from ntdll" is normal. "syscall from nonstandard address" is anomalous.
 
-**Where is the gadget?** Every non-hooked Nt* stub ends with `0F 05 C3` (`syscall; ret`). Pick any clean Nt* stub + 18 bytes = `syscall;ret` gadget address. RecycledGate's `GetRecyCall` enumerates Nt/Zw exports, validates the 3-byte pattern at `func_addr + 18`, and returns the address of the `syscall` instruction.
+**Where is the gadget?** Every non-hooked Nt*stub ends with `0F 05 C3` (`syscall; ret`). Pick any clean Nt* stub + 18 bytes = `syscall;ret` gadget address. RecycledGate's `GetRecyCall` enumerates Nt/Zw exports, validates the 3-byte pattern at `func_addr + 18`, and returns the address of the `syscall` instruction.
 
 **Gotcha**: if the target Nt* stub is itself hooked, the 3-byte pattern at `+18` is gone. Scan all Nt/Zw exports, not just one — collect all unhooked `syscall;ret` sites and pick one at random (resilience) or by policy (prefer gadgets from different stubs per call, to vary your callstack signature).
 
@@ -132,7 +132,7 @@ Additional practical branches (2026):
 7. For each entry at index i: SSN[hash] = i
 ```
 
-**Why Zw, not Nt?** Zw* and Nt* exports are aliases in ntdll (same function). Iterating Zw* guarantees one entry per syscall (no duplicates from the renames), and the Zw prefix is stable across builds.
+**Why Zw, not Nt?** Zw*and Nt* exports are aliases in ntdll (same function). Iterating Zw* guarantees one entry per syscall (no duplicates from the renames), and the Zw prefix is stable across builds.
 
 **Why sort by RVA?** Microsoft builds ntdll with stub addresses monotonically assigned per-SSN at link time. The sorted-by-address order reconstructs the SSN table. Verified stable from Windows 7 through Windows 11 24H2.
 
@@ -221,6 +221,7 @@ func (s *LayeredSyscall) NtSuspendThread(h Handle) NTSTATUS {
 ```
 
 Use for:
+
 - Blocking self-suspension primitives
 - Logging a subset of NT calls during red team operations
 - Replacing a specific NT API with a safer or stealthier variant
@@ -277,11 +278,13 @@ This loop reduces false attribution when a failure is actually ABI-shuffle or ar
 ### Go
 
 - Plan 9 ASM trampoline (`asm_x64.s`). Function signature:
+
   ```go
   //go:nosplit
   //go:noescape
   func reCycall(ssn uint16, gadget uintptr, args ...uintptr) (errcode uint32)
   ```
+
 - `//go:nosplit` is mandatory: prevents the Go runtime from inserting a stack-growth check that would corrupt the trampoline's register state.
 - `//go:noescape` lets the compiler keep args in registers/on stack instead of boxing.
 - Set `LastError` to 0 via `TEB[gs:30h][68h]` at trampoline entry if the NT status relies on no prior error leaking.

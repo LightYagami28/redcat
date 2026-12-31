@@ -8,7 +8,6 @@ user-invocable: true
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Work through the full design thinking process—Empathize, Define, Ideate, Prototype, Test.
 
 ## Instructions
@@ -23,23 +22,27 @@ Move through each phase, building on insights from the previous one. The process
 ---
 
 ## 1. EMPATHIZE
+
 *Understand the user and their context*
 
 ### User Profile
+
 | Attribute | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | Who are they? | [Demographics, role] |
 | What's their context? | [Environment, circumstances] |
 | What are they trying to do? | [Goals, tasks] |
 
 ### User Pain Points
+
 | Pain Point | Severity | Current Workaround |
 |------------|----------|-------------------|
 | [pain] | High/Med/Low | [how they cope] |
 
 ### Empathy Map
+
 | Quadrant | Observations |
-|----------|--------------|
+| ---------- | -------------- |
 | **Say** | [Quotes, statements] |
 | **Think** | [Beliefs, concerns] |
 | **Do** | [Actions, behaviors] |
@@ -48,24 +51,30 @@ Move through each phase, building on insights from the previous one. The process
 ---
 
 ## 2. DEFINE
+
 *Frame the problem worth solving*
 
 ### Point of View Statement
+
 **[User]** needs **[need]** because **[insight]**.
 
 ### How Might We Questions
+
 - How might we [opportunity 1]?
 - How might we [opportunity 2]?
 
 ### Problem Statement
+>
 > **The Challenge**: [Specific, actionable problem to solve]
 
 ---
 
 ## 3. IDEATE
+
 *Generate many possible solutions*
 
 ### Ideas Generated
+
 | # | Idea | Type |
 |---|------|------|
 | 1 | [idea] | Safe / Moderate / Wild |
@@ -73,6 +82,7 @@ Move through each phase, building on insights from the previous one. The process
 | 3 | [idea] | Safe / Moderate / Wild |
 
 ### Top Ideas to Prototype
+
 | Idea | Why This One? | Feasibility |
 |------|---------------|-------------|
 | [idea] | [rationale] | High/Med/Low |
@@ -80,6 +90,7 @@ Move through each phase, building on insights from the previous one. The process
 ---
 
 ## 4. PROTOTYPE
+
 *Make ideas tangible quickly*
 
 **Idea to prototype**: [Which idea]
@@ -87,17 +98,20 @@ Move through each phase, building on insights from the previous one. The process
 **Prototype type**: Paper mockup / Wireframe / Physical model / Storyboard
 
 **What we're testing**:
+
 - [Assumption/question 1]
 - [Assumption/question 2]
 
 ---
 
 ## 5. TEST
+
 *Learn from real users*
 
 **Who to test with**: [User profile]
 
 **Questions to answer**:
+
 1. [Question]?
 2. [Question]?
 
@@ -110,6 +124,7 @@ Move through each phase, building on insights from the previous one. The process
 ## Next Iteration
 
 Based on what we learn, we'll likely need to revisit:
+
 - [ ] Empathize / [ ] Define / [ ] Ideate / [ ] Prototype / [ ] Test
 
 ## Guidelines

@@ -168,12 +168,14 @@ HTTP/1.1 200 OK
 **CONFIRM:** Call JWT generation endpoint without any authentication headers or cookies. If valid JWT is returned, endpoint is unauthenticated. Decode token to confirm it contains email address supplied in request body.
 
 **EXPLOIT:**
+
 1. Generate JWT for known low-privilege account
 2. Use user directory to traverse management hierarchy
 3. Generate JWT for highest-privilege account found
 4. Use admin JWT to access all data, modify user accounts, and perform destructive operations
 
 **POC progression:**
+
 1. `POST /api/createJWT {"email":"employee@company.com"}` → JWT (no auth required)
 2. `GET /api/findByEmail?email=employee@company.com` with JWT → reveals manager chain
 3. `POST /api/createJWT {"email":"sysadmin@company.com"}` → admin JWT
@@ -186,5 +188,5 @@ HTTP/1.1 200 OK
 - Debug, impersonation, and "act as" features are legitimate for internal tooling but must be protected by server-side authentication and authorization checks — never by client-side guards alone. Client-side route guards are trivially bypassed in any browser.
 - pattern of exposing JWT generation without authentication is more common in enterprise systems built rapidly with internal tooling assumptions. Review all endpoints that generate or issue tokens, even those intended as admin-only features.
 - User directory endpoints that expose organizational hierarchy and role information create reliable escalation path when combined with JWT generation bypass. Combination of two is significantly more severe than either in isolation.
-- Predictable corporate email formats (first.last@company.com) reduce reconnaissance barrier to zero when combined with public employee directories such as LinkedIn.
+- Predictable corporate email formats (<first.last@company.com>) reduce reconnaissance barrier to zero when combined with public employee directories such as LinkedIn.
 - Severity: **P1** (unauthenticated full system takeover) — attacker gains generate valid session tokens for any user, including administrators, with no credentials.

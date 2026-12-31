@@ -3,7 +3,7 @@
 ## SSVC Decision Outcomes
 
 | Decision | Action | Timeline |
-| ----------|--------|----------|
+| ---------- | -------- | ---------- |
 | Act | Immediate remediation required | 24-48 hours |
 | Attend | Urgent, prioritize in current cycle | 1-2 weeks |
 | Track* | Monitor closely, schedule remediation | Next patch cycle |
@@ -12,7 +12,7 @@
 ## SSVC Decision Points
 
 | Decision Point | Values | Description |
-| ----------------|--------|-------------|
+| ---------------- | -------- | ------------- |
 | Exploitation | none, poc, active | Current exploitation activity |
 | Technical Impact | partial, total | Scope of compromise if exploited |
 | Automatability | no, yes | Can exploitation be automated? |
@@ -21,7 +21,7 @@
 ## Enrichment APIs
 
 | API | Endpoint | Purpose |
-| -----|----------|---------|
+| ----- | ---------- | --------- |
 | CISA KEV | `known_exploited_vulnerabilities.json` | Active exploitation check |
 | FIRST EPSS | `api.first.org/data/v1/epss?cve=` | Exploitation probability |
 | NVD | `services.nvd.nist.gov/rest/json/cves/2.0` | CVSS scores, CWE |
@@ -29,7 +29,7 @@
 ## Decision Tree Key Paths
 
 | Exploitation | Impact | Automatability | Prevalence | Decision |
-| -------------|--------|----------------|------------|----------|
+| ------------- | -------- | ---------------- | ------------ | ---------- |
 | Active | Total | any | any | Act |
 | Active | Partial | Yes | any | Act |
 | Active | Partial | No | Essential | Act |
@@ -43,7 +43,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | `requests` | >=2.28 | CISA KEV and EPSS API queries |
 | `json` | stdlib | Report generation |
 | `pathlib` | stdlib | Output directory management |

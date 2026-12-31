@@ -364,7 +364,7 @@ event.on_interval(handler, seconds);
 ## .axs UI Gotchas
 
 | Gotcha | Detail |
-|--------|--------|
+| -------- | -------- |
 | **`setPanel()` not `setLayout()`** | GroupBox and ScrollArea use `.setPanel(panel)`. Never call `.setLayout()` on them directly. |
 | **`getEnabled()` not `isEnabled()`** | To read enabled state, use `widget.getEnabled()`. Asymmetric with `widget.setEnabled(bool)`. |
 | **`setItems()` vs `addItems()`** | `combo.setItems([])` clears then sets. `combo.addItems([])` appends. Use `setItems()` inside signal handlers. |

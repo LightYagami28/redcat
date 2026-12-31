@@ -9,8 +9,7 @@
   OSINT/HUMINT/SIGINT    Normalize/Enrich    Assess/Correlate  Disseminate
 ```
 
-### Steps:
-
+### Steps
 
 1. **Planning**: Define intelligence requirements and collection priorities
 2. **Collection**: Gather data from relevant sources
@@ -26,7 +25,7 @@
 [Watchlist] --> [Automated Monitoring] --> [Change Detection] --> [Alert/Update]
 ```
 
-### Steps:
+### Steps
 
 1. **Define Watchlist**: Identify indicators, actors, and topics to monitor
 2. **Configure Monitoring**: Set up automated collection from relevant sources

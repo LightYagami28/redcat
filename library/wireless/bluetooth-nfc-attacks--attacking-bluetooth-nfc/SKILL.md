@@ -8,7 +8,6 @@ verified: 2026-07-27
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Bluetooth and NFC share a property with early Wi-Fi -- the protocols were designed for convenience in a trusted physical environment, and the trust assumption no longer holds. BLE devices routinely transmit sensitive data in cleartext because the GATT characteristic was "internal", and NFC access cards rely on cryptography that was broken years ago. Physical proximity is not access control.
 
 ## When to Use
@@ -257,7 +256,7 @@ NDEF records (phishing URLs, rogue Wi-Fi provisioning).
 ## Common Findings
 
 | Finding | Severity | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | Static BLE pairing / Just Works | High | Passive eavesdropping, MITM |
 | Unencrypted GATT characteristics | High | No pairing required to read |
 | Replay of static BLE commands | High | No nonce or session binding |

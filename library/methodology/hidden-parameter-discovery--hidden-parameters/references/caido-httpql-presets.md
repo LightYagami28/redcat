@@ -8,18 +8,21 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `hidparam-surface-debug` | Hidden Params: Debug and Admin Parameter Indicators |
 | `hidparam-surface-override-hdrs` | Hidden Params: URL/Method Override Headers |
 | `hidparam-surface-verb-tamper` | Hidden Params: 405 Method Not Allowed Responses |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `hidparam-detect-unknown-param` | Hidden Params: Unknown Parameter Error Responses |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-hidden-parameter-surface` | Hidden Parameter Surface (Workflow Pre-filter) |
@@ -32,6 +35,7 @@ These aliases appear in prior README revisions but are NOT defined in `caido/cus
 - `hidparam-detect-schema-change`
 
 ## Combining Presets
+
 ```httpql
 preset:"in-scope" AND (preset:"hidparam-detect-unknown-param" OR preset:"hidparam-surface-debug")
 ```

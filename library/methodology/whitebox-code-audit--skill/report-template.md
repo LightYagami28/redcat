@@ -39,6 +39,7 @@ This section must contain real, runnable exploit code. No pseudocode. No theoret
 [Provide exact commands to get the vulnerable target running. Include clone, build, and run commands. If the exploit requires auxiliary infrastructure (a malicious server, a database, a container), provide the complete, runnable setup code here.]
 
 **Building the target:**
+
 ```bash
 [Exact clone + build commands, e.g.:]
 [git clone https://github.com/org/repo.git && cd repo]
@@ -67,31 +68,39 @@ This section must contain real, runnable exploit code. No pseudocode. No theoret
 
 **Step 1: [Setup action]**
 [Brief explanation of what this step does]
+
 ```bash
 [Exact command]
 ```
 
 Expected output:
+
 ```
 [What the user should see]
 ```
 
 **Step 2: [Trigger action]**
 [Brief explanation, including what is happening internally at this point in the code path]
+
 ```bash
 [Exact command]
 ```
+
 Expected output:
+
 ```
 [What the user should see]
 ```
 
 **Step 3: [Verify exploitation]**
 [Explain what observable proof confirms the exploit succeeded]
+
 ```bash
 [Exact verification command]
 ```
+
 Expected output:
+
 ```
 [The concrete evidence: overwritten file contents, leaked secret, smuggled response, privilege escalation, etc.]
 ```

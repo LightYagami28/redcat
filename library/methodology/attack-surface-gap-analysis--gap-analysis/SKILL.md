@@ -130,7 +130,7 @@ Also ID **partially observed** endpoints: paths in Caido but with different meth
 Apply cumulative scoring to each gap endpoint:
 
 | Indicator | Score | Pattern Examples |
-| -----------|-------|-----------------|
+| ----------- | ------- | ----------------- |
 | **Admin/management path** | +5 | `/admin`, `/manage`, `/internal`, `/dashboard/admin`, `/backoffice`, `/ops` |
 | **Auth-related path** | +4 | `/auth`, `/login`, `/oauth`, `/token`, `/password`, `/mfa`, `/session`, `/verify` |
 | **Payment/financial path** | +4 | `/payment`, `/billing`, `/charge`, `/refund`, `/subscription`, `/invoice`, `/balance` |
@@ -149,12 +149,14 @@ Sort by descending score.
 Format results into DISPATCH/ENRICH/GAPS structure:
 
 **Score >= 4 -> DISPATCH hypothesis:**
+
 ```
 | # | Hypothesis | Evidence Summary | Caido Request IDs | Recommended Specialist | Priority | Source |
 | 1 | Unhit admin endpoint: POST /api/admin/users | Declared in admin.js, client-side role guard, never hit in Caido | N/A (unhit) | broken-access-control | P2 | GAP |
 ```
 
 For each DISPATCH hypothesis, include detailed entry:
+
 ```
 **GAP-1: Unhit endpoint POST /api/admin/users (score: 7)**
 - Declared in: admin-bundle.js via jxscout api_path match
@@ -166,12 +168,14 @@ For each DISPATCH hypothesis, include detailed entry:
 ```
 
 **Score 2-3 -> GAP (logged for future sessions):**
+
 ```
 | Surface Description | Why Not Detected | Suggested Action |
 | GET /api/users/preferences | No crawl traffic reached this endpoint | Include in next recon-crawler run |
 ```
 
 **Observed endpoints with new field context from JS -> ENRICH signal:**
+
 ```
 | Passive Finding ID | Additional Context From Gap Analysis |
 | N/A (enrichment) | POST /api/profile sends fields [name, email, phone, avatar, birthday, address] per JS — but only [name, email] were observed in Caido. Fields [phone, avatar, birthday, address] are potential hidden parameters for mass assignment testing. |
@@ -182,7 +186,7 @@ For each DISPATCH hypothesis, include detailed entry:
 ## EXPLOITATION DECISION TREE
 
 | Observation | Action | Reference |
-| -------------|--------|-----------|
+| ------------- | -------- | ----------- |
 | JS declares endpoint not seen in Caido at all | DISPATCH: unhit surface, needs active probing | [gap-analysis-overview.md](references/gap-analysis-overview.md) |
 | JS declares fields not seen in observed request bodies | ENRICH: potential mass assignment / hidden params | [js-endpoint-extraction.md](references/js-endpoint-extraction.md) |
 | JS declares admin routes with client-side gating | DISPATCH: BFLA candidate — server auth may be absent | [hidden-endpoint-patterns.md](references/hidden-endpoint-patterns.md) |
@@ -207,7 +211,7 @@ Cross-reference client-side gating patterns from JS analysis application model. 
 ## TECHNIQUE REFERENCE INDEX
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [gap-analysis-overview.md](references/gap-analysis-overview.md) | Core concept, worked example, set difference methodology |
 | [js-endpoint-extraction.md](references/js-endpoint-extraction.md) | Parsing JS analysis output, jxscout match queries, path normalization |
 | [priority-scoring-framework.md](references/priority-scoring-framework.md) | Detailed scoring rubric with real-world examples |
@@ -218,7 +222,7 @@ Cross-reference client-side gating patterns from JS analysis application model. 
 These skills and agent definitions document tools and data sources gap-analysis depends on. Load or reference as needed:
 
 | Skill / Agent | Path | Relationship |
-| ---------------|------|-------------|
+| --------------- | ------ | ------------- |
 | **jxscout-static-analysis** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-static-analysis/SKILL.md` | Authoritative reference for `get-matches`, `list-match-kinds`, and all 20+ match kinds. Use this for jxscout CLI syntax. |
 | **jxscout-findings** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-findings/SKILL.md` | Triage and classification of jxscout findings (EXPLOIT/INVESTIGATE/NOTE/FALSE POSITIVE). Cross-reference when assessing gap priority. |
 | **jxscout-relationships** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-relationships/SKILL.md` | JS file relationship mapping and lazy-loaded chunk discovery. Helps identify which JS bundles contain endpoint declarations. |

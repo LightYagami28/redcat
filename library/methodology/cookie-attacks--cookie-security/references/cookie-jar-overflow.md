@@ -5,7 +5,7 @@ Browser per-domain cookie limits exploited to evict victim's existing cookies. A
 ## Browser Cookie Limits
 
 | Browser | Max Cookies/Domain | Max Size/Cookie | Total Storage |
-| ---------|-------------------|-----------------|---------------|
+| --------- | ------------------- | ----------------- | --------------- |
 | Chrome | ~180 | ~4096 bytes | ~80 KB/domain |
 | Firefox | ~150 | ~4097 bytes | ~80 KB/domain |
 | Safari | ~50–600 (varies) | ~4096 bytes | Varies |
@@ -81,7 +81,7 @@ for (let i = 0; i < 200 && !evicted; i++) {
 ## Chain Table
 
 | Chain | Impact |
-| -------|--------|
+| ------- | -------- |
 | Cookie overflow → CSRF token eviction → CSRF | Full CSRF bypass if server skips validation when cookie absent |
 | Cookie overflow → session eviction → session fixation | ATO if attacker pre-sets known session after eviction |
 | Cookie overflow → forced re-auth → open redirect | Credential phishing |

@@ -36,7 +36,7 @@ Webpack chunk 覆盖规范：`../js-shared/WEBPACK_CHUNK_COVERAGE.md`。
 检查并记录：
 
 | 类型 | 证据 |
-|------|------|
+| ------ | ------ |
 | Vue | `package.json` 中 `vue`、`.vue`、`router/index.*`、`createRouter`、`new VueRouter` |
 | React/Next | `react`、`react-router`、`routes`、`pages/`、`app/` |
 | Angular | `angular.json`、`@angular/router`、`canActivate` |
@@ -165,7 +165,7 @@ view/component → api module → request wrapper → axios/fetch/ajax → baseU
 必须输出字段：
 
 | 字段 | 要求 |
-|------|------|
+| ------ | ------ |
 | HTTP 方法 | 从 `axios.get/post`、`method` 字段、封装默认值推断 |
 | URL | 组装 `baseURL + path + query`，保留环境变量来源 |
 | 参数 | Path、Query、Body、FormData、Header、Cookie、GraphQL variables |

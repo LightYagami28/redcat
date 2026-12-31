@@ -51,7 +51,7 @@ pwndbg> context          # Show registers, code, stack, backtrace
 ### Navigation and Execution
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `start` | Start and break at `main` |
 | `starti` | Start and break at first instruction |
 | `run [args]` | Run with arguments |
@@ -65,7 +65,7 @@ pwndbg> context          # Show registers, code, stack, backtrace
 ### Breakpoints
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `break main` | Break at function |
 | `break *0x401234` | Break at address |
 | `break connect` | Break on libc call |
@@ -79,7 +79,7 @@ pwndbg> context          # Show registers, code, stack, backtrace
 ### Inspection
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `info registers` / `regs` | All registers |
 | `x/20gx $rsp` | Examine 20 qwords at RSP |
 | `x/s $rdi` | Print string at RDI |
@@ -94,7 +94,7 @@ pwndbg> context          # Show registers, code, stack, backtrace
 ### Memory and Data
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `set {int}0xADDR = VALUE` | Write to memory |
 | `set $rax = 0` | Modify register |
 | `dump binary memory out.bin ADDR1 ADDR2` | Dump memory range to file |
@@ -230,7 +230,7 @@ gdb.execute("run")
 ## pwndbg-specific Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `context` | Show full context (regs, code, stack, bt) |
 | `telescope ADDR N` | Dereference pointer chains |
 | `vmmap` | Virtual memory map with permissions |
@@ -252,7 +252,7 @@ gdb.execute("run")
 ## GEF-specific Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `gef config` | Configure GEF |
 | `checksec` | Binary security features |
 | `elf-info` | ELF header details |

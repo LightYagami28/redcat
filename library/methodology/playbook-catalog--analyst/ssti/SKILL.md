@@ -7,12 +7,10 @@ description: Hunt server-side template injection across Jinja2/Twig/Freemarker/V
 
 ## High-signal checks
 
-
 - Look for template rendering with user input in `render_template_string`, `Template(...)`, `twig->createTemplate`, `Freemarker Template.process`.
 - Confirm user-controlled payload reaches a template context key or template source string.
 
 ## Fast probes
-
 
 - Jinja2: `{{7*7}}`, `{{config}}`, `{{request}}`
 - Twig: `{{7*7}}`, `{{_self}}`
@@ -20,7 +18,6 @@ description: Hunt server-side template injection across Jinja2/Twig/Freemarker/V
 - Velocity: `#set($x=7*7)$x`
 
 ## Escalation path
-
 
 1. Detect expression evaluation.
 2. Enumerate available objects and filters.

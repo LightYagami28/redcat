@@ -113,7 +113,7 @@ Use in prompts: `{{requirements}}` → full file contents at runtime.
 **Built-in runtime placeholders (no registration needed):**
 
 | Placeholder | Value |
-| -------------|-------|
+| ------------- | ------- |
 | `{{date}}` | Current date |
 | `{{project_name}}` | Active project identifier |
 | `{{selected_track}}` | User's selected track ID |
@@ -148,7 +148,7 @@ Built-in: `swagger`, `friendly`, `analytical`.
 ## Engine registry
 
 | engine | default model | reasoning |
-| --------|--------------|-----------|
+| -------- | -------------- | ----------- |
 | `claude` | opus | No |
 | `ccr` | sonnet | No |
 | `codex` | gpt-5.2-codex | Yes (medium default) |

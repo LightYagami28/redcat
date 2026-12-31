@@ -87,6 +87,7 @@ Version Tracking correlates functions between two Ghidra projects and scores mat
 ```
 
 **BinDiff CLI (for automation):**
+
 ```bash
 bindiff --primary old.idb --secondary new.idb --output_dir ./diff/
 # Produces .BinDiff SQLite database
@@ -112,6 +113,7 @@ EOF
 FLIRT (Fast Library Identification and Recognition Technology) matches functions against pre-built signature libraries.
 
 **Use pre-built sigs (IDA):**
+
 ```
 IDA → View → Open Subviews → Signatures → Insert
 # IDA ships with sigs for common MSVC/GCC/Clang runtimes
@@ -119,6 +121,7 @@ IDA → View → Open Subviews → Signatures → Insert
 ```
 
 **Build custom FLIRT sig from static library:**
+
 ```bash
 # FLAIR tools (shipped with IDA): pelf/pcf/plb + sigmake
 # For Linux .a (ar archive):
@@ -132,6 +135,7 @@ sigmake -n "OpenSSL 3.0" libssl.pat libssl.sig
 ```
 
 **Build sig from shared library:**
+
 ```bash
 # Use plb (for PE/COFF) or pelf (ELF)
 pelf libssl.so libssl.pat
@@ -165,6 +169,7 @@ sigmake libssl.pat libssl.sig
 ### 3.3 Ghidra BSim (large-scale similarity search)
 
 For deduplicating or matching across many binaries (large codebase):
+
 ```
 Tools → BSim → Create H2 Database (or PostgreSQL for large scale)
 Ingest known binaries with symbols → then query stripped target
@@ -174,6 +179,7 @@ Results show similar functions across different compilation units
 ### 3.4 SigKit (community Ghidra script)
 
 Generates Ghidra function ID entries from loaded binaries without the full FID workflow:
+
 ```
 # Install via Ghidra Script Manager
 # Script: SigKit.java or via extension
@@ -200,6 +206,7 @@ Generates Ghidra function ID entries from loaded binaries without the full FID w
 - Check its call sites: it is often a new sanitizer called from an existing function
 
 **Automation stub (Python + radiff2 JSON):**
+
 ```python
 import subprocess, json, sys
 

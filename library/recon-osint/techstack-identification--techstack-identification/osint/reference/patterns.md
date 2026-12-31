@@ -15,7 +15,7 @@ GitHub API (60 req/h unauth, 5000/h auth): `GET https://api.github.com/orgs/<org
 ### Language statistics → tech implications
 
 | Language | Implies |
-|----------|---------|
+| ---------- | --------- |
 | TypeScript | Modern Node ecosystem |
 | Python | Backend / ML — Django, Flask, FastAPI candidates |
 | Ruby | Rails ecosystem |
@@ -59,7 +59,7 @@ Common paths: `/careers`, `/jobs`, `/work-with-us`, `/join-us`, `/about/careers`
 ### ATS fingerprints
 
 | ATS | URL pattern | Signal |
-|-----|-------------|--------|
+| ----- | ------------- | -------- |
 | Greenhouse | `boards.greenhouse.io` | startup / tech-forward |
 | Lever | `jobs.lever.co` | startup / growth |
 | Workday | `*.wd[3-5].myworkdayjobs.com` | enterprise |
@@ -128,7 +128,7 @@ Headers: `Server`, `X-Powered-By`, `Set-Cookie`. HTML: `meta[name=generator]`, `
 ### Migration patterns
 
 | From → To | Indicators | Timeline |
-| -----------|-----------|----------|
+| ----------- | ----------- | ---------- |
 | WordPress → React/Next.js | `/wp-content/` disappears; React globals + `/_next/` appear | 6-18 mo |
 | AngularJS → Angular | `ng-app` removed; `ng-version` appears | 12-24 mo |
 | jQuery → React/Vue | jQuery CDN removed; SPA globals + bundle URLs | 6-12 mo |

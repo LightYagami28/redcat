@@ -1,13 +1,14 @@
 <!-- ../compliance/nist-csf-2.md -->
 ---
+
 name: nist-csf-2
-description: NIST Cybersecurity Framework 2.0, version 2.0, published February 2024. Used for every finding's framework_refs. Version drift (e.g., 1.1 PR.AC-* artefacts) is a citation-verifier quarantine reason.
+description: NIST Cybersecurity Framework 2.0, version 2.0, published February 2024. Used for every finding's framework_refs. Version drift (e.g., 1.1 PR.AC-* artefacts) is a citation-verifier quarantine reason
 ---
 
 # NIST Cybersecurity Framework 2.0
 
 **Published:** February 2024
-**Source:** https://www.nist.gov/cyberframework
+**Source:** <https://www.nist.gov/cyberframework>
 **Pinned version:** 2.0
 
 ## Controls cited by our detectors
@@ -15,7 +16,7 @@ description: NIST Cybersecurity Framework 2.0, version 2.0, published February 2
 Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any control NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
-|---|---|---|
+| --- | --- | --- |
 | GV.PO-01 | Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities | rules-no-comments |
 | ID.AM-08 | Systems, hardware, software, services, and data are managed throughout their life cycles | unused-rule |
 | PR.AA-01 | Identities and credentials for authorized users, services, and hardware are managed | object-group-expansion |

@@ -1,6 +1,6 @@
 # RFC 7518 — JSON Web Algorithms (JWA) (Security-Focused Extract)
 
-> Full specification: RFC 7518 (https://www.rfc-editor.org/rfc/rfc7518)
+> Full specification: RFC 7518 (<https://www.rfc-editor.org/rfc/rfc7518>)
 > Sections included: 3, 4, 5, 6, 7 (algorithm tables only), 8
 > Sections omitted: 1 (Introduction), 2 (Terminology), 9 (Internationalization), 10 (References), Appendices A-C, Acknowledgements
 
@@ -11,7 +11,7 @@ JWS uses cryptographic algorithms to digitally sign or create MAC of contents of
 ### 3.1. "alg" Header Parameter Values for JWS
 
 | "alg" Value | Algorithm | Implementation Requirements |
-|---|---|---|
+| --- | --- | --- |
 | HS256 | HMAC using SHA-256 | Required |
 | HS384 | HMAC using SHA-384 | Optional |
 | HS512 | HMAC using SHA-512 | Optional |
@@ -37,7 +37,7 @@ Key of same size as hash output (for instance, 256 bits for "HS256") or larger M
 HMAC SHA-256 MAC is generated per RFC 2104, using SHA-256 as hash algorithm "H", using JWS Signing Input as "text" value, and using shared key. HMAC output value is JWS Signature.
 
 | "alg" Param Value | MAC Algorithm |
-|---|---|
+| --- | --- |
 | HS256 | HMAC using SHA-256 |
 | HS384 | HMAC using SHA-384 |
 | HS512 | HMAC using SHA-512 |
@@ -55,7 +55,7 @@ Key of size **2048 bits or larger** MUST be used with these algorithms.
 RSASSA-PKCS1-v1_5 SHA-256 digital signature is generated as follows: generate digital signature of JWS Signing Input using RSASSA-PKCS1-v1_5-SIGN and SHA-256 hash function with desired private key. This is JWS Signature value.
 
 | "alg" Param Value | Digital Signature Algorithm |
-|---|---|
+| --- | --- |
 | RS256 | RSASSA-PKCS1-v1_5 using SHA-256 |
 | RS384 | RSASSA-PKCS1-v1_5 using SHA-384 |
 | RS512 | RSASSA-PKCS1-v1_5 using SHA-512 |
@@ -76,7 +76,7 @@ This specification defines use of ECDSA with P-256 curve and SHA-256, ECDSA with
 4. Resulting 64-octet sequence is JWS Signature value.
 
 | "alg" Value | Curve | Hash | Signature Size |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ES256 | P-256 | SHA-256 | 64 octets (R=32, S=32) |
 | ES384 | P-384 | SHA-384 | 96 octets (R=48, S=48) |
 | ES512 | P-521 | SHA-512 | 132 octets (R=66, S=66) |
@@ -96,7 +96,7 @@ Uses RSASSA-PSS as defined in Section 8.1 of RFC 3447 with MGF1 mask generation 
 Key of size **2048 bits or larger** MUST be used with this algorithm.
 
 | "alg" Param Value | Digital Signature Algorithm |
-|---|---|
+| --- | --- |
 | PS256 | RSASSA-PSS using SHA-256 and MGF1 with SHA-256 |
 | PS384 | RSASSA-PSS using SHA-384 and MGF1 with SHA-384 |
 | PS512 | RSASSA-PSS using SHA-512 and MGF1 with SHA-512 |
@@ -116,7 +116,7 @@ JWE uses cryptographic algorithms to encrypt or determine Content Encryption Key
 ### 4.1. "alg" Header Parameter Values for JWE
 
 | "alg" Value | Key Management Algorithm | Extra Header Params | Implementation Requirements |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | RSA1_5 | RSAES-PKCS1-v1_5 | (none) | Recommended- |
 | RSA-OAEP | RSAES OAEP using default parameters | (none) | Recommended+ |
 | RSA-OAEP-256 | RSAES OAEP using SHA-256 and MGF1 with SHA-256 | (none) | Optional |
@@ -144,6 +144,7 @@ JWE uses cryptographic algorithms to encrypt or determine Content Encryption Key
 ### 4.3. Key Encryption with RSAES OAEP
 
 Two sets of parameters are defined:
+
 - **RSA-OAEP:** Default parameters (SHA-1 hash function, MGF1 with SHA-1 mask generation function).
 - **RSA-OAEP-256:** SHA-256 hash function, MGF1 with SHA-256 mask generation function.
 
@@ -154,7 +155,7 @@ Key of size **2048 bits or larger** MUST be used with these algorithms. (Based o
 Uses AES Key Wrap Algorithm (RFC 3394) with default initial value specified in Section 2.2.3.1 of that document.
 
 | "alg" Param Value | Key Management Algorithm |
-|---|---|
+| --- | --- |
 | A128KW | AES Key Wrap with default initial value using 128-bit key |
 | A192KW | AES Key Wrap with default initial value using 192-bit key |
 | A256KW | AES Key Wrap with default initial value using 256-bit key |
@@ -199,7 +200,7 @@ Uses Concat KDF with SHA-256 as Digest Method. Parameters:
 Uses AES in Galois/Counter Mode. Use of IV of size 96 bits is REQUIRED. Requested Authentication Tag output MUST be 128 bits. AAD value used is empty octet string.
 
 | "alg" Param Value | Key Management Algorithm |
-|---|---|
+| --- | --- |
 | A128GCMKW | Key wrapping with AES GCM using 128-bit key |
 | A192GCMKW | Key wrapping with AES GCM using 192-bit key |
 | A256GCMKW | Key wrapping with AES GCM using 256-bit key |
@@ -214,7 +215,7 @@ Uses AES in Galois/Counter Mode. Use of IV of size 96 bits is REQUIRED. Requeste
 Derives key encryption key from user-supplied password using PBES2 (Section 6.2 of RFC 2898), then encrypts JWE CEK using derived key. Uses HMAC SHA-2 algorithms as Pseudorandom Function (PRF) for PBKDF2 and AES Key Wrap for encryption scheme. Password input MUST be UTF-8 encoded if represented as text string.
 
 | "alg" Param Value | Key Management Algorithm |
-|---|---|
+| --- | --- |
 | PBES2-HS256+A128KW | PBES2 with HMAC SHA-256 and "A128KW" wrapping |
 | PBES2-HS384+A192KW | PBES2 with HMAC SHA-384 and "A192KW" wrapping |
 | PBES2-HS512+A256KW | PBES2 with HMAC SHA-512 and "A256KW" wrapping |
@@ -233,7 +234,7 @@ JWE uses cryptographic algorithms to encrypt and integrity-protect plaintext and
 ### 5.1. "enc" Header Parameter Values for JWE
 
 | "enc" Value | Content Encryption Algorithm | Implementation Requirements |
-|---|---|---|
+| --- | --- | --- |
 | A128CBC-HS256 | AES_128_CBC_HMAC_SHA_256 authenticated encryption | Required |
 | A192CBC-HS384 | AES_192_CBC_HMAC_SHA_384 authenticated encryption | Optional |
 | A256CBC-HS512 | AES_256_CBC_HMAC_SHA_512 authenticated encryption | Required |
@@ -250,14 +251,15 @@ Composition of AES in CBC mode with PKCS #7 padding and HMAC operations.
 **Encryption process:**
 
 1. Secondary keys MAC_KEY and ENC_KEY are generated from input key K:
- - MAC_KEY consists of initial MAC_KEY_LEN octets of K, in order.
- - ENC_KEY consists of final ENC_KEY_LEN octets of K, in order.
- - Note: MAC key comes before encryption key in K; this is opposite order of algorithm name "AES_CBC_HMAC_SHA2".
-2. IV is 128-bit value generated randomly.
-3. Plaintext is CBC encrypted with PKCS #7 padding using ENC_KEY and IV, producing ciphertext E.
-4. AL = number of bits in AAD expressed as 64-bit unsigned big-endian integer.
-5. Authentication Tag T = first T_LEN octets of `HMAC(MAC_KEY, A || IV || E || AL)`.
-6. Return E and T.
+
+- MAC_KEY consists of initial MAC_KEY_LEN octets of K, in order.
+- ENC_KEY consists of final ENC_KEY_LEN octets of K, in order.
+- Note: MAC key comes before encryption key in K; this is opposite order of algorithm name "AES_CBC_HMAC_SHA2".
+1. IV is 128-bit value generated randomly.
+2. Plaintext is CBC encrypted with PKCS #7 padding using ENC_KEY and IV, producing ciphertext E.
+3. AL = number of bits in AAD expressed as 64-bit unsigned big-endian integer.
+4. Authentication Tag T = first T_LEN octets of `HMAC(MAC_KEY, A || IV || E || AL)`.
+5. Return E and T.
 
 Summary: `MAC_KEY = initial MAC_KEY_LEN octets of K`, `ENC_KEY = final ENC_KEY_LEN octets of K`, `E = CBC-PKCS7-ENC(ENC_KEY, P)`, `M = MAC(MAC_KEY, A || IV || E || AL)`, `T = initial T_LEN octets of M`.
 
@@ -271,7 +273,7 @@ Summary: `MAC_KEY = initial MAC_KEY_LEN octets of K`, `ENC_KEY = final ENC_KEY_L
 **Instantiations:**
 
 | Algorithm | Key K Length | ENC_KEY_LEN | MAC_KEY_LEN | Hash | T_LEN |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | AES_128_CBC_HMAC_SHA_256 | 32 octets | 16 | 16 | SHA-256 | 16 |
 | AES_192_CBC_HMAC_SHA_384 | 48 octets | 24 | 24 | SHA-384 | 24 |
 | AES_256_CBC_HMAC_SHA_512 | 64 octets | 32 | 32 | SHA-512 | 32 |
@@ -283,7 +285,7 @@ CEK is used as secret key K.
 CEK is used as encryption key. Use of IV of size 96 bits is REQUIRED. Requested Authentication Tag output MUST be 128 bits, regardless of key size.
 
 | "enc" Param Value | Content Encryption Algorithm |
-|---|---|
+| --- | --- |
 | A128GCM | AES GCM using 128-bit key |
 | A192GCM | AES GCM using 192-bit key |
 | A256GCM | AES GCM using 256-bit key |
@@ -295,7 +297,7 @@ JSON Web Key (JWK) is JSON data structure that represents cryptographic key. The
 ### 6.1. "kty" (Key Type) Parameter Values
 
 | "kty" Value | Key Type | Implementation Requirements |
-|---|---|---|
+| --- | --- | --- |
 | EC | Elliptic Curve | Recommended+ |
 | RSA | RSA | Required |
 | oct | Octet sequence (symmetric keys) | Required |
@@ -305,7 +307,7 @@ JSON Web Key (JWK) is JSON data structure that represents cryptographic key. The
 **Public key parameters (MUST be present for all EC public keys):**
 
 | Parameter | Description | Required For | Info Class |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `crv` | Curve: "P-256", "P-384", "P-521" | Public keys | Public |
 | `x` | X Coordinate (base64url of octet string, full curve size) | Public keys | Public |
 | `y` | Y Coordinate (base64url of octet string, full curve size) | Public keys (P-256, P-384, P-521) | Public |
@@ -325,7 +327,7 @@ SEC1 point compression is not supported for any of these three curves.
 **Public key parameters (MUST be present for RSA public keys):**
 
 | Parameter | Description | Info Class |
-|---|---|---|
+| --- | --- | --- |
 | `n` | Modulus (Base64urlUInt-encoded) | Public |
 | `e` | Exponent (Base64urlUInt-encoded; 65537 = "AQAB") | Public |
 
@@ -334,7 +336,7 @@ Note: some cryptographic libraries prefix extra zero-valued octet to modulus rep
 **Private key parameters:**
 
 | Parameter | Description | Info Class |
-|---|---|---|
+| --- | --- | --- |
 | `d` | Private Exponent (Base64urlUInt-encoded) | Private, REQUIRED for private keys |
 | `p` | First Prime Factor | Private |
 | `q` | Second Prime Factor | Private |
@@ -366,7 +368,7 @@ See tables in Sections 3.1 and 4.1 above for complete initial registry contents.
 ### 7.2. Additional Header Parameters (JWE)
 
 | Header Parameter | Description | Usage |
-|---|---|---|
+| --- | --- | --- |
 | `epk` | Ephemeral Public Key | JWE |
 | `apu` | Agreement PartyUInfo | JWE |
 | `apv` | Agreement PartyVInfo | JWE |
@@ -384,7 +386,7 @@ See tables in Sections 3.1 and 4.1 above for complete initial registry contents.
 ### 7.4. Key Types
 
 | "kty" Value | Description | Implementation Requirements |
-|---|---|---|
+| --- | --- | --- |
 | EC | Elliptic Curve | Recommended+ |
 | RSA | RSA | Required |
 | oct | Octet Sequence | Required |
@@ -392,7 +394,7 @@ See tables in Sections 3.1 and 4.1 above for complete initial registry contents.
 ### 7.5. JWK Parameters
 
 | Parameter | Description | Used with "kty" | Info Class |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `crv` | Curve | EC | Public |
 | `x` | X Coordinate | EC | Public |
 | `y` | Y Coordinate | EC | Public |
@@ -411,7 +413,7 @@ See tables in Sections 3.1 and 4.1 above for complete initial registry contents.
 ### 7.6. Elliptic Curves
 
 | Curve Name | Description | Implementation Requirements |
-|---|---|---|
+| --- | --- | --- |
 | P-256 | P-256 Curve | Recommended+ |
 | P-384 | P-384 Curve | Optional |
 | P-521 | P-521 Curve | Optional |

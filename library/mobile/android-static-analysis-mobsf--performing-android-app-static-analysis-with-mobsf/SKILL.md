@@ -161,7 +161,7 @@ Add MobSF scanning as a build gate:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **Static Analysis** | Examination of application code and resources without executing the program; catches structural and pattern-based vulnerabilities |
 | **APK Decompilation** | Process of recovering Java/Kotlin source from compiled Dalvik bytecode using tools like JADX or apktool |
 | **AndroidManifest.xml** | Configuration file declaring app components, permissions, and security attributes; primary target for manifest analysis |

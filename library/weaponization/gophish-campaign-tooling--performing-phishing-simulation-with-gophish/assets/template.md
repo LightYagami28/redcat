@@ -2,7 +2,6 @@
 
 ## Campaign Information
 
-
 - **Campaign Name**: [e.g., Q1-2026 Password Reset Simulation]
 - **Campaign Owner**: [Security Awareness Team Lead]
 - **Authorization Date**: [YYYY-MM-DD]
@@ -10,7 +9,6 @@
 - **Campaign Period**: [Start Date] to [End Date]
 
 ## Authorization Checklist
-
 
 - [ ] Written authorization from executive management
 - [ ] Legal review completed
@@ -22,14 +20,13 @@
 ## Campaign Objectives
 
 | Objective | Target Metric |
-| ---|---|
+| --- | --- |
 | Measure click susceptibility | Click rate < 10% |
 | Measure credential submission | Submit rate < 5% |
 | Measure reporting behavior | Report rate > 50% |
 | Identify high-risk departments | Department-level breakdown |
 
 ## Scenario Design
-
 
 - **Pretext**: [Password reset / IT maintenance / HR policy update]
 - **Sender**: [it-support@company-domain.com]
@@ -40,7 +37,6 @@
 
 ## Target Audience
 
-
 | Group | Count | Department | Difficulty Level |
 |---|---|---|---|
 | Group A | | | |
@@ -48,8 +44,8 @@
 
 ## GoPhish Configuration
 
-
 ### Sending Profile
+
 ```json
 {
   "name": "Campaign SMTP Profile",
@@ -61,7 +57,6 @@
 ```
 
 ### Email Template Variables
-
 
 - `{{.FirstName}}` - Recipient first name
 - `{{.LastName}}` - Recipient last name
@@ -75,9 +70,8 @@
 
 ## Success Criteria
 
-
 | Metric | Poor | Fair | Good | Excellent |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Click Rate | >25% | 15-25% | 5-15% | <5% |
 | Submit Rate | >15% | 8-15% | 3-8% | <3% |
 | Report Rate | <10% | 10-30% | 30-60% | >60% |

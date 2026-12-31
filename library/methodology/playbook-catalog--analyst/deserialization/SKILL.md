@@ -22,7 +22,6 @@ ysoserial.net, marshalsec, phpggc) still make this a top-tier finding.
 
 ### Python
 
-
 - `pickle.loads` / `pickle.load` / `pickle.Unpickler`
 - `dill.loads`, `cloudpickle.loads`, `shelve.open`
 - `yaml.load()` *without* `Loader=SafeLoader`
@@ -39,7 +38,6 @@ semgrep --config p/insecure-transport --config p/python /workspace/src -o /works
 
 ### Java
 
-
 - `ObjectInputStream.readObject`
 - `XMLDecoder.readObject`
 - `Jackson ObjectMapper` with default typing + polymorphic types
@@ -51,7 +49,6 @@ Gadgets: ysoserial payloads (CommonsCollections, Spring, Groovy, C3P0)
 
 ### .NET
 
-
 - `BinaryFormatter.Deserialize` (deprecated but still common)
 - `SoapFormatter`, `LosFormatter`, `ObjectStateFormatter`
 - `JavaScriptSerializer` with `SimpleTypeResolver`
@@ -59,20 +56,17 @@ Gadgets: ysoserial payloads (CommonsCollections, Spring, Groovy, C3P0)
 
 ### PHP
 
-
 - `unserialize()` on any user input
 - PHAR uploads — `file_exists("phar://upload.phar")` triggers deser
 - Laravel `decrypt()` → `unserialize` (pre-patched APP_KEY leak chain)
 
 ### Ruby
 
-
 - `Marshal.load`
 - `YAML.load` (before Psych 4 safe default)
 - `Oj.load` without `mode: :rails`
 
 ### Node.js
-
 
 - `node-serialize` `unserialize()`
 - `serialize-to-js` `deserialize()`

@@ -32,6 +32,7 @@ REM Look for BUILTIN\Users or Everyone with (W), (M), or (F)
 ```
 
 ProcMon filter:
+
 ```text
 Process Name contains "msiexec"
 Operation is CreateFile OR LoadImage
@@ -59,6 +60,7 @@ Requirements: low-priv user, GUI/desktop access (RDP), Firefox or Chrome closed.
 ```
 
 Use SetOpLock to extend interaction window:
+
 ```
 SetOpLock.exe "C:\path\to\file\accessed\during\repair.exe" r
 ```
@@ -93,6 +95,7 @@ User-writable dirs: `C:\Windows\Temp`, `C:\ProgramData`, `C:\`, `C:\Users\<usern
 Permissive DACLs on install dir → delete subdir → NTFS junction → `\RPC Control`. Object manager symlinks redirect SYSTEM file writes during repair.
 
 **Arbitrary File Overwrite:**
+
 ```
 1. Kill target app processes
 2. Identify subdir repair will write into (e.g. Engine\Binaries\Win32)
@@ -106,6 +109,7 @@ Permissive DACLs on install dir → delete subdir → NTFS junction → `\RPC Co
 **Arbitrary File Deletion (rollback):** Click Cancel instead of Retry → MSI rolls back, deleting redirected target as SYSTEM.
 
 File primitive escalation:
+
 ```
 Overwrite → DLL loaded by SYSTEM service, DiagHub DLL path
 Delete → WER abuse, service binary replacement

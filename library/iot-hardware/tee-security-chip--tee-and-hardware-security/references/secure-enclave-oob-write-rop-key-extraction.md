@@ -19,11 +19,12 @@ Severity: P1 (cryptographic key material extraction, security processor code exe
 ## Exploitation Methodology
 
 1. **Firmware acquisition and emulation setup**: Obtain Titan M firmware image. Load into emulation framework for fuzzing and static analysis:
- - Use AFL++ in Unicorn mode to fuzz Keymaster IPC interface under emulation
- - Emulation-based fuzzing reaches deep code paths that black-box fuzzing over live SPI bus cannot reliably exercise
- - Enumerate gadgets in firmware for ROP chain construction (Thumb/ARM gadgets)
 
-2. **Trigger OOB write via `ImportKey`**: Send crafted `ImportKeyRequest` protobuf with `DIGEST` tag whose `integer` field is large enough that only low byte validates successfully, but full value is used as offset into stack buffer, writing `0x01` out of bounds:
+- Use AFL++ in Unicorn mode to fuzz Keymaster IPC interface under emulation
+- Emulation-based fuzzing reaches deep code paths that black-box fuzzing over live SPI bus cannot reliably exercise
+- Enumerate gadgets in firmware for ROP chain construction (Thumb/ARM gadgets)
+
+1. **Trigger OOB write via `ImportKey`**: Send crafted `ImportKeyRequest` protobuf with `DIGEST` tag whose `integer` field is large enough that only low byte validates successfully, but full value is used as offset into stack buffer, writing `0x01` out of bounds:
 
    ```protobuf
    ImportKeyRequest {
@@ -37,9 +38,9 @@ Severity: P1 (cryptographic key material extraction, security processor code exe
 
  Write changes one byte of pointer in `KEYMASTER_SPI_DATA` — flipping `0x192c8` to `0x101c8` — redirecting where next Keymaster request body is stored.
 
-3. **Overwrite task stack with crafted payload**: Send Keymaster request body of 556+ bytes. With SPI data pointer redirected, request body is written into `idle` task's stack. At offset 556, place valid code address — overwrites return address, giving control of PC when task returns.
+1. **Overwrite task stack with crafted payload**: Send Keymaster request body of 556+ bytes. With SPI data pointer redirected, request body is written into `idle` task's stack. At offset 556, place valid code address — overwrites return address, giving control of PC when task returns.
 
-4. **Execute ROP chain for stack pivot and key leak**:
+2. **Execute ROP chain for stack pivot and key leak**:
 
    ```asm
    ; Stack pivot gadget — repeat multiple times to slide SP into attacker-controlled memory:
@@ -52,7 +53,7 @@ Severity: P1 (cryptographic key material extraction, security processor code exe
 
  W^X protections prevent shellcode injection, making ROP required. Static memory layout (no ASLR, no heap — only static allocation) means gadget addresses and key buffer addresses are deterministic across resets.
 
-5. **Trigger key decryption and extract via SPI response**:
+1. **Trigger key decryption and extract via SPI response**:
 
    ```
    1. Read the target key blob from the Android filesystem (requires root or uid-level access)
@@ -61,7 +62,7 @@ Severity: P1 (cryptographic key material extraction, security processor code exe
    4. Read the SPI response via nosclient (Titan M debug/communication client) to retrieve plaintext key bytes
    ```
 
-6. **Reconnaissance and device interface enumeration**:
+2. **Reconnaissance and device interface enumeration**:
 
    ```bash
    # Enable SuzyQable debug interface on Pixel-class devices with Titan M
@@ -125,16 +126,19 @@ xxd plaintext_key_response.bin  # Inspect extracted key bytes
 ## Validation and Impact Demonstration
 
 **CONFIRM** — Verify OOB write is occurring:
+
 - Send `ImportKeyRequest` with `DIGEST integer: 40706`
 - Observe crash or abnormal response from Titan M (UART console shows fault if debug enabled)
 - Confirm via emulation: Unicorn-mode harness shows byte `0x01` written to `KEYMASTER_SPI_DATA + offset` outside intended buffer
 
 **EXPLOIT** — Demonstrate execution control:
+
 - Send 556-byte payload targeting `idle` task return address after triggering pointer redirection
 - Confirm PC hijack via UART console output or emulation trace showing instruction pointer at attacker-controlled address
 - Execute ROP chain stack pivot; confirm SP lands in attacker-controlled memory
 
 **POC** — Key extraction:
+
 - Load known StrongBox key blob (generated via Android Keystore API with `setIsStrongBoxBacked(true)`)
 - Send `BeginOperation` with blob to decrypt key into Titan M working memory
 - Execute full chain: OOB write → pointer corruption → stack overflow → ROP → memcpy to SPI buffer
@@ -142,6 +146,7 @@ xxd plaintext_key_response.bin  # Inspect extracted key bytes
 - Demonstrates complete bypass of StrongBox guarantee that key material never leaves secure enclave
 
 **Impact this vulnerability class enables**:
+
 - Extraction of any StrongBox-backed cryptographic key (signing keys, encryption keys, attestation keys)
 - Bypass of Android hardware-backed key protection, highest tier of Android Keystore security
 - Defeat of use-based key protections (e.g., keys intended to be non-exportable)

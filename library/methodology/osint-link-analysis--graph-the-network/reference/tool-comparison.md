@@ -3,7 +3,7 @@
 ## Summary
 
 | Tool | Best at | Weak at | Cost model | Data leaves your machine? |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CSV + Graphviz | Small cases, version control, report figures | Interactivity, metrics, large graphs | Free | No |
 | Gephi | Layout, visual exploration, network metrics, community detection | Being a database; editing data; provenance | Free, open source | No |
 | Neo4j | Path and pattern queries, attributes, scale, temporal filtering | Presentation-quality layout | Free community edition; paid/managed tiers | No, unless you use the managed service |
@@ -127,7 +127,7 @@ the analysis actually happens.
 ## Interchange formats
 
 | Format | Use |
-| ---|---|
+| --- | --- |
 | CSV | Working files. Diffable. Universal. |
 | GraphML | Attribute-rich interchange between Gephi, Cytoscape, yEd. Verbose but lossless for attributes. |
 | GEXF | Gephi's native format; supports dynamic (time-varying) graphs. |

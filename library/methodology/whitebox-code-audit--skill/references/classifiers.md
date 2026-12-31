@@ -2,7 +2,6 @@
 
 > Decision tree and heuristics for classifying a repository into the correct research category.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -81,7 +80,7 @@ Most real targets span multiple categories. Apply these rules:
 ### Language-Based Signals
 
 | Language | Likely Categories |
-| ---|---|
+| --- | --- |
 | C | Kernel, Native Memory, Parsers, Container Runtime |
 | C++ | Browser, Native Memory, Parsers, Distributed |
 | Java | Java Platform, Distributed, Enterprise, CI/CD |
@@ -96,7 +95,7 @@ Most real targets span multiple categories. Apply these rules:
 ### Architecture Signals
 
 | Signal | Indicates |
-|---|---|
+| --- | --- |
 | Makefile + kbuild / Kconfig | Kernel |
 | chromium/blink/mojo references | Browser |
 | Dockerfile / OCI references | Container Runtime |
@@ -111,7 +110,7 @@ Most real targets span multiple categories. Apply these rules:
 ### Interface Signals
 
 | Interface Pattern | Indicates |
-|---|---|
+| --- | --- |
 | ioctl / syscall handlers | Kernel |
 | IPC / Mojo / message passing | Browser / Sandbox |
 | HTTP routing / middleware pipeline | Web App / Proxy |
@@ -140,7 +139,7 @@ Key Signals:     [specific files/patterns that drove the classification]
 ## Anti-Patterns: Classification Failures
 
 | Failure | Consequence |
-|---|---|
+| --- | --- |
 | Treating a kernel module as a web app | Miss memory corruption, report irrelevant XSS patterns |
 | Treating Chromium as an API backend | Miss sandbox escapes, focus on wrong trust model |
 | Treating a proxy as a monolith app | Miss request smuggling, routing abuse |

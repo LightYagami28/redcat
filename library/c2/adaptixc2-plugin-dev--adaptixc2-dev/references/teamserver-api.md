@@ -136,7 +136,7 @@ TsEventHookRegister(event string, phase int, priority int, handler func(...)) (s
 ### Available events
 
 | Event | Phase | Payload |
-|-------|-------|---------|
+| ------- | ------- | --------- |
 | `agent.create` | pre/post | AgentData |
 | `agent.generate` | pre/post | BuildProfile, payload bytes |
 | `agent.terminate` | pre/post | AgentData |

@@ -177,6 +177,7 @@ codemachine run "spec-dev-tests[tail:50]"
 
 If any sub-agent fails, retry once. On second failure, write:
 `{ "action": "error", "reason": "Sub-agent spec-dev-api failed twice: [error]" }`
+
 ```
 
 ## Chained Prompt Pattern

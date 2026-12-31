@@ -107,7 +107,7 @@ SDLS is silent on how OTAR wraps master keys; a mission that keys OTAR-wrap with
 VisionSpace (Starcik/Olchawa/Fradique/Boulaich) chain from unauthenticated TC to RCE against the OSAL / MM / SB layers.
 
 | CVE | CVSS | Component | Mechanism |
-| -----|------|-----------|-----------|
+| ----- | ------ | ----------- | ----------- |
 | **CVE-2025-25373** | 9.8 Critical | Memory Management (MM) module | Insecure permissions → **RCE** on the platform via crafted MM commands |
 | **CVE-2025-25371** | 7.5 High | OSAL | Path traversal → overwrite arbitrary files |
 | **CVE-2025-25372** | 7.5 High | MM module | Segfault via malicious TC |
@@ -127,6 +127,7 @@ Common lab environment: **NOS3** bundles cFS + COSMOS + Yamcs as a full satellit
 - The `cmd` code path parses the payload **before** `authorize()` — so even though the request eventually returns **401**, the Ruby is already executed.
 - Impact: arbitrary Ruby code execution in the COSMOS process (network-reachable, no auth). CVSS 10.0.
 - PoC shape (send to `POST /openc3-api/api`):
+
   ```json
   {"jsonrpc":"2.0","method":"cmd","params":["[Kernel.system('id')]"],"id":1}
   ```
@@ -136,7 +137,7 @@ Common lab environment: **NOS3** bundles cFS + COSMOS + Yamcs as a full satellit
 ### Seven-CVE batch (v6.0.0, VisionSpace 2025)
 
 | Class | Detail |
-| -------|--------|
+| ------- | -------- |
 | **Plugin RCE** | Plugin install runs `setup.py` — a malicious plugin gets code execution on install (`gem install`/`pip install`-style). |
 | **XSS** | Reflected/stored in multiple web tools (Script Runner, Command/Telemetry sender). |
 | **Path traversal** | Arbitrary file access via multiple API endpoints. |

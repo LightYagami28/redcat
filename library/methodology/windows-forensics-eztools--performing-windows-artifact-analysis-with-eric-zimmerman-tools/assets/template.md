@@ -3,7 +3,7 @@
 ## Case Information
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Case Number | |
 | Examiner | |
 | Date of Analysis | |
@@ -14,7 +14,7 @@
 ## Artifacts Processed
 
 | Artifact | Tool Used | Status | Records Parsed |
-| ----------|-----------|--------|----------------|
+| ---------- | ----------- | -------- | ---------------- |
 | $MFT | MFTECmd | | |
 | $J (USN Journal) | MFTECmd | | |
 | Prefetch Files | PECmd | | |
@@ -37,20 +37,17 @@
 
 ### Timestomping Indicators
 
-
 | File | $SI Created | $FN Created | Anomaly |
 |------|------------|------------|---------|
 | | | | |
 
 ### User Activity Timeline
 
-
 | Timestamp | Activity | Artifact Source | Details |
 |-----------|----------|----------------|---------|
 | | | | |
 
 ### Lateral Movement Indicators
-
 
 | Timestamp | Source IP | Target System | Logon Type | Event ID |
 |-----------|----------|--------------|------------|----------|

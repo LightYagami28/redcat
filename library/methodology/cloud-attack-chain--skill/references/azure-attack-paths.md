@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [RBAC Privilege Escalation](#rbac-escalation)
 2. [Service Principal Abuse (SpecterOps)](#sp-abuse)
 3. [First-Party Application Exploitation (2024-2025)](#first-party-apps)
@@ -100,7 +99,6 @@ Identified remaining vulnerable Microsoft first-party SPs exploitable via federa
 
 ### System-Assigned vs User-Assigned Risk Profile
 
-
 - **System-assigned:** Tied to one resource. Compromise resource → get identity's permissions.
 - **User-assigned:** Independent lifecycle, assignable to multiple resources. **Higher blast radius** — one identity compromised → all resources sharing it are exposed.
 
@@ -119,9 +117,11 @@ Identified remaining vulnerable Microsoft first-party SPs exploitable via federa
 Logic App Contributors can modify HTTP action workflows to make requests as the Logic App's MI. If MI has Subscription Contributor → full subscription takeover.
 
 ### Automation Account Abuse (NetSPI)
+
 Automation Account runbook operators can execute PowerShell as the account's Run As identity (often Contributor by default). Karl Fosaaen documented that even the **Reader role** can extract credentials from Automation Accounts via undocumented JRDS internal API.
 
 ### Azure IMDS Token Theft
+
 Endpoint: `http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/`
 Header required: `Metadata: true`
 Returns: Bearer token for the managed identity. Works from any code on the resource.
@@ -133,7 +133,7 @@ Returns: Bearer token for the managed identity. Works from any code on the resou
 ## Entra ID App Registration Risks
 
 | Finding | Risk | Impact |
-|---|---|---|
+| --- | --- | --- |
 | App with client secret + `Application.ReadWrite.All` | CRITICAL | Create/modify any app → persistence |
 | App with `RoleManagement.ReadWrite.Directory` | CRITICAL | Assign any directory role |
 | App with `AppRoleAssignment.ReadWrite.All` | CRITICAL | Self-assign API permissions |
@@ -145,6 +145,7 @@ Returns: Bearer token for the managed identity. Works from any code on the resou
 | Delegated perms with admin consent for all users | HIGH | Consent granted tenant-wide |
 
 ### SP Escalation Chains
+
 1. SP with Owner on subscription → full resource control
 2. SP with `Application.ReadWrite.All` → create new SP with any perms → persistence backdoor
 3. SP with `AppRoleAssignment.ReadWrite.All` → self-grant API permissions
@@ -165,7 +166,7 @@ Exploits improper OIDC implementation in SaaS apps that trust unverified email c
 ## Custom Role Escalation Vectors
 
 | Dangerous Action | Risk | Attack |
-|---|---|---|
+| --- | --- | --- |
 | `Microsoft.Authorization/roleAssignments/write` | CRITICAL | Self-assign Owner role |
 | `Microsoft.Authorization/roleDefinitions/write` | CRITICAL | Modify own role to add perms |
 | `Microsoft.Compute/virtualMachines/runCommand/action` | HIGH | RCE on VMs |
@@ -182,18 +183,23 @@ Exploits improper OIDC implementation in SaaS apps that trust unverified email c
 ## Cross-Service Attack Chains
 
 ### Chain 1: App Service → MI → Storage → SQL
+
 App Service with code vuln → MI has Storage Reader + SQL Contributor → read connection strings from blob → connect to SQL → exfiltrate data.
 
 ### Chain 2: DevOps → Service Connection → Subscription
+
 Azure DevOps service connection uses SP with Contributor → pipeline YAML in repo with broad write access → modify pipeline → uses service connection → full subscription access.
 
 ### Chain 3: Key Vault → App Config → Multi-Service
+
 Key Vault references in App Configuration → App Config readable by multiple services → compromise any one → read App Config → read KV references → escalate.
 
 ### Chain 4: NSG Misconfig → VM → MI → Key Vault
+
 NSG allows RDP/SSH from `*` → VM with weak creds → shell → MI token from IMDS → MI has KV secret read → production creds exposed.
 
 ### Chain 5: Storage Shared Key → Everything
+
 Storage account with shared key enabled (default) → any principal with `listKeys` gets shared key → full R/W to ALL containers, queues, tables → bypasses all RBAC blob permissions.
 
 ---
@@ -201,6 +207,7 @@ Storage account with shared key enabled (default) → any principal with `listKe
 ## Storage Account Misconfiguration
 
 ### Access Levels
+
 1. **Anonymous blob access** — `PublicAccess: Blob/Container` → anyone on internet
 2. **Shared Key enabled** — `listKeys` = full access, bypasses RBAC
 3. **Broad SAS tokens** — Long-lived, wide-permission → treat as credential leak
@@ -208,6 +215,7 @@ Storage account with shared key enabled (default) → any principal with `listKe
 5. **Properly scoped RBAC** — Specific roles on specific containers
 
 ### Dangerous Configs
+
 - `allowBlobPublicAccess: true` → containers can be made public
 - `allowSharedKeyAccess: true` → shared key bypasses RBAC
 - No private endpoint + `Allow All Networks` → public internet access
@@ -220,10 +228,12 @@ Storage account with shared key enabled (default) → any principal with `listKe
 ## Key Vault Exploitation
 
 ### RBAC vs Access Policy Model
+
 **RBAC** (recommended): Granular roles for keys/secrets/certificates, auditable via activity log.
 **Access Policy** (legacy): Flat permission list on vault, harder to audit, easier to over-provision.
 
 ### Dangerous Permissions
+
 - `secrets/get + secrets/list` on all secrets → read all credentials
 - `keys/unwrapKey + keys/decrypt` → decrypt any vault-protected data
 - `certificates/get` with exportable private key → steal TLS certs
@@ -231,6 +241,7 @@ Storage account with shared key enabled (default) → any principal with `listKe
 - `backup` → exfiltrate vault contents via backup blob
 
 ### Network Exposure
+
 `networkAcls.defaultAction` should be `Deny` with explicit allows. Private endpoint is the secure approach. Public Key Vault = wider attack surface.
 
 ---
@@ -241,13 +252,17 @@ PIM is Azure's JIT (Just-in-Time) privileged access system. Most enterprise envi
 Attackers must understand PIM to exploit Azure AD roles effectively.
 
 ### Eligible vs Active Assignments
+
 **Active**: Role is always on. **Eligible**: User must "activate" the role (optionally with approval,
 MFA, justification). Attack surfaces differ for each:
+
 - Active assignments with no expiry → persistent privileged access, check `scheduledActions`
 - Eligible assignments → attacker needs to trigger activation workflow
 
 ### PIM Policy Manipulation
+
 `roleManagementPolicies` API → modify PIM activation rules:
+
 - Remove MFA requirement for activation
 - Remove approval requirement
 - Extend maximum activation duration (up to permanent)
@@ -258,9 +273,11 @@ Requires: `RoleManagement.ReadWrite.All` or Privileged Role Administrator
 ### PIM Exploitation Techniques
 
 **Preconditions for PIM bypass:**
+
 - **Requires:** Eligible role assignment on the attacker's principal (for self-activation), OR Privileged Role Administrator / RoleManagement.ReadWrite.All (for policy manipulation).
 - **Blocked if:** (1) PIM policy requires approval from a group the attacker doesn't control. (2) PIM policy requires phishing-resistant MFA (FIDO2/WHfB) for activation. (3) PIM alerts are active and monitored.
 - **Assumptions:** Attacker has an eligible assignment. PIM policy is misconfigured (no approval, weak MFA, or attacker controls approver).
+
 1. **Self-activation**: If attacker has eligible assignment with no approval → activate immediately
 2. **Approval chain abuse**: If attacker controls an approver account → approve own activation
 3. **PIM alert suppression**: Disable PIM alerts for anomalous activations
@@ -268,6 +285,7 @@ Requires: `RoleManagement.ReadWrite.All` or Privileged Role Administrator
 5. **Group-based PIM**: `groups/assignableToRole` → add attacker to PIM-eligible group → inherit role eligibility
 
 ### What to Check
+
 - Eligible assignments without approval gates → free escalation
 - PIM policies with MFA disabled → activation without 2FA
 - Active assignments with no expiry → PIM theater (always-on admin)
@@ -278,19 +296,24 @@ Requires: `RoleManagement.ReadWrite.All` or Privileged Role Administrator
 ## Conditional Access Bypass (Expanded)
 
 ### Device Compliance Bypass
+
 CA policies requiring `compliant device` or `hybrid joined` can be bypassed by:
+
 - Registering rogue device via `deviceRegistrationPolicy` if self-registration enabled
 - Using device code flow (grants tokens without device compliance check on some configurations)
 - Stealing PRT (Primary Refresh Token) from compliant device → replay from non-compliant device
 - Exploiting legacy authentication protocols that don't enforce device state
 
 ### Named Location Manipulation
+
 `conditionalAccess/namedLocations` API → modify trusted IP ranges:
+
 - Add attacker's IP range to trusted locations → bypass location-based CA policies
 - Requires: `Policy.ReadWrite.ConditionalAccess`
 - Detection: Audit log shows `Update conditional access policy` but change details may be buried
 
 ### Token Lifetime & CAE Exploitation
+
 - **Long-lived tokens**: Default access token lifetime is 1 hour, but configurable. If token lifetime
   policies set longer durations → stolen tokens usable for extended periods
 - **Continuous Access Evaluation (CAE) gaps**: CAE revokes tokens in near-real-time for critical events
@@ -300,7 +323,9 @@ CA policies requiring `compliant device` or `hybrid joined` can be bypassed by:
   issuance, existing tokens may remain valid until natural expiry
 
 ### Authentication Strength Bypass
+
 CA policies using `authenticationStrength` (requiring specific MFA methods) can be bypassed if:
+
 - User has weaker MFA method registered alongside strong one
 - Fallback authentication methods are enabled
 - TAP (Temporary Access Pass) is enabled → bypasses MFA entirely for configured duration
@@ -312,10 +337,12 @@ CA policies using `authenticationStrength` (requiring specific MFA methods) can 
 Azure's implementation of workload identity for external workloads (similar to GCP WIF).
 
 ### How It Works
+
 External identity providers (GitHub Actions, GitLab, Terraform Cloud, GCP, other OIDC/SAML)
 federate into Azure AD to obtain tokens for Azure resources — no client secrets needed.
 
 ### Attack Vectors
+
 - **Missing subject/issuer conditions**: App registration with federated credential lacking specific
   `subject` claim → any identity from that issuer can obtain Azure tokens
 - **Overly broad issuer trust**: Trusting entire GitHub org instead of specific repo+branch
@@ -325,6 +352,7 @@ federate into Azure AD to obtain tokens for Azure resources — no client secret
   permanent until explicitly removed
 
 ### What to Check
+
 - `federatedIdentityCredentials` on App Registrations → any without specific subject constraints?
 - Apps with both federated credentials AND client secrets → redundant attack surface
 - Federated credentials from public OIDC providers (GitHub, GitLab) without repo/branch pinning

@@ -4,6 +4,7 @@ description: Hunter mindset, recon setup, and target scoring for Web3 bug bounty
 ---
 
 # WEB3 HUNT FOUNDATION
+>
 > Mindset + Recon + Setup. Read this before touching any new target's code.
 > Replaces: 01-mindset, 02-recon-setup, 20-chain-complete
 
@@ -87,7 +88,7 @@ Before touching any code: score the target. **Score < 6 → skip.**
 ### Target Scorecard
 
 | Criterion | Points | How to Check |
-| -----------|--------|-------------|
+| ----------- | -------- | ------------- |
 | Max bounty ≥ $50K | +2 | Immunefi program page |
 | TVL > $1M | +2 | DeFiLlama |
 | Program launched < 30 days ago | +2 | Immunefi "new" filter |
@@ -155,6 +156,7 @@ Work backward from impact to code:
 ### Step 5 — Architecture + Fund Flow (3 min)
 
 Draw the money flow (even mentally):
+
 ```
 User USDC
    ↓ deposit()
@@ -270,7 +272,7 @@ STAKING / RESTAKING:
 ## WHEN TO RE-READ THIS CHAIN
 
 | Situation | File to Read |
-| -----------|-------------|
+| ----------- | ------------- |
 | Starting new hunt | **This file** |
 | Need specific grep commands | 03-grep-arsenal |
 | Found a bug, building PoC | 04-poc-and-foundry |

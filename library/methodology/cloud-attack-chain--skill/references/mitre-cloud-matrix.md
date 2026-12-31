@@ -6,9 +6,8 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 
 ## Initial Access
 
-
 | ID | Technique | Cloud Context |
-| ---|---|---|
+| --- | --- | --- |
 | T1078.004 | Valid Accounts: Cloud | Stolen AWS keys, Azure SP creds, compromised SSO, leaked OIDC tokens |
 | T1190 | Exploit Public-Facing App | Web apps, APIs, serverless functions, K8s ingress (IngressNightmare) |
 | T1199 | Trusted Relationship | Cross-account trust, federated identity, third-party CI/CD OIDC, SaaS integrations |
@@ -18,7 +17,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Execution
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1059.009 | Cloud API | Direct API calls via CLI/SDK (aws cli, az cli, boto3) |
 | T1648 | Serverless Execution | Lambda, Azure Functions, Cloud Run code execution |
 | T1204 | User Execution | Malicious CloudFormation/ARM templates, OAuth consent grants |
@@ -26,7 +25,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Persistence
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1098.001 | Additional Cloud Credentials | New IAM access keys, Azure SP passwords, OIDC federation |
 | T1098.003 | Additional Cloud Roles | Attach policies/roles, RBAC assignments |
 | T1136.003 | Cloud Account | New IAM users, service principals, app registrations |
@@ -38,7 +37,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Privilege Escalation
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1548 | Abuse Elevation Control | IAM misconfigs, PassRole abuse, RBAC escalation, boundary deletion |
 | T1078.004 | Valid Accounts | Role assumption, SP credential injection, managed identity abuse |
 | T1611 | Escape to Host | Container escape (privileged pods, Docker socket, kernel exploits) |
@@ -46,7 +45,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Defense Evasion
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1562.001 | Disable/Modify Tools | StopLogging, DeleteTrail, disable GuardDuty/Defender |
 | T1562.008 | Disable Cloud Logs | Event selector manipulation, diagnostic settings deletion |
 | T1578.002 | Create Snapshot | Snapshot + copy to attacker account for offline analysis |
@@ -57,7 +56,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Credential Access
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1552.001 | Credentials in Files | Hardcoded keys in CloudFormation, Terraform, code repos, env vars |
 | T1552.005 | Cloud Instance Metadata | IMDS credential theft (169.254.169.254), Azure MI token theft |
 | T1528 | Steal Application Access Token | OAuth/OIDC tokens, SAS tokens, PRT theft |
@@ -67,7 +66,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Discovery
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1580 | Cloud Infrastructure Discovery | EC2/VM/S3/Storage enumeration, CloudFox situational awareness |
 | T1087.004 | Cloud Account Discovery | IAM users/roles/groups, Entra ID users/SPs enumeration |
 | T1619 | Cloud Storage Object Discovery | S3 object listing, blob container enumeration |
@@ -75,7 +74,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Lateral Movement
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1021.007 | Cloud Services | Role assumption chains, managed identity pivoting, SSM SendCommand |
 | T1550.001 | Application Access Token | PRT replay, stolen OAuth tokens, session cookie replay |
 | T1080 | Taint Shared Content | Modify shared S3 objects, Azure blob content, ECR images |
@@ -83,14 +82,14 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Collection
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1530 | Data from Cloud Storage | S3, Azure Blob, database snapshots |
 | T1213.003 | Code Repositories | CodeCommit, Azure Repos, Secrets Manager, Parameter Store |
 
 ## Exfiltration
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1537 | Transfer to Cloud Account | Snapshot sharing, S3 replication, cross-account data copy |
 | T1567 | Exfil Over Web Service | Cloud storage as exfil channel, Lambda to external endpoint |
 | T1048 | Alternative Protocol | DNS exfil, S3 access logs as covert channel |
@@ -98,7 +97,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## Impact
 
 | ID | Technique | Cloud Context |
-|---|---|---|
+| --- | --- | --- |
 | T1486 | Data Encrypted for Impact | S3 ransomware (SSE-C/SSE-KMS), Azure blob encryption, GCS object overwrite |
 | T1485 | Data Destruction | S3 lifecycle deletion, snapshot deletion, Key Vault purge, GCS object deletion |
 | T1496 | Resource Hijacking | Cryptomining on EC2/Azure VMs/Lambda/GCE/Cloud Functions |
@@ -109,7 +108,7 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 ## GCP-Specific Technique Mappings
 
 | ID | Technique | GCP Context |
-|---|---|---|
+| --- | --- | --- |
 | T1078.004 | Valid Accounts: Cloud | Stolen SA keys, OAuth tokens, impersonated SA tokens |
 | T1552.005 | Cloud Instance Metadata | GCP metadata server (`metadata.google.internal`), no IMDSv2 equivalent |
 | T1648 | Serverless Execution | Cloud Functions, Cloud Run code execution with attached SA |

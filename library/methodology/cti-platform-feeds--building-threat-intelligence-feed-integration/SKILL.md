@@ -61,7 +61,7 @@ Use this skill when:
 Map available feeds by type, format, and update frequency:
 
 | Feed Source | Format | IOC Types | Update Freq | Cost |
-| -------------|--------|-----------|-------------|------|
+| ------------- | -------- | ----------- | ------------- | ------ |
 | AlienVault OTX | STIX/JSON | IP, Domain, Hash, URL | Real-time | Free |
 | Abuse.ch URLhaus | CSV/JSON | URL, Domain | Every 5 min | Free |
 | Abuse.ch MalwareBazaar | JSON API | File Hash | Real-time | Free |
@@ -296,7 +296,7 @@ index=threat_intel sourcetype="threat_intel_manager"
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **STIX 2.1** | Structured Threat Information Expression — standardized JSON format for sharing threat intelligence objects |
 | **TAXII** | Trusted Automated eXchange of Indicator Information — transport protocol for sharing STIX data via REST API |
 | **TIP** | Threat Intelligence Platform — centralized system for aggregating, scoring, and distributing threat intelligence |

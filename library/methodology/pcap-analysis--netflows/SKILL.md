@@ -43,6 +43,7 @@ When the user asks to analyze network flows, extract destinations, or identify w
 ### Basic Analysis
 
 Analyze a pcap file showing all flows:
+
 ```bash
 netflows capture.pcap
 ```
@@ -50,6 +51,7 @@ netflows capture.pcap
 ### Filter by Source IP
 
 Extract flows from a specific device:
+
 ```bash
 netflows capture.pcap --source-ip 192.168.1.100
 ```
@@ -57,6 +59,7 @@ netflows capture.pcap --source-ip 192.168.1.100
 ### Multiple Files
 
 Analyze multiple capture files:
+
 ```bash
 netflows capture1.pcap capture2.pcapng
 ```
@@ -92,16 +95,19 @@ netflows capture.pcap --format quiet
 ## Examples
 
 Analyze IoT device traffic:
+
 ```bash
 netflows iot-capture.pcap --source-ip 192.168.1.50
 ```
 
 Get just the flow list for scripting:
+
 ```bash
 netflows capture.pcap -s 10.0.0.100 --format quiet
 ```
 
 JSON output for parsing:
+
 ```bash
 netflows capture.pcap --format json | jq '.data[].flow_summary'
 ```

@@ -109,6 +109,7 @@ curl -s https://sdk.analytics-vendor.com/sdk/123456/capig-events.js \
 ```
 
 **POC:**
+
 ```javascript
 console.log("Executing in:", location.origin);
 // Should output: "Executing in: https://target.example.com"
@@ -117,7 +118,7 @@ console.log("Executing in:", location.origin);
 ## Methods to Gain Control of Wildcard Subdomain
 
 | Method | Description |
-|--------|-------------|
+| -------- | ------------- |
 | **Subdomain takeover** | Dangling CNAME to deprovisioned services (S3, Heroku, Azure) |
 | **XSS on any subdomain** | Serves arbitrary JS via that context |
 | **File upload** | Upload `.js` at expected path |

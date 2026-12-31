@@ -26,7 +26,6 @@ When the f0_pentest MCP servers are wired, prefer these tools for this skill's w
 
 Gated (irreversible — intent first, human approval required): `exec_command`, `ad_write_add_computer`, `cert_request`.
 
-
 ACCESS / ESCALATE phase. Execute the **approved, in-scope** steps from the path plan using the
 standard tools. Every step that writes to, coerces, relays to, or issues a certificate on a
 target is irreversible and **approval-gated** — one step, one approval, never autonomous.

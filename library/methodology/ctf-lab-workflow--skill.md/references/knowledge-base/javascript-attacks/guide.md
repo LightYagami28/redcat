@@ -25,7 +25,6 @@
 5. For higher levels, read minified/obfuscated code, pretty-print it, and isolate the validation function.
 6. Report the transformation path and why client-side-only protection is insufficient.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -46,7 +45,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub javascript-attacks 2](./images/github-02.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa74.png
-
 
 ## Source-Specific Files
 

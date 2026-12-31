@@ -3,7 +3,7 @@
 ## attackcti Library (MITRE ATT&CK Python Client)
 
 | Method | Description |
-| --------|-------------|
+| -------- | ------------- |
 | `attack_client()` | Initialize ATT&CK STIX client |
 | `client.get_groups()` | Get all threat groups |
 | `client.get_techniques_used_by_group(group_id)` | Get techniques for a group |
@@ -14,7 +14,7 @@
 ## Group Object Fields
 
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | `name` | Primary group name |
 | `aliases` | Alternative group names |
 | `description` | Group overview |
@@ -24,7 +24,7 @@
 ## Sector ISACs
 
 | ISAC | Sector | URL |
-| ------|--------|-----|
+| ------ | -------- | ----- |
 | FS-ISAC | Financial Services | <https://www.fsisac.com/> |
 | H-ISAC | Healthcare | <https://h-isac.org/> |
 | E-ISAC | Energy | <https://www.eisac.com/> |
@@ -34,7 +34,7 @@
 ## Sector Threat Reports
 
 | Report | Publisher | URL |
-| --------|-----------|-----|
+| -------- | ----------- | ----- |
 | Verizon DBIR | Verizon | <https://www.verizon.com/business/resources/reports/dbir/> |
 | Global Threat Report | CrowdStrike | <https://www.crowdstrike.com/global-threat-report/> |
 | M-Trends | Mandiant | <https://www.mandiant.com/m-trends> |
@@ -43,7 +43,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | `attackcti` | >=0.4 | Query MITRE ATT&CK STIX data |
 | `collections` | stdlib | Technique frequency counting |
 | `json` | stdlib | Report generation |

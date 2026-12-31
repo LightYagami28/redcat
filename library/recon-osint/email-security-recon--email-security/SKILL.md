@@ -38,7 +38,7 @@ dig +short MX $target
 ## Interpreting Results
 
 | Config | Meaning | Risk |
-|--------|---------|------|
+| -------- | --------- | ------ |
 | v=spf1 ~all (softfail) | SPF suggests blocking but doesnt enforce | Spoofed emails may pass |
 | v=spf1 ?all (neutral) | SPF does nothing | Totally permissive |
 | v=spf1 include:amazonses.com ~all | SES can send as domain | Any AWS SES account can spoof |
@@ -60,7 +60,7 @@ swaks --to victim@target.com --from admin@target.com   --server TARGET --body "S
 ## Headers That Indicate Security Level
 
 | Header | Value | Meaning |
-|--------|-------|---------|
+| -------- | ------- | --------- |
 | Authentication-Results | spf=pass | SPF passed |
 | Authentication-Results | spf=fail | SPF failed |
 | Authentication-Results | dmarc=pass | DMARC passed |
@@ -88,7 +88,7 @@ With `v=spf1 include:amazonses.com ~all`:
 ## Pitfalls
 
 | Issue | Solution |
-| -------|----------|
+| ------- | ---------- |
 | SPF lookup limit | DNS has 10 lookup limit for SPF includes |
 | DKIM selector unknown | Try common selectors: google, selector1, selector2, 2022, 2023 |
 | DMARC reporting | rua=mailto: may leak authentication results to third party |

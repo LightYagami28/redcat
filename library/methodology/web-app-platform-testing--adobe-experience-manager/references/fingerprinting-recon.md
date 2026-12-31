@@ -7,7 +7,7 @@ Confirm the target runs AEM, determine flavour (AMS vs CS) and version, and read
 Probe these (via `ccurl recon HEAD` / `ccurl web GET`):
 
 | Indicator | Surface |
-| ---|---|
+| --- | --- |
 | Login page | `/libs/granite/core/content/login.html` (both author + publish) |
 | CRXDE Lite | `/crx/de/index.jsp` |
 | Package Manager | `/crx/packmgr/index.jsp` |
@@ -42,7 +42,7 @@ The about-component request makes a clean nuclei fingerprint: match `Adobe Exper
 ## Flavour: AMS vs Cloud Service
 
 | Signal | Leans |
-|---|---|
+| --- | --- |
 | Patches lag, older 6.5.x version | **AMS** (on-prem / Adobe-managed) — spray target for known core CVEs |
 | Always-current version, fast CVE closure | **Cloud Service** — core CVEs short-lived |
 | Admin cannot write executable paths | **Cloud Service** behaviour |

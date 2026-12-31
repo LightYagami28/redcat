@@ -14,6 +14,7 @@ API endpoints returning structurally different responses based on whether user-s
 - No rate limiting; HTTP/2 support
 
 Magic prefix patterns:
+
 ```text
 for(;;);        # Some large platforms — poisons JSON as JavaScript
 )]}',\n         # Angular/Google APIs

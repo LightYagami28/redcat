@@ -154,7 +154,7 @@ interface ModuleOverrides extends StepOverrides {
 `true`/`false` are JavaScript booleans in the workflow file; `template.json` serializes them as strings `'true'`/`'false'`.
 
 | Value | User can toggle | Default mode |
-| -------|----------------|--------------|
+| ------- | ---------------- | -------------- |
 | `'never'` | No | Manual locked |
 | `'always'` | No | Autonomous locked |
 | `true` | Yes (Shift+Tab) | Autonomous |

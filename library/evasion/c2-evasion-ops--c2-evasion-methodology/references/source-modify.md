@@ -9,7 +9,7 @@ Apply targeted modifications to C2 source code to evade detection.
 ## Priority Framework
 
 | Priority | Component | Why | Action |
-|----------|-----------|-----|--------|
+| ---------- | ----------- | ----- | -------- |
 | 1 (HIGHEST) | Implant/Beacon/Agent | Deployed to targets | MODIFY |
 | 2 (HIGH) | Network Exposure | Visible to scanners | MODIFY |
 | 3 (SKIP) | Internal Strings | Not exposed | SKIP |
@@ -190,7 +190,7 @@ grep -rn "BeaconOutput" <path>  # Should return nothing
 ## What NOT to Modify
 
 | Component | Why |
-|-----------|-----|
+| ----------- | ----- |
 | Server module names | Not in implant binary |
 | Server console messages | Not exposed |
 | Internal log formats | Not exposed |

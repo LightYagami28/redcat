@@ -95,7 +95,7 @@ RETURN DISTINCT labels(n)[0] AS type, n.key AS key, properties(n) AS props
 ORDER BY type, key
 ```
 
-2. Check what has already been tried and FAILED:
+1. Check what has already been tried and FAILED:
 
 ```cypher
 MATCH (a:attempt {outcome: 'failed'})

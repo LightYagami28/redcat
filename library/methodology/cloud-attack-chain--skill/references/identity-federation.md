@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [Golden SAML](#golden-saml)
 2. [Silver SAML (2024)](#silver-saml)
 3. [Azure AD Federation Backdoor](#federation-backdoor)
@@ -18,14 +17,12 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 
 ### Attack Requirements
 
-
 1. Access to AD FS server (or the token-signing certificate and DKM key)
 2. Token-signing certificate (typically in AD FS configuration database)
 3. DKM (Distributed Key Manager) master key for decrypting the certificate
 4. IdP name, target SPN, user attributes to forge
 
 ### Attack Chain
-
 
 1. Compromise AD FS server (or extract certificate from backup/DKM)
 2. Extract token-signing certificate + private key
@@ -35,14 +32,12 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 
 ### Key Properties
 
-
 - **Bypasses MFA completely** — MFA is evaluated by the IdP, forged token claims MFA was performed
 - **Works against ALL federated services simultaneously** — one certificate, every relying party
 - **Extremely difficult to detect** — forged tokens are cryptographically valid
 - **Survives password resets** — doesn't depend on user credentials
 
 ### Tooling
-
 
 - **shimit** (CyberArk) — Original Golden SAML tool
 - **ADFSDump** — Extract AD FS config and certs
@@ -51,7 +46,6 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 - **ShockNAwe** (Secureworks) — Advanced SAML token forging
 
 ### Detection Signals
-
 
 - SAML tokens with abnormal claims or timing
 - Token signing certificate access outside of AD FS
@@ -89,7 +83,6 @@ Silver SAML forges authentication responses from **Entra ID directly**, without 
 
 ### Detection
 
-
 - Unexpected federated domains in tenant configuration
 - Federation configurations pointing to unknown IdP endpoints
 - `Set-MsolDomainFederationSettings` events in audit logs
@@ -104,7 +97,6 @@ GitLab CI, OIDC/SAML providers) to impersonate GCP Service Accounts without long
 This is GCP's answer to AWS OIDC federation and Azure Workload Identity.
 
 ### How WIF Works
-
 
 1. Create a Workload Identity Pool (logical grouping of external identities)
 2. Add a Provider to the pool (AWS, Azure AD, OIDC, SAML)
@@ -131,7 +123,6 @@ Same OIDC misconfiguration pattern as AWS: if provider conditions don't check `a
 for specific repo/branch, any GitHub/GitLab project can obtain GCP SA tokens.
 
 ### What to Check in WIF Configurations
-
 
 1. `attributeCondition` present and specific? (not empty, not broad wildcards)
 2. External provider scope narrowed? (specific AWS account + role, specific GitHub org + repo)
@@ -173,6 +164,7 @@ Azure resources. This creates cross-cloud lateral movement paths that are diffic
 because each hop uses a different cloud's authentication system.
 
 ### What to Check
+
 - `GET /applications/{id}/federatedIdentityCredentials` → list all federated credentials
 - Subject constraints present and specific? (not wildcards)
 - Any federated credentials from public OIDC providers without repo/branch pinning?
@@ -188,6 +180,7 @@ because each hop uses a different cloud's authentication system.
 The most prevalent CI/CD-to-cloud attack vector as of 2025.
 
 **Vulnerable pattern — audience-only check:**
+
 ```json
 "Condition": {
   "StringEquals": {
@@ -195,9 +188,11 @@ The most prevalent CI/CD-to-cloud attack vector as of 2025.
   }
 }
 ```
+
 Any GitHub repository can assume this role.
 
 **Secure pattern — subject claim required:**
+
 ```json
 "Condition": {
   "StringLike": {
@@ -207,6 +202,7 @@ Any GitHub repository can assume this role.
 ```
 
 ### What to Check in OIDC Trust Policies
+
 1. **`sub` claim validation present?** — Most critical check. Without it, any token from the IdP works.
 2. **`sub` scope tight enough?** — `repo:ORG/*` is better than nothing but allows any org repo.
 3. **Branch restriction?** — `ref:refs/heads/main` limits to specific branch.
@@ -214,9 +210,11 @@ Any GitHub repository can assume this role.
 5. **Multiple IdPs trusted?** — Each one is an attack surface.
 
 ### Azure OIDC Federation
+
 Azure Workload Identity Federation for GitHub Actions uses the same trust model. Check `federatedIdentityCredentials` on the App Registration for proper `subject` claim validation.
 
 ### CVE-2024-28056 (AWS Amplify)
+
 Same-account exploitation of Amplify's Cognito configuration where OIDC trust relationships allowed overpermissioned role assumption from within the same account without proper validation.
 
 ---
@@ -226,17 +224,22 @@ Same-account exploitation of Amplify's Cognito configuration where OIDC trust re
 Discovered by Dirk-jan Mollema. Described by Mitiga as "the perfect crime in the cloud."
 
 ### Impact
+
 A flaw in Actor Token (on-behalf-of) handling allowed impersonation of **any user in any Entra ID tenant**, including Global Administrators, with:
+
 - **Zero MFA evaluation**
 - **Zero Conditional Access evaluation**
 - **Zero alerts generated**
 - **Zero audit log entries**
 
 ### Status
+
 Patched by Microsoft after responsible disclosure. However, this vulnerability demonstrates that even Microsoft's core identity platform can have fundamental authentication bypass flaws.
 
 ### Relevance for Analysis
+
 When reviewing Entra ID configurations, this case illustrates why defense-in-depth is essential — no single authentication control should be the sole barrier. Check for:
+
 - Sign-in log gaps that might indicate exploitation
 - Unusual token acquisition patterns
 - Access from unexpected applications
@@ -248,6 +251,7 @@ When reviewing Entra ID configurations, this case illustrates why defense-in-dep
 January 2024 — one of the most significant cloud identity attacks documented.
 
 ### Attack Chain
+
 1. **Password spray** against a legacy test tenant (no MFA) using residential proxies to evade IP-based detection
 2. **Compromise legacy OAuth application** — test tenant had an app with cross-tenant access to Microsoft's corporate tenant
 3. **Create additional malicious OAuth apps** in Microsoft's corporate tenant using compromised app's permissions
@@ -255,12 +259,14 @@ January 2024 — one of the most significant cloud identity attacks documented.
 5. **Exfiltrate emails** from senior leadership including security team communications
 
 ### Key Lessons
+
 - **Legacy test environments with OAuth access to production are critical risks**
 - Password spray + no MFA + residential proxy = undetectable initial access
 - OAuth application permissions can bridge tenant boundaries
 - Even Microsoft's own environment was vulnerable to identity-centric attacks
 
 ### Detection Indicators
+
 - OAuth app creation by service principals (not interactive users)
 - `full_access_as_app` or similar broad API permissions granted
 - OAuth apps accessing mail APIs at scale
@@ -275,12 +281,14 @@ Domain-Wide Delegation is GCP's most powerful identity abuse vector. It allows a
 to impersonate ANY Google Workspace user and access ANY API scope granted in the delegation config.
 
 ### How DWD Works
+
 1. A GCP Service Account is created with DWD enabled
 2. In Google Workspace Admin Console, the SA's client ID is authorized with specific OAuth scopes
-3. The SA can then generate JWTs claiming to be any Workspace user (admin@org.com, ceo@org.com, etc.)
+3. The SA can then generate JWTs claiming to be any Workspace user (<admin@org.com>, <ceo@org.com>, etc.)
 4. The JWT is exchanged for an access token → full API access as that user
 
 ### Attack Chain
+
 1. Attacker compromises a SA key or gains `iam.serviceAccounts.getAccessToken` on a DWD-enabled SA
 2. Generate JWT with `sub` field set to target user (e.g., `admin@company.com`)
 3. Exchange JWT for access token with the authorized scopes
@@ -288,6 +296,7 @@ to impersonate ANY Google Workspace user and access ANY API scope granted in the
 5. No MFA prompt, no Conditional Access, no login event in the user's sign-in log
 
 ### Why This Is Equivalent to Golden SAML
+
 - **One credential → impersonate any user** (same as SAML token-signing cert)
 - **Bypasses MFA** (SA auth doesn't trigger user MFA)
 - **Spans the cloud/SaaS boundary** (GCP → Google Workspace)
@@ -295,6 +304,7 @@ to impersonate ANY Google Workspace user and access ANY API scope granted in the
 - **Difficult to detect** (appears as service account activity, not user activity)
 
 ### Dangerous Scopes to Watch For
+
 - `https://mail.google.com/` → full Gmail access (read, send, delete)
 - `https://www.googleapis.com/auth/drive` → full Drive access
 - `https://www.googleapis.com/auth/admin.directory.user` → user management
@@ -302,6 +312,7 @@ to impersonate ANY Google Workspace user and access ANY API scope granted in the
 - `https://www.googleapis.com/auth/calendar` → calendar access
 
 ### Detection
+
 - GCP Admin Activity logs show `GenerateAccessToken` events for the SA
 - Workspace Admin Audit logs may show API access patterns
 - Check: Workspace Admin Console → Security → API Controls → Domain-wide delegation
@@ -309,7 +320,9 @@ to impersonate ANY Google Workspace user and access ANY API scope granted in the
 - SAs with DWD should have zero user-managed keys and be tightly scoped
 
 ### Relevance for Analysis
+
 When reviewing GCP IAM bindings:
+
 - Check if any SA has `iam.serviceAccountKeys.create` on a DWD-enabled SA
 - Check if any user has `roles/iam.serviceAccountAdmin` (can enable DWD on SAs)
 - Check if `roles/owner` exists (can configure DWD via Workspace Admin Console)

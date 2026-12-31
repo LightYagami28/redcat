@@ -15,7 +15,6 @@ No packets until the paperwork is signed. This phase defines the boundaries ever
 
 ## Workflow
 
-
 1. **Scoping call** — business objectives, compliance drivers (PCI-DSS, HIPAA), exact assets in scope.
 2. **Threat modeling** — identify the "crown jewels" and attacker perspective (black-box external vs. assumed-breach internal).
 3. **Draft SOW & ROE** — formalize scope, time/cost, testing windows, forbidden tactics.
@@ -23,7 +22,6 @@ No packets until the paperwork is signed. This phase defines the boundaries ever
 5. **Kickoff** — verify creds, whitelist testing IPs, send kickoff email, confirm emergency channels.
 
 ## Required documents
-
 
 - **NDA** — signed first; protects client data + your methodology.
 - **MSA** — overarching contract (payment, liability).
@@ -44,7 +42,6 @@ cd tools && python3 validate_data.py
 Cross-check ownership at `bgp.he.net`. **Coordinate with cloud providers** (AWS/Azure/GCP) before crossing third-party boundaries — confirm tenant ownership and provider pentest rules.
 
 ## Ground rules to lock down
-
 
 - **Attack vectors:** confirm whether social engineering, USB drops, and physical are in/out of scope.
 - **Destructive testing:** default DoS/stress testing to **NO** unless explicitly scoped and signed.

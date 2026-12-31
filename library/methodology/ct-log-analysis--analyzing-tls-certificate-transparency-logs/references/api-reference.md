@@ -44,7 +44,7 @@ certstream.listen_for_events(callback, url="wss://certstream.calidog.io/")
 ## Key Certificate Fields
 
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | `common_name` | Primary domain on certificate |
 | `name_value` | SAN (Subject Alternative Names) |
 | `issuer_name` | Certificate Authority |

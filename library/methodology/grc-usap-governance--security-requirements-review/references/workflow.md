@@ -13,6 +13,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 **Classification signals:** `POA&M`, `plan of action`, `milestones`, `corrective action`, `POAM`, `weakness`, `scheduled completion`, `deviation`
 
 **Analysis lens:**
+
 - Remediation gap analysis: which weaknesses have no scheduled corrective action
 - Control deficiency mapping: weaknesses without compensating controls
 - Regulatory deadline tracking: milestones past due or at risk
@@ -29,6 +30,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 **Classification signals:** `product requirements`, `user story`, `acceptance criteria`, `feature`, `release`, `MVP`, `roadmap`, `persona`, `use case`, `epic`
 
 **Analysis lens:**
+
 - STRIDE threat model: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege applied to each user story
 - Attack surface identification: new endpoints, integrations, data stores mentioned
 - Data classification: PII, PHI, PCI cardholder data, trade secrets identified
@@ -45,6 +47,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 **Classification signals:** `architecture`, `system design`, `component`, `service mesh`, `microservice`, `data flow`, `trust boundary`, `DMZ`, `network diagram`, `API gateway`, `load balancer`, `database`, `infrastructure`
 
 **Analysis lens:**
+
 - Trust boundary analysis: zones defined and enforced
 - Data flow risk: sensitive data crossing unprotected boundaries
 - Lateral movement paths: flat network segments, missing segmentation
@@ -61,6 +64,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 **Classification signals:** `project plan`, `sprint`, `milestone`, `Gantt`, `WBS`, `work breakdown`, `deliverable`, `timeline`, `phase`, `go-live`
 
 **Analysis lens:**
+
 - Security milestone gaps: security reviews, pen tests, and compliance assessments missing from timeline
 - Compliance obligation coverage: regulatory deadlines without corresponding security tasks
 - Resource gaps: security roles absent from project staffing
@@ -76,6 +80,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 **Classification signals:** `shall`, `must`, `functional requirement`, `non-functional requirement`, `system requirement`, `SRS`, `software requirements specification`, `interface requirement`
 
 **Analysis lens:**
+
 - Misuse case identification: for each "shall" requirement, identify the adversarial inversion
 - Input validation surface: all external inputs identified and validation requirements present
 - Auth/authz design: authentication and authorization requirements explicitly stated
@@ -92,7 +97,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 ### STRIDE Application
 
 | Threat | Signal to Look For in Document |
-|---|---|
+| --- | --- |
 | Spoofing | No authentication requirement stated; "any user can access" language |
 | Tampering | No integrity check described; unsigned data transmission |
 | Repudiation | No audit logging requirement; "no log needed" |
@@ -105,7 +110,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 ### Compliance Framework Signals
 
 | Framework | Keyword Signals | Key Controls to Check |
-|---|---|---|
+| --- | --- | --- |
 | PCI DSS | `cardholder`, `PAN`, `payment`, `card data`, `CHD`, `CDE` | Encryption at rest/transit, tokenization, network segmentation, logging |
 | GDPR | `personal data`, `data subject`, `consent`, `right to erasure`, `DPA`, `DPIA` | Lawful basis, retention limits, data minimization, breach notification |
 | HIPAA | `PHI`, `protected health`, `ePHI`, `covered entity`, `BAA` | Access controls, audit controls, transmission security, minimum necessary |
@@ -118,7 +123,7 @@ This reference defines how the `security-requirements-review` skill classifies a
 ## Severity Scoring Guide
 
 | Condition | Severity | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | No authentication on endpoint with sensitive data | critical | Direct exploit path; T1190 applicable |
 | Hardcoded credentials or secrets in document text | critical | CWE-798; immediate rotation required |
 | No encryption for regulated data at rest or in transit | critical | Compliance violation + data exposure |

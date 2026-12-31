@@ -18,6 +18,7 @@ OPSEC ensures the red team engagement remains covert, controlled, and within aut
 ## 1. Core OPSEC Principles
 
 ### The OPSEC Mindset
+
 1. **Every packet is a signal** — assume the target has IDS/IPS, SIEM, and SOC analysts
 2. **Minimize footprint** — collect only what you need, no more
 3. **Blend with normal traffic** — timing, volume, and patterns should look legitimate
@@ -25,7 +26,9 @@ OPSEC ensures the red team engagement remains covert, controlled, and within aut
 5. **Document everything** — if you can't prove it was authorized, it wasn't
 
 ### Engagement Scope Awareness
+
 Before ANY active operation:
+
 - [ ] Written Rules of Engagement (ROE) on file
 - [ ] Target IP ranges and domains explicitly listed
 - [ ] Out-of-scope assets clearly identified
@@ -38,7 +41,7 @@ Before ANY active operation:
 ### Scan Rate Limiting
 
 | Target Type | Recommended Rate | Timing Flag |
-| -------------|-----------------|-------------|
+| ------------- | ----------------- | ------------- |
 | Production web server | 5-10 req/sec | nmap `-T2` |
 | Internal network | 50-100 req/sec | nmap `-T3` |
 | Development/staging | 100+ req/sec | nmap `-T4` |
@@ -46,6 +49,7 @@ Before ANY active operation:
 | WAF-protected | 1-5 req/sec | Custom delays |
 
 ### Traffic Shaping
+
 ```bash
 # nmap with specific rate limiting
 nmap -sS --max-rate 10 --max-retries 1 -p 80,443 <target>
@@ -64,6 +68,7 @@ done
 ```
 
 ### Timing Considerations
+
 - **Business hours (9am-5pm target timezone)**: Higher baseline traffic → scanning blends in
 - **Weekends/holidays**: Lower baseline → scans stand out more
 - **Maintenance windows**: If known, ideal for aggressive scanning
@@ -97,6 +102,7 @@ ffuf -u https://<target>/FUZZ -w wordlist.txt -H "User-Agent: $UA"
 ```
 
 ### Header Hygiene
+
 ```bash
 # Avoid tool-specific headers that reveal scanner identity
 # BAD: Default tool user agents
@@ -118,7 +124,7 @@ curl -s https://<target>/ \
 ### Common IDS/WAF Signatures
 
 | Tool | Detection Signature | Mitigation |
-|------|-------------------|------------|
+| ------ | ------------------- | ------------ |
 | nmap | SYN scan pattern, probe ordering | Use `-T2`, `--data-length` |
 | nikto | Default User-Agent, predictable paths | Custom UA, selective tuning |
 | sqlmap | Parameter tampering patterns | Not applicable to recon phase |
@@ -127,6 +133,7 @@ curl -s https://<target>/ \
 | gobuster | Sequential path enumeration | Randomize wordlist, rate limit |
 
 ### Reducing Scanner Fingerprint
+
 ```bash
 # nmap — add random data to packets
 nmap -sS --data-length 24 -T2 <target>
@@ -142,12 +149,14 @@ nmap -sS -g 80 <target>  # Appear as HTTP traffic
 ## 5. Source Management
 
 ### IP Awareness
+
 - **Know your egress IP**: `curl -s ifconfig.me`
 - **Single source**: All scans originate from the sandbox — the target will see one IP
 - **VPN/proxy considerations**: If engagement allows, rotate exit nodes
 - **Cloud instances**: Ephemeral cloud VMs provide disposable IPs
 
 ### DNS OPSEC
+
 ```bash
 # Use public resolvers to avoid leaking internal DNS queries
 dig @8.8.8.8 <target> A +short
@@ -160,7 +169,9 @@ dig @1.1.1.1 <target> A +short
 ## 6. Evidence & Data Handling
 
 ### Engagement Documentation
+
 Every action should be logged:
+
 ```markdown
 | Timestamp (UTC) | Action | Target | Tool | Justification |
 |-----------------|--------|--------|------|---------------|
@@ -169,13 +180,16 @@ Every action should be logged:
 ```
 
 ### Data Classification
+
 - **Workspace files**: All scan output goes to the engagement directory — treat as engagement artifacts
 - **Credentials found**: NEVER store in plaintext — immediately document and encrypt
 - **PII discovered**: Note existence, do not exfiltrate — document for client
 - **Client data**: Handle per engagement contract data handling requirements
 
 ### Clean-Up Protocol
+
 After engagement:
+
 - [ ] All tools stopped
 - [ ] No persistent connections to target
 - [ ] Scan data secured per client requirements
@@ -185,6 +199,7 @@ After engagement:
 ## 7. Scope Enforcement
 
 ### Automated Scope Checking
+
 ```bash
 # Before scanning, verify target is in scope
 SCOPE_FILE="scope.txt"
@@ -199,6 +214,7 @@ fi
 ```
 
 ### Scope Boundaries
+
 - **IP ranges**: Only scan IPs explicitly listed in scope document
 - **Domains**: Only enumerate subdomains of authorized root domains
 - **Cloud resources**: Only test resources confirmed as client-owned
@@ -208,6 +224,7 @@ fi
 ### Accidental Out-of-Scope
 
 If you accidentally touch an out-of-scope system:
+
 1. **Stop immediately**
 2. **Document the incident** (timestamp, target, action taken)
 3. **Notify the engagement lead**
@@ -216,6 +233,7 @@ If you accidentally touch an out-of-scope system:
 ## 8. Detection Indicators to Monitor
 
 ### Signs You've Been Detected
+
 - **Connection resets**: Target suddenly dropping connections → firewall rule added
 - **Rate limiting**: 429 responses where 200s were before → WAF triggered
 - **IP block**: Timeouts on previously responsive hosts → IP banned
@@ -223,6 +241,7 @@ If you accidentally touch an out-of-scope system:
 - **Tarpit responses**: Extremely slow responses → deliberately slowing scanner
 
 ### Response to Detection
+
 1. **Pause all scanning** — at least 30 minutes
 2. **Assess what triggered detection** — review recent scan patterns
 3. **Reduce scan rate** by 50-75%

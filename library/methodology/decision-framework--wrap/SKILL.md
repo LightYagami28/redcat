@@ -8,7 +8,6 @@ user-invocable: true
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Apply the complete WRAP framework to make a better decision by countering the four villains of decision-making.
 
 ## Instructions
@@ -30,14 +29,16 @@ Work through all four phases sequentially. Each phase targets a specific cogniti
 How is the decision currently framed? (Often as "whether or not")
 
 **Expanded Options**
+
 | # | Option | Why It's Worth Considering |
-|---|--------|---------------------------|
+| --- | -------- | --------------------------- |
 | 1 | [option] | [rationale] |
 | 2 | [option] | [rationale] |
 | 3 | [option] | [rationale] |
 | 4 | [option] | [rationale] |
 
 **Option-Finding Techniques**
+
 - Vanishing options test: "If you couldn't do X, what would you do?"
 - Opportunity cost: "What else could you do with this time/money?"
 - Find someone who solved it: "Who's had this problem?"
@@ -49,8 +50,9 @@ How is the decision currently framed? (Often as "whether or not")
 *Counter: Confirmation Bias (seeking evidence that confirms what we want)*
 
 **Key Assumptions**
+
 | Assumption | How Would We Know If Wrong? |
-|------------|----------------------------|
+| ------------ | ---------------------------- |
 | [assumption 1] | [test] |
 | [assumption 2] | [test] |
 
@@ -71,8 +73,9 @@ Is there a small experiment we can run to test this before fully committing?
 *Counter: Short-term Emotion (deciding when angry, excited, or desperate)*
 
 **10/10/10**
+
 | Time Horizon | How will you feel about this decision? |
-|--------------|----------------------------------------|
+| -------------- | ---------------------------------------- |
 | 10 minutes | [how you feel now] |
 | 10 months | [how you'll likely feel] |
 | 10 years | [long-term perspective] |
@@ -109,6 +112,7 @@ Based on the WRAP analysis:
 > [Your decision and reasoning]
 
 **Key Safeguards**
+
 - [Safeguard 1]
 - [Safeguard 2]
 

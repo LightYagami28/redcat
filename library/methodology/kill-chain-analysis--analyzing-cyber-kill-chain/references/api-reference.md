@@ -3,7 +3,7 @@
 ## Lockheed Martin Cyber Kill Chain Phases
 
 | Phase | Name | MITRE ATT&CK Tactic |
-|-------|------|---------------------|
+| ------- | ------ | --------------------- |
 | 1 | Reconnaissance | TA0043 Reconnaissance |
 | 2 | Weaponization | TA0042 Resource Development |
 | 3 | Delivery | TA0001 Initial Access |
@@ -15,7 +15,7 @@
 ## Courses of Action (COA) Matrix
 
 | COA | Description |
-|-----|-------------|
+| ----- | ------------- |
 | Detect | Alert on adversary activity |
 | Deny | Prevent phase completion |
 | Disrupt | Interrupt adversary mid-phase |
@@ -26,6 +26,7 @@
 ## MITRE ATT&CK Navigator
 
 ### JSON Layer Format
+
 ```json
 {
   "name": "Kill Chain Coverage",
@@ -38,6 +39,7 @@
 ```
 
 ### CLI Usage
+
 ```bash
 # Export layer via ATT&CK Navigator API
 curl -X POST https://mitre-attack.github.io/attack-navigator/api/layers \
@@ -47,6 +49,7 @@ curl -X POST https://mitre-attack.github.io/attack-navigator/api/layers \
 ## Splunk - Kill Chain Phase Queries
 
 ### Phase 3 Detection (Delivery)
+
 ```spl
 index=email sourcetype=exchange action=delivered
 | eval has_macro=if(match(attachment, "\.(docm|xlsm|pptm)$"), 1, 0)
@@ -55,6 +58,7 @@ index=email sourcetype=exchange action=delivered
 ```
 
 ### Phase 6 Detection (C2)
+
 ```spl
 index=proxy OR index=firewall
 | stats count AS connections, dc(dest) AS unique_dests by src_ip
@@ -65,6 +69,7 @@ index=proxy OR index=firewall
 ## Elastic Security EQL
 
 ### Multi-Phase Detection
+
 ```eql
 sequence by host.name with maxspan=1h
   [process where event.action == "start" and process.name == "WINWORD.EXE"]
@@ -75,6 +80,7 @@ sequence by host.name with maxspan=1h
 ## MISP - Kill Chain Tagging
 
 ### Galaxy Cluster Tags
+
 ```
 misp-galaxy:kill-chain="reconnaissance"
 misp-galaxy:kill-chain="delivery"
@@ -85,6 +91,7 @@ misp-galaxy:kill-chain="actions-on-objectives"
 ```
 
 ### PyMISP Event Tagging
+
 ```python
 from pymisp import PyMISP, MISPEvent
 

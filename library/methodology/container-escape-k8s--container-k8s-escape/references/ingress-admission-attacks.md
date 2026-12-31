@@ -83,6 +83,7 @@ ingress-nginx `< 1.11.5` and `< 1.12.1`; **fixed 1.11.5 / 1.12.1**.
 ## Detection
 
 **Sysdig/Falco — shared-library load from /proc in the ingress controller (the IngressNightmare tell):**
+
 ```yaml
 - rule: Potential IngressNightmare Exploitation
   desc: nginx loading a shared object from a /proc fd path during config validation
@@ -94,6 +95,7 @@ ingress-nginx `< 1.11.5` and `< 1.12.1`; **fixed 1.11.5 / 1.12.1**.
   priority: CRITICAL
   tags: [T1190, container]
 ```
+
 **Network/admission:** alert on AdmissionReview requests to the webhook from sources other than the
 API server; restrict the admission Service so **only the API server** can reach it (NetworkPolicy).
 **Version inventory:** ingress-nginx `< 1.11.5`/`< 1.12.1`. **IOCs:** `nginx` `dlopen` of a `.so`

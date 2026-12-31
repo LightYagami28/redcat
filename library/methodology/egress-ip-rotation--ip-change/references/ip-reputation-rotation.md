@@ -72,6 +72,7 @@ Result: targets return WAF block on the FIRST request, before any abusive behavi
 ## Rotation strategy
 
 ### First flip — pick fast country
+
 Latency matters; if the engagement is bound to a specific geo, honor it. Otherwise pick nearest Mullvad exit:
 
 ```bash
@@ -80,6 +81,7 @@ openhunt ip status     # confirm "via Mullvad: true" + new exit IP
 ```
 
 ### Re-probe
+
 ```bash
 ccurl recon HEAD https://target.example.com/
 ```
@@ -87,6 +89,7 @@ ccurl recon HEAD https://target.example.com/
 Expect non-block status (200/302/301). If still blocked, cycle.
 
 ### Cycle countries
+
 Different Mullvad relay providers run different ASNs. Some are residential ISPs (better reputation), others datacenters (often flagged). Cycle through 2-3 countries:
 
 ```bash
@@ -139,7 +142,7 @@ If 2+ unrelated targets recover after rotation, host-IP reputation was the cause
 ## Failure-to-rotate recovery
 
 | Symptom | Likely cause | Action |
-|---|---|---|
+| --- | --- | --- |
 | `openhunt ip <CC>` exits non-zero | Mullvad account expired, daemon crashed, no relay available | `mullvad account get` (expiry), `systemctl status mullvad-daemon`, `mullvad relay list \| grep <CC>` |
 | Connects but `via Mullvad: false` | Connected to partner relay (third-party hosted) | Cycle to country where Mullvad has owned relays (`mullvad relay list -v` shows `(owned)`) |
 | Connects, re-probe still blocked, fingerprint unchanged | Block keyed on something other than IP (UA, JA3, header order) | NOT a reputation problem — investigate non-IP fingerprinting; consult `caido-mode` or browser-impersonation tools |

@@ -36,7 +36,7 @@ Every step below is **required**. Do not skip any step. Within each step, use th
 Collect the following categories from previous recon phases. If a category is missing or sparse, note it as an information gap (see Step 6) and, if tooling is available, perform a targeted supplement.
 
 | Data category | Sources (tool or equivalent) | Required fields |
-| ---|---|---|
+| --- | --- | --- |
 | Subdomains | `subfinder`, `amass`, `ksubdomain`, certificate transparency logs, or equivalent | FQDN, resolution status, IP |
 | Open ports & services | `naabu`, `nmap`, `masscan`, or equivalent | IP, port, protocol, service banner |
 | HTTP fingerprints | `httpx`, `whatweb`, `wappalyzer`, `curl -sI`, or equivalent | URL, status code, title, tech stack, TLS info |
@@ -87,7 +87,7 @@ Apply the following tiers. When a service matches multiple tiers, assign it to t
 These assets offer the shortest path to significant compromise. Prioritize them above everything else.
 
 | Pattern | Examples | Why critical |
-|---|---|---|
+| --- | --- | --- |
 | Admin / management panels | Paths containing `admin`, `manager`, `console`, `dashboard`, `_admin`, `wp-admin`, `phpmyadmin`, `adminer` | Direct administrative access; often weak auth |
 | Development / staging / test environments | Hostnames or paths containing `dev`, `staging`, `test`, `qa`, `uat`, `sandbox`, `preprod` | Typically weaker security controls, may share credentials or databases with production |
 | Exposed database ports | `3306` (MySQL), `5432` (PostgreSQL), `6379` (Redis), `27017` (MongoDB), `1433` (MSSQL), `5984` (CouchDB), `9200`/`9300` (Elasticsearch) | Direct data access; often no auth or default creds |
@@ -97,7 +97,7 @@ These assets offer the shortest path to significant compromise. Prioritize them 
 #### High — attack second
 
 | Pattern | Examples | Why high |
-|---|---|---|
+| --- | --- | --- |
 | Components with known CVEs | Old versions of Spring, Struts, Log4j, Apache Tomcat, WordPress plugins, jQuery < 3.5.0, Exchange/OWA | Existing public exploits; exploitation may be scripted |
 | Login / authentication pages | `/login`, `/signin`, `/auth`, `/sso`, OAuth endpoints, HTTP Basic Auth prompts | Possible weak passwords, default credentials, brute-force, credential stuffing |
 | API endpoints | `/api/`, `/v1/`, `/graphql`, `/swagger`, `/openapi.json`, `/rest/` | May lack authentication, expose sensitive data, or allow injection |
@@ -106,7 +106,7 @@ These assets offer the shortest path to significant compromise. Prioritize them 
 #### Medium — assess after high-tier targets
 
 | Pattern | Examples | Why medium |
-|---|---|---|
+| --- | --- | --- |
 | Standard web applications | Custom web apps without obvious known-vuln components | Require manual testing (SQLi, XSS, IDOR, etc.) |
 | Email infrastructure | SMTP (`25`/`465`/`587`), IMAP/POP3, OWA, webmail portals | Social engineering entry point, credential phishing, internal relay |
 | VPN / remote access portals | Cisco AnyConnect, Fortinet, Pulse Secure, GlobalProtect, WireGuard | Entry point via credential attack or known VPN CVEs |
@@ -115,7 +115,7 @@ These assets offer the shortest path to significant compromise. Prioritize them 
 #### Low — document but deprioritize
 
 | Pattern | Examples | Why low |
-|---|---|---|
+| --- | --- | --- |
 | CDN-fronted static resources | Assets served entirely through Cloudflare, Akamai, Fastly with no origin bypass | Attack surface is the CDN, not the target |
 | Brochure / informational-only websites | Marketing pages, blogs with no login, static HTML | Minimal interaction surface |
 | Parked or redirect-only domains | HTTP 301/302 to a primary domain, domain parking pages | No application logic to attack |
@@ -216,7 +216,7 @@ This check is **mandatory** for every login surface discovered in Steps 1–3. D
 **Check for each of these common gaps:**
 
 | Gap type | How to detect | Suggested follow-up |
-|---|---|---|
+| --- | --- | --- |
 | **Single-source subdomains** | All subdomains came from one tool (e.g., only `subfinder`) | Run additional sources: certificate transparency, DNS brute-force, web crawling/spidering, Google dorking, `amass` with multiple data sources |
 | **Incomplete port coverage** | Only default top-1000 ports were scanned | Full-range scan (`1–65535`) with `masscan`, `nmap -p-`, `naabu -p -`, or equivalent |
 | **High-port services hidden** | No scanning above port 30000 | Targeted scan of `30000–65535`; services like development servers, debug interfaces, and management consoles commonly hide on high ports |
@@ -228,6 +228,7 @@ This check is **mandatory** for every login surface discovered in Steps 1–3. D
 | **No internal network intelligence** | No internal IPs, hostnames, or topology clues found | Review HTML source, JS files, error messages, and HTTP headers for leaked internal information |
 
 **Do this now:**
+
 1. Review your data from Steps 1–5 against each gap type above.
 2. For each gap found, record: the gap, its impact on the engagement, and the recommended follow-up action.
 3. Prioritize gaps that would change the attack plan if filled (e.g., missing full-port scan on a critical host is higher priority than missing OSINT on a low-tier brochure site).

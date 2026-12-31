@@ -13,6 +13,7 @@
 **Narrow framing alert**: Yes—this is a "whether or not to leave" frame.
 
 **Expanded options**:
+
 1. Stay at BigCorp (original)
 2. Join StartupX (original)
 3. Join a Series B/C startup (lower risk, still exciting)
@@ -30,7 +31,7 @@
 **Key assumptions**:
 
 | Assumption | Reality Check |
-|------------|---------------|
+| ------------ | --------------- |
 | "StartupX will succeed" | What's the base rate? ~10% of startups reach success |
 | "I'll love startup life" | Have I worked at a startup before? No |
 | "My BigCorp skills transfer" | Talk to startup people—do they agree? |
@@ -46,8 +47,9 @@
 ### A: Attain Distance
 
 **10/10/10**:
+
 | Time | If I join startup | If I stay at BigCorp |
-|------|-------------------|---------------------|
+| ------ | ------------------- | --------------------- |
 | 10 min | Excited but scared | Relieved but disappointed |
 | 10 months | Learning a lot OR stressed and uncertain | Comfortable but wondering "what if" |
 | 10 years | Either succeeded wildly OR have a great story | Likely promoted but might regret not trying |
@@ -56,6 +58,7 @@
 "Try it, but test it first. Don't quit your job before you've spent real time there."
 
 **Core priorities**: Learning, autonomy, financial security
+
 - Startup: Higher learning/autonomy, lower security
 - BigCorp: Lower learning/autonomy, higher security
 
@@ -64,12 +67,14 @@
 ### P: Prepare to Be Wrong
 
 **Premortem**: "It's 18 months later and this was a disaster..."
+
 - Startup failed, I'm job hunting
 - Culture was toxic, founders were difficult
 - My skills didn't transfer, I was ineffective
 - I burned my BigCorp relationships by leaving abruptly
 
 **Tripwires**:
+
 - If I don't feel excited after 6 months, actively look at options
 - If the company misses payroll once, exit immediately
 - If my savings drop below 6 months expenses, reassess
@@ -97,6 +102,7 @@
 **Current framing**: "Launch at conference or don't"
 
 **Expanded options**:
+
 1. Full launch at conference (original)
 2. Don't launch, wait 2 more months (original)
 3. Soft launch to 10% of users now, announce at conference
@@ -109,8 +115,9 @@
 ### R: Reality-Test
 
 **Assumptions**:
+
 | Assumption | Test |
-|------------|------|
+| ------------ | ------ |
 | Feature is ready | Soft launch tests this |
 | Conference = good launch venue | What's historically worked for us? |
 | Customers want this feature | Do we have beta feedback? |
@@ -122,6 +129,7 @@
 ### A: Attain Distance
 
 **10/10/10**:
+
 - 10 min: Anxious about bugs
 - 10 months: Will we remember if it was conference or 2 weeks later? No.
 - 10 years: Completely irrelevant
@@ -133,11 +141,13 @@
 ### P: Prepare to Be Wrong
 
 **Premortem**:
+
 - Launch is buggy, bad PR on Twitter
 - Feature isn't what customers wanted
 - Conference demo fails publicly
 
 **Tripwires**:
+
 - If soft launch shows >1% error rate, don't announce at conference
 - If NPS from beta users is <7, delay and iterate
 
@@ -174,8 +184,9 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 ### R: Reality-Test
 
 **Assumptions**:
+
 | Assumption | Reality Check |
-|------------|---------------|
+| ------------ | --------------- |
 | They're worth the premium | Check references specifically about output |
 | They'll accept a lower offer | Can we ask what flexibility exists? |
 | We can't find someone else | How many candidates did we see? |
@@ -188,6 +199,7 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 "If you have to stretch your budget for every hire, something is wrong with either your budget or your sourcing."
 
 **10/10/10**:
+
 - 10 months: Either glad we stretched, or resenting the budget hit
 
 ---
@@ -211,7 +223,7 @@ Offer at our budget cap with enhanced equity and sign-on bonus. If they decline,
 ## WRAP Quick Reference
 
 | Villain | Counter | Key Question |
-|---------|---------|--------------|
+| --------- | --------- | -------------- |
 | Narrow framing | **W**iden options | "What haven't we considered?" |
 | Confirmation bias | **R**eality-test | "How can we test this cheaply?" |
 | Short-term emotion | **A**ttain distance | "10/10/10: How will I feel?" |

@@ -12,6 +12,7 @@ API endpoint exposed hidden/undocumented parameter causing server to return sens
 4. Response size/content differences → param causing server to return password data
 
 **Intruder positions:**
+
 ```
 §METHOD§ /v2/§endpoint§?§param§=§value§ HTTP/1.1
 Host: api.target.com

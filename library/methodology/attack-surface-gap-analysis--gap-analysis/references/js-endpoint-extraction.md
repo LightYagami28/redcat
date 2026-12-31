@@ -3,6 +3,7 @@
 ## Parsing Application Model
 
 Primary source is javascript-analysis agent's output at:
+
 ```text
 ${user_config.workspace}/dossiers/<cluster-slug>/agent-notes/javascript-analysis/application-model.md
 ```
@@ -34,6 +35,7 @@ Parse `## Client-Side Auth Patterns` section:
 ### Intended Unauthenticated Flows
 
 Parse `## Intended Unauthenticated Flows` section:
+
 ```
 - /onboarding/* — no auth check in route guard, public by design
 - /share/:token — token-based access, no session required
@@ -44,6 +46,7 @@ Intentionally unauthenticated — flag but deprioritize for auth bypass testing.
 ### Client-Side Gating
 
 Parse `## Client-Side Gating` section:
+
 ```
 - /admin/* — route guard checks role, but server enforcement unknown
 - "Delete Team" button — hidden when role !== "admin"
@@ -93,6 +96,7 @@ jxscout-pro-v2 -c get-matches --match-kind graphql --json
 ### Match Output Format
 
 Each match returns:
+
 ```json
 {
   "value": "/api/v1/admin/users",

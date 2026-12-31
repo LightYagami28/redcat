@@ -4,13 +4,11 @@ CTF "Coding" challenges are competitive-programming style: the service streams t
 
 ## Connection & I/O
 
-
 - Spawn docker → `nc host port` connects to a stdin/stdout judge. Use `pwntools.remote` for binary-safe I/O.
 - Judges almost always send a problem statement (1–3 lines), then the test input, then expect your answer, then loop.
 - **Output format gotcha**: problem may say "N-1 lines" but grader actually wants a single space-separated line, OR vice versa. Always try BOTH formats before giving up — they consume separate submission attempts on the judge but are cheap to test (no flag-submission cost).
 
 ## Workflow
-
 
 1. Connect, read prompt fully, save raw exchange to logs/.
 2. Identify problem class:
@@ -26,14 +24,12 @@ CTF "Coding" challenges are competitive-programming style: the service streams t
 
 ## Scaling rules of thumb
 
-
 - N ≤ 25: bitmask DP, brute force, meet-in-the-middle.
 - N ≤ 5000: O(N²) is fine.
 - N ≤ 200_000: need O(N log N).
 - N ≤ 500_000–10⁶: O(N) or O(N log N) with low constant. Iterative DFS, no recursion (Python recursion limit is 1000 by default; even with `sys.setrecursionlimit` deep chains overflow C stack).
 
 ## Common advanced toolkit
-
 
 - **Convex Hull Trick (CHT)** — when DP has form `f(u) = a + min_v(b·m_v + c_v)`. If slopes are monotonic along the query order, use Li Chao or push/pop hull stack.
 - **Tree DP with CHT on DFS path** — when slopes are monotonic along ancestor chains; push hull on DFS enter, pop on DFS exit. Each node has O(log N) work via binary-search the hull.
@@ -46,7 +42,6 @@ CTF "Coding" challenges are competitive-programming style: the service streams t
 When you encounter a tree of up to 500k nodes asking for min cost ancestor-jump per non-root and the recurrence factors into a min over lines parametrised by `transfer[u]` and `-D[a]`: use iterative DFS + push/pop CHT (O(N log N), ~1.7s on a 500k chain). Output format gotcha to watch for: problem text may say "N-1 lines" while the grader accepts space-separated on a single line — try both.
 
 ## Anti-patterns
-
 
 - Don't waste submission attempts on output-format guesses for the *flag*; only the judge feedback for the answer phase is free.
 - Don't use Python recursion for tree problems with N > 50,000 — you'll get RecursionError or C stack overflow.

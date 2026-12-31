@@ -47,6 +47,7 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
 - One or more disposable cloud VPS instances (the redirector edge) and a separate, firewalled team-server host.
 - A registered domain with controllable DNS, ideally aged/categorized.
 - Root on the redirector host. Install the web server and TLS tooling:
+
   ```bash
   # Debian/Ubuntu redirector
   sudo apt update
@@ -54,11 +55,14 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
   # Enable Apache proxy modules if using mod_rewrite redirector
   sudo a2enmod rewrite proxy proxy_http ssl headers
   ```
+
 - The C2 framework's Malleable C2 profile (Cobalt Strike `.profile`, Sliver/Havoc HTTP profile) defining URIs, User-Agent, and headers.
 - `cs2modrewrite` to auto-generate rules from a Cobalt Strike profile:
+
   ```bash
   git clone https://github.com/threatexpress/cs2modrewrite
   ```
+
 - Firewall the team server so it only accepts the redirector's source IP on the C2 port.
 
 ## Objectives
@@ -73,7 +77,7 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
 ## MITRE ATT&CK Mapping
 
 | Technique ID | Official Name | Relevance |
-|--------------|---------------|-----------|
+| -------------- | --------------- | ----------- |
 | T1090.002 | Proxy: External Proxy | The redirector is an external intermediary that proxies C2 to hide the team server |
 | T1090.004 | Proxy: Domain Fronting | CDN fronting routes beacon traffic through a trusted high-reputation domain |
 | T1071.001 | Application Layer Protocol: Web Protocols | C2 is tunneled over HTTP/HTTPS shaped by the malleable profile |
@@ -83,7 +87,9 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
 ## Workflow
 
 ### 1. Lab and firewall the team server
+
 Place the team server on a private host. Restrict its C2 port to the redirector's IP only.
+
 ```bash
 # On the team server: only the redirector (203.0.113.10) may reach 443/tcp
 sudo ufw default deny incoming
@@ -93,7 +99,9 @@ sudo ufw enable
 ```
 
 ### 2. Dumb-pipe redirector (socat / iptables)
+
 For quick separation with no filtering, forward the C2 port to the team server.
+
 ```bash
 # socat foreground forward of 443 -> team server
 socat TCP4-LISTEN:443,fork,reuseaddr TCP4:10.0.0.2:443
@@ -105,7 +113,9 @@ iptables -t nat -A POSTROUTING -p tcp -d 10.0.0.2 --dport 443 -j MASQUERADE
 ```
 
 ### 3. Filtering nginx reverse-proxy redirector
+
 Only proxy requests whose URI matches the malleable profile; send everything else a `302` to a decoy. Replace the location regex and User-Agent with values from your profile.
+
 ```nginx
 # /etc/nginx/sites-available/redirector.conf
 server {
@@ -133,13 +143,16 @@ server {
     }
 }
 ```
+
 ```bash
 sudo ln -s /etc/nginx/sites-available/redirector.conf /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ### 4. Apache mod_rewrite redirector
+
 Apache's `[P]` flag proxies matching requests to the team server; non-matches get a `302` redirect. This is the format `cs2modrewrite` produces.
+
 ```apache
 # /etc/apache2/sites-available/redirector.conf  (inside <VirtualHost *:443>)
 RewriteEngine On
@@ -153,6 +166,7 @@ RewriteRule ^.*$ https://10.0.0.2%{REQUEST_URI} [P,L]
 # Everything else -> decoy site
 RewriteRule ^.*$ https://www.legitimate-decoy.com/ [R=302,L]
 ```
+
 ```bash
 sudo a2ensite redirector && sudo apache2ctl configtest && sudo systemctl reload apache2
 ```
@@ -160,6 +174,7 @@ sudo a2ensite redirector && sudo apache2ctl configtest && sudo systemctl reload 
 ### 5. Generate rules from a malleable profile
 
 Let `cs2modrewrite` build the Apache or nginx rules directly from your Cobalt Strike profile so the filter exactly matches beacon traffic.
+
 ```bash
 cd cs2modrewrite
 # Apache mod_rewrite rules
@@ -171,7 +186,9 @@ python3 cs2nginx.py -i havex.profile -c https://10.0.0.2 \
 ```
 
 ### 6. Terminate TLS with Let's Encrypt
+
 Issue a valid certificate so beacon HTTPS does not throw TLS warnings and the edge looks legitimate.
+
 ```bash
 sudo certbot --nginx -d cdn.example.com --agree-tos -m ops@example.com --redirect
 # Verify auto-renewal
@@ -179,7 +196,9 @@ sudo certbot renew --dry-run
 ```
 
 ### 7. Apply OPSEC controls
+
 Layer defenses against blue-team analysis: validate headers, geofence to the target country, divert sandboxes, and rotate edges. Consider CDN/domain fronting (T1090.004) where supported.
+
 ```bash
 # Example: drop non-target geographies at the firewall with ipset/GeoIP,
 # require a custom auth header in the profile, and rotate the redirector
@@ -192,15 +211,15 @@ curl -k -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" \
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| nginx | Filtering reverse-proxy redirector | https://nginx.org/ |
-| Apache mod_rewrite | `[P]` proxy + `302` decoy redirector | https://httpd.apache.org/docs/current/mod/mod_rewrite.html |
-| cs2modrewrite | Generate Apache/nginx rules from CS profile | https://github.com/threatexpress/cs2modrewrite |
-| RedWarden | Malleable-aware filtering C2 reverse proxy | https://github.com/mgeeky/RedWarden |
-| redi | Automated nginx + Let's Encrypt CS redirector | https://github.com/taherio/redi |
-| socat | Dumb-pipe TCP forwarder | http://www.dest-unreach.org/socat/ |
-| Let's Encrypt / certbot | Free TLS certificates | https://certbot.eff.org/ |
-| ired.team | Red-team infrastructure reference | https://www.ired.team/offensive-security/red-team-infrastructure |
+| ------ | --------- | -------- |
+| nginx | Filtering reverse-proxy redirector | <https://nginx.org/> |
+| Apache mod_rewrite | `[P]` proxy + `302` decoy redirector | <https://httpd.apache.org/docs/current/mod/mod_rewrite.html> |
+| cs2modrewrite | Generate Apache/nginx rules from CS profile | <https://github.com/threatexpress/cs2modrewrite> |
+| RedWarden | Malleable-aware filtering C2 reverse proxy | <https://github.com/mgeeky/RedWarden> |
+| redi | Automated nginx + Let's Encrypt CS redirector | <https://github.com/taherio/redi> |
+| socat | Dumb-pipe TCP forwarder | <http://www.dest-unreach.org/socat/> |
+| Let's Encrypt / certbot | Free TLS certificates | <https://certbot.eff.org/> |
+| ired.team | Red-team infrastructure reference | <https://www.ired.team/offensive-security/red-team-infrastructure> |
 
 ## Validation Criteria
 

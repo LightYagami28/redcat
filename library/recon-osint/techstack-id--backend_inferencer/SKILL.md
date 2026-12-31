@@ -33,7 +33,7 @@ Raw signals from Phase 2:
 ### Web Servers
 
 | Technology | Detection Signals | Weight |
-| ------------|-------------------|--------|
+| ------------ | ------------------- | -------- |
 | nginx | Server: nginx, nginx error pages | 35-40 |
 | Apache | Server: Apache, Apache error pages | 35-40 |
 | Microsoft IIS | Server: Microsoft-IIS | 40 |
@@ -43,7 +43,7 @@ Raw signals from Phase 2:
 ### Programming Languages
 
 | Technology | Detection Signals | Weight |
-|------------|-------------------|--------|
+| ------------ | ------------------- | -------- |
 | Node.js | X-Powered-By: Express, connect.sid cookie | 30-40 |
 | Python | X-Powered-By: gunicorn/Werkzeug, django_session cookie | 30-40 |
 | PHP | X-Powered-By: PHP, PHPSESSID cookie | 35-40 |
@@ -55,7 +55,7 @@ Raw signals from Phase 2:
 ### Backend Frameworks
 
 | Technology | Detection Signals | Implies | Weight |
-| ------------|-------------------|---------|--------|
+| ------------ | ------------------- | --------- | -------- |
 | Express.js | X-Powered-By: Express | Node.js | 40 |
 | NestJS | Nest patterns, repo analysis | Node.js, TypeScript | 35 |
 | Fastify | Fastify patterns | Node.js | 35 |
@@ -71,7 +71,7 @@ Raw signals from Phase 2:
 ### Content Management Systems
 
 | Technology | Detection Signals | Weight |
-|------------|-------------------|--------|
+| ------------ | ------------------- | -------- |
 | WordPress | /wp-content/, /wp-admin/, generator meta | 45 |
 | Drupal | X-Drupal-Cache, /sites/default/ | 45 |
 | Joomla | generator meta, /components/ | 40 |
@@ -84,7 +84,7 @@ Raw signals from Phase 2:
 ### Databases (Indirect Signals)
 
 | Technology | Detection Signals | Weight |
-|------------|-------------------|--------|
+| ------------ | ------------------- | -------- |
 | PostgreSQL | pg dependency, Heroku Postgres | 25-30 |
 | MySQL | mysql dependency, common patterns | 25-30 |
 | MongoDB | mongoose dependency, MongoDB Atlas TXT | 30 |
@@ -95,7 +95,7 @@ Raw signals from Phase 2:
 ### API Technologies
 
 | Technology | Detection Signals | Weight |
-|------------|-------------------|--------|
+| ------------ | ------------------- | -------- |
 | GraphQL | /graphql endpoint, schema patterns | 35 |
 | REST | /api/v1, OpenAPI spec | 25 |
 | gRPC | grpc patterns in repos | 30 |

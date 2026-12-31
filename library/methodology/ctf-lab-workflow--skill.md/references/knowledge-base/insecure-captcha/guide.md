@@ -45,7 +45,6 @@
 2. Attempt missing, stale, or forged validation state.
 3. Report that the state is bound correctly.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -78,7 +77,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub insecure-captcha 5](./images/github-05.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa41.png
-
 
 ## Source-Specific Files
 

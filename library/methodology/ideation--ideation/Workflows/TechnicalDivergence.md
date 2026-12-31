@@ -22,7 +22,7 @@ This workflow uses deep reasoning via extended thinking to generate creative tec
 **Critical Distinction:**
 
 | Ideation (main skill) | TechnicalDivergence (this workflow) |
-|-------------------------|----------------------------------------------|
+| ------------------------- | ---------------------------------------------- |
 | Artistic creativity | Technical creativity |
 | Creative writing, narratives | Algorithms, architectures |
 | Human-centric insights | Engineering solutions |
@@ -32,6 +32,7 @@ This workflow uses deep reasoning via extended thinking to generate creative tec
 ## When to Use This Workflow
 
 **Use Ideation skill (main):**
+
 - "Creative blog post ideas"
 - "Diverse narrative approaches"
 - "Creative marketing angles"
@@ -40,6 +41,7 @@ This workflow uses deep reasoning via extended thinking to generate creative tec
 - "Brainstorm content ideas"
 
 **Use TechnicalDivergence (this workflow):**
+
 - "Creative sorting algorithms for this problem"
 - "Novel database architecture approaches"
 - "Innovative caching strategies"
@@ -58,6 +60,7 @@ This workflow uses deep reasoning via extended thinking to generate creative tec
 5. **Creative Engineering**: Generates non-obvious technical approaches with solid foundations
 
 **Best for:**
+
 - Algorithm design challenges
 - System architecture decisions
 - Performance optimization approaches
@@ -165,6 +168,7 @@ Compare approaches across dimensions:
 
 **Problem:**
 Need to cache API responses, but:
+
 - 1M+ unique endpoints
 - Highly dynamic data (frequent updates)
 - Limited memory (2GB cache budget)
@@ -202,6 +206,7 @@ Focus on creative uses of data structures, probabilistic algorithms, predictive 
 ```
 
 **Expected Creative Solutions:**
+
 - Predictive cache with ML-based prefetch
 - Bloom filter + tiered storage hybrid
 - Geographic sharding with temporal eviction
@@ -212,6 +217,7 @@ Focus on creative uses of data structures, probabilistic algorithms, predictive 
 
 **Problem:**
 Sort streaming data where:
+
 - Elements arrive continuously
 - Need top-K results at any time
 - Memory constraint prevents storing all elements
@@ -249,6 +255,7 @@ Consider: Skip lists, probabilistic structures, approximate algorithms, hybrid a
 ```
 
 **Expected Creative Solutions:**
+
 - Adaptive threshold with reservoir sampling
 - Skip list with lazy eviction
 - Approximate top-K with Count-Min Sketch
@@ -259,6 +266,7 @@ Consider: Skip lists, probabilistic structures, approximate algorithms, hybrid a
 
 **Problem:**
 Time-series database for IoT sensors:
+
 - 100M sensors reporting every 10 seconds
 - Need last 30 days accessible, rest archived
 - 99th percentile query: last 24hrs for specific sensor
@@ -298,6 +306,7 @@ Consider: Time-bucketed partitioning, LSM trees, columnar storage, tiered storag
 ```
 
 **Expected Creative Solutions:**
+
 - Time-bucketed LSM with sensor-sharded writes
 - Hierarchical time ranges with different storage tiers
 - Write-optimized columnar store with late materialization
@@ -308,6 +317,7 @@ Consider: Time-bucketed partitioning, LSM trees, columnar storage, tiered storag
 
 **Problem:**
 Rate limit API without traditional token bucket:
+
 - Per-user limits, but users have burst patterns
 - Want to reward consistent users, penalize abusers
 - Global rate limit plus per-user limits
@@ -346,6 +356,7 @@ Consider: Adaptive algorithms, reputation systems, predictive allowances, slidin
 ```
 
 **Expected Creative Solutions:**
+
 - Reputation-based adaptive limits
 - Sliding log with exponential decay
 - Predictive allowance based on historical patterns
@@ -435,11 +446,13 @@ Step 2 (TechnicalDivergence): Design technical implementation
 ### 1. Problem Clarity
 
 **Do:**
+
 - Provide specific constraints (numbers, limits, requirements)
 - Include context (scale, environment, existing systems)
 - Define success criteria measurably
 
 **Don't:**
+
 - Be vague ("make it faster")
 - Omit critical constraints
 - Forget to mention existing solutions
@@ -447,12 +460,14 @@ Step 2 (TechnicalDivergence): Design technical implementation
 ### 2. Constraint Specification
 
 **Hard Constraints:**
+
 - Must satisfy these or solution is invalid
 - Performance requirements (latency, throughput)
 - Resource limits (memory, CPU, storage)
 - Compatibility requirements
 
 **Soft Constraints:**
+
 - Preferences, not requirements
 - Nice-to-have optimizations
 - Team/organizational preferences
@@ -460,6 +475,7 @@ Step 2 (TechnicalDivergence): Design technical implementation
 ### 3. Encouraging Creativity
 
 **Effective prompts:**
+
 - "Generate radically different approaches"
 - "Question conventional assumptions about X"
 - "Apply patterns from other domains"
@@ -467,17 +483,20 @@ Step 2 (TechnicalDivergence): Design technical implementation
 - "Consider counter-intuitive optimizations"
 
 **Less effective:**
+
 - "Give me the best solution" (leads to conventional thinking)
 - "Standard approaches to X" (limits creativity)
 
 ### 4. Evaluation
 
 **Multi-dimensional scoring:**
+
 - Don't optimize single metric (e.g., just performance)
 - Consider: performance, complexity, cost, maintainability, innovation
 - Weight dimensions based on project priorities
 
 **Trade-off awareness:**
+
 - Every solution has trade-offs
 - Make trade-offs explicit
 - Choose based on context and priorities
@@ -552,6 +571,7 @@ For each solution provide:
 ```
 
 **When to use this workflow:**
+
 - ✅ Algorithm design
 - ✅ System architecture
 - ✅ Performance optimization
@@ -560,6 +580,7 @@ For each solution provide:
 - ✅ Engineering trade-off analysis
 
 **When to use main Ideation:**
+
 - ✅ Creative writing
 - ✅ Marketing/content ideas
 - ✅ Narrative approaches

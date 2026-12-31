@@ -7,7 +7,6 @@ description: White-box source code audit methodology for bug bounty and penetrat
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Overview
 
 White-box code review finds vulnerabilities black-box testing misses — logic flaws, auth gaps, insecure defaults, and subtle injection sinks in less-tested code paths. This methodology covers the full pipeline from codebase mapping to finding extraction.
@@ -54,7 +53,6 @@ for name, ver in {**data.get('dependencies',{}), **data.get('devDependencies',{}
 
 ### Checklist
 
-
 - [ ] Are admin-only endpoints gated by server-side middleware?
 - [ ] Do object lookups verify user ownership?
 - [ ] Is mass assignment prevented (allowlist vs denylist)?
@@ -99,6 +97,7 @@ grep -rn "%s\|%d\|%f" --include="*.py" 2>/dev/null | grep -i "select\|insert\|up
 grep -rn "\$where\|\$ne\|\$gt\|\$regex\|\$nin\|\$or\|\$and" --include="*.{js,ts}" 2>/dev/null
 grep -rn "findOne\|findByIdAndUpdate\|findByIdAndDelete\|updateOne" --include="*.{js,ts}" 2>/dev/null
 ```
+
 **Detection:** User input passed directly into MongoDB query operators without sanitization or type checking.
 
 ### Command Injection
@@ -109,6 +108,7 @@ grep -rn "execSync\|exec(\|spawn(\|child_process\|shelljs" --include="*.{js,ts}"
 grep -rn "Runtime\.getRuntime\(\)\.exec\|ProcessBuilder\|Process.start" --include="*.java" 2>/dev/null
 grep -rn "exec\.Command\|exec\.Output\|os/exec" --include="*.go" 2>/dev/null
 ```
+
 **Detection:** User input passed to shell execution functions without strict allowlist validation.
 
 ### Server-Side Template Injection
@@ -169,6 +169,7 @@ grep -rn "unserialize\|deserialize" --include="*.{js,ts,rb}" 2>/dev/null
 # .NET
 grep -rn "BinaryFormatter\|LosFormatter\|NetDataContractSerializer\|JavaScriptSerializer\|XmlSerializer" --include="*.cs" 2>/dev/null
 ```
+
 **Validation:** If found, craft a PoC payload and test against a development instance if available.
 
 ## Phase 5: Path Traversal & File Operations
@@ -179,6 +180,7 @@ grep -rn "open(\|open(\|read(\|readFile\|writeFile\|sendFile\|download\|import\(
 grep -rn "os\.path\.join\|path\.join\|Path(" --include="*.{py,js,ts}" 2>/dev/null
 grep -rn "../\|..\\\\|%2e%2e" --include="*.{py,js,ts}" 2>/dev/null
 ```
+
 **Detection:** User-supplied filename consumed by file operations without resolving to a safe base directory.
 
 ## Phase 6: SSRF
@@ -189,6 +191,7 @@ grep -rn "requests\.get\|requests\.post\|urllib\|urlopen\|fetch(\|axios\.get\|ht
 grep -rn "redirect\|proxy\|forward\|webhook\|callback_url\|return_url\|webhook_url\|image_url\|file_url" \
   --include="*.{py,js,ts}" 2>/dev/null
 ```
+
 **Detection:** URL from user input passed to HTTP client without allowlist validation.
 
 ## Phase 7: Crypto & Auth Flaws
@@ -230,11 +233,13 @@ grep -rn "Object\.assign\|_.merge\|_.extend\|\.assign\b\|\.merge\|\.cloneDeep\|\
   --include="*.{js,ts}" 2>/dev/null
 grep -rn "__proto__\|constructor\.prototype" --include="*.{js,ts}" 2>/dev/null
 ```
+
 **Detection:** Recursive merge/set operations on untrusted objects without `hasOwnProperty` checks.
 
 ## Phase 10: Mobile / APK Specific
 
 When reviewing decompiled APK output (jadx):
+
 ```bash
 # Hardcoded API endpoints
 grep -rn "https\?://" *.java 2>/dev/null | grep -v "android\.\|googleapis\|github\|oauth\."
@@ -255,7 +260,7 @@ grep -rn "android:debuggable=\"true\"" AndroidManifest.xml 2>/dev/null
 ## Common Findings Cheat Sheet
 
 | Pattern | Vuln Class | Confirmation |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `f"SELECT * FROM users WHERE id = {user_input}"` | SQLi | `' OR 1=1--` |
 | `exec("ping " + user_input)` | Cmd Injection | `; whoami` |
 | `open("/uploads/" + filename)` | Path Traversal | `../../etc/passwd` |
@@ -270,7 +275,7 @@ grep -rn "android:debuggable=\"true\"" AndroidManifest.xml 2>/dev/null
 ## Severity Rubric
 
 | Severity | Criteria |
-|----------|---------|
+| ---------- | --------- |
 | CRITICAL | Pre-auth RCE, SQLi with full data exfil, hardcoded cloud creds with IAM access |
 | HIGH | Auth SQLi, SSRF with metadata access, command injection, stored XSS on auth pages, IDOR on PII |
 | MEDIUM | Reflected XSS, IDOR on non-sensitive data, path traversal on non-critical files, mass assignment on low-priv roles |
@@ -311,7 +316,7 @@ fixed code snippet
 ## Tooling Reference
 
 | Tool | Language | Use Case |
-|------|----------|----------|
+| ------ | ---------- | ---------- |
 | semgrep | All | Custom SAST rules — `semgrep --config=auto .` |
 | bandit | Python | `bandit -r . -f json` |
 | njsscan | JS/TS | `njsscan .` |

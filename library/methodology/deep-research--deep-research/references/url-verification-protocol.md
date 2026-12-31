@@ -15,6 +15,7 @@
 ## Why This Matters
 
 Research agents (Perplexity, Gemini, Claude, Grok) frequently HALLUCINATE URLs that look plausible but don't exist. This includes:
+
 - URLs with correct domain but wrong path
 - URLs with plausible article titles that were never published
 - URLs combining real domains with fabricated paths
@@ -42,7 +43,7 @@ WebFetch(url, "Confirm this article exists and summarize its main point")
 ## Acceptable vs Unacceptable
 
 | Acceptable | Unacceptable |
-|------------|--------------|
+| ------------ | -------------- |
 | URL verified via WebFetch returns actual content | URL from research agent without verification |
 | URL returns 200 AND content matches citation | URL returns 403/404/500 |
 | URL content actually supports the claim | URL exists but content doesn't match |

@@ -17,7 +17,7 @@ Before reporting traversal against any file-download/upload endpoint, verify bac
 ### 1. Backend fingerprint signals
 
 | Signal | Backend |
-|--------|---------|
+| -------- | --------- |
 | Response header `Server: AmazonS3` | S3 |
 | Response header `x-amz-request-id`, `x-amz-id-2` | S3 |
 | Response header `x-goog-generation`, `x-goog-stored-content-encoding` | GCS |
@@ -47,7 +47,7 @@ If response = 404 with object-store error code → traversal NOT exploitable at 
 Two scenarios distinguish exploit vs false-positive:
 
 | Scenario | Verdict |
-|----------|---------|
+| ---------- | --------- |
 | Server constructs S3 key string-concat style: `key = "tenants/" + tenant + "/" + fileKey` then `s3.getObject(key)` | NOT EXPLOITABLE. S3 stores literal key `tenants/A/../../../tenants/B/secret.pdf` → 404 |
 | Server resolves `..` SERVER-SIDE before object-store call (e.g. `path.normalize(fileKey)` in Node, `os.path.normpath()` in Python, `Paths.get(fileKey).normalize()` in Java) | POTENTIALLY EXPLOITABLE. Normalization removes `..` before construct → can cross tenant prefix |
 | Backend is Linux filesystem behind reverse proxy (Nginx static, Apache, Tomcat) | EXPLOITABLE. Standard traversal applies |
@@ -74,7 +74,7 @@ ccurl recon GET 'https://api.example.com/files/download?key=tenants/A/../A/valid
 Interpretation:
 
 | A result | B result | C result | Verdict |
-|----------|----------|----------|---------|
+| ---------- | ---------- | ---------- | --------- |
 | 404 NoSuchKey | 404 NoSuchKey | 404 NoSuchKey | Pure object-store concat — NOT vulnerable |
 | 404 NoSuchKey | 200 valid file | 200 valid file | URL decoder normalizes — test cross-tenant variant |
 | 200 valid file | 200 valid file | 200 valid file | Server-side normalization — TEST cross-tenant payload |
@@ -124,7 +124,7 @@ Some apps mount S3/GCS via `goofys`, `s3fs-fuse`, `gcsfuse` → filesystem layer
 ## How NOT to Misclassify
 
 | Observation | WRONG conclusion | RIGHT conclusion |
-|-------------|------------------|------------------|
+| ------------- | ------------------ | ------------------ |
 | 404 on `fileKey=../../tenant-B/x.pdf` against S3-backed endpoint | "Filtered — try encoding variants" | Object-store treats `..` literally — verify backend, STOP if pure concat |
 | 403 from S3 on traversal payload | "ACL blocks cross-tenant — try bypass" | 403 likely = bucket-level deny on unknown key prefix; not auth failure |
 | Presigned URL contains target tenant ID in path | "Traversal worked — got presigned URL" | Check if URL signature covers traversal sequences — S3 rejects on GET |
@@ -149,10 +149,10 @@ Triplet present → submit with explicit caveat: "Backend is `<S3|GCS|Azure>`; r
 
 ## References
 
-- AWS S3 Object Key Naming: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html (keys are opaque sequences of Unicode characters)
-- GCS Object Naming: https://cloud.google.com/storage/docs/objects#naming (flat namespace; `/` is convention only)
-- Azure Blob Naming: https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata
-- cURL `--path-as-is`: https://curl.se/docs/manpage.html#--path-as-is
+- AWS S3 Object Key Naming: <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html> (keys are opaque sequences of Unicode characters)
+- GCS Object Naming: <https://cloud.google.com/storage/docs/objects#naming> (flat namespace; `/` is convention only)
+- Azure Blob Naming: <https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata>
+- cURL `--path-as-is`: <https://curl.se/docs/manpage.html#--path-as-is>
 - RFC 3986 §5.2.4 (dot-segment normalization rules) — see `rfc3986-uri-syntax.md`
 
 ---

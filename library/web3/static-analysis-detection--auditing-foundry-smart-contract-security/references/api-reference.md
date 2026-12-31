@@ -17,7 +17,7 @@ slither . --triage-mode                     # interactively suppress false posit
 Severity matrix (impact × confidence):
 
 | Impact | Confidence | Example detectors |
-| --------|------------|-------------------|
+| -------- | ------------ | ------------------- |
 | High | High | `reentrancy-eth`, `suicidal`, `arbitrary-send-eth` |
 | High | Medium | `controlled-delegatecall`, `reentrancy-no-eth` |
 | Medium | High | `locked-ether`, `incorrect-equality`, `tx-origin` |
@@ -76,7 +76,7 @@ function test_RevertWhen_Unauthorized() public {
 ### Key cheatcodes (`vm.*`)
 
 | Cheatcode | Use |
-| -----------|-----|
+| ----------- | ----- |
 | `vm.prank(addr)` / `vm.startPrank` | impersonate caller (test access control) |
 | `vm.warp(ts)` / `vm.roll(n)` | manipulate `block.timestamp` / `block.number` |
 | `vm.deal(addr, amt)` | set ETH balance |
@@ -159,7 +159,7 @@ runs = 10000
 ## SWC Registry (key entries)
 
 | SWC | Title | Detected by |
-| -----|-------|-------------|
+| ----- | ------- | ------------- |
 | SWC-101 | Integer Overflow/Underflow | Mythril (pre-0.8 only) |
 | SWC-104 | Unchecked Call Return | Slither + Mythril |
 | SWC-105 | Unprotected Ether Withdrawal | Slither + Mythril |

@@ -11,7 +11,7 @@ Code obfuscation makes reverse engineering harder by transforming code to be dif
 #### Known iOS Obfuscation Tools
 
 | Tool | Vendor | Detection Indicators |
-| ------|--------|---------------------|
+| ------ | -------- | --------------------- |
 | **iXGuard** | GuardSquare | `iXGuard`, `GuardSquare` strings; heavily renamed classes |
 | **SwiftShield** | Open source | `SwiftShield` strings; renamed Swift classes |
 | **Obfuscator-LLVM** | Open source | Control flow flattening; switch-based dispatch; bogus control flow |
@@ -22,6 +22,7 @@ Code obfuscation makes reverse engineering harder by transforming code to be dif
 #### Obfuscation Indicators
 
 **Class/Method Name Obfuscation:**
+
 ```bash
 # Count short/random class names (obfuscation indicator)
 find class-dump/ -name "*.h" -exec basename {} .h \; | grep -cE '^[a-zA-Z]{1,3}$|^[a-zA-Z][0-9]+$'
@@ -33,6 +34,7 @@ find class-dump/ -name "*.h" | wc -l
 ```
 
 **String Encryption:**
+
 ```bash
 # Look for string decryption functions
 grep -ri "decryptString\|unscramble\|deobfuscate\|xor.*key\|decode.*const" class-dump/ symbols.txt
@@ -72,6 +74,7 @@ ptrace(PT_DENY_ATTACH, 0, 0, 0);  // Kills process if debugger attached
 ```
 
 **Search patterns:**
+
 ```bash
 grep -i "ptrace\|PT_DENY_ATTACH" strings-raw.txt symbols.txt class-dump/**/*.h
 ```
@@ -92,6 +95,7 @@ if (info.kp_proc.p_flag & P_TRACED) {
 ```
 
 **Search patterns:**
+
 ```bash
 grep -i "sysctl\|CTL_KERN\|KERN_PROC\|P_TRACED\|kinfo_proc\|isDebugged\|debuggerAttached" strings-raw.txt symbols.txt
 ```
@@ -274,7 +278,7 @@ if (pid >= 0) {
 #### Known Detection Libraries
 
 | Library | Detection Method |
-| ---------|-----------------|
+| --------- | ----------------- |
 | **IOSSecuritySuite** | Comprehensive Swift library |
 | **DTTJailbreakDetection** | Simple file-based checks |
 | **Talsec freeRASP** | Multi-layered detection |
@@ -307,7 +311,7 @@ For authorized security testing:
 ## Protection Score Assessment
 
 | Score | Level | Typical Indicators |
-| -------|-------|-------------------|
+| ------- | ------- | ------------------- |
 | 15-20 | Heavily Protected | Obfuscation + anti-debug + injection prevention + integrity checks + jailbreak detection |
 | 10-14 | Well Protected | Multiple protection layers; organized security approach |
 | 5-9 | Moderately Protected | Some protections; gaps in coverage |

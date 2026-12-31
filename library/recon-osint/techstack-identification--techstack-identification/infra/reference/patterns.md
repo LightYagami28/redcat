@@ -17,7 +17,7 @@ Consolidated from `cloud_infra_detector`, `cdn_waf_fingerprinter`, `dns_intellig
 ### MX (email)
 
 | Pattern | Service |
-| ---------|---------|
+| --------- | --------- |
 | `aspmx.l.google.com`, `googlemail.com` | Google Workspace |
 | `mail.protection.outlook.com` | Microsoft 365 |
 | `pphosted.com` / `mimecast.com` | Proofpoint / Mimecast |
@@ -43,7 +43,7 @@ Consolidated from `cloud_infra_detector`, `cdn_waf_fingerprinter`, `dns_intellig
 ## Cloud Provider Attribution
 
 | Provider | IP-range source | ASN | Headers | CNAME | Cert issuer |
-|----------|-----------------|-----|---------|-------|-------------|
+| ---------- | ----------------- | ----- | --------- | ------- | ------------- |
 | AWS | `https://ip-ranges.amazonaws.com/ip-ranges.json` | AS16509, AS14618 | `X-Amz-*`, `Via: CloudFront` | `cloudfront.net`, `elasticbeanstalk.com`, `s3.amazonaws.com` | Amazon |
 | GCP | `https://www.gstatic.com/ipranges/cloud.json` | AS15169, AS396982 | `X-Goog-*`, `X-GUploader-UploadID` | `googleapis.com`, `appspot.com`, `run.app` | Google Trust Services / GTS |
 | Azure | MS ServiceTags (weekly JSON) | AS8075 | `X-Azure-*`, `X-MS-*` | `azurewebsites.net`, `azure-api.net`, `blob.core.windows.net` | Microsoft |
@@ -57,7 +57,7 @@ PaaS implies underlying cloud (Heroku/Vercel → AWS, Railway → GCP, etc.).
 ## CDN / WAF / Bot Management
 
 | Product | Headers / Cookies | CNAME / IP |
-| ---------|-------------------|-----------|
+| --------- | ------------------- | ----------- |
 | Cloudflare (CDN+WAF+DDoS+Bot) | `CF-RAY`, `CF-Cache-Status`, `Server: cloudflare`, cookies `__cfduid`, `cf_clearance`, `__cf_bm` | `*.cloudflare.com` |
 | Akamai | `X-Akamai-*` | `akamaiedge.net`, `edgekey.net` |
 | Fastly | `X-Served-By: cache-*`, `X-Cache`, `X-Timer` | `fastly.net` |

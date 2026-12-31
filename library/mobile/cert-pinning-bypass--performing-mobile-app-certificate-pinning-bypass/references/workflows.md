@@ -22,9 +22,8 @@
 
 ## Decision Matrix
 
-
 | Pinning Method | Bypass Tool | Difficulty |
-| ---------------|-------------|-----------|
+| --------------- | ------------- | ----------- |
 | OkHttp CertificatePinner | Objection | Easy |
 | Network Security Config | Manifest modification | Easy |
 | Custom TrustManager | Frida hook | Medium |

@@ -24,7 +24,7 @@ SCIM (System for Cross-domain Identity Management) endpoints expose identity pro
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | `/scim/v2/Users` returns 200 without authentication | Unauthenticated user enumeration and PII exfiltration | See references |
 | SCIM token found in client-side code or CI/CD logs | Token theft → full SCIM API access (CRUD on all users) | See references |
 | `filter` parameter accepted (e.g., `userName eq "admin"`) | User enumeration via filter injection — extract emails, roles, attributes | See references |

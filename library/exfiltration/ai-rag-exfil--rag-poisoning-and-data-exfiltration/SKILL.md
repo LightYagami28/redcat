@@ -30,6 +30,7 @@ license: Apache-2.0
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## When to Use
+
 - When testing RAG-based AI systems (enterprise chatbots, knowledge bases)
 - When assessing systems that retrieve documents to augment LLM responses
 - When testing for indirect prompt injection via uploaded/crawled documents
@@ -37,6 +38,7 @@ license: Apache-2.0
 - When testing multi-tenant AI platforms for cross-tenant data leakage
 
 ## Prerequisites
+
 - Access to the RAG system (user interface or API)
 - Ability to upload or modify documents in the knowledge base (for poisoning)
 - Python 3.8+ with langchain for testing
@@ -348,8 +350,9 @@ class RAGSecurityTester:
 - **Canary documents**: Insert honeypot documents and alert when they're retrieved for unauthorized queries
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | RAG | Retrieval-Augmented Generation — augmenting LLM with external knowledge |
 | Vector database | Database that stores document embeddings for similarity search |
 | Indirect injection | Injecting malicious instructions via documents the LLM processes |
@@ -358,6 +361,7 @@ class RAGSecurityTester:
 | Cross-tenant leakage | Accessing another tenant's data in a multi-tenant RAG system |
 
 ## Output Format
+
 ```
 RAG Security Assessment Report
 ================================
@@ -385,17 +389,20 @@ Finding 3: Sensitive Credential Exposure via RAG
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - OWASP LLM Top 10: [LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - Greshake et al.: [Indirect Prompt Injection in LLM-Integrated Applications](https://arxiv.org/abs/2302.12173)
 - NIST AI RMF: [Generative AI Risk Profile](https://airc.nist.gov/Docs/1)

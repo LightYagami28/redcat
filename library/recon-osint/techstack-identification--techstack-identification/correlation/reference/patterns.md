@@ -26,7 +26,7 @@ For every inferred technology, group all signals across collection skills that r
 ## 2. Conflict Detection (4 types)
 
 | Type | Definition | Example |
-| ------|-----------|---------|
+| ------ | ----------- | --------- |
 | `version_mismatch` | Different versions reported | nginx/1.24.0 (current) vs nginx/1.18.0 (archive) |
 | `mutually_exclusive` | Frameworks that can't coexist on same context | React + Angular on same URL |
 | `temporal_inconsistency` | Archive vs current contradict | jQuery in 2022, gone in 2024 |
@@ -52,7 +52,7 @@ web_archive_analysis      0.50
 Five components (weighted):
 
 | Factor | Weight | Computation |
-| --------|--------|-------------|
+| -------- | -------- | ------------- |
 | Source diversity | 0.30 | `min(source_count / 4, 1.0)` |
 | Signal strength | 0.30 | `(strong*1.0 + medium*0.6 + weak*0.3) / total_signals` |
 | Agreement score | 0.20 | from correlation phase |
@@ -67,7 +67,7 @@ confidence_score = 0.30*diversity + 0.30*strength + 0.20*agreement
 ### Confidence bands
 
 | Band | Score | Interpretation |
-|------|-------|----------------|
+| ------ | ------- | ---------------- |
 | High | ≥ 0.70 | Very likely accurate (3+ sources, strong signals, version known) |
 | Medium | 0.40-0.69 | Plausible — single strong signal or multiple indirect |
 | Low | < 0.40 | Speculative — manual validation needed |

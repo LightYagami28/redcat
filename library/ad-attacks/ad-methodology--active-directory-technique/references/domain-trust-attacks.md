@@ -276,7 +276,7 @@ Tradecraft notes:
 ## OPSEC considerations
 
 | Technique | Noise | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Golden ticket with ExtraSID | LOUD | DC sees a forged TGT/PAC with unusual or unexpected extra SIDs. |
 | Diamond ticket across trust | MODERATE | Starts from a legitimate TGT; still risky if PAC contents do not match normal account behavior. |
 | Trust key abuse | LOUD | Similar telemetry to golden ticket use; the difference is the key material, not the resulting ticket behavior. |
@@ -290,7 +290,7 @@ Prefer enumeration and Kerberoasting before DCSync or PAC forgery. Use forged ti
 ## Detection
 
 | Event ID | Meaning |
-|----------|---------|
+| ---------- | --------- |
 | 4769 | TGS request — cross-realm (cross-forest Kerberoast) |
 | 4768 | TGT with unusual SIDs (ExtraSID golden/diamond) |
 | 4765 | SID History added to account |

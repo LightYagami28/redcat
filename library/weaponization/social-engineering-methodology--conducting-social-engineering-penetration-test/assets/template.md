@@ -2,9 +2,8 @@
 
 ## Document Control
 
-
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Client | [Name] |
 | Test Type | Social Engineering Assessment |
 | Vectors Tested | Phishing, Vishing, Physical |
@@ -19,9 +18,8 @@
 
 ### Phishing
 
-
 | Metric | Value |
-| --------|-------|
+| -------- | ------- |
 | Emails Sent | [N] |
 | Open Rate | [N]% |
 | Click Rate | [N]% |
@@ -31,7 +29,7 @@
 ### Vishing
 
 | Metric | Value |
-|--------|-------|
+| -------- | ------- |
 | Calls Made | [N] |
 | Info Disclosed | [N]% |
 | Credentials Provided | [N]% |
@@ -45,12 +43,10 @@
 
 ## Department Risk Matrix
 
-
 | Department | Risk | Priority Action |
 |-----------|------|----------------|
 | [Dept] | [Level] | [Training type] |
 
 ## Recommendations
-
 
 1. [Recommendation]

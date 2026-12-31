@@ -22,9 +22,8 @@ aws cloudtrail lookup-events \
 
 ## Key S3 Event Names
 
-
 | Event | Meaning |
-| -------|---------|
+| ------- | --------- |
 | GetObject | Object download |
 | PutObject | Object upload |
 | DeleteObject | Object deletion |
@@ -34,9 +33,8 @@ aws cloudtrail lookup-events \
 
 ## Detection Thresholds
 
-
 | Anomaly | Threshold | Severity |
-| ---------|-----------|----------|
+| --------- | ----------- | ---------- |
 | Bulk download | >100 GetObject/hr per user | Critical |
 | After-hours | Access outside 08:00-18:00 UTC | Medium |
 | New source IP | IP not in 30-day baseline | High |

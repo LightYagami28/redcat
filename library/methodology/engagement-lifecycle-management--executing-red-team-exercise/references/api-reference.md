@@ -19,26 +19,33 @@ python scripts/agent.py \
 ## Functions
 
 ### `load_attack_techniques(cache_file) -> dict`
+
 Downloads or loads cached MITRE ATT&CK Enterprise STIX bundle from GitHub (`mitre/cti`).
 
 ### `get_actor_techniques(attack_data, actor_name) -> list`
+
 Resolves intrusion-set by name, follows `uses` relationships to collect `attack-pattern` objects. Returns list of `{id, name, tactic}`.
 
 ### `build_operation_plan(actor_name, target, objectives, attack_data) -> RedTeamOperation`
+
 Creates a full operation plan with technique list mapped from the emulated actor's known TTPs.
 
 ### `log_technique_execution(op, technique_id, detected, notes)`
+
 Updates a technique's status to `executed`, records detection boolean and timestamp.
 
 ### `generate_detection_gap_report(op) -> dict`
+
 Compares executed vs. detected techniques. Outputs detection rate and missed technique recommendations.
 
 ## Data Classes
 
 ### `TechniqueExecution`
+
 - `technique_id`, `technique_name`, `tactic`, `timestamp`, `status`, `detected`, `detection_time`, `notes`
 
 ### `RedTeamOperation`
+
 - `operation_name`, `target_org`, `emulated_actor`, `start_date`, `objectives`, `techniques`
 
 ## MITRE ATT&CK Data Source

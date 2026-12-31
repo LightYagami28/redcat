@@ -24,7 +24,7 @@ Public reverse tunnels to localhost using SSH remote forwarding or the Pinggy CL
 ## Choose the Mode
 
 | Need | Mode | Pattern | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Share web app/API/webhook | `http` default | `ssh -p 443 -R0:localhost:8000 free.pinggy.io` | Provides HTTP+HTTPS URLs, debugger, auth, header manipulation. |
 | Expose arbitrary TCP service | `tcp` | `ssh -p 443 -R0:localhost:22 tcp@free.pinggy.io` | Returns host+port; use for SSH, databases, listeners, raw protocols. |
 | End-to-end HTTPS by SNI | `tls` | `ssh -p 443 -R0:localhost:8443 tls@free.pinggy.io` | No public TCP port; visitor connects to generated domain on 443; local service terminates TLS. |
@@ -67,7 +67,7 @@ ssh -p443 -R0:<local_host>:<local_port> [more -R rules] [<token>+<keywords>@]a.p
 Useful SSH flags:
 
 | Flag | Use |
-| ---|---|
+| --- | --- |
 | `-p 443` | Pinggy listens on 443 to pass most egress firewalls. |
 | `-R0:localhost:PORT` | Expose exactly one local service; Pinggy assigns remote URL/port. |
 | `-L4300:localhost:4300` | Open local access to the Web Debugger UI/API. |
@@ -78,7 +78,7 @@ Useful SSH flags:
 Username keywords are joined with `+`: `TOKEN+tcp+force@a.pinggy.io`, `qr@a.pinggy.io`, `TOKEN+tls@pro.pinggy.io`.
 
 | Keyword | Effect |
-|---|---|
+| --- | --- |
 | `http`, `tcp`, `tls`, `tlstcp` | Select tunnel type; HTTP is default. |
 | `qr`, `aqr` | Print Unicode or ASCII QR code for quick mobile access. |
 | `auth` | Force SSH password prompt compatibility; any string/blank password is acceptable. |
@@ -111,7 +111,7 @@ ssh -p 443 -R0:localhost:8080 -t free.pinggy.io a:X-Lab:pinggy r:Referer u:Host:
 Other controls:
 
 | Option | Purpose |
-|---|---|
+| --- | --- |
 | `x:xff[:Header-Name]` | Add source IP header, or use a custom header name. |
 | `x:noreverseproxy` | Disable default reverse-proxy headers for HTTP tunnels. |
 | `x:passpreflight` | Let unauthenticated CORS preflight requests pass when auth is enabled. |
@@ -149,7 +149,7 @@ Listen address syntax: `[schema//]hostname[/port][@name]`. Schemas include `http
 Use Pinggy as the public ingress layer; pair it with specialist tools locally.
 
 | Workflow | Pinggy role | Pair with |
-| ---|---|---|
+| --- | --- | --- |
 | Webhook and API testing | Public HTTPS receiver to localhost | Burp Suite, ZAP, mitmproxy, curl, jq, app logs |
 | Controlled reverse-callback labs | Public TCP port to an owned listener | ncat/socat, Metasploit handlers, tcpdump, Wireshark |
 | External service validation | Temporary public host/port for owned service | nmap, httpx, nuclei, testssl, browser devtools |
@@ -200,7 +200,7 @@ Use these only when policy allows outbound proxy/TLS tunneling. On Windows, PuTT
 ## Troubleshooting
 
 | Symptom | Fix |
-|---|---|
+| --- | --- |
 | Password prompt | Press Enter, type any string, or generate an SSH key for long-running tunnels. |
 | Windows tunnel cannot reach service | Replace `localhost` with `127.0.0.1`. |
 | URL changes | Free tunnels are random and time-limited; use Pro persistent subdomain/custom domain. |

@@ -63,12 +63,14 @@ This is the canonical structure each finding follows:
 ```
 
 **Step 2:** <action>
+
 ```
 <response excerpt>
 ```
 
 **Screenshot:**
 ![F##_descriptive_name](screenshots/F##_descriptive_name.png)
+
 ```
 
 ---
@@ -136,6 +138,7 @@ Each finding MUST have reproducible steps. The PoC section is what proves the fi
    - Team
 
 3. Risk Summary Table
+
    | F# | Title | Severity | Status |
    |----|-------|----------|--------|
    | F01 | ... | Critical | Confirmed |
@@ -213,7 +216,7 @@ Variants get letter suffixes (F02a, F02b). Always zero-pad finding number.
 ## Writing tone — for client deliverables
 
 | Section | Tone |
-| ---|---|
+| --- | --- |
 | Subject | Plain English, jargon-free, 1 line |
 | Observations | Bulleted facts, past tense ("observed that...") |
 | Description | Technical but accessible; assume CISO reader |
@@ -279,6 +282,7 @@ Each gives the client context about their real-world detection capability, which
 ## Template library (where to put canned text)
 
 Maintain reusable boilerplate in:
+
 ```
 ~/.claude/skills/redteam-report-template/templates/
     executive_summary.md      # Reusable exec summary skeleton

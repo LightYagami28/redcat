@@ -28,7 +28,7 @@ grep -rni 'databaseURL\|firestoreSettings\|persistenceEnabled\|cacheSizeBytes' o
 ### What to look for
 
 | Field | Risk | Notes |
-| -------|------|-------|
+| ------- | ------ | ------- |
 | `API_KEY` | Medium | Restricted by API key restrictions, but can be abused if unrestricted |
 | `DATABASE_URL` | High | Direct database access if security rules are misconfigured |
 | `STORAGE_BUCKET` | High | May allow unauthenticated file read/write |
@@ -73,7 +73,7 @@ grep -rn 'GIDSignIn\|GIDConfiguration\|GIDGoogleUser\|clientID.*googleuserconten
 ### Key formats
 
 | Credential | Pattern | Risk |
-| -----------|---------|------|
+| ----------- | --------- | ------ |
 | API Key | `AIza[0-9A-Za-z_-]{35}` | Medium-High (depends on restrictions) |
 | OAuth Client ID | `{12-digits}-{32-chars}.apps.googleusercontent.com` | Medium |
 | Service Account JSON | `"type": "service_account"` with `private_key` | **Critical** |
@@ -112,7 +112,7 @@ grep -rn 's3://[a-z0-9][a-z0-9.-]*\|[a-z0-9][a-z0-9.-]*\.s3\.amazonaws\.com\|s3\
 ### Key formats
 
 | Credential | Pattern | Risk |
-|-----------|---------|------|
+| ----------- | --------- | ------ |
 | Access Key ID | `AKIA[0-9A-Z]{16}` | **Critical** |
 | Secret Access Key | 40-char base64 string | **Critical** |
 | Cognito Identity Pool ID | `{region}:{uuid}` | Medium |
@@ -149,7 +149,7 @@ grep -rni 'keyvault\|\.vault\.azure\.net' output/
 ### Key formats
 
 | Credential | Pattern | Risk |
-|-----------|---------|------|
+| ----------- | --------- | ------ |
 | Storage Account Key | Base64, 88 chars | **Critical** |
 | SAS Token | `sv=...&sig=...` | High |
 | Connection String | `DefaultEndpointsProtocol=...` | **Critical** |
@@ -165,7 +165,7 @@ grep -rni 'sk_live_[0-9a-zA-Z]\{24,\}\|pk_live_[0-9a-zA-Z]\{24,\}\|sk_test_[0-9a
 ```
 
 | Key | Pattern | Risk |
-| -----|---------|------|
+| ----- | --------- | ------ |
 | Secret Key | `sk_live_*` | **Critical** (full API access) |
 | Publishable Key | `pk_live_*` | Low (intended for client) |
 | Test Secret | `sk_test_*` | Medium |
@@ -225,7 +225,7 @@ These provider keys are validated by `deep-secret-scan.sh` (format + entropy + a
 and reported with an FP-likelihood tag.
 
 | Provider | Pattern | Risk | Client-safe? |
-|----------|---------|------|--------------|
+| ---------- | --------- | ------ | -------------- |
 | **GitHub** | `(ghp\|gho\|ghs\|ghr\|ghu)_[A-Za-z0-9]{36}` | Critical (repo/org access) | No |
 | **GitLab** | `glpat-[A-Za-z0-9_-]{20}` | Critical | No |
 | **Mailgun** | `key-[a-f0-9]{32}` | High (send mail as domain) | No |
@@ -262,7 +262,7 @@ keeps an **FP-likelihood** tag (Low/Medium/High) so the LLM can triage.
 Values matching these are downgraded to INFO (unless `--raw`):
 
 | Placeholder | Example |
-| ------------|---------|
+| ------------ | --------- |
 | `AKIAIOSFODNN7EXAMPLE` | AWS documented example access key |
 | `wJalrXUtnFEMI...EXAMPLEKEY` | AWS documented example secret |
 | `example.com`, `your_key`, `YOUR_API_KEY`, `<token>` | docs strings |
@@ -275,7 +275,7 @@ Values matching these are downgraded to INFO (unless `--raw`):
 ### 2. Format / charset validation
 
 | Provider | Validated format |
-|----------|------------------|
+| ---------- | ------------------ |
 | AWS Access Key | `(AKIA\|ASIA\|AGPA\|AIDA\|AROA\|AIPA\|ANPA\|ANVA\|ASCA)[0-9A-Z]{16}` |
 | GCP API Key | `AIza[0-9A-Za-z_-]{35}` |
 | Stripe | `(sk\|pk\|rk)_(live\|test)_[0-9a-zA-Z]{24,}` |
@@ -301,7 +301,7 @@ Some keys are **designed** to ship in client binaries — they don't grant serve
 on their own. The scan flags these `client-safe=yes` and downgrades critical→medium:
 
 | Client-safe (low/medium impact) | Server-side (critical) |
-|----------------------------------|------------------------|
+| ---------------------------------- | ------------------------ |
 | Firebase API Key (`AIza...`, restricted) | Stripe `sk_live_*` |
 | Stripe publishable `pk_live_*` | AWS secret access key |
 | GCP OAuth client ID | Slack `xoxb-*` / `xoxp-*` |
@@ -355,6 +355,7 @@ grep -rn 'eyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*' output/
 ```
 
 JWTs found in the binary may contain:
+
 - Hardcoded test/dev tokens
 - Default/example tokens with real claims
 - Token structure revealing API expectations
@@ -364,13 +365,16 @@ JWTs found in the binary may contain:
 When the LLM analyzes extracted secrets, it should:
 
 ### Classification
+
 1. **Identify the service** — match the key format to known providers
 2. **Assess the risk level** — Critical / High / Medium / Low / Info
 3. **Determine if client-safe** — some keys (e.g., `pk_live_*`, Firebase `API_KEY`) are intended for client use
 4. **Check for test vs production** — test keys (`sk_test_*`, staging URLs) are lower risk
 
 ### Validation suggestions
+
 For each found credential, suggest validation steps:
+
 - Firebase API Key → test with Firebase REST API
 - AWS Access Key → `aws sts get-caller-identity`
 - GCP API Key → test with Maps/Geocoding API
@@ -378,6 +382,7 @@ For each found credential, suggest validation steps:
 - Stripe Secret Key → `curl https://api.stripe.com/v1/charges -u sk_live_xxx:`
 
 ### Report format
+
 ```markdown
 ### 🔑 [SERVICE] — [RISK LEVEL]
 

@@ -83,7 +83,7 @@ typedef struct _UNWIND_INFO {
 ### Flags
 
 | Flag | Value | Meaning |
-| ------|-------|---------|
+| ------ | ------- | --------- |
 | UNW_FLAG_EHANDLER | 0x01 | C++ exception handler present |
 | UNW_FLAG_UHANDLER | 0x02 | Termination handler (__try/__finally) |
 | UNW_FLAG_CHAININFO | 0x04 | Chained info — last code entry is parent RUNTIME_FUNCTION |
@@ -107,7 +107,7 @@ typedef union _UNWIND_CODE {
 ## UWOP opcodes — what the prologue did
 
 | Opcode | Value | OpInfo meaning | Slots | What the prologue did |
-| --------|-------|----------------|-------|------------------------|
+| -------- | ------- | ---------------- | ------- | ------------------------ |
 | UWOP_PUSH_NONVOL | 0 | Register index | 1 | `push <reg>` |
 | UWOP_ALLOC_LARGE | 1 | Size encoding | 2 or 3 | `sub rsp, <large>` |
 | UWOP_ALLOC_SMALL | 2 | (size/8) - 1 | 1 | `sub rsp, <small>` (8..128) |
@@ -222,6 +222,7 @@ When the kernel detects an exception (fault, INT3, STATUS_GUARD_PAGE_VIOLATION, 
 4. Returns to user mode
 
 `KiUserExceptionDispatcher` in ntdll:
+
 1. Calls `RtlDispatchException(&ExceptionRecord, &Context)`
 2. If it returns TRUE → `NtContinue(&Context, FALSE)` — continue execution with modified context
 3. If it returns FALSE → `NtRaiseException(&ExceptionRecord, &Context, FALSE)` — re-raise
@@ -383,6 +384,7 @@ After the syscall;ret returns, we need to get control back to attacker code whil
 ### CHRYSALIS — Memory Bouncing context
 
 Extends DESYNC with sleep obfuscation: before sleeping, encrypt .text (MBA-XOR), flip to RW, delay, XOR back, flip to RX. All driven by a `ChrysalisContext` struct containing:
+
 - DesyncContext (for the syscalls inside the bounce sequence)
 - Gadget addresses (hidden by obfuscation during sleep)
 - .text base/size region descriptors
@@ -416,7 +418,7 @@ CET enforcement is per-process, triggered by `SET_PROCESS_MITIGATION_POLICY`. Mo
 ## Relevant APIs for reading/walking unwind data
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | `RtlLookupFunctionEntry(Rip, &ImageBase, &HistoryTable)` | Find RUNTIME_FUNCTION for RIP; caches in HistoryTable |
 | `RtlVirtualUnwind(UnwindType, ImageBase, Rip, FunctionEntry, Context, ...)` | Simulate one step of unwinding |
 | `RtlCaptureContext(&Ctx)` | Snapshot current CONTEXT (useful for starting an unwind from current frame) |
@@ -435,7 +437,7 @@ Offensive use of `RtlAddFunctionTable`: register fake UNWIND_INFO for attacker-a
 Measured on Windows 11 Build 22631.3880, retail un-patched. Gadget counts (`FF 23` = `JMP [RBX]` byte sequence inside a function body, preceded by an `E8` CALL within the same .pdata entry for Eclipse-style chaining) for the modules commonly used as stack-spoof sources:
 
 | Module | Total `FF 23` | Max frame size passing `SAVE_NONVOL` safety | Eclipse candidates (CALL-preceded) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ntdll.dll | 6 | `0x40` | 0 |
 | kernelbase.dll | 14 | `0x70` | 0 |
 | kernel32.dll | 2 | 0 | 0 |
@@ -447,7 +449,7 @@ Measured on Windows 11 Build 22631.3880, retail un-patched. Gadget counts (`FF 2
 **Practical minimums** (shadow `0x20` + N stack args × 8 + alignment `0x08`):
 
 | Syscall arg count | Minimum frame size needed |
-|---|---|
+| --- | --- |
 | 4 (register-only) | `0x28` |
 | 6 | `0x38` |
 | 8 | `0x48` |

@@ -51,7 +51,7 @@ python agent.py --mode retest \
 ## Arguments
 
 | Argument | Required | Description |
-| ----------|----------|-------------|
+| ---------- | ---------- | ------------- |
 | `--atomics-path` | No | Path to Atomic Red Team atomics directory (default: `C:\AtomicRedTeam\atomics`) |
 | `--log-dir` | No | Path to atomic test execution log directory (default: `C:\AtomicRedTeam\logs`) |
 | `--detections` | No | Path to SIEM detection validation results JSON export |
@@ -130,7 +130,7 @@ The `--detections` input file should be a JSON array or object with a `results` 
 The agent tracks 14 ATT&CK Enterprise tactics with top techniques per tactic:
 
 | Tactic | Tactic ID | Techniques Tracked |
-| --------|-----------|-------------------|
+| -------- | ----------- | ------------------- |
 | Execution | TA0002 | T1059.001, T1059.003, T1047, T1053.005, and 7 more |
 | Persistence | TA0003 | T1547.001, T1136.001, T1543.003, T1197, and 8 more |
 | Privilege Escalation | TA0004 | T1548.002, T1134.001, T1068, T1055.001, and 2 more |
@@ -148,7 +148,7 @@ The agent tracks 14 ATT&CK Enterprise tactics with top techniques per tactic:
 Built-in templates are provided for high-priority blind spot techniques:
 
 | Technique | Sigma Title | Event Source | Event ID |
-| -----------|-------------|-------------|----------|
+| ----------- | ------------- | ------------- | ---------- |
 | T1059.001 | Suspicious PowerShell Script Block Execution | PowerShell | 4104 |
 | T1003.001 | LSASS Memory Access for Credential Dumping | Sysmon | 10 |
 | T1547.001 | Registry Run Key Persistence | Sysmon | 13 |

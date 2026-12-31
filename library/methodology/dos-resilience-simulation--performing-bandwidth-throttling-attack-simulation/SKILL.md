@@ -33,7 +33,6 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
 
 - Testing application resilience to degraded network conditions during authorized security assessments
@@ -52,7 +51,6 @@ mitre_attack:
 - MITM position established (ARP spoofing) for traffic interception scenarios
 - Network monitoring tools deployed for detecting the simulation
 - Baseline bandwidth measurements before testing
-
 
 > **Legal Notice:** This skill is for authorized security testing and educational purposes only. Unauthorized use against systems you do not own or have written permission to test is illegal and may violate computer fraud laws.
 
@@ -260,7 +258,7 @@ iperf3 -c 10.10.20.10 -t 10 -f m -p 5201
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **Traffic Shaping** | Deliberate manipulation of network traffic flow rates using queuing disciplines to control bandwidth allocation |
 | **tc (Traffic Control)** | Linux kernel subsystem for configuring packet scheduling, shaping, policing, and dropping using queuing disciplines (qdiscs) |
 | **netem (Network Emulator)** | Linux tc qdisc that simulates network conditions including delay, jitter, packet loss, corruption, and reordering |
@@ -283,6 +281,7 @@ iperf3 -c 10.10.20.10 -t 10 -f m -p 5201
 **Context**: A company relies on SIP-based VoIP for business communications. The security team needs to assess how VoIP quality degrades under various network attack conditions and at what point calls become unusable. The testing is authorized on a dedicated VoIP test VLAN.
 
 **Approach**:
+
 1. Establish baseline call quality using iperf3 UDP tests measuring jitter (<30ms) and packet loss (<1%) on the VoIP VLAN
 2. Set up MITM position between VoIP endpoints using ARP spoofing
 3. Progressively introduce latency (50ms, 100ms, 200ms, 500ms) using netem and measure MOS (Mean Opinion Score) at each level
@@ -292,6 +291,7 @@ iperf3 -c 10.10.20.10 -t 10 -f m -p 5201
 7. Document the degradation thresholds and recommend minimum QoS guarantees for the VoIP VLAN
 
 **Pitfalls**:
+
 - Forgetting to remove tc rules after testing, leaving bandwidth limitations in place on the test network
 - Testing at rates too low, causing complete call failure instead of measurable degradation
 - Not accounting for VoIP codec differences -- G.711 requires more bandwidth than G.729

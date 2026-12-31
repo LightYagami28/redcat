@@ -179,7 +179,7 @@ Windows Group Policy can be used to manage root certificates and the <code>Flags
 
 ## Detection
 
-### Detection Strategy for Subvert Trust Controls via Install Root Certificate.
+### Detection Strategy for Subvert Trust Controls via Install Root Certificate
 
 ## Risk Assessment
 

@@ -9,7 +9,6 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### Privilege Escalation Indicators
 
-
 - `CreatePolicyVersion` / `AttachUserPolicy` / `AttachRolePolicy` / `PutUserPolicy` → IAM policy changes
 - `CreateAccessKey` for users other than the caller → credential minting for other principals
 - `UpdateAssumeRolePolicy` → trust policy modification (backdoor cross-account access)
@@ -20,7 +19,6 @@ compromise, privilege escalation, persistence, and evasion.
 - `iam:AddUserToGroup` where group has admin policies → group-based escalation
 
 ### Persistence Indicators
-
 
 - `CreateAccessKey` → new long-lived credentials (especially for service accounts)
 - `CreateTrustAnchor` (IAM Roles Anywhere) → external CA-based persistent access
@@ -33,7 +31,6 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### Evasion Indicators
 
-
 - `StopLogging` / `DeleteTrail` / `UpdateTrail` → CloudTrail manipulation
 - `PutEventSelectors` with `readWriteType: WriteOnly` → blind to read operations
 - `DeleteFlowLogs` → VPC flow log removal
@@ -45,7 +42,6 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### Lateral Movement Indicators
 
-
 - `AssumeRole` chains: A → B → C in short timeframe → role chaining
 - `SendCommand` (SSM) → remote command execution across instances
 - `SendSSHPublicKey` (EC2 Instance Connect) → SSH key injection
@@ -55,7 +51,6 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### Exfiltration Indicators
 
-
 - Bulk `GetObject` (S3) from single IP in short timeframe → data download
 - `Decrypt` (KMS) spikes → encrypted data access
 - `GetSecretValue` (Secrets Manager) bulk access → credential harvesting
@@ -64,7 +59,6 @@ compromise, privilege escalation, persistence, and evasion.
 - `CopySnapshot` to external account → cross-account exfil
 
 ### Organizations / SSO Indicators
-
 
 - `CreatePolicy` (type SCP/RCP) or `AttachPolicy` → guardrail modification
 - `DetachPolicy` → SCP removal from OU
@@ -87,7 +81,6 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### PIM-Specific Indicators
 
-
 - `Microsoft.Authorization/roleAssignmentScheduleRequests/write` → PIM activation request
 - `Microsoft.Authorization/roleManagementPolicies/write` → PIM policy modification (approval/MFA removal)
 - Eligible role activation outside business hours → suspicious timing
@@ -95,7 +88,6 @@ compromise, privilege escalation, persistence, and evasion.
 - `Microsoft.Authorization/roleEligibilityScheduleRequests/write` → new eligible assignment creation
 
 ### Conditional Access Indicators
-
 
 - `Microsoft.Aad/ConditionalAccess/Policies/write` → CA policy modification
 - `Microsoft.Aad/ConditionalAccess/NamedLocations/write` → trusted location manipulation
@@ -150,13 +142,13 @@ compromise, privilege escalation, persistence, and evasion.
 
 ### Jenga/Confused Deputy Indicators
 
-
 - Cloud Build triggered by Cloud Functions deployment → check if Build SA is default (Editor)
 - Composer environment update followed by Cloud Build activity → ConfusedComposer pattern
 - Cloud Run revision update pulling images from unexpected AR repositories → ImageRunner pattern
 - Unexpected PyPI/npm package installations during function/Composer deploys → supply chain
 
 ### Persistence Indicators
+
 - `google.iam.admin.v1.CreateServiceAccountKey` → SA key creation
 - `storage.hmacKeys.create` → HMAC key creation (unauditable for user accounts)
 - `compute.instances.setMetadata` with `startup-script` changes → boot-time backdoor
@@ -166,6 +158,7 @@ compromise, privilege escalation, persistence, and evasion.
 - External SA binding from unknown project → cross-tenant persistence
 
 ### Evasion Indicators
+
 - `logging.sinks.delete` / `logging.sinks.update` → log sink manipulation
 - `logging.logMetrics.delete` → alert metric removal
 - `logging.exclusions.create` → log exclusion filter (silent log dropping)
@@ -174,6 +167,7 @@ compromise, privilege escalation, persistence, and evasion.
 - SA impersonation where `GenerateAccessToken` caller differs from expected → token abuse
 
 ### Lateral Movement Indicators
+
 - `google.iam.credentials.v1.GenerateAccessToken` → SA impersonation (chain detection: multiple
   in sequence across different SAs/projects)
 - `compute.projects.setCommonInstanceMetadata` → SSH key injection to all VMs
@@ -183,6 +177,7 @@ compromise, privilege escalation, persistence, and evasion.
 - Cloud Functions/Run invocations from unexpected sources → code injection exploiting deployed services
 
 ### Exfiltration Indicators
+
 - Bulk `storage.objects.get` from single IP (requires Data Access logs enabled)
 - `bigquery.jobs.create` with destination in external project → cross-project query exfil
 - `compute.snapshots.create` + `compute.snapshots.setIamPolicy` adding external → disk exfil
@@ -192,6 +187,7 @@ compromise, privilege escalation, persistence, and evasion.
 - `getSerialPortOutput` for data extraction → control plane C2 bypass
 
 ### Detection Blind Spots to Remember
+
 - Data Access logs are OFF by default (except BigQuery) → storage/secrets reads invisible
 - Cloud Shell activity → zero org visibility
 - HMAC key creation by user accounts → not logged

@@ -36,7 +36,6 @@ mitre_attack:
 
 Nikto is an open-source web server and web application scanner that tests against over 7,000 potentially dangerous files/programs, checks for outdated versions of over 1,250 servers, and identifies version-specific problems on over 270 servers. It performs comprehensive tests including XSS, SQL injection, server misconfigurations, default credentials, and known vulnerable CGI scripts.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing web application scanning with nikto
@@ -46,7 +45,6 @@ Nikto is an open-source web server and web application scanner that tests agains
 
 ## Prerequisites
 
-
 - Nikto installed (Perl-based, included in Kali Linux)
 - Written authorization to scan target web servers
 - Network access to target web applications
@@ -55,7 +53,6 @@ Nikto is an open-source web server and web application scanner that tests agains
 ## Core Concepts
 
 ### What Nikto Detects
-
 
 - Server misconfigurations and dangerous default files
 - Outdated server software versions with known CVEs
@@ -69,7 +66,7 @@ Nikto is an open-source web server and web application scanner that tests agains
 ### Nikto vs Other Web Scanners
 
 | Feature | Nikto | OWASP ZAP | Burp Suite | Nuclei |
-| ---------|-------|-----------|------------|--------|
+| --------- | ------- | ----------- | ------------ | -------- |
 | License | Open Source | Open Source | Commercial | Open Source |
 | Focus | Server/Config | App Logic | Full Pentest | Template-Based |
 | Speed | Fast | Medium | Slow | Very Fast |
@@ -149,6 +146,7 @@ nikto -h https://target.example.com -evasion 1234
 ```
 
 ### Step 3: Output and Reporting
+
 ```bash
 # Generate multiple output formats
 nikto -h https://target.example.com -output scan.csv -Format csv
@@ -225,7 +223,6 @@ for item in tree.findall('.//item'):
 
 ### Severity Classification
 
-
 - **OSVDB/CVE References**: Cross-reference with NVD for CVSS scores
 - **Server Information Disclosure**: Version banners, technology stack
 - **Dangerous HTTP Methods**: PUT, DELETE, TRACE enabled
@@ -235,14 +232,12 @@ for item in tree.findall('.//item'):
 
 ### Common False Positives
 
-
 - Generic checks triggered by custom 404 pages
 - Anti-CSRF tokens flagged as form vulnerabilities
 - CDN/WAF responses misidentified as vulnerable
 - Load balancer health check pages
 
 ## Best Practices
-
 
 1. Always obtain written authorization before scanning
 2. Run Nikto in conjunction with application-level scanners (ZAP, Burp)
@@ -255,7 +250,6 @@ for item in tree.findall('.//item'):
 
 ## Common Pitfalls
 
-
 - Running Nikto without authorization (legal liability)
 - Treating Nikto as a complete web application scanner (it focuses on server/config issues)
 - Not validating results leading to false positive reports
@@ -263,7 +257,6 @@ for item in tree.findall('.//item'):
 - Ignoring SSL/TLS findings as "informational"
 
 ## Related Skills
-
 
 - scanning-infrastructure-with-nessus
 - scanning-apis-for-security-vulnerabilities

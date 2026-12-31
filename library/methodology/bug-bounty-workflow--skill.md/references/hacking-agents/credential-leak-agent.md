@@ -9,7 +9,7 @@ Other agents cover web injection, infrastructure, and supply chain. You own: Git
 ### Token Types and Impact
 
 | Token | Prefix | Where to Find | Impact |
-| -------|--------|---------------|--------|
+| ------- | -------- | --------------- | -------- |
 | GitHub PAT | `ghp_`, `github_pat_` | .env, config files, build logs | Read/write all org repos |
 | npm token | `npm_` | .npmrc, .env | Publish to org's npm scope |
 | AWS Access Key | `AKIA` | .env, config, Python files | Full AWS access |
@@ -47,6 +47,7 @@ gh api "repos/TARGET/REPO/commits" --jq '.[].sha' | head -5 | \
 A leaked GitHub token in a compiled Electron app gave read/write access to all private repositories.
 
 **Electron apps (.asar):**
+
 ```bash
 # Extract .asar file
 npx asar extract app.asar /tmp/app/
@@ -62,6 +63,7 @@ grep -r "https://api\.\|https://internal\.\|https://admin\." /tmp/app/
 ```
 
 **Android APK:**
+
 ```bash
 # Decompile APK
 apktool d target-app.apk -o /tmp/apk/
@@ -77,6 +79,7 @@ cat /tmp/apk/AndroidManifest.xml | grep -A2 "exported=\"true\""
 ```
 
 **iOS IPA:**
+
 ```bash
 # Extract IPA
 unzip target-app.ipd -d /tmp/ipa/
@@ -91,6 +94,7 @@ strings /tmp/ipa/Payload/*.app/* | grep -i "ghp_\|AKIA\|secret\|password\|token"
 ### CI/CD Build Log Secrets (H100 Proven — $5K)
 
 **Travis CI:**
+
 ```bash
 # List recent builds
 curl -s -H "Travis-API-Version: 3" \
@@ -104,6 +108,7 @@ curl -s -H "Travis-API-Version: 3" \
 ```
 
 **GitHub Actions:**
+
 ```bash
 # List recent workflow runs
 gh run list --repo TARGET/REPO --limit 10
@@ -113,6 +118,7 @@ gh run view RUN_ID --repo TARGET/REPO --log | grep -i "token\|secret\|key"
 ```
 
 **CircleCI:**
+
 ```bash
 # List recent builds
 curl -s "https://circleci.com/api/v1.1/project/gh/TARGET/REPO" | jq '.[].build_num'
@@ -213,7 +219,6 @@ impact: <what attacker can do with this token>
 ```
 
 ## Rules
-
 
 - ALWAYS validate tokens before reporting — finding a key isn't enough, must prove what it accesses
 - Mask tokens in reports: show first 4 and last 4 chars only

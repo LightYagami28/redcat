@@ -37,6 +37,7 @@ Answer each. ONE wrong answer = STOP.
 ### Q1: Can I demonstrate this step-by-step RIGHT NOW?
 
 Write this out:
+
 ```
 1. Setup:   I need [own account / another user's ID / no account]
 2. Request: [exact HTTP method, URL, headers, body]
@@ -95,7 +96,7 @@ Blank identity answers fail automatically.
 If it's on the never-submit list, can you chain it?
 
 | You Have | Chain Available? |
-| ---|---|
+| --- | --- |
 | Open redirect | + OAuth code theft → ATO? |
 | SSRF DNS-only | + internal service data? |
 | Clickjacking | + sensitive action + PoC? |
@@ -120,6 +121,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 ## 4 Gates — All Must Pass
 
 **Gate 0 (30 sec):**
+
 ```
 [ ] Confirmed with real HTTP requests (not just code reading)
 [ ] In scope (checked program page)
@@ -128,6 +130,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 ```
 
 **Gate 1 — Impact (2 min):**
+
 ```
 [ ] Can answer "What does attacker walk away with?"
 [ ] More than "sees non-sensitive data"
@@ -136,6 +139,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 ```
 
 **Gate 2 — Dedup (5 min):**
+
 ```
 [ ] Searched HackerOne Hacktivity for endpoint + bug class
 [ ] Searched GitHub issues
@@ -144,6 +148,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 ```
 
 **Gate 3 — Report quality (10 min):**
+
 ```
 [ ] Title formula: [Class] in [Endpoint] allows [actor] to [impact]
 [ ] Steps have exact HTTP request

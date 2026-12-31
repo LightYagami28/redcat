@@ -8,7 +8,6 @@ tags: [worker]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Test target apps for app-layer DoS vulns — logic flaws and missing resource limits letting attackers exhaust server CPU, memory, filesystem, or cloud budget through crafted inputs, without volumetric traffic. Successful exploitation causes service unavailability, process crashes, or cloud cost amplification ("Denial of Wallet").
 
 ## Reconnaissance & Detection
@@ -30,7 +29,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | XML/SOAP/SAML endpoint or SVG upload | XML billion laughs / entity expansion bomb | [denial-of-service-overview.md](references/denial-of-service-overview.md) |
 | GraphQL with introspection enabled; circular types visible | GraphQL depth/circular introspection amplification | [dos-techniques-graphql-range-nginx-otp-wordpress.md](references/dos-techniques-graphql-range-nginx-otp-wordpress.md) |
 | HTTP/1.1 `Range:` header accepted on file-serving endpoint | HTTP Range multipart amplification (CVE-2024-26141) | [dos-techniques-graphql-range-nginx-otp-wordpress.md](references/dos-techniques-graphql-range-nginx-otp-wordpress.md) |
@@ -87,7 +86,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Algorithmic Complexity DoS
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [markdown-parser-polynomial-redos.md](references/markdown-parser-polynomial-redos.md) | O(n²) cmark-gfm autolink extension; supply chain impact (CVE-2022-39209) |
 | [sql-wildcard-dos.md](references/sql-wildcard-dos.md) | SQL LIKE `[^x]` catastrophic backtracking; stored via file upload |
 | [protocol-algorithmic-dos-techniques.md](references/protocol-algorithmic-dos-techniques.md) | IBC economic griefing, O(n²) URL normalization, MQTT length overflow |
@@ -95,7 +94,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Server-Side Memory Exhaustion
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [user-controlled-memory-allocation-oom.md](references/user-controlled-memory-allocation-oom.md) | Go net/textproto header OOM, Java array init OOM, Apache mod_sed overflow |
 | [long-string-input-resource-exhaustion.md](references/long-string-input-resource-exhaustion.md) | Hashing CPU exhaustion; oversized parameter → state corruption |
 | [envoy-proxy-brotli-decompression-bomb-dos-cve-2022-29225.md](references/envoy-proxy-brotli-decompression-bomb-dos-cve-2022-29225.md) | Brotli bomb via Envoy decompression filter (CVE-2022-29225) |
@@ -117,7 +116,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Client-Side & Application DoS
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [invalid-percent-encoding-client-dos.md](references/invalid-percent-encoding-client-dos.md) | `%zz` crash in Electron URL parser and SPA routing |
 | [cookie-bombing-dos.md](references/cookie-bombing-dos.md) | Cookie bombing via reflected GET params → 400/431 on all requests |
 | [xmpp-null-participant-crash-loop-dos.md](references/xmpp-null-participant-crash-loop-dos.md) | Malformed XMPP participant field → persistent group member crash-loop |
@@ -126,7 +125,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Amplification & Resource Abuse DoS
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [recursive-amplification-etl-serverless-ddos.md](references/recursive-amplification-etl-serverless-ddos.md) | Serverless ETL recursive self-call → Denial-of-Wallet |
 | [mp4-timestamp-cfr-transcoding-dos.md](references/mp4-timestamp-cfr-transcoding-dos.md) | MP4 timestamp inflation → terabyte CFR transcoding output |
 | [teams-webhook-image-request-flood.md](references/teams-webhook-image-request-flood.md) | Webhook `<img>` tag flood → outbound request amplification |

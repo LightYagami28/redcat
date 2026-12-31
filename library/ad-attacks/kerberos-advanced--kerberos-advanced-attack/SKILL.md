@@ -20,7 +20,7 @@ metadata:
 ## 前置要求
 
 | 技术 | 所需凭证 | 关键工具 |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | Timeroasting | 无需凭证 | timeroast, netexec |
 | ASREQroast | 无需凭证 (需 MITM) | PCredz |
 | noPac | 低权限域用户 | noPac.py, Impacket |

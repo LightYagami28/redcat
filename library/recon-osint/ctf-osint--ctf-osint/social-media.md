@@ -42,6 +42,7 @@
 - memory.lol and twitter.lolarchiver.com track username history
 
 **Wayback Machine for Twitter:**
+
 ```bash
 # Find all archived URLs for a username
 curl "http://web.archive.org/cdx/search/cdx?url=twitter.com/USERNAME*&output=json&fl=timestamp,original,statuscode"
@@ -61,6 +62,7 @@ curl "http://web.archive.org/cdx/search/cdx?url=t.co/SHORTCODE&output=json"
 - Tumblr API may return 401 (Unauthorized) but the blog is still publicly viewable via browser
 
 **Extracting post content from Tumblr HTML:**
+
 - Tumblr embeds post data as JSON in the page HTML
 - Search for `"content":[` to find post body data
 - Posts contain `type: "text"` with `text` field, and `type: "image"` with media URLs
@@ -79,6 +81,7 @@ curl "http://web.archive.org/cdx/search/cdx?url=t.co/SHORTCODE&output=json"
 **Pattern (Ms Blue Sky):** Find target's posts on BlueSky social media.
 
 **Search filters:**
+
 ```text
 from:username        # Posts from specific user
 since:2025-01-01     # Date range
@@ -98,7 +101,7 @@ has:images           # Posts with images
 Usernames often embed geographic or temporal signals in their structure. Extract and research numeric suffixes, prefixes, or embedded patterns:
 
 | Pattern | Example | Signal |
-| ---------|---------|--------|
+| --------- | --------- | -------- |
 | Trailing digits = postal/ZIP code | `LinXiayu35170` | 35170 = Bruz, France |
 | Birth year suffix | `jsmith1998` | Born 1998 |
 | Area code | `user212nyc` | 212 = Manhattan |
@@ -114,6 +117,7 @@ Cross-reference extracted codes with postal code databases, phone number registr
 4. Repeat until you find the platform with the flag
 
 **Priority platforms for CTF username enumeration:**
+
 - Twitter/X, Tumblr, GitHub, Reddit, Bluesky, Mastodon
 - Spotify, SoundCloud, Steam, Keybase
 - Strava, Garmin Connect, MapMyRun (fitness/GPS — leak physical locations)
@@ -204,6 +208,7 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 - SoundCloud: track description
 
 **Key techniques:**
+
 - Account rename tracking via Wayback + t.co links
 - Cross-platform username correlation
 - Visual inspection of all profile images at max resolution
@@ -220,6 +225,7 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 - Each character encodes 1 bit: ASCII = 0, homoglyph = 1
 
 **Bluesky API search workflow:**
+
 ```bash
 # Search for posts about the CTF
 curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=metactf+flash+ctf&sort=latest" | jq '.posts[].record.text'
@@ -238,6 +244,7 @@ curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://d
 ```
 
 **Decoding homoglyph steganography:**
+
 ```python
 def decode_homoglyph_stego(text):
     bits = []
@@ -262,7 +269,7 @@ def decode_homoglyph_stego(text):
 **Common homoglyph pairs:**
 
 | ASCII | Homoglyph | Unicode Block |
-| -------|-----------|---------------|
+| ------- | ----------- | --------------- |
 | `a` (U+0061) | `а` (U+0430) | Cyrillic |
 | `o` (U+006F) | `о` (U+043E) | Cyrillic |
 | `e` (U+0065) | `е` (U+0435) | Cyrillic |
@@ -284,12 +291,14 @@ def decode_homoglyph_stego(text):
 **Pattern (Where was Chine):** Target's physical location identified through fitness tracking data. Username discovered on Twitter → alias found in GitHub code → alias searched on Strava → running route endpoint reveals location.
 
 **Strava public data exposure:**
+
 - Public athlete profiles: `https://www.strava.com/athletes/<id>`
 - Activity maps show GPS routes with start/end points
 - Even "privacy zones" can be circumvented by analyzing route shapes outside the zone
 - Segment leaderboards reveal athlete locations without following them
 
 **Location extraction workflow:**
+
 1. Find target's Strava profile via username enumeration (Whatsmyname, Osint Industries)
 2. Check public activities for GPS route maps
 3. Identify route start/end points or frequent locations
@@ -307,6 +316,7 @@ def decode_homoglyph_stego(text):
 **Pattern (Insanity 1 & 2, 0xFun 2026):** Flags hidden in Discord server metadata not visible in normal UI.
 
 **Hiding spots:**
+
 - Role names
 - Animated GIF emoji (flag in 2nd frame with tiny duration)
 - Message embeds

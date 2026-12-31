@@ -123,7 +123,7 @@ AI 必须以下列结构输出 Checklist（不许省略，不许总结）：
 JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpOnly cookie。但 99% 的站点把核心登录 cookie 设成 HttpOnly：
 
 | 站点 | HttpOnly cookie |
-| ---|---|
+| --- | --- |
 | 小红书 | `web_session`, `id_token` |
 | 抖音 | `sessionid`, `sessionid_ss` |
 | B站 | `SESSDATA`, `bili_jct` |
@@ -182,7 +182,7 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 ### reverse-agent（本 skill 主体，必装）
 
 | 工具 | 用途 |
-|---|---|
+| --- | --- |
 | `analyze.text` | 静态分析 JS / HTML 文本，命中 22 内置签名 + 提取 webpack 模块 |
 | `hook.gen` | 渲染 12 个 hook 模板之一（function/xhr/fetch/cookie/storage/crypto/websocket/canvas/webgl/audio/navigator/fingerprint） |
 | `hook.templates` | 列出所有 hook 模板名 |
@@ -199,7 +199,7 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 补环境工作台 + 静态资产（v1.3 新增 5 个工具）：
 
 | 工具 | 用途 |
-|---|---|
+| --- | --- |
 | `checklist_render` | 渲染 v1 启动 Checklist（首次必调） |
 | `signatures_list` / `signatures_scan` | 22 内置签名查表 / 文本扫描 |
 | `hook_templates` / `hook_render` | 12 个 hook IIFE 模板 + 参数替换 |
@@ -224,7 +224,7 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 **装这个是为了**：在 Chrome 里设断点、单步、看调用栈、抓 WebSocket 消息、暂停态求值。
 
 | 工具 | 用途 |
-|---|---|
+| --- | --- |
 | `set_breakpoint_on_text` | 按文本设断点（自动找压缩代码中的精确位置） |
 | `break_on_xhr` | 按 URL pattern 设 XHR/Fetch 断点 |
 | `pause_or_resume` / `step` | 暂停/恢复、单步 over/into/out |
@@ -515,7 +515,7 @@ Hook 验证:
 #### 语言选择
 
 | 维度 | Node.js | Python |
-| ---|---|---|
+| --- | --- | --- |
 | 自定义逻辑 | vm 沙箱直接跑原始 JS | execjs 桥接 |
 | 标准算法 | crypto / crypto-js | hashlib / pycryptodome / hmac |
 | JSVMP | vm 沙箱加载整个 VM | execjs |
@@ -524,7 +524,7 @@ Hook 验证:
 #### 解法模式
 
 | 模式 | 场景 | 实现 |
-|---|---|---|
+| --- | --- | --- |
 | A: 纯算法 | 算法可完整提取 + 无环境依赖 | Node crypto / Python hashlib |
 | B: vm 沙箱 | 服务端返回混淆 JS 生成 Cookie/Token | Node vm / Python execjs |
 | C: WASM | 加密在 WebAssembly | Node 加载 .wasm |
@@ -632,21 +632,21 @@ Hook 验证:
 ### v1.1 新增（实战 gap 回填）
 
  1. **轴拦截器不劫持原生 fetch / XHR**：站点用 axios 时签名拦截器装在 instance 上，**不**劫持 `window.fetch` / `XMLHttpRequest.prototype`。直接 `fetch()` 缺签名头 → 500。要 hook 真实业务请求：(a) 全局劫持 XHR.prototype.send 看 setRequestHeader，或 (b) 找到那个 axios 实例 + interceptors.request.use
-24. **找到全局 sign 函数 ≠ 找到生产签名**：必须比对实际 Network 抓包的 `x-s`/`x-bogus` 前缀和长度。前缀对不上 → 站点在灰度多套签名（小红书 sign_new(XYW_) vs sign_old(XYS_)），要找的是**生产那一套**
-25. **签名跟实时 cookie 绑定**：完整重放（相同 path/body + 真实 headers）应该 60 秒内重发**两次**测稳定。第二次失败 → 签名跟 `acw_tc`/`websectiga` 等单次 Set-Cookie 强绑定，Python 还原时必须每次重签
-26. **Phase 1 装 hook 前先扫 window 找配置对象**：很多站点把 `signIncludesUrl` / 域名映射 / 拦截规则放在 `window.*config*` / `window.anti_*` / `window.__*intercept*__` 类全局上。一行 `Object.keys(window).filter(k=>/config|sign|intercept|hijack/i.test(k))` 能省 30 分钟摸接口
-27. **登录态判定只看 `code==0` 回包**：UI 元素 / localStorage / cookie 名字都可能误导。触发一次 `/user/me` 类接口，看 response.code 是真相
-28. **HttpOnly cookie 只能从 Network 面板抠**：`document.cookie` 不暴露 `web_session`/`sessionid`/`SESSDATA`。任意 200 请求的 Request Headers 里有完整 Cookie 字符串
+ 2. **找到全局 sign 函数 ≠ 找到生产签名**：必须比对实际 Network 抓包的 `x-s`/`x-bogus` 前缀和长度。前缀对不上 → 站点在灰度多套签名（小红书 sign_new(XYW_) vs sign_old(XYS_)），要找的是**生产那一套**
+ 3. **签名跟实时 cookie 绑定**：完整重放（相同 path/body + 真实 headers）应该 60 秒内重发**两次**测稳定。第二次失败 → 签名跟 `acw_tc`/`websectiga` 等单次 Set-Cookie 强绑定，Python 还原时必须每次重签
+ 4. **Phase 1 装 hook 前先扫 window 找配置对象**：很多站点把 `signIncludesUrl` / 域名映射 / 拦截规则放在 `window.*config*` / `window.anti_*` / `window.__*intercept*__` 类全局上。一行 `Object.keys(window).filter(k=>/config|sign|intercept|hijack/i.test(k))` 能省 30 分钟摸接口
+ 5. **登录态判定只看 `code==0` 回包**：UI 元素 / localStorage / cookie 名字都可能误导。触发一次 `/user/me` 类接口，看 response.code 是真相
+ 6. **HttpOnly cookie 只能从 Network 面板抠**：`document.cookie` 不暴露 `web_session`/`sessionid`/`SESSDATA`。任意 200 请求的 Request Headers 里有完整 Cookie 字符串
 
 ### v1.2 新增（小红书案例 gap 回填）
 
-29. **localStorage 跟 cookie 一样重要，持久化时一起 dump**：很多站点（小红书 / 抖音）签名输入混着 cookie + localStorage 关键 key（`b1` 设备指纹 / `dsllt` 时间戳 / `p1` ABTest），单 dump cookie 会漏。Phase 0 cookie 持久化时**同时**调 `Object.keys(localStorage)` 筛选 ≤500 字节的 key 全存到 `config/storage.json`
-30. **异步加载的 chunk 函数要尽早 hook**：x-rap-param 这类签名常在 `async/xxxx.js` 里（按需加载），如果 hook 晚于 chunk import → 抓不到首次调用。Phase 1 装 hook 前**先看一遍** `Network → JS` panel 找 `async/*.js` 命名的请求，必要时 `set_breakpoint_on_text` 拦在 chunk 加载点
-31. **接口"成功"≠返回真实数据**：大绿书重放完整 x-s + x-s-common 返回 `500 jarvis-gateway create invoker failed` 不是后端宕机，是网关签名校验前置 reject。看到这种格式的 500 → 想到签名/cookie 链路问题，而不是后端 bug
-32. **签名字段映射要分"动态性"**：把每个 ef/P 字段标 "静/半静/动" 三档（参考案例 cases/_template.md），下次站点升级排查 diff 时直接照表对，5 分钟定位变更项
-33. **decoy 函数 + 真实函数共存是常态**：站点灰度新签名时**两套同时挂在 window 上**，前缀不同（`XYW_` vs `XYS_`）。比对"window 函数返回"和"axios 拦截器实际发的 header"，前缀对不上 → 你找的是 decoy
+ 1. **localStorage 跟 cookie 一样重要，持久化时一起 dump**：很多站点（小红书 / 抖音）签名输入混着 cookie + localStorage 关键 key（`b1` 设备指纹 / `dsllt` 时间戳 / `p1` ABTest），单 dump cookie 会漏。Phase 0 cookie 持久化时**同时**调 `Object.keys(localStorage)` 筛选 ≤500 字节的 key 全存到 `config/storage.json`
+ 2. **异步加载的 chunk 函数要尽早 hook**：x-rap-param 这类签名常在 `async/xxxx.js` 里（按需加载），如果 hook 晚于 chunk import → 抓不到首次调用。Phase 1 装 hook 前**先看一遍** `Network → JS` panel 找 `async/*.js` 命名的请求，必要时 `set_breakpoint_on_text` 拦在 chunk 加载点
+ 3. **接口"成功"≠返回真实数据**：大绿书重放完整 x-s + x-s-common 返回 `500 jarvis-gateway create invoker failed` 不是后端宕机，是网关签名校验前置 reject。看到这种格式的 500 → 想到签名/cookie 链路问题，而不是后端 bug
+ 4. **签名字段映射要分"动态性"**：把每个 ef/P 字段标 "静/半静/动" 三档（参考案例 cases/_template.md），下次站点升级排查 diff 时直接照表对，5 分钟定位变更项
+ 5. **decoy 函数 + 真实函数共存是常态**：站点灰度新签名时**两套同时挂在 window 上**，前缀不同（`XYW_` vs `XYS_`）。比对"window 函数返回"和"axios 拦截器实际发的 header"，前缀对不上 → 你找的是 decoy
 
-34. **Phase 4 工作流：补环境必经 → 纯算法选做 → 浏览器 oracle 违规**
+ 6. **Phase 4 工作流：补环境必经 → 纯算法选做 → 浏览器 oracle 违规**
     - **顺序**：探测拿到样本 → **Step 1** 抠 sign 函数 + 它的闭包依赖 → **Step 2** 写最小 stub（navigator / document / localStorage / sessionStorage / window）→ **Step 3** Node `vm.runInContext` 跑通，输出与浏览器抓包 **byte-for-byte 一致** → **Step 4** PyExecJS / py_mini_racer 包到 Python 端到端 → **Step 5** 拿 Step 2/3 的"环境到底读了什么"日志，尝试逐步纯算翻译
     - **补环境是基础**：必经站。不会补环境就不算把这个签名"拿下"，因为站点更新算法时你没有可执行的 baseline 去 diff
     - **纯算法是奖励**：能纯算最好（性能高、零依赖、Docker 24h 跑得稳），但**纯不动不丢人** —— JSVMP / 控制流平坦化 / 算法跟 DOM 真实属性绑定的情况，停在 PyExecJS 也是合规终点
@@ -654,12 +654,13 @@ Hook 验证:
 
 ### v1.5 新增（xhs Phase 4 Step 1 实战 gap 回填）
 
-35. **placeholder-first 开发模式 = 桥架构跑通 + 算法占位** —— Phase 4 启动时不要等 Step 1 抠完 sign 再写 Python 桥。先写一个 `placeholder` signer（返回 `XYS_PLACEHOLDER_<ts>_<hint>` 这种带输入摘要的假值），让 stub.js + utils/sign.py + verify.py + main.py 整条流水线**先跑通**，再回头攻 Step 1。理由：
+ 1. **placeholder-first 开发模式 = 桥架构跑通 + 算法占位** —— Phase 4 启动时不要等 Step 1 抠完 sign 再写 Python 桥。先写一个 `placeholder` signer（返回 `XYS_PLACEHOLDER_<ts>_<hint>` 这种带输入摘要的假值），让 stub.js + utils/sign.py + verify.py + main.py 整条流水线**先跑通**，再回头攻 Step 1。理由：
     - 流水线 bug 跟算法 bug 必须解耦才能定位（PyExecJS 顶层 `this` 是 undefined / JSON 序列化 separator / GBK 编码 / content-length 错位 这些都不是算法问题）
     - verify.py 在 placeholder 期会全 0 fail 但 first_divergence 仍能区分样本，证明 sample input 喂对了
     - 别人接手时 `python verify.py` 0 报错 = 桥路 OK，剩下就是单点替换 sign-source.js
 
-36. **RAP / JSVMP hijacker 接管的精确度**：不要默认 "RAP 把 XHR 全包了"。逐函数探针：
+ 2. **RAP / JSVMP hijacker 接管的精确度**：不要默认 "RAP 把 XHR 全包了"。逐函数探针：
+
     ```js
     String(XMLHttpRequest.prototype.send)         // 137 字符 _sabo_* → 接管
     String(XMLHttpRequest.prototype.setRequestHeader)  // [native code] → 没接管
@@ -668,14 +669,15 @@ Hook 验证:
     String(window.mnsv2)                          // _0x* 静态混淆 → 不是 trampoline, 可 AST 还原
     Object.keys(window).filter(k => /^__rap_/.test(k))  // __rap_app_id__ / __rap_last_sign_cost__ / __rap_report__ ...
     ```
+
     Hook setRequestHeader 抓不到请求时, 不是 Hook 装晚了, 而是 RAP 走 send 整体替换不调 setRequestHeader。改 hook send / 直接 patch trampoline 入口。
 
-37. **multi-trampoline 共存 = 多套签名兼容**：复杂站点常有 2-3 套 trampoline 同时挂 window（`_sabo_*` vs `_ace_*` vs `_0x*`），分别产不同前缀（`XYS_` vs `XYW_`），且**只有其中一套是生产用的**。Step 1 攻路径选型：
+ 3. **multi-trampoline 共存 = 多套签名兼容**：复杂站点常有 2-3 套 trampoline 同时挂 window（`_sabo_*` vs `_ace_*` vs `_0x*`），分别产不同前缀（`XYS_` vs `XYW_`），且**只有其中一套是生产用的**。Step 1 攻路径选型：
     - **先按字节码体积排难度**: `_0x*` 静态混淆 < `_ace_*` 小 trampoline < `_sabo_*` 大字节码 VM (10x 难度)
     - **小的优先抠**: 即使可能是 decoy, 也先 babel AST 反混淆小的, 拿到原型 → 直接 fetch 调试接口看后端接不接受 XYW_ 输入。如果接受 = 绕过 Sanji = 一天工作量变两小时
     - **大的留到最后**: 字节码 VM (e.g. xhs Sanji 360KB) 只在小的都不通时才上, 用 chrome-devtools 在 dispatcher 处断点 dump 字节码 + handler 表, 写小型 JS VM 反推
 
-38. **dump webpack chunk 三规矩**：
+ 4. **dump webpack chunk 三规矩**：
     - **不用 save_script_source / get_script_source** (js-reverse-mcp 跟 chrome-devtools-mcp 抢 user-data-dir, 同时挂会 launchPersistentContext failed)。改用 chrome-devtools-mcp 的 `evaluate_script` + `fetch(chunkUrl)` 一次性把所有 chunk 拉全, 或者直接 `curl` 走 CDN
     - **chunk URL 是带 hash 的 immutable**: `library-axios.1c2d8386.js`, 站点重 build 会换 hash。重 dump 时先去浏览器 Network 抓最新 hash, 再批量下
     - **检查 sourceMappingURL**: chunk 末尾常有 `//# sourceMappingURL=<COS bucket URL>.map`, 90% 是 private bucket (403), 但极个别站会忘关公网 ACL → 直接拿到原始未压缩源码, 跳过整个 AST 反混淆。值得花 30 秒试一下
@@ -719,14 +721,14 @@ Hook 验证:
 ### 工具速查
 
 | 工具 | 输入 | 输出 |
-|---|---|---|
+| --- | --- | --- |
 | `env_patch_scaffold` | project_name, target_domain | 完整 Node.js 补环境项目骨架 |
 | `env_diff_snippet` | extra_globals?[] | 浏览器侧探针 IIFE（粘 DevTools） |
 | `env_patch_minimize` | trace_log[], keep_top_n? | by_object 排名 + 可粘 stub_patch_js |
 | `signer_verify_harness` | project_name?, sample_count? | 独立 verify.js（不依赖项目骨架） |
 | `algo_translate_hint` | by_object_summary | 每属性 constant/per_request/opaque 分类 + 估行数 |
 | `hook_assets_list` / `hook_assets_get(name)` | name | 10 个内置 hook 源码（property_access / runtime_probe / jsvmp / xhr / fetch / cookie / crypto / websocket / debugger_trap / jsvmp_transparent） |
-| `chunk_dump_helper` (v1.5) | base_url, chunks?[] | dump 当前页面所有 webpack chunk 的 fetch IIFE + curl 脚本（绕 js-reverse user-data-dir 冲突）|
+| `chunk_dump_helper` (v1.5) | base_url, chunks?[] | dump 当前页面所有 webpack chunk 的 fetch IIFE + curl 脚本（绕 js-reverse user-data-dir 冲突） |
 | `rap_hijacker_detector` (v1.5) | xhr_send_src, fetch_src, set_header_src, web_msxyw_src? | 给定 toString 输出, 判定 RAP 接管程度 + 每个 trampoline 反混淆难度梯度 |
 
 ### Step 1 抠 sign 决策树（v1.5 — multi-trampoline 共存站点）
@@ -754,7 +756,6 @@ Hook 验证:
 ```
 
 **红线复述（v1.5 补）**: Step 1 哪一档攻通了, 后面就用哪一档的输出装进 sign-source.js, 不要"为了纯算"硬翻字节码 — Rule 34 已经明确停在 PyExecJS 是合规的。
-
 
 ### 一句话决策树
 
@@ -838,7 +839,7 @@ pip install camoufox-reverse-mcp
 }
 ```
 
-可选定制版浏览器（C++ 引擎层属性追踪）：https://github.com/WhiteNightShadow/camoufox-reverse/releases
+可选定制版浏览器（C++ 引擎层属性追踪）：<https://github.com/WhiteNightShadow/camoufox-reverse/releases>
 
 ### 三家同时挂
 

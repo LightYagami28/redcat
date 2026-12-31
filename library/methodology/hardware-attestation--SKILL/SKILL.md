@@ -50,10 +50,12 @@ This skill provides the full `tpm2-tools` workflow for enrolling an AK, capturin
 ## Prerequisites
 
 - A system with a TPM 2.0 device and the resource manager:
+
   ```bash
   sudo apt install tpm2-tools tpm2-abrmd        # Debian/Ubuntu
   sudo dnf install tpm2-tools tpm2-abrmd        # Fedora/RHEL
   ```
+
 - Access to the TPM (`/dev/tpm0` / `/dev/tpmrm0`) and the kernel measurement log at `/sys/kernel/security/tpm0/binary_bios_measurements`.
 - Root for reading some sysfs entries and for NV/AK operations.
 - For remote attestation: a verifier host and a transport for the quote/nonce exchange.
@@ -70,7 +72,7 @@ This skill provides the full `tpm2-tools` workflow for enrolling an AK, capturin
 ## MITRE ATT&CK Mapping
 
 | Technique ID | Technique Name | Relevance |
-|--------------|----------------|-----------|
+| -------------- | ---------------- | ----------- |
 | T1542 | Pre-OS Boot | Measured boot detects pre-OS tampering this technique relies on. |
 | T1542.001 | Pre-OS Boot: System Firmware | PCR 0–7 drift reveals unauthorized firmware modification. |
 | T1542.003 | Pre-OS Boot: Bootkit | Bootloader/kernel measurements (PCR 8–10) expose bootkit changes. |
@@ -80,13 +82,16 @@ This skill provides the full `tpm2-tools` workflow for enrolling an AK, capturin
 ## Workflow
 
 ### 1. Confirm the TPM is present and read its properties
+
 ```bash
 tpm2_getcap properties-fixed | grep -i manufacturer
 tpm2_getcap pcrs                 # list supported PCR banks (sha1, sha256, ...)
 ```
 
 ### 2. Read current PCR values
+
 PCR 7 = Secure Boot policy; PCR 0–7 = firmware; PCR 8–9 = bootloader/kernel; PCR 10 = IMA.
+
 ```bash
 tpm2_pcrread sha256                       # all sha256 PCRs
 tpm2_pcrread sha256:0,1,2,3,4,5,6,7       # firmware + Secure Boot policy
@@ -94,7 +99,9 @@ tpm2_pcrread sha256:7                      # Secure Boot policy only
 ```
 
 ### 3. Replay the TPM event log against live PCRs
+
 Confirm the recorded log reproduces the current PCR values (authenticity check).
+
 ```bash
 tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements > eventlog.yaml
 # The YAML includes a "pcrs" section with the calculated values — compare to step 2.
@@ -102,7 +109,9 @@ tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements > eventlog.yaml
 ```
 
 ### 4. Create a primary key and an Attestation Key (AK)
+
 The AK signs quotes; its public part is shared with the verifier out-of-band.
+
 ```bash
 tpm2_createprimary -C e -g sha256 -G rsa -c primary.ctx
 tpm2_create -C primary.ctx -G rsa -u ak.pub -r ak.priv \
@@ -112,7 +121,9 @@ tpm2_readpublic -c ak.ctx -o ak.pem -f pem      # export AK public key for the v
 ```
 
 ### 5. Produce a nonce-bound quote (attestor side)
+
 The verifier supplies a fresh random nonce to defeat replay.
+
 ```bash
 NONCE=$(openssl rand -hex 20)
 tpm2_quote -c ak.ctx -l sha256:0,1,2,3,4,5,6,7,8,9 \
@@ -121,7 +132,9 @@ tpm2_quote -c ak.ctx -l sha256:0,1,2,3,4,5,6,7,8,9 \
 ```
 
 ### 6. Verify the quote (verifier side)
+
 Independently validate the signature, nonce, and PCR digest with the AK public key.
+
 ```bash
 tpm2_checkquote -u ak.pem -m quote.msg -s quote.sig -f quote.pcrs \
   -q "$NONCE" -g sha256
@@ -129,7 +142,9 @@ tpm2_checkquote -u ak.pem -m quote.msg -s quote.sig -f quote.pcrs \
 ```
 
 ### 7. Build and compare against a golden baseline
+
 Compare attested PCRs to known-good values captured from a trusted reference build.
+
 ```bash
 # Capture golden values on a trusted reference machine:
 tpm2_pcrread sha256:0,7 > golden_pcrs.txt
@@ -138,7 +153,9 @@ diff <(grep -A8 'sha256' quote.pcrs) golden_pcrs.txt
 ```
 
 ### 8. Seal a secret to a measured-boot policy (optional)
+
 Bind a secret so the TPM only releases it when PCRs match the trusted state.
+
 ```bash
 tpm2_createpolicy --policy-pcr -l sha256:7 -L pcr7.policy -f pcr7.dat
 echo -n "diskkey" | tpm2_create -C primary.ctx -L pcr7.policy \
@@ -149,14 +166,18 @@ tpm2_unseal -c sealed.ctx -p pcr:sha256:7
 ```
 
 ### 9. Inspect IMA runtime measurements (PCR 10)
+
 If IMA is enabled, the runtime measurement list extends PCR 10.
+
 ```bash
 tpm2_pcrread sha256:10
 head -20 /sys/kernel/security/ima/ascii_runtime_measurements
 ```
 
 ### 10. Run the bundled attestation helper
+
 `agent.py` reads PCRs, replays the event log, optionally produces+verifies a quote, and diffs a baseline.
+
 ```bash
 sudo python scripts/agent.py --pcrs 0,1,2,3,4,5,6,7 --baseline golden_pcrs.json --output attest.json
 ```
@@ -164,13 +185,13 @@ sudo python scripts/agent.py --pcrs 0,1,2,3,4,5,6,7 --baseline golden_pcrs.json 
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| tpm2-tools | CLI for all TPM 2.0 operations | https://github.com/tpm2-software/tpm2-tools |
-| tpm2-tss | TSS2 stack the tools build on | https://github.com/tpm2-software/tpm2-tss |
-| Keylime | Scalable remote attestation framework | https://github.com/keylime/keylime |
-| TCG PC Client Platform Firmware Profile | PCR usage specification | https://trustedcomputinggroup.org/ |
-| Linux IMA docs | Integrity Measurement Architecture | https://sourceforge.net/p/linux-ima/wiki/Home/ |
-| RFC 9683 | Remote integrity verification of TPM devices | https://datatracker.ietf.org/doc/html/rfc9683 |
+| ------ | --------- | -------- |
+| tpm2-tools | CLI for all TPM 2.0 operations | <https://github.com/tpm2-software/tpm2-tools> |
+| tpm2-tss | TSS2 stack the tools build on | <https://github.com/tpm2-software/tpm2-tss> |
+| Keylime | Scalable remote attestation framework | <https://github.com/keylime/keylime> |
+| TCG PC Client Platform Firmware Profile | PCR usage specification | <https://trustedcomputinggroup.org/> |
+| Linux IMA docs | Integrity Measurement Architecture | <https://sourceforge.net/p/linux-ima/wiki/Home/> |
+| RFC 9683 | Remote integrity verification of TPM devices | <https://datatracker.ietf.org/doc/html/rfc9683> |
 
 ## Validation Criteria
 

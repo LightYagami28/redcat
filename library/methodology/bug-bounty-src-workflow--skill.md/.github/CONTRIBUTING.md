@@ -5,7 +5,7 @@ Bug hunters welcome. Every improvement here makes real hunts more effective.
 ## What We Most Need
 
 | Contribution | Why It Matters |
-| :---|:---|
+| :--- | :--- |
 | New scanner modules or detection techniques | Increases surface coverage |
 | Payload additions to `skills/security-arsenal/SKILL.md` | Better bypass coverage |
 | Methodology improvements backed by paid reports | Proven techniques only |

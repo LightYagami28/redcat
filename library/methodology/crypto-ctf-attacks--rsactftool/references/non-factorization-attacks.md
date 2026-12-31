@@ -6,7 +6,6 @@ Use this reference when plaintext/key recovery is possible **without directly fa
 
 ### Signal
 
-
 - Private exponent `d` too small.
 - Indicators: evidence of short private exponent, fragile key schedule.
 
@@ -28,6 +27,7 @@ RsaCtfTool --publickey key.pub --attack wiener --private
 - Lattice-based small-root setting applies.
 
 ### Run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack boneh_durfee --private
 ```
@@ -39,9 +39,11 @@ RsaCtfTool --publickey key.pub --attack boneh_durfee --private
 - Same plaintext encrypted to multiple recipients with low exponent (often `e=3`) and different moduli.
 
 ### Why it works
+
 CRT reconstructs $m^e$; if $m^e < \prod n_i$, take exact integer root.
 
 ### Run
+
 ```bash
 RsaCtfTool --publickey "keys/*.pub" --attack hastads --private
 ```
@@ -53,9 +55,11 @@ RsaCtfTool --publickey "keys/*.pub" --attack hastads --private
 - Reused `n` across instances with co-prime exponents and related ciphertexts.
 
 ### Why it works
+
 Bézout relation on exponents enables plaintext recovery.
 
 ### Run
+
 ```bash
 RsaCtfTool --publickey "keys/*.pub" --attack same_n_huge_e --private
 ```
@@ -68,9 +72,11 @@ RsaCtfTool --publickey "keys/*.pub" --attack same_n_huge_e --private
 - Text references truncated/obfuscated key pieces.
 
 ### Why it works
+
 Small-root/lattice recovery can reconstruct missing parts.
 
 ### Run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack partial_q --private
 RsaCtfTool --publickey key.pub --attack partial_d --private
@@ -83,6 +89,7 @@ RsaCtfTool --publickey key.pub --attack partial_d --private
 - CRT parameters are weak/leaked/misconfigured.
 
 ### Run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack small_crt_exp --private
 ```

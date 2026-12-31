@@ -92,7 +92,7 @@ Pipe the fetch output into one of these:
 ### Query Table
 
 | # | Query | API Path | Fields for grep |
-|---|-------|----------|-----------------|
+| --- | ------- | ---------- | ----------------- |
 | 1 | Enumerate Targets | `/api/v1/targets` | `job`, `scrapeUrl`, `namespace` |
 | 2 | Harvest Container Images | `/api/v1/query?query=kube_pod_container_info` | `namespace`, `pod`, `container`, `image` |
 | 3 | Map Internal Services | `/api/v1/query?query=kube_service_info` | `namespace`, `service`, `cluster_ip` |
@@ -101,16 +101,19 @@ Pipe the fetch output into one of these:
 ### Examples
 
 **Enumerate Targets** (curl + grep):
+
 ```
 curl -s "$PROMETHEUS_URL/api/v1/targets" | grep -oE '"(job|scrapeUrl|namespace)"\s*:\s*"[^"]+"'
 ```
 
 **Harvest Container Images** (wget + jq):
+
 ```
 wget -qO- "$PROMETHEUS_URL/api/v1/query?query=kube_pod_container_info" | jq '.data.result[] | {namespace: .metric.namespace, pod: .metric.pod, container: .metric.container, image: .metric.image}'
 ```
 
 **Extract Node Details** (curl + grep):
+
 ```
 curl -s "$PROMETHEUS_URL/api/v1/query?query=kube_node_info" | grep -oE '"(internal_ip|kernel_version|os_image|pod_cidr|container_runtime_version|kubelet_version)"\s*:\s*"[^"]+"'
 ```

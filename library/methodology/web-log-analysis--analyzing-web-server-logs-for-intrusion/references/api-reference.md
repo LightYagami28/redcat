@@ -7,6 +7,7 @@
 ```
 
 ## Python re Module - Log Parsing
+
 ```python
 import re
 pattern = re.compile(
@@ -33,9 +34,8 @@ reader.close()
 
 ## Attack Signature Categories
 
-
 | Type | Example Pattern | Severity |
-| ------|----------------|----------|
+| ------ | ---------------- | ---------- |
 | SQLi | `UNION SELECT`, `OR 1=1`, `SLEEP()` | Critical |
 | LFI | `../../etc/passwd`, `php://filter` | High |
 | XSS | `<script>`, `onerror=`, `javascript:` | High |
@@ -44,9 +44,8 @@ reader.close()
 
 ## Scanner User-Agent Signatures
 
-
 | Tool | UA Pattern |
-|------|-----------|
+| ------ | ----------- |
 | Nikto | `Nikto/2.x` |
 | sqlmap | `sqlmap/1.x` |
 | DirBuster | `DirBuster-1.0` |

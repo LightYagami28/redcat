@@ -2,7 +2,6 @@
 
 > Methodology for auditing command-line tools, local agents, build tooling, and developer utilities.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -29,6 +28,7 @@
 - Argument injection via special characters (`--`, `;`, `|`, `` ` ``, `$()`)
 
 **Audit pattern:**
+
 ```text
 User input / config value → string interpolation → shell execution
 Check: Is the input sanitized? Is parameterized execution used (execvp vs system)?
@@ -76,6 +76,7 @@ Check: Is the input sanitized? Is parameterized execution used (execvp vs system
 ## Attack Scenarios
 
 ### Malicious Repository Clone
+
 ```
 Attacker creates repo with:
 ├── .gitconfig / .gitattributes (config poisoning)
@@ -84,6 +85,7 @@ Attacker creates repo with:
 ├── Makefile with embedded commands
 └── Crafted config files (.eslintrc, .prettierrc, etc.)
 ```
+
 User clones and runs any tool → arbitrary code execution.
 
 ### Dependency Confusion
@@ -95,6 +97,7 @@ Package manager resolves public (higher version) → attacker code executes
 ```
 
 ### Argument Injection
+
 ```
 CLI tool: tool --output $USER_SUPPLIED_FILENAME
 Attacker supplies: "--config=/evil/path" or "; rm -rf /"

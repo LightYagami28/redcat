@@ -27,7 +27,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| -------------------------|-----------|-----------|
+| ------------------------- | ----------- | ----------- |
 | Nginx `location` + `alias` — `location` missing trailing slash | Off-by-slash alias traversal: request `/prefix../target` | [reverse-proxy-misconfiguration-overview.md](references/reverse-proxy-misconfiguration-overview.md) |
 | Global `root` directive, no `location /` block | Missing root location: request `/nginx.conf` at server root | [reverse-proxy-misconfiguration-overview.md](references/reverse-proxy-misconfiguration-overview.md) |
 | Endpoint returns 403 → 200 with `X-Forwarded-For: 127.0.0.1` | X-Forwarded-For IP ACL bypass | [x-forwarded-for-ip-acl-bypass.md](references/x-forwarded-for-ip-acl-bypass.md) |
@@ -66,7 +66,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Core Technique Guides
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [reverse-proxy-misconfiguration-overview.md](references/reverse-proxy-misconfiguration-overview.md) | Nginx alias/root flaws, X-Forwarded-For spoofing, Caddy template injection, detection tools |
 | [nginx-trim-inconsistency-acl-bypass.md](references/nginx-trim-inconsistency-acl-bypass.md) | Nginx exact-match ACL bypass via backend trim chars; Flask/Spring SSRF via `@`/`;@`; AWS WAF line folding |
 | [apache-confusion-attacks.md](references/apache-confusion-attacks.md) | Apache %3F truncation, DocumentRoot escape, handler confusion → RCE (9 CVEs, Apache < 2.4.60) |
@@ -77,7 +77,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Access Control Bypass
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [x-forwarded-for-ip-acl-bypass.md](references/x-forwarded-for-ip-acl-bypass.md) | X-Forwarded-For / X-Real-IP spoofing bypasses IP allowlists on internal endpoints |
 | [apache-mod-proxy-hop-by-hop-forwarded-header-stripping-cve-2022-31813.md](references/apache-mod-proxy-hop-by-hop-forwarded-header-stripping-cve-2022-31813.md) | Apache mod_proxy CVE-2022-31813: hop-by-hop header strips X-Forwarded-For, makes backend see no forwarding headers |
 | [waf-bypass-url-encoding-semicolon-path-deserialization.md](references/waf-bypass-url-encoding-semicolon-path-deserialization.md) | WAF bypass via URL encoding differential + Tomcat semicolon path normalization + Java deserialization RCE |
@@ -85,7 +85,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### CDN and Cloud Trust Model Exploits
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [cloudflare-cross-tenant-waf-bypass.md](references/cloudflare-cross-tenant-waf-bypass.md) | Cross-tenant WAF bypass via shared Cloudflare Origin Pull cert or shared IP ranges |
 | [cloud-psl-cookie-tossing-session-fixation.md](references/cloud-psl-cookie-tossing-session-fixation.md) | Cookie tossing on cloud parent domains missing from PSL → session fixation ATO |
 | [http3-connection-contamination-first-request-routing.md](references/http3-connection-contamination-first-request-routing.md) | HTTP/3 connection coalescing + first-request routing → cross-subdomain contamination |
@@ -94,7 +94,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Standards & Specifications
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [rfc8941-structured-fields.md](references/rfc8941-structured-fields.md) | Structured Field Values for HTTP — header parsing rules, data types |
 | [rfc9110-http-semantics.md](references/rfc9110-http-semantics.md) | HTTP Semantics — proxy behavior, forwarding, Via header, message transformations |
 | [rfc9111-http-caching.md](references/rfc9111-http-caching.md) | HTTP Caching — Cache-Control, freshness, revalidation, shared vs private caches |

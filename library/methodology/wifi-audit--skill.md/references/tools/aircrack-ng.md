@@ -1,6 +1,7 @@
 # aircrack-ng — Suite Completa 802.11
 
 ## airmon-ng
+
 ```bash
 airmon-ng check kill          # matar procesos interferentes
 airmon-ng start wlan0         # activar monitor → wlan0mon

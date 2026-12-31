@@ -11,7 +11,7 @@ Verification mail sent to your OpenHunt registration addresses (`@bugcrowdninja.
 There are exactly three subcommands (pure stdlib, no per-mailbox argument, no flags):
 
 | Command | Purpose |
-|---|---|
+| --- | --- |
 | `openhunt mail list [N]` | Newest `N` message headers (default 15) |
 | `openhunt mail read <id>` | Full body of message `<id>` (HTML auto-converted to text) |
 | `openhunt mail search <term>` | Messages whose **subject** matches `<term>` |
@@ -143,7 +143,7 @@ Multiple accounts share the one inbox. Run `openhunt mail list` and read the mes
 ## Troubleshooting
 
 | Problem | Solution |
-|---|---|
+| --- | --- |
 | `mail: configure secrets.json['nylas'] …` | Nylas `api_key`/`grant_id` not set — run `openhunt config` |
 | `mail: Nylas API 401/403 …` | `api_key` or `grant_id` invalid/expired — re-check in `openhunt config` |
 | No matching message | Not arrived yet — wait and re-run `openhunt mail list`; confirm the registration request succeeded (check the HTTP response) and the `To:` address is correct |

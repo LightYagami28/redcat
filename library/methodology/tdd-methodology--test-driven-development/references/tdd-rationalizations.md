@@ -3,7 +3,7 @@
 Use this when speed, confidence, or sunk cost makes test-first discipline feel optional.
 
 | Shortcut | Reality |
-| ---|---|
+| --- | --- |
 | “Too simple to test” | Small code still breaks; a focused test is usually cheap. |
 | “I will test after” | Tests-after are biased by the implementation and may only document what was built. |
 | “Manual testing is faster” | Manual checks are not repeatable and vanish under refactor pressure. |

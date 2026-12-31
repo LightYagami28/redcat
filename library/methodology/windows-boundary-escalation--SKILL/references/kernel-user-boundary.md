@@ -43,7 +43,7 @@ surface; `byovd_kernel_rw.c` shows the EPROCESS-walk + token-copy skeleton.
 ## Modern 2024-2026 Variants (verified)
 
 | CVE | Component | Class | Notes |
-|-----|-----------|-------|-------|
+| ----- | ----------- | ------- | ------- |
 | **CVE-2025-24983** | `win32k` | Use-after-free | Patched March 2025 Patch Tuesday; **exploited in the wild** (ESET-reported), LPE to SYSTEM via UAF in window objects. CVSS 7.0. |
 | **CVE-2025-62573** | `dxgkrnl` (DirectX Graphics Kernel) | UAF / race | EoP, local vector, CVSS 7.0. Graphics kernel reachable via preview/thumbnail/RDP. |
 | **CVE-2025-55224** | `win32k` GRFX | Race condition | Local EoP; timing-win exploitable via thread affinity / scheduler stress. |

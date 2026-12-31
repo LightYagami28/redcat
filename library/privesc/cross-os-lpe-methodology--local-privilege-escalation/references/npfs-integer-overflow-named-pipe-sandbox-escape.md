@@ -53,6 +53,7 @@ Trigger: AppContainer/restricted process, pipe name w/ `LOCAL\` prefix + backsla
 **Manager: `_WNF_STATE_DATA`** — limited r/w up to 0x1000 bytes via WNF state query/update APIs; initial primitive for controlled pointer manipulation.
 
 **Worker: `_TOKEN`:**
+
 ```c
 // Arbitrary write: NtSetInformationToken w/ TokenDefaultDacl
 // SepAppendDefaultDacl performs memcpy to pointer inside TOKEN

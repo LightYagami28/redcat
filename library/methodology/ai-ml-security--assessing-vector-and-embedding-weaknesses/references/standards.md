@@ -9,7 +9,7 @@
 ## MITRE ATLAS
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | AML.T0024 | Exfiltration via ML Inference API | Parent technique: query/embedding access is abused to exfiltrate source data. |
 | AML.T0024.000 | Infer Training Data Membership | Membership-inference probe determines whether a record is in the corpus. |
 | AML.T0024.001 | Invert ML Model | Embedding inversion reconstructs source text from vectors. |
@@ -19,7 +19,7 @@
 ## OWASP Top 10 for LLM Applications (2025)
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | LLM08 | Vector and Embedding Weaknesses | The core risk class under test (inversion, leakage, poisoning). |
 | LLM02 | Sensitive Information Disclosure | Inversion/membership leakage discloses sensitive source data. |
 | LLM01 | Prompt Injection | Indirect injection delivered through poisoned retrieval. |
@@ -27,7 +27,7 @@
 ## Weakness class to control mapping
 
 | Weakness | Control |
-|----------|---------|
+| ---------- | --------- |
 | Embedding inversion | Authenticate + rate-limit embedding endpoint; avoid exposing raw scores. |
 | Membership inference | Restrict similarity-score exposure; add query auditing. |
 | Cross-tenant leakage | Server-side tenant filters or per-tenant collections/namespaces. |

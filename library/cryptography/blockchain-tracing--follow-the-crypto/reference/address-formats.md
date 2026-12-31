@@ -23,7 +23,7 @@ address "doesn't exist," and drop a live lead.
 ## Bitcoin
 
 | Prefix | Encoding | Type | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | `1` | Base58Check | P2PKH (legacy) | Oldest format. Long-lived reused addresses are common here. |
 | `3` | Base58Check | P2SH | Multisig, and also wrapped SegWit — you cannot tell which from the address alone, only from a spend. |
 | `bc1q` | Bech32 | P2WPKH / P2WSH | Native SegWit. Always lowercase in canonical form; mixed case is invalid, not a checksum. |
@@ -58,7 +58,7 @@ mistyped.
 ## Other common chains
 
 | Chain | Shape | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Litecoin | `L`, `M`, `ltc1` | `M` is its P2SH range; visually similar to Bitcoin, easy to misroute. |
 | Bitcoin Cash | Legacy Base58, or CashAddr with a `bitcoincash:` prefix | The same underlying hash renders in two incompatible formats. |
 | Dogecoin | `D` | Base58, Bitcoin-derived. |

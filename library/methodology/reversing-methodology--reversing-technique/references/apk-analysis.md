@@ -24,6 +24,7 @@ jadx -d ./decompiled sample.apk
 ```
 
 If `jadx`/`aapt2` unavailable, use Python:
+
 ```python
 import zipfile
 with zipfile.ZipFile("sample.apk") as z:
@@ -88,7 +89,6 @@ Use smali when jadx output is damaged by obfuscation.
 
 ### Network communication
 
-
 1. Search for URL/IP construction: `URL`, `HttpURLConnection`, `OkHttp`, `Retrofit`, `Volley`
 2. Check for hardcoded endpoints in strings, SharedPreferences, assets, or raw resources
 3. Firebase: `google-services.json` in assets, Firebase Realtime DB URLs
@@ -97,14 +97,12 @@ Use smali when jadx output is damaged by obfuscation.
 
 ### Crypto and obfuscation
 
-
 1. `javax.crypto.*` usage: `Cipher`, `SecretKeySpec`, `IvParameterSpec`
 2. Custom encoding: XOR loops, Base64, character shifting
 3. Hardcoded keys in source, assets, or native libraries
 4. String encryption: look for methods called at static init that decrypt string arrays
 
 ### Dynamic loading
-
 
 1. `DexClassLoader` / `PathClassLoader` — loading DEX at runtime (dropper behavior)
 2. `Class.forName()` + `Method.invoke()` — reflection-based execution

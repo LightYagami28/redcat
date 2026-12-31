@@ -9,7 +9,6 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ### Attack Surface
 
-
 | Alias | Name |
 |-------|------|
 | `tabnab-surface-ugc-links` | Tabnabbing: User Content Areas with External Links |

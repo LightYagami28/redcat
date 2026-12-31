@@ -211,7 +211,7 @@ sha256sum handshake_capture-01.cap > evidence_hashes.txt
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **4-Way Handshake** | WPA/WPA2 authentication exchange between client and AP that derives session keys from the PSK, captured for offline password cracking |
 | **PMKID** | Pairwise Master Key Identifier included in the first EAPOL frame from the AP, allowing password cracking without capturing the full handshake or requiring a connected client |
 | **Monitor Mode** | Wireless interface mode that captures all wireless frames on a channel without associating with any access point |
@@ -234,6 +234,7 @@ sha256sum handshake_capture-01.cap > evidence_hashes.txt
 **Context**: A financial services company wants to assess the security of their wireless networks. They have three SSIDs: Corp-WiFi (WPA2-Enterprise for employees), Guest-WiFi (WPA2-PSK for visitors), and IoT-WiFi (WPA2-PSK for IoT devices). The assessment is authorized to test all three networks.
 
 **Approach**:
+
 1. Scan for all three SSIDs and identify their BSSIDs, channels, and encryption types
 2. Verify that Corp-WiFi uses 802.1X/EAP by examining beacon frames -- confirmed, no PSK to crack
 3. Capture the 4-way handshake for Guest-WiFi by deauthenticating a connected device and capturing the reconnection
@@ -243,6 +244,7 @@ sha256sum handshake_capture-01.cap > evidence_hashes.txt
 7. Recommend migrating Guest-WiFi to a captive portal with per-session passwords and strengthening IoT-WiFi to a 20+ character passphrase
 
 **Pitfalls**:
+
 - Sending excessive deauth frames that disrupt legitimate wireless users beyond the test scope
 - Not using a wireless adapter that supports the target network's frequency band (2.4 GHz vs 5 GHz)
 - Attempting to crack WPA3-SAE networks with traditional handshake capture (SAE is resistant to offline attacks)

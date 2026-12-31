@@ -43,7 +43,7 @@ Work through the four core questions honestly and specifically. Focus on events 
 **Timeline**
 
 | Time | Event |
-| ------|-------|
+| ------ | ------- |
 | [When] | [What happened] |
 | [When] | [What happened] |
 | [When] | [What happened] |

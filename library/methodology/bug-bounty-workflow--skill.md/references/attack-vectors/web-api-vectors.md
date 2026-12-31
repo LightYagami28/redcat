@@ -4,7 +4,6 @@ Quick reference for all major web and API attack classes.
 
 ## Authentication
 
-
 - JWT `alg:none`, weak secret, expired token acceptance
 - OAuth: state CSRF, redirect_uri manipulation, token leakage in referrer
 - Password reset: host header injection in reset link, predictable token, no expiry, concurrent reuse
@@ -14,7 +13,6 @@ Quick reference for all major web and API attack classes.
 
 ## Authorization
 
-
 - IDOR: horizontal (peer resources), vertical (admin resources)
 - Mass assignment: undocumented fields (`role`, `is_admin`, `balance`)
 - Function-level auth: middleware checks but handler does not
@@ -23,7 +21,6 @@ Quick reference for all major web and API attack classes.
 - Email confirmation bypass → SSO takeover → full privilege escalation
 
 ## Injection
-
 
 - SQLi: error-based, time-based, UNION, blind
 - CSV injection: leading `=`, `+`, `-`, `@` in exported spreadsheet fields
@@ -38,7 +35,6 @@ Quick reference for all major web and API attack classes.
 
 ## Cross-Site
 
-
 - XSS: reflected, stored, DOM; SVG upload, Markdown renderer
 - CSRF: missing token, SameSite not set
 - CORS: wildcard with credentials, null origin accepted
@@ -49,7 +45,6 @@ Quick reference for all major web and API attack classes.
 
 ## Business Logic
 
-
 - Negative/zero quantities
 - Coupon stacking
 - Workflow step skip
@@ -59,7 +54,6 @@ Quick reference for all major web and API attack classes.
 - CD key / license key extraction via API manipulation
 
 ## Advanced
-
 
 - HTTP request smuggling: CL.TE, TE.CL → session hijack → mass account takeover
 - Cache poisoning: X-Forwarded-Host, X-Original-URL → stored XSS on sensitive pages
@@ -72,7 +66,6 @@ Quick reference for all major web and API attack classes.
 
 ## Infrastructure Misconfiguration
 
-
 - Exposed CI/CD: Jenkins, CircleCI, GitLab CI without authentication
 - Exposed monitoring: Grafana dashboards with internal metrics and credentials
 - Exposed Kubernetes API: no auth → full cluster access → container RCE
@@ -80,7 +73,6 @@ Quick reference for all major web and API attack classes.
 - Exposed admin panels: Jira, Confluence, Phabricator from leaked certificates
 
 ## Credential & Secret Exposure
-
 
 - GitHub tokens in compiled apps (.env in Electron .asar files)
 - API keys in JavaScript bundles
@@ -90,7 +82,6 @@ Quick reference for all major web and API attack classes.
 - Leaked certificates granting access to internal services
 
 ## Information Disclosure
-
 
 - Stack traces, DB errors
 - API keys in JS bundles / git history

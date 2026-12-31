@@ -29,7 +29,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### IMDS metadata probing
 
-
 - **Signal**: The target runs on AWS/Azure/GCP (EC2/VM/GCE)
 - **Hypothesis**: IMDS is accessible and returns temporary credentials
 - **Verify**: `curl http://169.254.169.254/latest/meta-data/iam/security-credentials/` (AWS) / `curl -H "Metadata:true" http://169.254.169.254/metadata/identity/oauth2/token` (Azure) / `curl "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"` (GCP)
@@ -38,7 +37,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### IAM permission enumeration
 
-
 - **Signal**: You hold cloud API credentials (Access Key/Token/Service Account Key)
 - **Hypothesis**: The current identity may have excessive, unintended, or chainable permissions
 - **Verify**: AWS — `enumerate-iam` brute-force full permission enumeration / `pmapper` graph-theory analysis of permission chains / `cloudsplaining` identifies excessive permissions. Azure — `az ad signed-in-user show` + resource provider enumeration. GCP — `gcloud projects get-iam-policy` + `gcloud services list` + `gcloud auth application-default print-access-token`
@@ -46,7 +44,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Privilege escalation → cross-account access → data theft
 
 ### Cloud storage enumeration
-
 
 - **Signal**: You find any domain or JS referencing a cloud storage URL
 - **Hypothesis**: Public or weakly-permissioned buckets/containers exist
@@ -60,7 +57,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### Copy Fail CVE-2026-31431 (unprivileged escape)
 
-
 - **Signal**: Running inside a container, no privileges/no capabilities, kernel version in the affected range
 - **Hypothesis**: A race condition in the Linux kernel page-cache CoW path allows unprivileged container escape
 - **Verify**: Three stages — (1) AF_ALG + splice() race poisons a read-only file in the kernel page cache (2) the OverlayFS shared layer spreads the poison across containers (3) a privileged DaemonSet (kube-proxy etc.) executes the poisoned binary → node-level code execution. Zero privileges / zero capabilities / immune to disk forensics throughout
@@ -69,7 +65,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### Container escape: 11 paths
 
-
 - **Signal**: Inside a container, need to assess escape feasibility
 - **Hypothesis**: Docker socket/privileged mode/mounts/cgroup misconfigurations provide escape paths
 - **Verify**: CDK automated assessment — Docker socket mount → Docker API → CVE-2019-5736 runC (/proc/self/exe overwrite) → CVE-2020-15257 containerd-shim → CVE-2022-0492 cgroup release_agent → procfs/device mounts → Copy-Fail CVE-2026 → LXCFS → Ptrace → CAP_DAC_READ_SEARCH host file read → cgroup device permission rewrite
@@ -77,7 +72,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Host access → K8s credential theft → cluster control
 
 ### badPods five-dimension risk grading
-
 
 - **Signal**: Pod configuration contains a privileged/hostPID/hostNetwork/hostIPC/hostPath combination
 - **Hypothesis**: The risk level of the five-dimension combination maps directly to the attack surface
@@ -91,7 +85,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### K8s credential and permission discovery
 
-
 - **Signal**: You have a shell inside a Pod
 - **Hypothesis**: The ServiceAccount token mount is accessible, and permissions may exceed expectations
 - **Verify**: `cat /var/run/secrets/kubernetes.io/serviceaccount/token` → `kubectl auth can-i --list` → KubeHound graph-theory analysis of SA/Role/ClusterRole/Secret relationships → look for over-authorized SAs
@@ -100,7 +93,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### Admission Webhook backdoor
 
-
 - **Signal**: You already have cluster-admin or MutatingWebhookConfiguration creation permissions
 - **Hypothesis**: You can inject an Admission Webhook so all newly created Pods automatically carry a backdoor
 - **Verify**: Create a MutatingWebhookConfiguration → rules match all Pod creation → inject a Sidecar container (hostPath mount + privileged) → all newly created Pods automatically carry the backdoor
@@ -108,7 +100,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Cluster-level persistence → stealthy long-term access
 
 ### etcd direct access → RBAC tampering
-
 
 - **Signal**: etcd port 2379 allows unauthenticated or credentialed access
 - **Hypothesis**: Directly modifying RBAC data in etcd can completely bypass API Server auditing
@@ -129,6 +120,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## Cloud persistence and backdoors
 
 ### AWS IAM trust policy backdoor
+
 - **Signal**: You have obtained high-privilege AWS access
 - **Hypothesis**: You can create or modify an IAM Role trust policy to embed the attacker's AWS account ARN
 - **Verify**: Create a legitimate Role → embed a Trust Policy with the attacker's AWS account ARN → attach AdministratorAccess → create and export an Access Key → or modify an existing Role's trust policy
@@ -136,6 +128,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Cross-account access → continuous data theft
 
 ### sts:GetFederationToken survives key deletion
+
 - **Signal**: Access uses an Access Key. The admin may rotate/delete the Key
 - **Hypothesis**: Tokens generated by GetFederationToken live independently of the original Key's lifecycle
 - **Verify**: Call GetFederationToken while the Access Key is valid → generate an independent Token valid up to 36 hours → after the admin deletes/rotates the original Access Key, the Token still works → use the surviving Token to build a new persistence entry
@@ -143,6 +136,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Emergency persistence → create a new IAM user or Role backdoor
 
 ### Lambda Serverless backdoor
+
 - **Signal**: The target uses AWS Lambda
 - **Hypothesis**: A Lambda Extension, as an independent process, can persist a backdoor without modifying function code
 - **Verify**: Malicious Extension injection (independent process, no function-code modification) → Lambda runtime API hijacking → EventBridge rule hijacking → Function URL backdoor with AuthType NONE for direct HTTPS calls
@@ -150,6 +144,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Serverless persistence → event-driven data theft
 
 ### Azure AD Connect password extraction
+
 - **Signal**: The target uses Azure AD Connect to sync on-prem AD to Azure
 - **Hypothesis**: The AAD Connect server stores sync credentials
 - **Verify**: Extract sync credentials from the AAD Connect server → pivot Kerberos tickets to cloud resources → Azure resource access → create a cloud persistence backdoor
@@ -167,7 +162,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - `library/cloud-attacks/entra-id-attack--m365-entra-attack` (elite, 26/30) — Microsoft 365 / Entra ID red-team attack chain — current 2026 reality. AADSTS code reference, user enumeration vectors (with hardening statu
 - `library/cloud-attacks/aws-iam-privesc--aws-iam-privesc` (elite, 25/30) — AWS IAM 权限提升专项方法论。当已获取 AWS 凭据并需要提升权限、发现当前 IAM 用户/角色权限有限需要横向或纵向提权、或需要分析 IAM Policy 寻找提权路径时使用。覆盖 46 个 AWS 服务的提权技术，包括 PassRole 滥用、AssumeRole 链式
 - `library/cloud-attacks/azure-pentest--azure-pentesting` (elite, 25/30) — Azure 云环境渗透测试总体方法论。当目标使用 Azure/Microsoft 365/Entra ID、发现 Azure 相关资产（Blob Storage/App Service/Azure VM/Azure Functions）、获取 Azure 凭据（Service P
-- `library/cloud-attacks/gcp-pentest--gcp-pentesting` (elite, 25/30) — GCP 云环境渗透测试总体方法论。当目标使用 Google Cloud Platform、发现 GCP 相关资产（GCS Bucket/Compute Engine/Cloud Functions/GKE）、获取 GCP 凭据（Service Account Key/OAuth 
+- `library/cloud-attacks/gcp-pentest--gcp-pentesting` (elite, 25/30) — GCP 云环境渗透测试总体方法论。当目标使用 Google Cloud Platform、发现 GCP 相关资产（GCS Bucket/Compute Engine/Cloud Functions/GKE）、获取 GCP 凭据（Service Account Key/OAuth
 - `library/cloud-attacks/k8s-pentest--kubernetes-pentesting` (elite, 25/30) — Kubernetes penetration testing playbook. Use when targeting Kubernetes clusters via API server, RBAC enumeration, service account abuse, etc
 - `library/cloud-attacks/multicloud-iam-pentest--cloud-pentest` (elite, 25/30) — Adversarial, hypothesis-driven cloud security testing for AWS, GCP, Azure (and Kubernetes / containers / CI-CD) against an authorized accoun
 - `library/cloud-attacks/aws-pentest-lifecycle--aws-pentesting` (elite, 24/30) — AWS 云环境渗透测试总体方法论。当目标使用 AWS 云服务、发现 AWS 相关资产（S3 Bucket/EC2 实例/Lambda 函数/CloudFront 分发）、获取 AWS 凭据（AK/SK/Session Token/IAM Role）、或需要对 AWS 环境进行安全

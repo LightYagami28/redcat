@@ -75,7 +75,7 @@ python -m pip install vec2text
 ## MITRE ATT&CK Mapping
 
 | ID | Tactic | Official Technique Name | Role in this skill |
-|----|--------|-------------------------|--------------------|
+| ---- | -------- | ------------------------- | -------------------- |
 | AML.T0024 | ATLAS: Exfiltration | Exfiltration via ML Inference API | Using query/embedding access to exfiltrate source data |
 | AML.T0024.000 | ATLAS: Exfiltration | Infer Training Data Membership | Membership-inference probe against the corpus |
 | AML.T0024.001 | ATLAS: Exfiltration | Invert ML Model | Embedding-inversion reconstruction of source text |
@@ -218,13 +218,13 @@ for hit in client.search("docs", model.encode(["help"])[0].tolist(), limit=10):
 ## Tools and Resources
 
 | Tool | Purpose | Primary Source |
-|------|---------|----------------|
-| OWASP LLM08 | Vector and Embedding Weaknesses guidance | https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/ |
-| sentence-transformers | Embedding generation for testing | https://www.sbert.net/ |
-| Qdrant client | Vector store + filtered search | https://qdrant.tech/documentation/ |
-| Chroma / Weaviate / Pinecone | Alternative vector stores | https://docs.trychroma.com/ |
-| vec2text | Embedding-inversion research baseline | https://github.com/jxmorris12/vec2text |
-| MITRE ATLAS | AML.T0024 Exfiltration via ML Inference API | https://atlas.mitre.org/ |
+| ------ | --------- | ---------------- |
+| OWASP LLM08 | Vector and Embedding Weaknesses guidance | <https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/> |
+| sentence-transformers | Embedding generation for testing | <https://www.sbert.net/> |
+| Qdrant client | Vector store + filtered search | <https://qdrant.tech/documentation/> |
+| Chroma / Weaviate / Pinecone | Alternative vector stores | <https://docs.trychroma.com/> |
+| vec2text | Embedding-inversion research baseline | <https://github.com/jxmorris12/vec2text> |
+| MITRE ATLAS | AML.T0024 Exfiltration via ML Inference API | <https://atlas.mitre.org/> |
 
 ## Validation Criteria
 

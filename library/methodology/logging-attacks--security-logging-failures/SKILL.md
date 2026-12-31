@@ -20,7 +20,7 @@ Logging vulns include attacks **through** logs (injecting payloads processed by 
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Java application; `log4j-core` in dependencies or classpath | Log4Shell — JNDI injection via logged user input | [log4shell-detection.md](references/log4shell-detection.md) |
 | Java application; unknown logging library; user input in error messages | Log4Shell — test all input surfaces with `${jndi:dns://...}` probe | [log4shell-detection.md](references/log4shell-detection.md) |
 | WAF blocks `${jndi:` pattern | Log4Shell — WAF bypass via nested evaluation: `${${lower:j}ndi:...}` | [log4shell-detection.md](references/log4shell-detection.md) |

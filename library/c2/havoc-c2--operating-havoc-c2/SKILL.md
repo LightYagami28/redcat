@@ -28,7 +28,7 @@ mitre_attack:
 
 ## Overview
 
-Havoc is an open-source, modern command-and-control framework created by `@C5pider` (https://github.com/HavocFramework/Havoc). Its primary implant, the **Demon**, is written in C and assembly and was designed from the ground up for evasion: it supports indirect syscalls (Hell's Gate / Halo's Gate), return-address and stack spoofing, and sleep obfuscation techniques (Ekko / FOLIAGE) that encrypt the agent in memory while it sleeps. The **team server** is the backend that starts listeners, queues tasks, manages agent check-ins, and brokers operator connections over an encrypted WebSocket. Operators connect with the Havoc **client**, a Qt GUI.
+Havoc is an open-source, modern command-and-control framework created by `@C5pider` (<https://github.com/HavocFramework/Havoc>). Its primary implant, the **Demon**, is written in C and assembly and was designed from the ground up for evasion: it supports indirect syscalls (Hell's Gate / Halo's Gate), return-address and stack spoofing, and sleep obfuscation techniques (Ekko / FOLIAGE) that encrypt the agent in memory while it sleeps. The **team server** is the backend that starts listeners, queues tasks, manages agent check-ins, and brokers operator connections over an encrypted WebSocket. Operators connect with the Havoc **client**, a Qt GUI.
 
 Havoc's behavior is driven by a **Yaotl profile** — a configuration language forked from HashiCorp's HCL — which defines the team server, operators, listeners, and Demon defaults. Because Havoc has been observed in real intrusions and is favored for its evasion features, exercising it during authorized engagements is valuable for emulating advanced adversary tradecraft and for testing whether EDR and network sensors detect its HTTP(S) C2 and in-memory techniques. This skill covers building Havoc, writing a profile, launching the team server, generating Demon agents, and running post-exploitation and lateral movement.
 
@@ -87,7 +87,7 @@ make client-build
 Related techniques exercised by the workflow:
 
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1027.007 | Obfuscated Files or Information: Dynamic API Resolution (indirect syscalls) |
 | T1620 | Reflective Code Loading (in-memory .NET / BOF) |
 | T1055 | Process Injection |
@@ -248,16 +248,16 @@ Stop the team server (`Ctrl-C`) and revoke operator credentials at engagement en
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-| ----------|---------|------|
-| Havoc Framework | Source and releases | https://github.com/HavocFramework/Havoc |
-| Havoc Documentation | Official docs (teamserver, profiles, agent) | https://havocframework.com/docs |
-| Havoc Profiles | Sample Yaotl profiles | https://github.com/HavocFramework/Havoc/tree/main/profiles |
-| MITRE ATT&CK T1071.001 | Web Protocols | https://attack.mitre.org/techniques/T1071/001/ |
+| ---------- | --------- | ------ |
+| Havoc Framework | Source and releases | <https://github.com/HavocFramework/Havoc> |
+| Havoc Documentation | Official docs (teamserver, profiles, agent) | <https://havocframework.com/docs> |
+| Havoc Profiles | Sample Yaotl profiles | <https://github.com/HavocFramework/Havoc/tree/main/profiles> |
+| MITRE ATT&CK T1071.001 | Web Protocols | <https://attack.mitre.org/techniques/T1071/001/> |
 
 ## OPSEC and Detection Considerations
 
 | Demon feature | Purpose | Defender detection opportunity |
-|---------------|---------|--------------------------------|
+| --------------- | --------- | -------------------------------- |
 | Indirect syscalls (Hell's/Halo's Gate) | Bypass user-mode API hooks | Kernel ETW (Threat-Intelligence provider), call-stack anomalies |
 | Sleep obfuscation (Ekko) | Encrypt agent in memory while sleeping | Memory scanning between sleeps, timer-queue/ROP artifacts |
 | Stack spoofing | Hide implant in call stacks | Unbacked-memory thread start, spoofed-frame heuristics |

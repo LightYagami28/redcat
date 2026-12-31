@@ -44,7 +44,7 @@ powershell -ep bypass -c ". .\PrivescCheck.ps1; Invoke-PrivescCheck"
 ## Enumeration Areas
 
 | Category | What it enumerates |
-| ---|---|
+| --- | --- |
 | Services | Unquoted paths, weak DACLs, writable binaries |
 | Scheduled Tasks | Writable task scripts, privileged task actions |
 | Registry | AlwaysInstallElevated, autoruns, weak policy settings |
@@ -81,7 +81,7 @@ Invoke-PrivescCheck -Extended -Report privesc_report -Format HTML
 ## Severity Triage
 
 | Level | Meaning |
-|---|---|
+| --- | --- |
 | Info | All findings including informational (default) |
 | Low | Medium+ severity only |
 | Medium | High severity focus |
@@ -97,7 +97,7 @@ Invoke-PrivescCheck -Extended -Report privesc_report -Format HTML
 ## Relationship to Other Windows Skills
 
 | Skill | Best use |
-|---|---|
+| --- | --- |
 | `winpeas` | Broad, aggressive Windows privesc enumeration |
 | `watson` | Patch/CVE-focused post-exploitation triage |
 | `powerview` | AD privilege and domain attack-path discovery |

@@ -1,4 +1,5 @@
 # PATT Integration Standard
+>
 > Governs all `payloads/` files and future PATT curation sessions.
 
 ## File Format

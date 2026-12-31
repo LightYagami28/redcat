@@ -1,6 +1,6 @@
 # RFC 9112 — HTTP/1.1 (Security-Focused Extract)
 
-> Full specification: RFC 9112 (https://www.rfc-editor.org/rfc/rfc9112)
+> Full specification: RFC 9112 (<https://www.rfc-editor.org/rfc/rfc9112>)
 > Sections included: 2 (Message Format, Parsing, Version), 3 (Request Line, Request Target, Reconstructing Target URI), 4 (Status Line), 5 (Field Syntax, Obsolete Line Folding), 6 (Message Body, Transfer-Encoding, Content-Length, Message Body Length), 7 (Transfer Codings, Chunked), 8 (Incomplete Messages), 9 (Connection Management), 11 (Security Considerations)
 > Sections omitted: 1 (Introduction), 10 (Enclosing Messages as Data), 12 (IANA Considerations), 13 (References), Appendices, Acknowledgements, Index
 
@@ -55,6 +55,7 @@ Recipients of invalid request-line SHOULD return 400.
 ### 3.2. Request Target
 
 Four forms:
+
 - **origin-form**: `absolute-path [ "?" query ]` — most common
 - **absolute-form**: `absolute-URI` — used with proxies
 - **authority-form**: `uri-host ":" port` — only with CONNECT
@@ -198,6 +199,7 @@ Exploits differences in message parsing between HTTP processors to "smuggle" req
 **Root cause:** Two mechanisms for determining body length (Transfer-Encoding and Content-Length) allow crafted messages interpreted differently by front-end proxy and back-end server.
 
 **Mitigations:**
+
 - Transfer-Encoding overrides Content-Length when both present
 - Intermediaries forwarding such messages MUST remove Content-Length first
 - Servers MUST respond 400 when Transfer-Encoding and Content-Length conflict

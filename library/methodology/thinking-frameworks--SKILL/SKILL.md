@@ -122,7 +122,7 @@ Separation in Scale: Stable interface (API contract), evolving implementation â€
 When no separation dimension resolves the contradiction, scan the software-adapted inventive principles for inspiration:
 
 | Principle | Software Pattern |
-| -----------|-----------------|
+| ----------- | ----------------- |
 | Segmentation (#1) | Microservices, sharding, chunked processing |
 | Preliminary Action (#10) | Pre-computation, caching, warm-up, materialized views |
 | The Other Way Round (#13) | Push vs pull, invert control, event-driven instead of polling |
@@ -164,7 +164,7 @@ A completed TRIZ analysis produces:
 ## Anti-Patterns
 
 | Anti-Pattern | Symptom | Correction |
-| ---|---|---|
+| --- | --- | --- |
 | **Manufacturing contradictions** | Applying TRIZ to "which database should we use" when one is clearly better | Use it only for genuine "I need both opposite states" tension |
 | **Compromising instead of separating** | Accepting a midpoint on the trade-off curve without trying separation | Try all four separation dimensions before compromising |
 | **Skipping separation, jumping to principles** | Immediately scanning the 40 principles without trying time/space/condition/scale | Separation is the primary procedure; principles are the fallback |

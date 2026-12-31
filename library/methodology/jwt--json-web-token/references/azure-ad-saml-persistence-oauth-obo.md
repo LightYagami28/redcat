@@ -109,6 +109,7 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 **EXPLOIT:** Submit SAML assertion to ACS endpoint. Observe that application grants access and issues session for previously-revoked user.
 
 **POC progression:**
+
 1. Attacker registers `backdoor-app` while still assigned to `target-saml-app`
 2. Admin removes attacker from `target-saml-app` user assignments
 3. Attacker requests client_credentials token for `backdoor-app`

@@ -13,7 +13,7 @@ Severity: P2–P3 (arbitrary file read on AI infra, potential cred exfil).
 ## Indicators of Vulnerability
 
 | Signal | Interpretation |
-|--------|----------------|
+| -------- | ---------------- |
 | `No such file or directory: /etc/<name>` in error | Traversal resolving — absolute path confirmed by OS error |
 | File contents in training/processing logs | Successful local read via ML pipeline |
 | HTTP 200 with stage progression | File opened and consumed |
@@ -26,7 +26,7 @@ Severity: P2–P3 (arbitrary file read on AI infra, potential cred exfil).
 ## Attack Surface
 
 | Feature | Param/Field | Vector |
-|---------|-------------|--------|
+| --------- | ------------- | -------- |
 | Training data ingestion | `path`, `url`, `data_path`, `dataset_url` | Server reads referenced path |
 | Model upload metadata | `save_path`, `model_path`, `output_path` | Path controls read/write |
 | Dataset upload reference | `dataset_path`, `file_ref` | Server-side ref resolved |
@@ -57,6 +57,7 @@ Authorization: Bearer <token>
 **Error-message oracle:** random garbage → generic 400/404; traversal sequence → verbose OS `FileNotFoundError` with absolute resolved path. Behavioral diff confirms server-side resolution before any file readable.
 
 **Exploit flow:**
+
 1. Submit model creation with `path = "/../../../etc/passwd"`
 2. Open job's "View Logs"
 3. Training log contains `/etc/passwd` contents
@@ -99,7 +100,7 @@ Content-Type: application/json
 ### Payload Wordlist
 
 | Payload | Notes |
-|---------|-------|
+| --------- | ------- |
 | `/../../../etc/passwd` | Confirms Linux + traversal |
 | `/../../../../etc/shadow` | Tests priv level |
 | `/../../../proc/self/environ` | Env vars — API keys, cloud creds |

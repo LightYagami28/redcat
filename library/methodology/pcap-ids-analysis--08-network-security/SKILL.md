@@ -78,6 +78,7 @@ python scripts/pcap_analyzer.py --file traffic.pcapng --dns --http --top-talkers
 ```
 
 **Traffic Analysis Checklist:**
+
 ```
 [ ] Protocol distribution — any unexpected protocols?
 [ ] Top talkers — unusual source/destination combinations
@@ -92,6 +93,7 @@ python scripts/pcap_analyzer.py --file traffic.pcapng --dns --http --top-talkers
 
 **Beaconing Detection:**
 Beaconing shows as consistent time intervals between outbound connections:
+
 ```bash
 # tshark: extract connection timestamps to check for regularity
 tshark -r capture.pcap -Y "ip.dst == 203.0.113.10 and tcp.flags.syn==1" \
@@ -101,6 +103,7 @@ tshark -r capture.pcap -Y "ip.dst == 203.0.113.10 and tcp.flags.syn==1" \
 ```
 
 **DNS Tunneling Detection:**
+
 ```bash
 # Long DNS query names (>50 chars for subdomain) = likely tunneling
 tshark -r capture.pcap -Y "dns.qry.name.len > 50" \
@@ -116,6 +119,7 @@ tshark -r capture.pcap -Y "dns" -T fields -e dns.qry.name | \
 **When the user asks to create Suricata IDS rules:**
 
 **Suricata Rule Syntax Reference:**
+
 ```
 action protocol src_ip src_port -> dst_ip dst_port (options)
 ```
@@ -198,6 +202,7 @@ alert http $EXTERNAL_NET any -> $HOME_NET 80 (
 ```
 
 **Suricata Testing:**
+
 ```bash
 # Test rules against PCAP (offline)
 suricata -r capture.pcap -S custom.rules -l ./logs/
@@ -264,6 +269,7 @@ event connection_state_remove(c: connection) {
 **When the user provides firewall rules or asks to audit:**
 
 **iptables Review Checklist:**
+
 ```bash
 # View current rules
 iptables -L -n -v --line-numbers
@@ -276,6 +282,7 @@ iptables -L | grep "0.0.0.0"  # Any-source rules
 ```
 
 **iptables Security Checklist:**
+
 ```
 [ ] Default policy is DROP (not ACCEPT) for all chains
 [ ] INPUT chain: only established/related + specific allowed services
@@ -290,6 +297,7 @@ iptables -L | grep "0.0.0.0"  # Any-source rules
 ```
 
 **AWS Security Group Audit:**
+
 ```
 Rules that should NEVER exist in production:
 ✗ Inbound: 0.0.0.0/0 → Port 22 (SSH open to internet)
@@ -304,6 +312,7 @@ Rules that are acceptable:
 ```
 
 **Firewall Audit Report Template:**
+
 ```markdown
 ## Firewall Audit Report — [Device/Platform]
 
@@ -329,6 +338,7 @@ Rules that are acceptable:
 **When the user describes or provides a network architecture:**
 
 **Review Framework:**
+
 ```
 Zone Model (most to least trusted):
   Internal (Core) → DMZ → Internet
@@ -362,7 +372,7 @@ python scripts/pcap_analyzer.py --file capture.pcap --detect-beaconing --output 
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-| -----------|---------------|
+| ----------- | --------------- |
 | Discovered services from recon | ← Skill 01 (Recon & OSINT) |
 | Network IOCs for threat correlation | → Skill 06 (Threat Hunting) |
 | Network evidence for IR timeline | → Skill 07 (Incident Response) |

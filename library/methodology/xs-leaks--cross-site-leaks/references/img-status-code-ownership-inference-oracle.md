@@ -112,6 +112,7 @@ Sec-Fetch-Mode: no-cors
 ```
 
 Victim IS `alice`:
+
 ```
 HTTP/1.1 200 OK
 Content-Type: image/png
@@ -119,6 +120,7 @@ Content-Type: image/png
 ```
 
 Victim is NOT `alice`:
+
 ```
 HTTP/1.1 403 Forbidden
 → img.onerror fires → oracle returns false
@@ -140,7 +142,7 @@ Both produce `onerror`. For 3-state oracle: use `fetch` with `mode: 'no-cors'` a
 ### SameSite Cookie Behavior
 
 | Setting | Cross-origin `<img>` sends cookie? | Cross-origin `fetch` sends cookie? |
-| --------------------|-------------------------------------|-------------------------------------|
+| -------------------- | ------------------------------------- | ------------------------------------- |
 | No SameSite attr | Yes | Yes (with `credentials: 'include'`) |
 | `SameSite=None` | Yes | Yes (with `credentials: 'include'`) |
 | `SameSite=Lax` | Context-dependent (usually yes for img) | No (unless top-level nav) |

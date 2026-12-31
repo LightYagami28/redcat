@@ -38,6 +38,7 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 ## When to Activate This Skill
 
 ### Direct Creativity Requests
+
 - "be creative", "be more creative", "think creatively"
 - "deep thinking", "use deep thinking", "think deeply"
 - "diverse ideas", "different perspectives", "varied approaches"
@@ -45,6 +46,7 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 - "creative solution", "innovative approach"
 
 ### Creative Content Tasks
+
 - Creative writing (stories, poems, jokes, narrative)
 - Idea generation and brainstorming sessions
 - Content creation (blog posts, social media, marketing)
@@ -52,6 +54,7 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 - Artistic concepts and creative direction
 
 ### Quality + Diversity Requirements
+
 - Need to avoid formulaic or typical responses
 - Want high-quality creative solutions
 - Require both quality AND diversity in output
@@ -59,6 +62,7 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 - Seek breakthrough ideas
 
 ### Technical Creativity (Uses Workflow)
+
 - Creative algorithms or data structures
 - Novel system architectures
 - Innovative engineering solutions

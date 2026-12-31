@@ -13,12 +13,10 @@ Machine has for a host. Single-source and minimal by design; run it together wit
 
 ## When to reach for it
 
-
 - Quick passive recovery of historical URLs/params for a domain.
 - To cross-check / supplement gau output from the Wayback source specifically.
 
 ## Key flags
-
 
 - `waybackurls <domain>` or domains on stdin (no resolution, no probing).
 - `--dates` prefix each URL with its archive timestamp.
@@ -26,6 +24,7 @@ Machine has for a host. Single-source and minimal by design; run it together wit
 - It is deliberately flag-light; post-process with `sort -u`, `grep`, `unfurl`.
 
 ## Safe invocation
+
 ```bash
 # Wayback URLs for the host, keep parameterized ones, de-dup
 waybackurls target.example.com | grep '?' | sort -u > wayback-params.txt
@@ -35,12 +34,10 @@ waybackurls target.example.com | grep '?' | sort -u > wayback-params.txt
 
 ## Evidence to capture
 
-
 - De-duplicated historical URL list (provenance for endpoint/param candidates).
 - Parameterized URLs feed arjun (param mining) and ffuf/nuclei (value fuzzing).
 
 ## Scope & rate caveats
-
 
 - Historical only — URLs may be dead or out of scope now. Re-probe with httpx and
   re-validate against the Rules of Engagement before targeting.

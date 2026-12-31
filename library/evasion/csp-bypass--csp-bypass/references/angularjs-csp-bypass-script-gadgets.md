@@ -219,7 +219,7 @@ document.body.appendChild(script);
 **Common dangerous allowlist entries:**
 
 | Allowlisted Host | Dangerous Gadget |
-|---|---|
+| --- | --- |
 | `*.google.com` | AngularJS in reCAPTCHA |
 | `www.google-analytics.com` | JSONP-like endpoints |
 | `www.googletagmanager.com` | Angular bundles |

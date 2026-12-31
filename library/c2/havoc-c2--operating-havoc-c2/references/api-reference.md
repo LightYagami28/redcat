@@ -1,11 +1,11 @@
 # Havoc C2 Command Reference
 
-Source: Havoc Documentation (https://havocframework.com/docs) and Demon console.
+Source: Havoc Documentation (<https://havocframework.com/docs>) and Demon console.
 
 ## Build (from source)
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `git clone https://github.com/HavocFramework/Havoc.git` | Clone the framework |
 | `make ts-build` | Build the team server binary |
 | `make client-build` | Build the Qt client binary |
@@ -13,7 +13,7 @@ Source: Havoc Documentation (https://havocframework.com/docs) and Demon console.
 ## Team server
 
 | Command / flag | Description |
-|----------------|-------------|
+| ---------------- | ------------- |
 | `./havoc server --profile FILE.yaotl` | Run team server with a Yaotl profile |
 | `-v`, `--verbose` | Show timestamps with messages |
 | `--debug` | Detailed operational logging |
@@ -24,7 +24,7 @@ Source: Havoc Documentation (https://havocframework.com/docs) and Demon console.
 ## Yaotl profile blocks
 
 | Block | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `Teamserver { Host, Port, Build {...} }` | Bind address/port and compiler/nasm paths |
 | `Operators { user "name" { Password } }` | Operator accounts |
 | `Listeners { Http {...} / Smb {...} }` | HTTP(S) and SMB listeners |
@@ -33,7 +33,7 @@ Source: Havoc Documentation (https://havocframework.com/docs) and Demon console.
 ## Demon agent commands
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `whoami`, `pwd`, `ls`, `ps`, `ipconfig` | Situational awareness |
 | `getprivs`, `token list` | Privilege/token enumeration |
 | `download FILE` / `upload SRC DST` | File transfer |
@@ -49,7 +49,7 @@ Source: Havoc Documentation (https://havocframework.com/docs) and Demon console.
 ## Payload generation (GUI: Attack -> Payload)
 
 | Option | Values |
-|--------|--------|
+| -------- | -------- |
 | Format | Windows Exe / Dll / Shellcode / Service Exe |
 | Architecture | x64 / x86 |
 | Sleep / Jitter | seconds / percent |

@@ -22,9 +22,11 @@ CSRF rarely ATO in isolation. High-impact when chained w/ IDOR, create-vs-update
 **Bug 1 — Stateful CSRF Bypass:** App skips CSRF validation if submitted email was previously associated with any account. Attacker registers their email on throwaway account, reuses in CSRF payload without valid token.
 
 **Bug 2 — Open Redirect in Confirmation Link:**
+
 ```text
 https://target.example.com/account/addEmail?email_ref=TOKEN&st=STATE&redirect_url=email_settings
 ```
+
 Changing `redirect_url=home` redirects victim silently, suppressing "secondary email added" popup.
 
 ### Full Attack Flow
@@ -122,6 +124,7 @@ Notification email arrives at attacker with victim's primary email and potential
 ## Variant 6: GraphQL Email Confirmation Mutation + Response Parameter Manipulation to Bypass 2FA
 
 **GraphQL bypass:**
+
 ```http
 POST /graphql HTTP/2
 Host: api.target.example.com

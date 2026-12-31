@@ -8,7 +8,6 @@ tags: [worker]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Structured methodology for finding DOM-based XSS by tracing user-controlled data (sources) through JavaScript code to dangerous output points (sinks). Unlike reflected/stored XSS, DOM XSS never touches server — vuln lives entirely in client-side code, invisible to server-side scanners.
 
 ---
@@ -29,7 +28,7 @@ Before taint analysis, collect all JavaScript executed by target:
 Before deep analysis, scan for high-probability patterns:
 
 | Pattern in JS Source | Likely Source → Sink | Priority |
-|---|---|---|
+| --- | --- | --- |
 | `location.hash` near `.innerHTML` | Hash fragment → HTML injection | Critical |
 | `URLSearchParams` near `document.write` | Query param → DOM write | Critical |
 | `postMessage` listener with `eval` | Cross-origin message → code exec | Critical |
@@ -43,7 +42,7 @@ Before deep analysis, scan for high-probability patterns:
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|---|---|---|
+| --- | --- | --- |
 | User input reaches `innerHTML` or `outerHTML` | Craft HTML payload with event handlers (`<img src=x onerror=...>`) | [references/dom-xss-sink-catalog.md](references/dom-xss-sink-catalog.md) |
 | User input reaches `eval()`, `setTimeout(string)`, `new Function()` | Inject JavaScript expression directly | [references/dom-xss-sink-catalog.md](references/dom-xss-sink-catalog.md) |
 | User input reaches `location.href` or `location.assign()` | Inject `javascript:` protocol URL | [references/dom-xss-sink-catalog.md](references/dom-xss-sink-catalog.md) |

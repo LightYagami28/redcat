@@ -80,18 +80,21 @@ curl "$URL/api/v4/templates/gitignores/$PAYLOAD%2ea"
 ## Example Requests and Responses
 
 **Stage 1:**
+
 ```
 HTTP/1.1 200 OK
 {"name":"Scala","content":"*.class\n*.log\n..."}
 ```
 
 **Stage 2:**
+
 ```
 HTTP/1.1 422 Unprocessable Entity
 {"message": "Import failed: /var/opt/app/shared/tmp/project_exports/root/test-import-a3f9c1d2/uploads/link.gitignore -> /etc/passwd"}
 ```
 
 **Stage 3:**
+
 ```
 HTTP/1.1 200 OK
 {"name":"link","content":"root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:..."}

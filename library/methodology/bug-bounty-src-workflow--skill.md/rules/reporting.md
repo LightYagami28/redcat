@@ -122,6 +122,7 @@ If A and B are independent bugs (different endpoints, different impact):
 ```
 
 Examples:
+
 ```
 IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice
 Missing auth on POST /api/admin/users allows unauthenticated creation of admin accounts
@@ -129,6 +130,7 @@ Stored XSS in profile bio field executes in admin panel — privilege escalation
 ```
 
 Bad (never use):
+
 ```
 IDOR vulnerability found
 Security issue in API

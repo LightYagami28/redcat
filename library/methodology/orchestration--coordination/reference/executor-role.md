@@ -12,7 +12,7 @@ Worker. Mission + chain context in, results out.
 The coordinator passes `role:` in the spawn prompt. Behavior differs by variant.
 
 | Variant | Job | Writes to | Forbidden to write |
-| ---------|-----|-----------|---------------------|
+| --------- | ----- | ----------- | --------------------- |
 | `explore` | Broad recon, observations only | `recon/`, `tools/`, own `experiments.md` row | `findings/` (cannot claim) |
 | `exploit` | End-to-end exploit a confirmed theory | `findings/finding-NNN/`, `tools/`, own `experiments.md` row | other agents' rows |
 | `default` | Use when neither variant fits | as exploit | as exploit |

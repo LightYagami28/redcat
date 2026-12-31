@@ -22,14 +22,12 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 ### Inputs
 
-
 - Facility type and industry vertical
 - Regulatory requirements (NERC CIP, IEC 62443, NIST CSF)
 - Existing network diagrams and asset inventories
 - Maintenance window schedules
 
 ### Activities
-
 
 1. Meet with operations, engineering, and IT security teams
 2. Define Purdue levels in scope and safety-critical exclusions
@@ -38,7 +36,6 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 5. Review prior assessment reports and known issues
 
 ### Outputs
-
 
 - Signed Rules of Engagement document
 - Assessment scope matrix (Purdue levels vs. activity types)
@@ -62,7 +59,6 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 6. Detect unauthorized devices and rogue connections
 
 ### Activities - Wireless Assessment
-
 
 1. Scan for wireless access points in OT areas using spectrum analyzer
 2. Identify wireless industrial protocols (WirelessHART, ISA100.11a, Zigbee)
@@ -103,7 +99,6 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 ### Report Structure
 
-
 1. Executive Summary (1 page)
 2. Scope and Methodology
 3. Asset Inventory Summary
@@ -117,7 +112,6 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 ### Priority Order
 
-
 1. **Immediate**: Block unauthorized cross-zone paths (enterprise to field devices)
 2. **30-day**: Implement DMZ between corporate IT and OT operations
 3. **60-day**: Deploy industrial protocol-aware firewalls between zones
@@ -129,7 +123,7 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 OT risk scoring must account for safety impact beyond traditional CIA triad:
 
 | Factor | Weight | Description |
-| --------|--------|-------------|
+| -------- | -------- | ------------- |
 | Safety Impact | 30% | Potential for physical harm to personnel or public |
 | Operational Impact | 25% | Production disruption or equipment damage |
 | Environmental Impact | 15% | Release of hazardous materials |

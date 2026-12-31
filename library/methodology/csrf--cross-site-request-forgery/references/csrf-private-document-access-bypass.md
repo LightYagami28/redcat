@@ -71,6 +71,7 @@ id=99999
 ```
 
 Also test with invalid token:
+
 ```
 id=99999&authenticity_token=INVALID_TOKEN_VALUE
 ```

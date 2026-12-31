@@ -18,7 +18,7 @@ The core principle: **Bug-bounty evidence is meant to convince a triager. Anythi
 Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript) potentially contains data that needs different treatment.
 
 | Category | Examples | Treatment |
-| ---|---|---|
+| --- | --- | --- |
 | **Your-account secrets** | Session cookies, OAuth tokens, refresh tokens, API keys | Always redact. Even in private bug-bounty platform attachments. Your account, your session — protect it. |
 | **Other users' PII** | Real names, emails, phone numbers, addresses, profile photos, account IDs | Redact unless explicitly demonstrating cross-account impact. Even then, mask faces and minimize the data you display. |
 | **Triager-useful metadata** | Trace IDs (`x-datadog-trace-id`), request IDs, server timestamps, your test account UID/email, GraphQL operation names, response shapes | **Leave visible** — these help the triager correlate to logs and reproduce. |
@@ -112,11 +112,13 @@ When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by 
 ### 3.3 Worked example — IDOR PoC body
 
 **Bad (leaks victim's full PII):**
+
 ```json
 {"data":{"contact":{"first_name":"Nadene","last_name":"Afton","email":"nadene.afton@example.com","phone":"+1-555-867-5309"}}}
 ```
 
 **Good (proves the bug, masks the PII):**
+
 ```json
 {"data":{"contact":{"first_name":"<REDACTED — real first name>","last_name":"<REDACTED — real last name>","email":"<REDACTED>@example.com","phone":"<REDACTED>"}}}
 ```
@@ -350,7 +352,7 @@ Quarterly, sweep your `~/security-research/` and `~/Downloads/` for stale HARs /
 ## 9. Pairing with Other Skills
 
 | For this question / task | Use this skill |
-|---|---|
+| --- | --- |
 | "Should I report this finding at all?" | `triage-validation` |
 | "What's the report body template?" | `report-writing` |
 | "What VRT / severity / OOS rebuttal for Bugcrowd?" | `bugcrowd-reporting` |

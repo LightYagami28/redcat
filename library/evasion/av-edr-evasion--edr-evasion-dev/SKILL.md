@@ -30,7 +30,7 @@ Donut's loader stub is a well-known shellcode with documented byte signatures. I
 The goal of the loader layer is to reach payload execution with the process's accumulated signal score **at or near zero**. Concrete requirements derived from a minimal loader execution order:
 
 | Loader decision | Wrong (signal-generating) | Right (zero-signal) |
-| ---|---|---|
+| --- | --- | --- |
 | Anti-debug/sandbox checks | `NtQueryInformationProcess`, `NtSetInformationThread` | PEB byte reads + KUSER_SHARED_DATA reads only — no kernel events |
 | ETW patch method | `VirtualProtect` on ntdll page (permission change event) | `NtWriteVirtualMemory` — kernel COW on SEC_IMAGE, no permission change event |
 | ETW patch timing | After startup delay (delay emits ETW events) | **Before** startup delay so no ETW events during sleep masking or decrypt |
@@ -72,7 +72,7 @@ A 1,472-line reference beacon (zero VEH, zero DRs, zero unhooking, byte-patch ET
 ### Per-mode minimalism
 
 | Mode | Minimal viable evasion | Rationale |
-|------|----------------------|-----------|
+| ------ | ---------------------- | ----------- |
 | **Beacon (module stomp)** | NtContinue spoof + sleep obfuscation + byte-patch ETW | Unbacked needs stack spoof; sleep needs memory encrypt; ETW byte-patch is 1 byte |
 | **Tool (backed EXE)** | PEB-resolved direct ntdll stubs + private RWX | Backed .text is legitimate; direct stubs avoid syscall indicators; private RWX is generic |
 | **Tool (unbacked)** | indirect_syscall + SilentMoonwalk + E10 HWBP | Unbacked memory needs stack spoof + syscall interception |
@@ -101,7 +101,7 @@ Build a CONTEXT with synthetic RSP (fake `BaseThreadInitThunk` → `RtlUserThrea
 ### Hard rules
 
 | Context | Safe dispatch | Unsafe |
-| ---------|--------------|--------|
+| --------- | -------------- | -------- |
 | Main thread, no console | `spoofed_syscall`, `masked_syscall`, `indirect_syscall` | — |
 | Main thread, console attached | `masked_syscall`, `indirect_syscall` | `spoofed_syscall` (crash) |
 | TP worker thread | `tp_spoofed_syscall` (SMW), `indirect_syscall` | `masked_syscall` (RSP corruption), `spoofed_syscall` (crash) |
@@ -112,7 +112,7 @@ Build a CONTEXT with synthetic RSP (fake `BaseThreadInitThunk` → `RtlUserThrea
 Use runtime profile selection instead of one global syscall strategy:
 
 | Profile mode | Primary path | Fallback | Best fit |
-|-------------|--------------|----------|----------|
+| ------------- | -------------- | ---------- | ---------- |
 | 1 | `indirect_syscall*` wrappers | direct/clean stub if wrapper unavailable | unbacked beacon/tooling where stack legitimacy is weak |
 | 2 | clean `Nt*` function pointers from fresh ntdll mapping | `indirect_syscall*` only for blocked calls | backed EXE where direct stub calls look normal |
 
@@ -141,7 +141,7 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 ### Constraints
 
 | Constraint | Detail |
-|------------|--------|
+| ------------ | -------- |
 | `min_frame >= 0x58` | NtMapViewOfSection has 10 args; 6 stack args, last at [rsp+0x50]. Smaller frame → arg overflow |
 | LLVM rbx issue | List rbx in clobbers; LLVM may allocate it across asm block |
 | Lock ordering | `E10_LOCK` → `SPOOF_BUF_LOCK` (never reverse). Contention → fallback to `indirect_syscall` |
@@ -153,7 +153,7 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 ## 1c. Backed EXE vs Unbacked Memory
 
 | Aspect | Backed EXE (tool_mode) | Unbacked (beacon, module stomp) |
-|--------|----------------------|-------------------------------|
+| -------- | ---------------------- | ------------------------------- |
 | Return address legitimacy | .text is in a known PE on disk → legitimate | Points to private/pagefile memory → suspicious |
 | Syscall dispatch | Real ntdll stubs (even hooked) | indirect_syscall + gadgets |
 | Stack spoofing | Unnecessary (adds indicators) | Essential (SilentMoonwalk or NtContinue) |
@@ -189,7 +189,7 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 ### Decision matrix
 
 | Scenario | Strategy | Why |
-|----------|----------|-----|
+| ---------- | ---------- | ----- |
 | Beacon (primary) | Module stomp | Image-backed, legitimate VAD entry |
 | Beacon (fallback) | alloc_rw + nt_protect(RX) | Private, no section kernel signal |
 | Tool, backed EXE | Private RWX | Generic JIT pattern, one-shot |
@@ -226,6 +226,7 @@ Inspired by Astral Projection UDRL, cherry-picked without VEH/TrapFlag (detectio
 `DONT_RESOLVE_DLL_REFERENCES` leaves IOCs: EntryPoint=NULL, `ImageDll`/`LoadNotificationsSent`/`ProcessAttachCalled` flags unset. PE-sieve and DetectCobaltStomp flag these.
 
 Fix: walk PEB `InLoadOrderModuleList` by DllBase, patch:
+
 - `ep_addr` → standalone `RET` gadget (0xC3) in ntdll .text
 - `Flags @ offset 0x68 |= 0x4 | 0x8 | 0x40000`
 
@@ -276,6 +277,7 @@ Used when: AP3 section handle unavailable (DLL/CPL/XLL modes, or `init_stomp_sec
 ### EDR-hooked Sleep detection
 
 Before installing sleep hook trampoline, check first 14 bytes of `kernel32!Sleep` for known hook signatures:
+
 - `E9 xx xx xx xx` (JMP rel32 — EDR detour)
 - `FF 25 xx xx xx xx` (JMP [rip+disp] — indirect jump)
 - `48 B8 xx xx xx xx xx xx FF E0` (MOV RAX, imm64; JMP RAX)
@@ -304,7 +306,7 @@ This avoids recursive hook loops, host thread corruption, and unstable callback 
 ### ETW bypass methods
 
 | Method | Mechanism | Status |
-|--------|-----------|--------|
+| -------- | ----------- | -------- |
 | **Byte-patch** (beacon) | `NtWriteVirtualMemory(-1,self)` via indirect syscall writes `33 C0 C3` to `NtTraceEvent` + `EtwEventWrite`; immediate restore | Active only if restore happens before long-running handoff |
 | **HWBP DR0** | Breakpoint on EtwEventWrite, VEH sets EAX=0 + skips | Disabled all modes (B4/F7) |
 | **Selective DR0** (F6) | RF flag bypass for non-CLR callers | Failed — S1 detects CLR ETW gap regardless |
@@ -313,7 +315,7 @@ This avoids recursive hook loops, host thread corruption, and unstable callback 
 ### AMSI bypass methods
 
 | Method | Mechanism | Status |
-|--------|-----------|--------|
+| -------- | ----------- | -------- |
 | **HWBP DR1** | Breakpoint on AmsiScanBuffer | Disabled in tool_mode (F9) |
 | **Byte-patch fallback** | Write `B8 57 00 07 80 C3` to AmsiScanBuffer (return E_INVALIDARG) | Fallback when HWBP fails |
 | **No bypass** (tool_mode) | AMSI runs normally | Active — S1 AMSI provider doesn't flag one-shot execution |
@@ -334,7 +336,7 @@ S1 detects BOTH total and selective (CLR-only) DR0 suppression. Safe byte-patchi
 - **Inline hook** (superseded/F5): 12-byte `MOV RAX; JMP RAX` on NtCreateThreadEx stub — detectable by S1 integrity checks.
 
 | Constraint | Detail |
-|------------|--------|
+| ------------ | -------- |
 | Callee-saved registers | All `indirect_syscall` stubs must push/pop r12/r13/r14. Missing → silent CLR state corruption |
 | AMSI lazy re-resolve | Must NOT be inside hook body (CS SharpBlock signature, 60%→90%) — resolve on TP worker instead |
 | S1 integrity | ntdll .text compared vs KnownDlls at ~100-500ms intervals; any byte mod detected. HWBP is the only safe path |
@@ -366,7 +368,7 @@ Payload Nt* calls expose unbacked return addresses in kernel stack walks. HWBP D
 ## 6. PIC Execution Constraints
 
 | Constraint | Detail |
-|------------|--------|
+| ------------ | -------- |
 | Fritter `-g 0` self-modifies | Patches import stubs in-place at runtime. RX-only → ACCESS_VIOLATION → stack overflow. RWX required |
 | Fritter `-g 1` conflicts with HWBP VEH | Both use VEH; `-g 1` guard pages interfere |
 | Donut `-g 1` same conflict | Same VEH collision |
@@ -380,7 +382,7 @@ Payload Nt* calls expose unbacked return addresses in kernel stack walks. HWBP D
 Avoids `CreateThread(RWX_addr)` — EDR flags thread start addresses in RWX/private memory. Callback-based patterns fire shellcode from within a legitimate DLL:
 
 | API | Fires from | Notes |
-|-----|------------|-------|
+| ----- | ------------ | ------- |
 | `timeSetEvent(period, 0, shellcode, 0, TIME_CALLBACK_FUNCTION)` | `winmm.dll` | Async; 100ms delay typical |
 | `CreateThreadpoolWait(callback, shellcode, NULL)` + `SetThreadpoolWait` | `ntdll.dll` TP | Fires when wait object signaled |
 | `QueueUserAPC(shellcode, thread, 0)` + alertable wait | target thread | Thread must enter alertable state |
@@ -481,7 +483,7 @@ Decrypt streaming into RW view → XOR re-encrypt per page → NtProtect(PAGE_NO
 ML classifiers use section size ratios. `.text` must be larger than any single data section (code-dominant). Data-dominant = packer signature.
 
 | opt-level | .text | .data1 (payload) | ratio | Risk |
-|-----------|-------|---------|-------|------|
+| ----------- | ------- | --------- | ------- | ------ |
 | 0 | 2,222K | 1,151K | 1.93:1 | OK |
 | 1 | 876K | 1,151K | 0.76:1 | HIGH |
 | 2+ | ~400K | 1,151K | 0.35:1 | CRITICAL |
@@ -491,7 +493,7 @@ ML classifiers use section size ratios. `.text` must be larger than any single d
 ### Section name constraints
 
 | Section | DataDirectory auto-link | Safe for raw data? |
-|---------|------------------------|-------------------|
+| --------- | ------------------------ | ------------------- |
 | `.rsrc` | DD[2] Resource — expects IMAGE_RESOURCE_DIRECTORY | **NO** — malformation |
 | `.data1` | None | **YES** — standard linker overflow name |
 | `.edata` / `.idata` / `.reloc` / `.debug` | Various | No — auto-linked |
@@ -559,7 +561,7 @@ Full disproven-assumptions table, CS-specific regressions, and the confirmed-red
 ## Resources
 
 | File | When to load |
-|------|-------------|
+| ------ | ------------- |
 | [`references/constraints.md`](references/constraints.md) | Hard constraints, failure modes, crash causes, disproven assumptions, and CS-specific regressions. Load when debugging a crash or deciding to add/remove an evasion feature. |
 | [`references/etw-patching.md`](references/etw-patching.md) | Detailed ETW byte-patch pattern: why `NtWriteVirtualMemory` on self differs from `VirtualProtect`, required restore window, and patch payload details. |
 | [`references/process-injection.md`](references/process-injection.md) | Full Early Bird APC / Thread Hijacking / PPID Spoofing details and decision matrix. |

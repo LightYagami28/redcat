@@ -42,6 +42,7 @@ Ghidra / r2:
 The flag is encrypted. The decryption key is derived from the solved game state (e.g., final positions of puzzle pieces). This forces the player to actually solve the puzzle — or reverse-engineer both the crypto AND the expected solved state.
 
 **Detection:**
+
 ```bash
 # Crypto function near win-condition code
 r2 -A game.exe
@@ -51,6 +52,7 @@ r2 -A game.exe
 ```
 
 **Analysis workflow:**
+
 1. Find win-condition function (via string xref to flag display or "congratulations").
 2. Trace backwards: what inputs does it take? Often: array of final positions.
 3. Identify crypto function called with those inputs as key material.
@@ -59,11 +61,13 @@ r2 -A game.exe
 6. Option B: fully reverse key derivation + crypto → compute flag offline without running game.
 
 **Common crypto in GamePwn:**
+
 - XTEA / modified XTEA (32–64 rounds, 4-word key, delta-based)
 - XOR with position-derived key
 - Simple arithmetic encoding (add/subtract/XOR with tile coords)
 
 **XTEA reverse template:**
+
 ```python
 import struct
 
@@ -90,6 +94,7 @@ def xtea_decrypt(v, key, n_rounds=32):
 ### Pattern 3 — Level data in binary
 
 Level/map data often stored as static arrays in `.rdata` or `.data`:
+
 ```bash
 # Find level data: look for repeated small integers (tile IDs: 0-5 range)
 r2 -A game.exe
@@ -104,6 +109,7 @@ r2 -A game.exe
 ### Pattern 4 — Flag rendered from a static data table
 
 Some games never store the flag as text: a static array in `.rodata`/`.data` drives the render/update loop to **draw** the flag, so it only appears on screen. Reconstruct it offline instead of playing:
+
 - Find the entity/update function that walks an array (a `rep movsq` copy of N qwords, or an indexed loop over a fixed table); the array address resolves into a read-only section.
 - Interpret the table by its consumer: pairs of doubles/floats are usually `(x, y)` points; a sentinel value (for example `(0,0)`) separates strokes/letters; an offset register advanced per group spaces them out.
 - Dump the bytes at that address (`r2`: `pxq N @ addr`, or read the file offset) and **plot** the points as a polyline. The trajectory spells the flag.
@@ -120,6 +126,7 @@ pts  = list(zip(vals[0::2], vals[1::2]))       # (x,y) pairs; split letters on (
 ### Custom asset containers
 
 Engines ship a bespoke pack (`*.dmp`, `*.pak`, `assets.bin`). Recover the format from the loader, not by guessing:
+
 - Read the load function: it usually loops reading a 4-byte chunk **type**, then per-type fields (`fread` calls reveal the layout). Map each type to player state, a tile/map grid (`w`,`h`, then `w*h*C` bytes), or a texture (fixed-size name, `w`, `h`, then `w*h*4` RGBA).
 - Re-implement the parser in Python and dump textures as PNG; the flag is often one texture, a wall/sprite atlas, or the rendered map.
 
@@ -161,6 +168,7 @@ open('game_patched', 'wb').write(data)
 ## SDL / SFML game specifics
 
 SDL and SFML games follow a standard event loop:
+
 ```
 poll_events() → update_state() → render() → check_win()
 ```

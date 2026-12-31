@@ -7,6 +7,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 Cross-validates signals from multiple sources for consistency, identifying corroborating evidence and detecting contradictions across data collection domains.
 
 ## Metadata
+
 - **Skill ID**: signal_correlator
 - **Version**: 1.0.0
 - **Category**: Correlation
@@ -21,6 +22,7 @@ Analyzes raw signals from Phase 2 data collection and inferred technologies from
 ## Input Requirements
 
 ### Required Inputs
+
 ```json
 {
   "raw_signals": {
@@ -46,7 +48,6 @@ Analyzes raw signals from Phase 2 data collection and inferred technologies from
 
 ### Optional Inputs
 
-
 - `correlation_rules`: Custom correlation logic (defaults to built-in rules)
 - `signal_weights`: Importance weighting by source type (defaults to equal weights)
 
@@ -70,6 +71,7 @@ Cross-validates signals across all collection sources to identify corroborating 
 5. **Calculate agreement score** - Quantify level of cross-source consensus
 
 **Output**:
+
 ```json
 {
   "correlated_technologies": [
@@ -103,6 +105,7 @@ Cross-validates signals across all collection sources to identify corroborating 
 ```
 
 ### Operation: detect_conflicts
+
 Identifies contradictory signals that suggest conflicting technologies or versions.
 
 **Input Parameters**:
@@ -119,6 +122,7 @@ Identifies contradictory signals that suggest conflicting technologies or versio
 5. **Prioritize conflict resolution** - Rank conflicts by impact on report quality
 
 **Output**:
+
 ```json
 {
   "conflicts": [
@@ -183,6 +187,7 @@ Assesses the quality of technology inferences based on evidence diversity and st
 5. **Generate quality metrics** - Calculate inference quality scores
 
 **Output**:
+
 ```json
 {
   "quality_assessment": {
@@ -206,7 +211,6 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Correlation Rules
 
 ### Strong Corroboration Patterns
-
 
 - **3+ independent sources** from different domains → Strong corroboration
 - **Technical signal + job posting** → Strong corroboration
@@ -244,7 +248,6 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ```
 
 ### Signal Strength Classification
-
 
 - **Strong**: Explicit identifiers (headers, meta tags, globals)
 - **Medium**: Indirect indicators (URL patterns, cookies, DOM attributes)
@@ -287,20 +290,17 @@ Assesses the quality of technology inferences based on evidence diversity and st
 
 ### Insufficient Data
 
-
 - **IF < 10 total signals** → Return error, cannot correlate
 - **IF single source only** → Proceed but flag all as low confidence
 - **IF no inferred technologies** → Skip correlation, return empty results
 
 ### Conflicting Signals
 
-
 - **DETECT conflicts** → Pass to conflict_resolver skill
 - **DOCUMENT ambiguity** → Include in output for transparency
 - **NEVER suppress conflicts** → Always report for manual review
 
 ### Performance Issues
-
 
 - **Timeout**: 30 seconds max execution time
 - **Large datasets**: Sample if > 1000 signals (stratified sampling)
@@ -310,22 +310,22 @@ Assesses the quality of technology inferences based on evidence diversity and st
 
 ### Required Skills
 
-
 - None (operates on outputs from Phase 2 & 3)
 
 ### Required Libraries
-
 
 - Standard JSON parsing
 - Pattern matching utilities
 - Statistical correlation functions
 
 ### External APIs
+
 - None (pure computation)
 
 ## Configuration
 
 ### Settings (from settings.json)
+
 ```json
 {
   "correlation": {

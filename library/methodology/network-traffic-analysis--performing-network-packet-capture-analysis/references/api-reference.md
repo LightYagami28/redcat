@@ -2,7 +2,6 @@
 
 ## Libraries Used
 
-
 - **scapy**: PCAP parsing, protocol dissection, packet analysis
 - **subprocess**: Execute tshark for HTTP extraction and conversation analysis
 - **collections.Counter**: Traffic statistics aggregation
@@ -41,9 +40,8 @@ Uses tshark `-z conv,tcp` for conversation-level statistics.
 
 ## Detection Categories
 
-
 | Finding | Severity | Trigger |
-| ---------|----------|---------|
+| --------- | ---------- | --------- |
 | PORT_SCAN | HIGH | >=20 SYN packets to same target |
 | DNS_EXFILTRATION | HIGH | DNS queries >60 characters |
 | SUSPICIOUS_PORTS | MEDIUM | Traffic on known C2 ports |
@@ -53,4 +51,5 @@ Uses tshark `-z conv,tcp` for conversation-level statistics.
 ```
 pip install scapy
 ```
+
 System: tshark (optional, for HTTP and conversation analysis)

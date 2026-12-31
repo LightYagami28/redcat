@@ -41,6 +41,7 @@ This single rule explains 19% of all Critical findings.
 ---
 
 ## 1. ACCOUNTING STATE DESYNCHRONIZATION
+>
 > #1 Critical bug class — 28% of all Criticals on Immunefi.
 
 ### What It Is
@@ -55,6 +56,7 @@ If A updated but B isn't → Real Value appears larger → phantom value
 ### Root Cause Patterns
 
 **Variant 1: Phantom Yield** (Yeet protocol — 35 duplicate reports)
+
 ```solidity
 function startUnstake(uint256 amount) external {
     totalSupply -= amount;  // decremented BEFORE transfer
@@ -64,6 +66,7 @@ function startUnstake(uint256 amount) external {
 ```
 
 **Variant 2: Fast Path Skips State Update** (Alchemix V3)
+
 ```solidity
 function claimRedemption(uint256 tokenId) external {
     if (transmuter.balance >= amount) {
@@ -77,6 +80,7 @@ function claimRedemption(uint256 tokenId) external {
 ```
 
 **Variant 3: Update Happens in Wrong Order** (Alchemix)
+
 ```solidity
 function deposit(uint256 amount) external {
     _shares = (amount * totalShares) / totalAssets;  // calculated BEFORE deposit
@@ -99,6 +103,7 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 ---
 
 ## 2. ACCESS CONTROL
+>
 > #2 Critical — 19% of Criticals. $953M lost in 2024 alone.
 
 ### Variant 1: Missing Modifier on Sibling Function
@@ -142,6 +147,7 @@ function initialize(address _owner) public {  // MISSING: initializer modifier
 ```
 
 ### Grep Patterns
+
 ```bash
 # Find sibling function families — do ALL have the same modifier set?
 grep -rn "function vote\|function poke\|function reset\|function update\|function claim\|function harvest" contracts/ -A2
@@ -160,7 +166,7 @@ grep -rn "_disableInitializers()" contracts/
 ### Real Paid Examples
 
 | Protocol | Payout | Bug |
-| ---|---|---|
+| --- | --- | --- |
 | Wormhole | $10M | Uninitialized UUPS proxy → anyone calls initialize() |
 | ZeroLend | n/a | split() uses existence check, not ownership check |
 | Alchemix | n/a | poke() missing onlyNewEpoch → infinite FLUX inflation |
@@ -169,6 +175,7 @@ grep -rn "_disableInitializers()" contracts/
 ---
 
 ## 3. INCOMPLETE CODE PATH
+>
 > #3 Critical — 17% of Criticals.
 
 ### The Function Family Comparison Test
@@ -217,6 +224,7 @@ function mint(uint256 shares, address receiver) public override {
 ```
 
 ### Grep Patterns
+
 ```bash
 grep -rn "function place_\|function create_\|function add_\|function open_" contracts/ -A5
 grep -rn "function update_\|function modify_\|function cancel_" contracts/ -A5
@@ -228,6 +236,7 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 ---
 
 ## 4. OFF-BY-ONE & BOUNDARY CONDITIONS
+>
 > #4 High — 22% of Highs. Single character change. Massive impact.
 
 ### Root Cause
@@ -243,10 +252,10 @@ function _claimableDelegationPeriods(address delegator) internal view returns (u
 ```
 
 ### Mental Test for Every Comparison
+>
 > For every `if (A > B)`: "What happens when A == B?" Is that correct?
 
 ### 6 Boundary Locations to Check
-
 
 1. Period/Epoch boundaries: `>` vs `>=` at period end
 2. Time-based locks: does `block.timestamp == deadline` lock or unlock?
@@ -256,6 +265,7 @@ function _claimableDelegationPeriods(address delegator) internal view returns (u
 6. Rounding/precision: can any input produce 0 output that should be non-zero?
 
 ### Grep Patterns
+
 ```bash
 # Boundaries in comparisons
 grep -rn "Period\|Epoch\|Round\|Deadline\|period\|epoch\|deadline" contracts/ -A3 | grep "[<>][^=]"
@@ -270,6 +280,7 @@ grep -rn "\.length\s*-\s*1\|i\s*<=\s*.*\.length\b" contracts/
 ---
 
 ## 5. ORACLE / PRICE MANIPULATION
+>
 > 12% of all reports. Largest individual payouts. $117M Mango, $70M Curve.
 
 ### Bug A: Missing Staleness Check (most common)
@@ -318,6 +329,7 @@ uint price = getUniswapSpotPrice(token);  // flash loan manipulatable
 ```
 
 ### Grep Patterns
+
 ```bash
 # Missing staleness check
 grep -rn "latestRoundData" contracts/ -A5 | grep -v "updatedAt\|timestamp"
@@ -349,6 +361,7 @@ function _decimalsOffset() internal view virtual override returns (uint8) {
 ```
 
 ### ERC4626 Transfer (moves shares but not stake/lock records)
+
 ```solidity
 // VULNERABLE: shares transferred, but lock records stay with original owner
 // → shares stuck, can't redeem → permanent freeze (Belong pattern)
@@ -359,6 +372,7 @@ function transfer(address to, uint256 amount) external override {
 ```
 
 ### Grep Patterns
+
 ```bash
 grep -rn "function transfer\|function transferFrom" contracts/ -A15
 grep -rn "function deposit\|function mint\|function withdraw\|function redeem" contracts/ -A10
@@ -367,15 +381,18 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 ---
 
 ## 7. REENTRANCY
+>
 > 2016–present. CEI pattern prevents it. Still found in DeFi.
 
 ### Variants
+
 - **Single-function**: attacker re-enters same function before state updated
 - **Cross-function**: re-enters a sibling function with stale state
 - **Cross-contract**: re-enters via a callback to another protocol
 - **Read-only**: re-enters a view function that returns stale data used by attacker
 
 ### Root Cause Pattern
+
 ```solidity
 // VULNERABLE (effects after interaction):
 function withdraw(uint256 amount) external {
@@ -395,6 +412,7 @@ function withdraw(uint256 amount) external {
 ```
 
 ### Grep Patterns
+
 ```bash
 # External calls before state updates
 grep -rn "\.call{value\|safeTransfer\|transfer(" contracts/ -B10 | grep -v "require\|revert"
@@ -411,6 +429,7 @@ grep -rn "nonReentrant\|ReentrancyGuard\|_notEntered" contracts/
 ## 8. FLASH LOAN ATTACKS
 
 ### Oracle Manipulation via Flash Loan
+
 ```solidity
 // Attack flow:
 // 1. Borrow $100M from Aave flash loan
@@ -421,6 +440,7 @@ grep -rn "nonReentrant\|ReentrancyGuard\|_notEntered" contracts/
 ```
 
 ### Price Oracle Sanity Checks (what to look for)
+
 ```bash
 grep -rn "getReserves\|getAmountsOut\|slot0\b" contracts/ -A5
 # spot price from reserves = manipulatable with flash loan
@@ -432,6 +452,7 @@ grep -rn "getReserves\|getAmountsOut\|slot0\b" contracts/ -A5
 ## 9. SIGNATURE REPLAY
 
 ### Missing Nonce
+
 ```solidity
 // VULNERABLE:
 function permit(address owner, address spender, uint256 value,
@@ -443,6 +464,7 @@ function permit(address owner, address spender, uint256 value,
 ```
 
 ### Missing Chain ID
+
 ```solidity
 // VULNERABLE: signature valid on mainnet AND testnet AND all forks
 bytes32 hash = keccak256(abi.encodePacked(params));
@@ -450,6 +472,7 @@ bytes32 hash = keccak256(abi.encodePacked(params));
 ```
 
 ### Grep Patterns
+
 ```bash
 grep -rn "ecrecover\|ECDSA\.recover" contracts/ -B20
 # Check: does the signed hash include nonce + chainId + contract address?
@@ -462,6 +485,7 @@ grep -rn "nonce\|_nonces\|nonces\[" contracts/
 ## 10. PROXY / UPGRADE ISSUES
 
 ### Storage Collision
+
 ```solidity
 // Implementation and proxy share storage layout
 // Proxy slot 0: _owner
@@ -470,12 +494,14 @@ grep -rn "nonce\|_nonces\|nonces\[" contracts/
 ```
 
 ### Uninitialized Implementation
+
 ```solidity
 // If implementation can be initialized directly → anyone becomes owner of implementation
 // Attack: call initialize() on implementation contract → call upgradeTo() → replace logic
 ```
 
 ### delegatecall to User-Controlled Address
+
 ```solidity
 function execute(address target, bytes calldata data) external onlyOwner {
     target.delegatecall(data);  // target is validated, but what if owner is compromised?
@@ -483,6 +509,7 @@ function execute(address target, bytes calldata data) external onlyOwner {
 ```
 
 ### Grep Patterns
+
 ```bash
 # UUPS initialization protection
 grep -rn "function initialize\b\|_disableInitializers\|initializer" contracts/
@@ -540,6 +567,7 @@ contract ExploitTest is Test {
 ```
 
 ### Key Foundry Cheatcodes
+
 ```solidity
 vm.prank(address)           // next call from address
 vm.startPrank(address)      // all calls from address until stopPrank()
@@ -554,6 +582,7 @@ vm.assume(condition)        // fuzz: discard inputs where false
 ```
 
 ### Running Tests
+
 ```bash
 # Run specific test
 forge test --match-test test_exploit -vvvv

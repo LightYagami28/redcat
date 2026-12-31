@@ -20,6 +20,7 @@ PHP file-serving endpoint passing user `filename` to `readfile()` without saniti
 ```
 GET /program/pdf/pdf_install.php?filename=index.php
 ```
+
 Successful response → `readfile()` resolves relative paths from script dir, no sanitization.
 
 ### Step 2 — Trigger error to disclose absolute path

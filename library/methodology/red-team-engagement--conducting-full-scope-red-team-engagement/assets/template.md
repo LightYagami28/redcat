@@ -3,7 +3,7 @@
 ## Document Control
 
 | Field | Value |
-| ---|---|
+| --- | --- |
 | Engagement ID | RT-2025-XXX |
 | Client Name | [Organization Name] |
 | Report Date | YYYY-MM-DD |
@@ -23,7 +23,7 @@
 ### 1.2 Key Findings Summary
 
 | # | Finding | Severity | Detected |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | [Finding Title] | Critical | No |
 | 2 | [Finding Title] | High | Yes |
 | 3 | [Finding Title] | High | No |
@@ -38,7 +38,7 @@ The red team achieved [X of Y] defined objectives, with [Z]% of activities detec
 ### 1.4 Metrics at a Glance
 
 | Metric | Value |
-|---|---|
+| --- | --- |
 | Total TTPs Executed | XX |
 | Detection Rate | XX% |
 | Mean Time to Detect | XX hours |
@@ -100,7 +100,7 @@ Day 26-28: Cleanup and evidence collection
 **Objective:** Identify attack surface and high-value targets
 
 | Action | Technique | Result |
-| ---|---|---|
+| --- | --- | --- |
 | Subdomain enumeration | T1593 | Found XX subdomains |
 | Employee enumeration | T1589.002 | Identified XX employees |
 | Credential search | T1589.001 | Found XX breached credentials |
@@ -129,7 +129,7 @@ Day 26-28: Cleanup and evidence collection
 **Objective:** Escalate privileges and establish persistence
 
 | Action | Technique | Host | Result | Detected |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Credential dump | T1003.001 | WS-XXX | Obtained X creds | Yes/No |
 | Kerberoasting | T1558.003 | DC01 | Cracked X SPNs | Yes/No |
 | Scheduled task | T1053.005 | WS-XXX | Persistence set | Yes/No |
@@ -139,6 +139,7 @@ Day 26-28: Cleanup and evidence collection
 **Objective:** Move toward crown jewel systems
 
 **Attack Path:**
+
 ```
 Initial Foothold (WS-042)
     └── Credential Reuse (T1078)
@@ -150,7 +151,7 @@ Initial Foothold (WS-042)
 ### 3.6 Phase 5: Objective Achievement
 
 | Objective | Status | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | Domain Admin Access | Achieved | DCSync of krbtgt hash |
 | PII Data Exfiltration | Achieved | 50MB exfiled over C2 |
 | SCADA Network Access | Not Achieved | Network segmentation prevented access |
@@ -168,7 +169,7 @@ Navigator JSON file: `engagement_navigator.json`
 ### 4.2 Techniques Used
 
 | Technique ID | Technique Name | Tactic | Used | Detected |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | T1566.001 | Spearphishing Attachment | Initial Access | Yes | Yes |
 | T1059.001 | PowerShell | Execution | Yes | No |
 | T1003.001 | LSASS Memory | Credential Access | Yes | Yes |
@@ -184,7 +185,7 @@ Navigator JSON file: `engagement_navigator.json`
 ### Finding 1: [Title]
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Severity | Critical |
 | CVSS Score | 9.8 |
 | Affected Systems | [list] |
@@ -205,7 +206,7 @@ Navigator JSON file: `engagement_navigator.json`
 ### 6.1 Summary
 
 | Category | Count | Percentage |
-|---|---|---|
+| --- | --- | --- |
 | Actions Detected | X | XX% |
 | Actions Undetected | X | XX% |
 | Techniques with Zero Coverage | X | - |
@@ -213,7 +214,7 @@ Navigator JSON file: `engagement_navigator.json`
 ### 6.2 Gaps by Tactic
 
 | Tactic | Actions | Detected | Gap |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Initial Access | X | X | XX% |
 | Execution | X | X | XX% |
 | Persistence | X | X | XX% |
@@ -233,18 +234,15 @@ Navigator JSON file: `engagement_navigator.json`
 
 ### 7.1 Immediate (0-30 days)
 
-
 1. [Critical remediation action]
 2. [Critical remediation action]
 
 ### 7.2 Short-Term (30-90 days)
 
-
 1. [High-priority improvement]
 2. [High-priority improvement]
 
 ### 7.3 Long-Term (90-180 days)
-
 
 1. [Strategic improvement]
 2. [Strategic improvement]
@@ -255,9 +253,8 @@ Navigator JSON file: `engagement_navigator.json`
 
 ### Appendix A: Tools Used
 
-
 | Tool | Purpose | Version |
-|---|---|---|
+| --- | --- | --- |
 | Havoc | C2 Framework | 0.7 |
 | Impacket | AD Attacks | 0.11.0 |
 | Rubeus | Kerberos Attacks | 2.3.0 |
@@ -265,16 +262,14 @@ Navigator JSON file: `engagement_navigator.json`
 
 ### Appendix B: IOCs for Deconfliction
 
-
 | Type | Value | Context |
-|---|---|---|
+| --- | --- | --- |
 | IP | X.X.X.X | C2 Server |
 | Domain | c2.example.com | C2 Domain |
 | Hash | [SHA256] | Payload |
 | User-Agent | [string] | C2 Callback |
 
 ### Appendix C: Cleanup Confirmation
-
 
 - [ ] All implants removed
 - [ ] All persistence mechanisms removed

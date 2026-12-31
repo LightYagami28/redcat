@@ -59,6 +59,7 @@ Evidence rules:
 ## Phase 1 — Ingest and Normalize Scan Outputs
 
 Start from `recon-active-network` outputs. If the only input is a pasted Nmap report, preserve it first, then derive machine-readable tables.
+
 ```bash
 cp <SCAN>.nmap svc-enum/raw/ 2>/dev/null || true
 cp <SCAN>.gnmap svc-enum/raw/ 2>/dev/null || true
@@ -89,6 +90,7 @@ with open('svc-enum/parsed/open-services-xml.csv','w',newline='') as f:
     csv.writer(f).writerows([['host','port','proto','service','product','version','extra'],*rows])
 PY
 ```
+
 Triage columns to add in notes: **confidence**, **auth required?**, **data exposure?**, **default credential risk?**, **specialist skill**, **stop/gate needed?**
 
 ---
@@ -96,6 +98,7 @@ Triage columns to add in notes: **confidence**, **auth required?**, **data expos
 ## Phase 2 — Re-Scan Targeted Services Safely
 
 Use a narrow service scan to confirm open ports and script output. Do not launch every NSE script family across every host.
+
 ```bash
 # Confirm top candidates with version + default scripts only
 nmap -sV -sC -n -Pn -p <PORTS> --version-light \
@@ -109,6 +112,7 @@ nmap -sV --version-all -n -Pn -p <PORT> \
 nmap -sU -sV -n -Pn -p 53,69,111,123,161,500,623,1434,1900,5353 \
   --version-intensity 2 -oA svc-enum/nmap/udp_targeted <TARGET>
 ```
+
 NSE discipline:
 
 - `-sC` runs default safe/common scripts; still review output before reporting.
@@ -121,6 +125,7 @@ NSE discipline:
 ## Phase 3 — Banner and Version Validation
 
 Validate service identity with at least two independent signals before mapping to CVEs.
+
 ```bash
 # Raw TCP banner; send minimal protocol input only when needed
 nc -nv <TARGET> <PORT> | tee svc-enum/banners/<TARGET>_<PORT>_nc.txt
@@ -137,6 +142,7 @@ openssl s_client -connect <TARGET>:<PORT> </dev/null 2>/dev/null \
 curl -skI --max-time 5 https://<TARGET>:<PORT>/ | tee svc-enum/web/<TARGET>_<PORT>_https_headers.txt
 curl -sI  --max-time 5 http://<TARGET>:<PORT>/  | tee svc-enum/web/<TARGET>_<PORT>_http_headers.txt
 ```
+
 Version validation checklist:
 
 - Compare Nmap product/version, banner, protocol response, TLS cert, HTTP headers/title, and application landing page.
@@ -151,6 +157,7 @@ Version validation checklist:
 When a port returns `tcpwrapped`, `unknown`, or an unrecognized banner, do NOT skip it — unknown services on non-standard ports are where the easy wins hide. Work through this identification sequence:
 
 1. **Raw banner grab** — connect and read whatever the service sends unprompted:
+
    ```bash
    nc -nv <TARGET> <PORT> -w 5 | tee svc-enum/banners/<TARGET>_<PORT>_raw.txt
    # Some services only speak after you send something:
@@ -159,6 +166,7 @@ When a port returns `tcpwrapped`, `unknown`, or an unrecognized banner, do NOT s
    ```
 
 2. **TLS probe** — many services on non-standard ports are TLS-wrapped:
+
    ```bash
    openssl s_client -connect <TARGET>:<PORT> </dev/null 2>/dev/null \
      | openssl x509 -noout -subject -issuer -ext subjectAltName 2>/dev/null
@@ -168,6 +176,7 @@ When a port returns `tcpwrapped`, `unknown`, or an unrecognized banner, do NOT s
    ```
 
 3. **HTTP probe (both schemes)** — the majority of unknown services on high ports are web UIs:
+
    ```bash
    curl -sI --max-time 5 http://<TARGET>:<PORT>/  | tee svc-enum/web/<TARGET>_<PORT>_http.txt
    curl -skI --max-time 5 https://<TARGET>:<PORT>/ | tee svc-enum/web/<TARGET>_<PORT>_https.txt
@@ -175,6 +184,7 @@ When a port returns `tcpwrapped`, `unknown`, or an unrecognized banner, do NOT s
    ```
 
 4. **Protocol-specific handshakes** — if none of the above yielded results, try common binary protocols:
+
    ```bash
    # SSH-like:
    echo | nc -nv <TARGET> <PORT> -w 3 2>&1 | grep -i 'SSH\|OpenSSH\|dropbear'
@@ -187,6 +197,7 @@ When a port returns `tcpwrapped`, `unknown`, or an unrecognized banner, do NOT s
    ```
 
 5. **Nmap version-all + unusual-port scripts**:
+
    ```bash
    nmap -sV --version-all -sC -n -Pn -p <PORT> <TARGET> -oA svc-enum/nmap/unknown_<TARGET>_<PORT>
    ```
@@ -211,7 +222,7 @@ Record what you tried and what you observed. An unidentified service is still a 
 Route by confirmed service and business context, not just port number. Non-standard ports are common.
 
 | Signal observed | Load this skill |
-|---|---|
+| --- | --- |
 | SMB/NetBIOS 139/445, Samba, null/guest, shares, signing, RID/users | `network-smb-enum-shares` |
 | FTP/SFTP/TFTP/rsync/NFS, anonymous read, exports, modules, file transfer | `network-ftp-tftp-rsync-nfs` |
 | SSH/WinRM/RDP/VNC, remote admin login surface, NLA/TLS/session proof | `network-ssh-winrm-rdp-vnc` |
@@ -246,10 +257,10 @@ IPMI and BMC interfaces are the highest-value targets on an internal network —
   1. **IPMI version and cipher 0**: `nmap -sU -p 623 --script ipmi-version,ipmi-cipher-zero <TARGET>` — cipher 0 means auth bypass, any user can execute commands
   2. **RAKP hash dump**: `ipmitool -I lanplus -H <TARGET> -U '' -P '' user list` to enumerate users; use `metasploit auxiliary/scanner/ipmi/ipmi_dumphashes` to extract HMAC-SHA1 password hashes offline-crackable with hashcat mode 7300
   3. **Default credentials**: check known defaults for the BMC vendor (HP iLO: `Administrator/random 8-char on label but often left as factory`; Dell iDRAC: `root/calvin`; Supermicro: `ADMIN/ADMIN`; ASUS ASMB: `admin/admin`; Lenovo IMM: `USERID/PASSW0RD`). Verify against:
-     - https://default-password.info/
-     - https://cirt.net/passwords/
-     - https://www.passwordsdatabase.com/
-     - https://github.com/ihebski/DefaultCreds-cheat-sheet
+     - <https://default-password.info/>
+     - <https://cirt.net/passwords/>
+     - <https://www.passwordsdatabase.com/>
+     - <https://github.com/ihebski/DefaultCreds-cheat-sheet>
      - Your own knowledge of BMC default credentials
   4. **Web UI access**: curl/browse the HTTPS management interface for version info, hostname, server model → this reveals the physical server inventory
   5. **SOL (Serial over LAN)**: if authenticated, `ipmitool -I lanplus -H <TARGET> -U <user> -P <pass> sol activate` gives pre-OS console access — equivalent to physical keyboard
@@ -298,7 +309,9 @@ Industrial control system protocols on the network require extreme caution — t
 ---
 
 ## Phase 5 — Safe Per-Service Baseline Probes
+
 Run one low-risk proof per service family, then route deeper.
+
 ```bash
 # SMB: dialect/signing/share exposure; no recursive download here
 nmap --script smb-protocols,smb2-security-mode,smb2-time -p445 <TARGET> -oA svc-enum/nmap/smb_baseline
@@ -317,12 +330,15 @@ snmpwalk -v2c -c public -t 2 -r 1 <TARGET> 1.3.6.1.2.1.1 | tee svc-enum/banners/
 nmap --script smtp-commands,smtp-open-relay -p25,465,587 <TARGET> -oA svc-enum/nmap/smtp_baseline
 swaks --server <TARGET> --quit-after EHLO | tee svc-enum/banners/<TARGET>_smtp_ehlo.txt
 ```
+
 If a baseline probe exposes data (anonymous share, FTP listing, SNMP system/user/process info, AXFR, open relay indicator), stop broad probing and preserve evidence before continuing.
 
 ---
 
 ## Phase 6 — Credential-Proof Boundaries
+
 Credential handling is where service methodology turns into risk. Keep proof narrow.
+
 ```bash
 # Approved single credential check against one service; capture success/failure only
 netexec smb <TARGET> -u '<USER>' -p '<PASSWORD>' --shares | tee svc-enum/creds/<TARGET>_smb_proof.txt
@@ -331,7 +347,9 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 <USER>@<TARGET> 'id; hostname' \
 xfreerdp /v:<TARGET> /u:<USER> /p:'<PASSWORD>' /cert:ignore /auth-only \
   | tee svc-enum/creds/<TARGET>_rdp_authonly.txt
 ```
+
 Boundaries:
+
 - One provided credential against the intended service is an auth proof, not a password attack.
 - User enumeration (`VRFY`, Kerberos validation, RID cycling) may be sensitive; throttle and confirm it is in scope.
 - Password spraying, brute force, default-credential sweeps, password reuse testing, and MFA push tests require explicit RoE language.
@@ -343,15 +361,16 @@ For EVERY service with a login interface discovered during enumeration — web U
 
 1. **Identify the product and version** from banner/fingerprint
 2. **Check these sources** in order:
-   - https://default-password.info/ — searchable by vendor/product
-   - https://cirt.net/passwords/ — 531 vendors, 2109 default passwords
-   - https://www.passwordsdatabase.com/ — searchable default password database
-   - https://github.com/ihebski/DefaultCreds-cheat-sheet — aggregated CSV + CLI tool (`creds search <product>`)
+   - <https://default-password.info/> — searchable by vendor/product
+   - <https://cirt.net/passwords/> — 531 vendors, 2109 default passwords
+   - <https://www.passwordsdatabase.com/> — searchable default password database
+   - <https://github.com/ihebski/DefaultCreds-cheat-sheet> — aggregated CSV + CLI tool (`creds search <product>`)
 3. **Use your own knowledge** of default credentials for the specific product
 4. **Test ONE credential pair at a time** — this is a default credential check, not a brute-force attack
 5. **Record each attempt**: product, credential tested (redact passwords in logs), result (success/fail/lockout)
 
 Common high-value default credential targets on internal networks:
+
 - Databases: MySQL `root/empty`, PostgreSQL `postgres/postgres`, MongoDB no auth, Redis no auth, MSSQL `sa/empty or sa/sa`
 - Web consoles: Jenkins `admin/admin` or no auth on setup, Grafana `admin/admin`, Kibana no auth, Elasticsearch no auth, Prometheus no auth, Spring Boot Actuator no auth
 - Network devices: Cisco `cisco/cisco` or `admin/admin`, MikroTik `admin/empty`, Ubiquiti `ubnt/ubnt`
@@ -364,7 +383,9 @@ Common high-value default credential targets on internal networks:
 ---
 
 ## Phase 7 — Stop Conditions and High-Risk Gates
+
 Stop and ask for explicit authorization or load the specialist exploitation skill when you hit:
+
 1. **Write capability:** upload, delete, database update, Redis `CONFIG SET`, NFS write, SMB write, mail send, queue publish.
 2. **Code execution path:** `xp_cmdshell`, Jenkins script console, distcc compile, exposed Docker/API, command-capable admin console.
 3. **Credential material:** hashes, private keys, tickets, mailbox contents, database rows, config backups, LAPS-like secrets.
@@ -373,6 +394,7 @@ Stop and ask for explicit authorization or load the specialist exploitation skil
 6. **Authentication at scale:** spraying, brute-force, default password sweeps, or credential stuffing.
 
 Gate note template:
+
 ```text
 Observed: <host:port service condition>
 Proof captured: <artifact path>
@@ -383,7 +405,9 @@ Requested authorization: <specific next command or specialist workflow>
 ---
 
 ## Phase 8 — Reporting and Handoff
+
 Create one row per finding candidate and one row per routed workflow. Do not bury the client in raw ports.
+
 ```bash
 cat > svc-enum/evidence/service-findings.csv <<'EOF'
 host,port,proto,service,confidence,evidence,impact,next_skill,status
@@ -394,7 +418,9 @@ EOF
 find svc-enum -type f \( -name '*.nmap' -o -name '*.txt' -o -name '*.csv' \) \
   ! -path '*/creds/*' -print | sort > svc-enum/evidence/artifact-index.txt
 ```
+
 Finding quality bar:
+
 - Claim only what the evidence proves.
 - Separate **exposure** (service reachable), **misconfiguration** (anonymous access/open relay), **vulnerability** (validated affected version/behavior), and **impact** (what data/action was proven).
 - Include route recommendations: which specialist workflow should continue and what gate is required.
@@ -404,7 +430,7 @@ Finding quality bar:
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-|-----------|-----------|
+| ----------- | ----------- |
 | Network Service Discovery | T1046 |
 | Remote System Discovery | T1018 |
 | Software Discovery | T1518 |

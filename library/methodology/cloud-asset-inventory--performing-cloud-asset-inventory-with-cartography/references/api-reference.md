@@ -3,7 +3,7 @@
 ## Libraries Used
 
 | Library | Purpose |
-| ---------|---------|
+| --------- | --------- |
 | `neo4j` | Neo4j Python driver for graph database queries |
 | `subprocess` | Execute Cartography CLI sync commands |
 | `boto3` | AWS SDK for supplementary asset lookups |
@@ -71,7 +71,7 @@ cartography --neo4j-uri bolt://localhost:7687 \
 ### Key CLI Flags
 
 | Flag | Description |
-| ------|-------------|
+| ------ | ------------- |
 | `--neo4j-uri` | Neo4j Bolt URI |
 | `--neo4j-user` | Neo4j username |
 | `--neo4j-password-env-var` | Env var containing Neo4j password |
@@ -165,7 +165,7 @@ def find_unencrypted_rds(driver):
 ## Cartography Node Types
 
 | Node Label | Represents |
-| ------------|-----------|
+| ------------ | ----------- |
 | `AWSAccount` | AWS account |
 | `AWSUser` | IAM user |
 | `AWSRole` | IAM role |

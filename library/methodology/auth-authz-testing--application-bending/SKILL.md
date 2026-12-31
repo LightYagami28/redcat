@@ -22,7 +22,7 @@ Application bending = discovery methodology, not vuln class. Uses proxy match & 
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | API response contains `"isAdmin": false` or `"role": "user"` | Boolean/role flip via match & replace — observe new UI elements | [caido-match-replace-patterns.md](references/caido-match-replace-patterns.md) |
 | 403/401 response with JSON body | Status code change (403→200) — reveal hidden response body | [caido-match-replace-patterns.md](references/caido-match-replace-patterns.md) |
 | Response contains `X-Frame-Options` or restrictive CSP | Security header removal — enable framing for clickjacking testing | [caido-match-replace-patterns.md](references/caido-match-replace-patterns.md) |

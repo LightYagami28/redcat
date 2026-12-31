@@ -37,7 +37,6 @@ grep -rE '\w+\(id: ID' /workspace/src
 
 ### Step 2 — for each endpoint, answer three questions
 
-
 1. **Does it check who the caller is?** (auth middleware / decorator)
 2. **Does it check whether the object belongs to the caller?**
    (ownership check / tenant filter in the query)

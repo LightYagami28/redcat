@@ -75,7 +75,7 @@ fn main() {
 ## Allocator 模板速查
 
 | 方法 | 代码 | 复杂度 |
-| ------|------|--------|
+| ------ | ------ | -------- |
 | VirtualAlloc | `VirtualAlloc(NULL, size, MEM_COMMIT\|MEM_RESERVE, PAGE_EXECUTE_READWRITE)` | simple |
 | HeapCreate | `HANDLE h = HeapCreate(HEAP_CREATE_ENABLE_EXECUTE, 0, 0); HeapAlloc(h, 0, size)` | medium |
 | NtAllocateVirtualMemory | `NtAllocateVirtualMemory(GetCurrentProcess(), &addr, 0, &size, ...)` | complex |
@@ -83,7 +83,7 @@ fn main() {
 ## Executor 模板速查
 
 | 方法 | 代码 | 复杂度 |
-|------|------|--------|
+| ------ | ------ | -------- |
 | 函数指针 | `((void(*)())addr)()` | simple |
 | CreateThread | `CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)addr, NULL, 0, NULL)` | simple |
 | EnumWindows 回调 | `EnumWindows((WNDENUMPROC)addr, NULL)` | medium |

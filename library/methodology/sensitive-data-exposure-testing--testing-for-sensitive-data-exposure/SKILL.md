@@ -296,7 +296,7 @@ curl -s -X POST \
 ## Key Concepts
 
 | Concept | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | **Sensitive Data Exposure** | Unintended disclosure of PII, credentials, financial data, or health records |
 | **Data Over-Exposure** | API returning more data fields than the client needs |
 | **Secret Leakage** | API keys, tokens, or credentials exposed in client-side code or logs |
@@ -309,7 +309,7 @@ curl -s -X POST \
 ## Tools & Systems
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | **Burp Suite Professional** | Response analysis and regex-based sensitive data scanning |
 | **trufflehog** | Secret detection across git repos, filesystems, and cloud storage |
 | **gitleaks** | Git repository scanning for hardcoded secrets |

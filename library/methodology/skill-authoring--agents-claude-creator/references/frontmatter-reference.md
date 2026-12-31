@@ -4,7 +4,6 @@ Complete field reference for Claude Code subagents. A subagent is a Markdown fil
 
 ## Contents
 
-
 - [Scopes, locations, and precedence](#scopes-locations-and-precedence)
 - [Supported frontmatter fields](#supported-frontmatter-fields)
 - [Model selection and resolution order](#model-selection-and-resolution-order)
@@ -23,7 +22,7 @@ Complete field reference for Claude Code subagents. A subagent is a Markdown fil
 Store the `.md` file in one of these locations. On a name collision, the higher-priority scope wins.
 
 | Location | Scope | Priority | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Managed settings dir `.claude/agents/` | Organization-wide | 1 (highest) | Deployed by admins; overrides project/user |
 | `--agents` CLI flag (JSON) | Current session only | 2 | Not saved to disk; good for testing |
 | `.claude/agents/` | Current project | 3 | **Check into git** for team sharing |
@@ -38,7 +37,7 @@ Store the `.md` file in one of these locations. On a name collision, the higher-
 ## Supported frontmatter fields
 
 | Field | Required | Purpose |
-| ---|---|---|
+| --- | --- | --- |
 | `name` | **Yes** | Unique identifier, lowercase letters and hyphens. Hooks receive it as `agent_type`. Filename need not match. |
 | `description` | **Yes** | When Claude should delegate here. Third person, concrete triggers. The routing signal. |
 | `tools` | No | Allowlist of tools the agent may use. **Omitted → inherits ALL tools.** Prefer `skills:` over listing `Skill` here. |
@@ -61,7 +60,7 @@ Store the `.md` file in one of these locations. On a name collision, the higher-
 `model` accepts an alias (`sonnet`, `opus`, `haiku`, `fable`), a full ID (`claude-opus-4-8`, `claude-sonnet-4-6`), or `inherit`. Choose by job:
 
 | Model | Use for |
-| ---|---|
+| --- | --- |
 | `haiku` | Fast, cheap, high-volume: codebase search, file discovery, log scanning, bulk summarizing. |
 | `sonnet` | Balanced analysis: code review, debugging, data analysis, most specialists. |
 | `opus` | Hardest reasoning: architecture, tricky root-cause, multi-constraint planning. |
@@ -92,7 +91,7 @@ Read-only pattern (reviewer/researcher): `tools: Read, Grep, Glob, Bash` (no `Wr
 `permissionMode` controls prompt handling. The agent inherits the parent's permission context and can override it, **except**: if the parent is `bypassPermissions` or `acceptEdits`, that takes precedence; if the parent is `auto`, the subagent inherits auto and its own `permissionMode` is ignored.
 
 | Mode | Behavior |
-|---|---|
+| --- | --- |
 | `default` | Standard permission prompts. |
 | `acceptEdits` | Auto-accept edits + common fs commands within the working dir. |
 | `auto` | Background classifier reviews commands and protected-dir writes. |
@@ -119,7 +118,7 @@ memory: project
 Gives the agent a directory that survives across conversations; its system prompt gains read/write instructions plus the first 200 lines / 25KB of `MEMORY.md`. Read/Write/Edit are auto-enabled for memory management.
 
 | Scope | Location | Use when |
-|---|---|---|
+| --- | --- | --- |
 | `user` | `~/.claude/agent-memory/<name>/` | learnings apply across all projects |
 | `project` | `.claude/agent-memory/<name>/` | project-specific, shareable via git (**recommended default**) |
 | `local` | `.claude/agent-memory-local/<name>/` | project-specific, not checked in |
@@ -159,6 +158,7 @@ Use a `PreToolUse` hook (exit code 2 to block) for finer control than `tools` gi
 ## What loads at startup (the cold-context contract)
 
 A non-fork subagent's initial context contains **only**:
+
 - **System prompt** — the agent's own body + environment details (NOT the full Claude Code system prompt).
 - **Task message** — the one-shot delegation prompt Claude writes at hand-off.
 - **CLAUDE.md + memory hierarchy** — `~/.claude/CLAUDE.md`, project rules, `CLAUDE.local.md`, managed policy.

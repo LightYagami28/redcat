@@ -42,6 +42,7 @@ lea  my_data(%rip), %rax
 ```
 
 For function pointers stored in data:
+
 ```nasm
 lea  rbx, [rel dispatch_table]
 mov  rax, [rbx + 8*IDX]         ; load func ptr from table
@@ -104,6 +105,7 @@ AlignRSP:
 ```
 
 Or inline at the top of shellcode_main:
+
 ```nasm
 shellcode_main:
     push  rbp
@@ -194,7 +196,7 @@ djb2_hash:
 Many injection vectors are string-based (strcpy, WriteFile) and stop at null bytes.
 
 | Problem | Solution |
-| ---|---|
+| --- | --- |
 | `MOV EAX, 0` contains 0x00 bytes | `XOR EAX, EAX` |
 | `PUSH 0` | `XOR EBX, EBX; PUSH EBX` |
 | Short JMP with 0x00 offset | Use NOP to shift; or longer form |

@@ -23,7 +23,7 @@ The first phase of any wireless engagement. Build a complete picture of the airs
 ## Adapter Selection
 
 | Chipset | Strengths | Notes |
-| ---------|-----------|-------|
+| --------- | ----------- | ------- |
 | Atheros AR9271 (Alfa AWUS036NHA) | Solid 2.4 GHz monitor + injection | 802.11n only |
 | Realtek RTL8812AU (AWUS036ACH) | Dual-band, injection | Driver: aircrack-ng/rtl8812au |
 | MediaTek MT7612U (AWUS036ACM) | Stable dual-band | In-tree driver on modern kernels |
@@ -153,7 +153,7 @@ Vendor identification informs:
 ## Data to Record per Target
 
 | Field | Why |
-| -------|-----|
+| ------- | ----- |
 | BSSID | Required for every active attack |
 | ESSID | Match against PNL probes; client probe correlation |
 | Channel + width | Pin radio for capture |

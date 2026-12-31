@@ -1,6 +1,6 @@
 # RFC 9110 — HTTP Semantics (Security-Focused Extract)
 
-> Full specification: RFC 9110 (https://www.rfc-editor.org/rfc/rfc9110)
+> Full specification: RFC 9110 (<https://www.rfc-editor.org/rfc/rfc9110>)
 > Sections included: 2.3-2.4 (Length Requirements, Error Handling), 3.3 (Connections), 3.7 (Intermediaries), 5.1-5.5 (Fields), 6.1 (Framing), 7.1-7.8 (Routing, Host, Forwarding, Upgrade), 8.3 (Content-Type), 8.6 (Content-Length), 9.1-9.3 (Methods), 17 (Security Considerations)
 > Sections omitted: 1 (Introduction), 3.1-3.2 (Resources, Representations), 3.5-3.6 (User Agents, Origin Server), 4 (URI details), 5.6 (Field value rules), 6.2-6.6 (Control Data, Headers, Content, Trailers, Metadata), 8.1-8.2 (Representation Data/Metadata), 8.4-8.5 (Content-Encoding, Content-Language), 8.7-8.8 (Content-Location, Validators), 10-16 (Context Fields, Authentication, Content Negotiation, Conditional Requests, Range Requests, Status Codes, Extensibility), 18-19 (IANA, References), Appendices
 
@@ -131,7 +131,7 @@ Server MUST NOT send Content-Length in 1xx or 204 responses, or in 2xx response 
 ### 9.1. Overview
 
 | Method | Description | Safe | Idempotent |
-|--------|-------------|------|------------|
+| -------- | ------------- | ------ | ------------ |
 | GET | Transfer current representation | Yes | Yes |
 | HEAD | Same as GET, no response content | Yes | Yes |
 | POST | Resource-specific processing | No | No |

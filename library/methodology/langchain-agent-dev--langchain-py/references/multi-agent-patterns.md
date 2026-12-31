@@ -60,5 +60,5 @@ Multi-agent quality depends mostly on **what context each agent sees**:
 
 ## Source links
 
-- Multi-agent overview: https://docs.langchain.com/oss/python/langchain/multi-agent
-- Context engineering: https://docs.langchain.com/oss/python/langchain/context-engineering
+- Multi-agent overview: <https://docs.langchain.com/oss/python/langchain/multi-agent>
+- Context engineering: <https://docs.langchain.com/oss/python/langchain/context-engineering>

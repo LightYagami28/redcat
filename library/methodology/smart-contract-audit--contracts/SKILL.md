@@ -9,9 +9,8 @@ description: Smart contract audit lane — Solidity/EVM pattern scanner, Slither
 
 ## Playbooks
 
-
 | Skill | Use for |
-| ---|---|
+| --- | --- |
 | `/skills/contracts/reentrancy/SKILL.md` | Classic + read-only reentrancy |
 | `/skills/contracts/oracle-manipulation/SKILL.md` | Single-block TWAP / spot price abuse |
 | `/skills/contracts/flash-loan/SKILL.md` | Flash-loan callback + unauth gadgets |
@@ -20,7 +19,6 @@ description: Smart contract audit lane — Solidity/EVM pattern scanner, Slither
 | `/skills/contracts/signature-replay/SKILL.md` | Cross-chain, ecrecover zero address |
 
 ## Workflow
-
 
 1. Map the target: `bash("find /workspace/src -name '*.sol' | head -50")`
 2. `solidity_scan_file` on each file
@@ -32,7 +30,6 @@ description: Smart contract audit lane — Solidity/EVM pattern scanner, Slither
 8. Promote passing PoCs as validated findings
 
 ## Default severity floor
-
 
 | Impact                         | CVSS / Reward tier |
 |--------------------------------|--------------------|

@@ -10,7 +10,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 - [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md) when the binary also uses control flow flattening, VM protection, or string encryption
@@ -20,6 +19,7 @@ description: >-
 ### Advanced Reference
 
 Also load [ANTI_DEBUG_MATRIX.md](./ANTI_DEBUG_MATRIX.md) when you need:
+
 - Complete cross-reference matrix of technique × OS × detection method × bypass method
 - Per-technique reliability ratings and false-positive notes
 - Tool compatibility chart (GDB, x64dbg, WinDbg, Frida, ScyllaHide)
@@ -27,7 +27,7 @@ Also load [ANTI_DEBUG_MATRIX.md](./ANTI_DEBUG_MATRIX.md) when you need:
 ### Quick bypass picks
 
 | Detection Class | First Bypass | Backup |
-|---|---|---|
+| --- | --- | --- |
 | ptrace-based (Linux) | `LD_PRELOAD` hook `ptrace()` → return 0 | Kernel module to hide tracer |
 | PEB.BeingDebugged (Windows) | Patch PEB byte at `fs:[0x30]+0x2` | ScyllaHide auto-patch |
 | Timing check (rdtsc) | Conditional BP after rdtsc, fix registers | Frida hook `rdtsc` return |
@@ -51,7 +51,7 @@ if (ptrace(PTRACE_TRACEME, 0, 0, 0) == -1) {
 **Bypass methods**:
 
 | Method | How |
-|---|---|
+| --- | --- |
 | `LD_PRELOAD` shim | Compile shared lib: `long ptrace(int r, ...) { return 0; }` and set `LD_PRELOAD` |
 | Binary patch | NOP the `ptrace` call or patch return value check |
 | GDB catch | `catch syscall ptrace` → modify `$rax` to 0 on return |
@@ -133,7 +133,7 @@ if (debugged) ExitProcess(1);
 ### 2.2 PEB Flags
 
 | Field | Offset (x64) | Debugged Value | Normal Value |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `BeingDebugged` | `PEB+0x02` | 1 | 0 |
 | `NtGlobalFlag` | `PEB+0xBC` | `0x70` (FLG_HEAP_*) | 0 |
 | `ProcessHeap.Flags` | Heap+0x40 | `0x40000062` | `0x00000002` |
@@ -151,7 +151,7 @@ jnz debugger_detected
 ### 2.3 NtQueryInformationProcess
 
 | InfoClass | Value | Debugged Return |
-|---|---|---|
+| --- | --- | --- |
 | `ProcessDebugPort` | 0x07 | Non-zero port |
 | `ProcessDebugObjectHandle` | 0x1E | Valid handle |
 | `ProcessDebugFlags` | 0x1F | 0 (inverted!) |
@@ -250,7 +250,7 @@ Original conditional jumps are replaced with `INT3` (0xCC). A parent debugger pr
 ## 4. COUNTERMEASURE TOOLS
 
 | Tool | Platform | Capability |
-|---|---|---|
+| --- | --- | --- |
 | **ScyllaHide** | Windows (x64dbg/IDA/OllyDbg) | Auto-patches PEB, hooks NtQuery*, hides threads, fixes timing |
 | **TitanHide** | Windows (kernel driver) | Kernel-level hiding for all user-mode checks |
 | **Frida** | Cross-platform | Script-based hooking of any function, timing spoofing |
@@ -337,7 +337,7 @@ Binary exits/crashes under debugger?
 ### Common CTF Anti-Debug Patterns
 
 | Pattern | Frequency | Quick Bypass |
-|---|---|---|
+| --- | --- | --- |
 | Single `ptrace(TRACEME)` | Very common | `LD_PRELOAD` one-liner |
 | `IsDebuggerPresent` + `NtGlobalFlag` | Common | ScyllaHide |
 | rdtsc timing in loop | Moderate | Patch comparison threshold |
@@ -348,7 +348,7 @@ Binary exits/crashes under debugger?
 ### Real-World Protections
 
 | Protector | Primary Anti-Debug | Recommended Tool |
-|---|---|---|
+| --- | --- | --- |
 | VMProtect | PEB + timing + driver-level | TitanHide + ScyllaHide |
 | Themida | Multi-layer PEB + SEH + timing | ScyllaHide + manual patches |
 | Enigma Protector | IsDebuggerPresent + CRC checks | x64dbg + ScyllaHide |

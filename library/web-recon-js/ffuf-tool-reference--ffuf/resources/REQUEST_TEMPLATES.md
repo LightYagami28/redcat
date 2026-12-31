@@ -14,6 +14,7 @@ Content-Type: application/json
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w wordlist.txt -ac -mc 200,201 -o results.json
 ```
@@ -35,6 +36,7 @@ field=FUZZ&action=update
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w payloads.txt -ac -fc 403 -o results.json
 ```
@@ -52,6 +54,7 @@ Accept: application/json
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w endpoints.txt -ac -mc 200 -o results.json
 ```
@@ -69,6 +72,7 @@ Accept: text/html,application/xhtml+xml
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w admin-paths.txt -ac -mc 200,301,302 -o results.json
 ```
@@ -87,6 +91,7 @@ Cache-Control: no-cache
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w resource-names.txt -ac -mc 200,404 -fw 50-100 -o results.json
 ```
@@ -108,6 +113,7 @@ Content-Length: 45
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w sqli-payloads.txt -ac -fr "error" -o results.json
 ```
@@ -125,6 +131,7 @@ Accept: application/json
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt \
      -w user_ids.txt:USER_ID \
@@ -151,6 +158,7 @@ Content-Length: 89
 ```
 
 **Usage:**
+
 ```bash
 ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_results.json
 ```
@@ -161,14 +169,12 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 
 ### Method 1: Burp Suite
 
-
 1. Intercept the authenticated request in Burp
 2. Right-click → "Copy to file"
 3. Save as `req.txt`
 4. Edit to replace the value you want to fuzz with `FUZZ`
 
 ### Method 2: Browser DevTools
-
 
 1. Open DevTools (F12) → Network tab
 2. Perform the authenticated action
@@ -177,7 +183,6 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 5. Insert `FUZZ` keyword where needed
 
 ### Method 3: mitmproxy
-
 
 1. Run `mitmproxy` or `mitmweb`
 2. Configure browser to use proxy
@@ -188,6 +193,7 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 ### Method 4: curl to raw request
 
 If you have a working curl command:
+
 ```bash
 # Example curl:
 curl 'https://api.target.com/users/123' \

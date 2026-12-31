@@ -23,7 +23,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ## Composition Review
 
 | # | Principle | Status | Notes |
-| ---|-----------|--------|-------|
+| --- | ----------- | -------- | ------- |
 | 1 | Choose a suitable design and stick to it | Pass/Needs Work/N/A | [feedback] |
 | 2 | Make the paragraph the unit of composition | Pass/Needs Work/N/A | [feedback] |
 | 3 | Use the active voice | Pass/Needs Work/N/A | [feedback] |
@@ -51,6 +51,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ### Principle 4: Positive Form
 
 **Negative constructions found**:
+
 | Original | Suggested |
 |----------|-----------|
 | "He was not very often on time" | "He usually arrived late" |
@@ -58,8 +59,9 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ### Principle 6: Omit Needless Words
 
 **Wordy phrases found**:
+
 | Original | Suggested |
-| ----------|-----------|
+| ---------- | ----------- |
 | "the reason why is that" | "because" |
 | "in spite of the fact that" | "although" |
 | "the fact that he had arrived" | "his arrival" |
@@ -67,6 +69,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ### Principle 8: Parallel Form
 
 **Non-parallel constructions**:
+
 | Original | Suggested |
 |----------|-----------|
 | [non-parallel] | [parallel version] |

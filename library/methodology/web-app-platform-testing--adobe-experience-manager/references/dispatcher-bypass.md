@@ -5,7 +5,7 @@ The dispatcher (Apache httpd) is commonly used as a security layer to block requ
 ## CVE-2024-26029 — `form` selector → suffix-as-path forwarding
 
 | | |
-|---|---|
+| --- | --- |
 | Affected | AMS + CS |
 | AMS fixed | 6.5.21 |
 | CS fixed | 2024.5 |
@@ -77,7 +77,7 @@ The `form` selector still exists, but the suffix is now validated to point at an
 When a path/selector/extension is blocked, vary these before concluding the rule holds:
 
 | Mutation | Rationale |
-|---|---|
+| --- | --- |
 | Wrap in `form` selector + suffix | Forwarded path skips path-only rules (CVE-2024-26029) |
 | Rare extension (`.css`, `.png`, `.ico`) on the `form` selector | Per-extension WAF rules are weaker than for `.html`/`.json`; `form` ignores extension |
 | Matrix params (`;a=b`) inserted in the path | Often stripped/ignored by AEM but break dispatcher regex matching |

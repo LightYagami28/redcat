@@ -23,7 +23,7 @@ Terraform 将所有托管资源的属性（包括密码、密钥、Token）以�
 在目标系统中搜索以下 Terraform 标识文件，确认 Terraform 的使用方式和攻击面：
 
 | 标识文件/目录 | 含义 | 攻击价值 |
-| ---|---|---|
+| --- | --- | --- |
 | `*.tf` | HCL 配置文件 | 资源定义、Provider 配置、Backend 配置 |
 | `terraform.tfstate` / `*.tfstate` | 本地 State 文件 | **极高**——明文凭据、资源属性 |
 | `terraform.tfstate.backup` | State 备份 | 同上，常被遗忘在磁盘上 |
@@ -338,7 +338,7 @@ curl -s -H "Authorization: Bearer $TFE_TOKEN" \
 ## 工具速查
 
 | 工具 | 用途 | 命令 |
-|---|---|---|
+| --- | --- | --- |
 | `jq` | State 文件解析 | `jq -r '.resources[].type' terraform.tfstate` |
 | `terraform show` | 格式化展示 State | `terraform show` |
 | `terraform state list` | 列出所有资源 | `terraform state list` |

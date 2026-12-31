@@ -5,7 +5,7 @@ Always-active hunting and reporting rules. Loaded every session — no exception
 ## Files
 
 | File | Covers |
-| :---|:---|
+| :--- | :--- |
 | `hunting.md` | 17 critical hunt rules — scope, safety, 5-minute rule, depth limits |
 | `reporting.md` | Report quality rules — impact-first writing, CVSS, never-submit list |
 

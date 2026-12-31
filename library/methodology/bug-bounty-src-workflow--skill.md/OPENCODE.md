@@ -45,7 +45,7 @@ opencode
 ### Skills (9 domains)
 
 | Skill | Domain |
-| ---|---|
+| --- | --- |
 | `bug-bounty` | Master workflow — recon to report, all vuln classes, LLM testing, chains |
 | `bb-methodology` | Hunting mindset + 5-phase non-linear workflow + tool routing + session discipline |
 | `web2-recon` | Subdomain enum, live host discovery, URL crawling, nuclei |
@@ -59,7 +59,7 @@ opencode
 ### Commands (23 commands)
 
 | Command | Usage |
-|---|---|
+| --- | --- |
 | `recon` | "recon target.com" — full recon pipeline |
 | `hunt` | "hunt target.com" — start hunting |
 | `validate` | "validate" — run 7-Question Gate on current finding |
@@ -91,7 +91,7 @@ opencode
 OpenCode doesn't have slash commands. Use natural language:
 
 | Task | Say |
-| ------|-----|
+| ------ | ----- |
 | Run recon | "recon target.com" or "run recon on target.com" |
 | Start hunting | "hunt target.com" or "start hunting target.com" |
 | Validate finding | "validate this finding" or "run validation" |
@@ -119,6 +119,7 @@ OpenCode MCP servers are configured under the `mcp` key in your `opencode.json` 
 > **Format note:** OpenCode uses `mcp` (not `mcpServers`), `command` is a single array merging the executable and its arguments, and environment variables go under `environment` (not `env`). Use `{env:VAR_NAME}` to reference shell environment variables.
 
 **Burp Suite MCP:**
+
 ```json
 {
   "mcp": {
@@ -132,6 +133,7 @@ OpenCode MCP servers are configured under the `mcp` key in your `opencode.json` 
 ```
 
 **Caido MCP:**
+
 ```json
 {
   "mcp": {
@@ -149,6 +151,7 @@ OpenCode MCP servers are configured under the `mcp` key in your `opencode.json` 
 ```
 
 **HackerOne MCP** (run from the project root — path is relative):
+
 ```json
 {
   "mcp": {
@@ -166,6 +169,7 @@ See `mcp/*/opencode-config.json` for ready-to-copy snippets.
 ## Memory Management
 
 Hunt memory auto-rotates at 10MB. To manually rotate:
+
 ```bash
 python3 -m tools.memory_gc --rotate
 ```
@@ -192,7 +196,7 @@ Same as Claude Code version. See main README.md for:
 ## Differences from Claude Code
 
 | Feature | Claude Code | OpenCode |
-| ---------|-------------|----------|
+| --------- | ------------- | ---------- |
 | Commands | `/recon target.com` | "recon target.com" |
 | Skills location | `~/.claude/skills/` | `.opencode/skills/` (in project) |
 | Commands location | `~/.claude/commands/` | `.opencode/commands/` (in project) |
@@ -203,19 +207,16 @@ Same as Claude Code version. See main README.md for:
 
 ### Skills not loading
 
-
 1. Check symlinks: `ls -la .opencode/skills/`
 2. Restart OpenCode in this project directory
 
 ### Commands not working
-
 
 1. Check commands: `ls -la .opencode/commands/`
 2. Make sure you're running OpenCode from the project root
 3. Check OpenCode logs for errors
 
 ### MCP servers not connecting
-
 
 1. Check `opencode.json` (or `~/.config/opencode/config.json`) syntax — ensure `mcp` key uses `command` array + `environment` (not `args`/`env`)
 2. Verify Java is in your PATH: `java --version`

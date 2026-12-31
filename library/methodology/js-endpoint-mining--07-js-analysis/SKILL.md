@@ -170,6 +170,7 @@ cat "$OUT/files/"*.js | grep -aoE '(AKIA[0-9A-Z]{16}|sk_live_[0-9a-zA-Z]{24,}|xo
 ```
 
 For a richer regex set, use **gitleaks** with extended config on JS files:
+
 ```bash
 gitleaks dir --source "$OUT/files/" --config ~/tools/gitleaks-config.toml -r "$OUT/gitleaks-report.json"
 ```
@@ -222,7 +223,7 @@ loot/target.com/js/
 ## High-value findings — what to do next
 
 | Finding | Next skill | Potential payout |
-| ---|---|---|
+| --- | --- | --- |
 | Hardcoded AWS key | `[[cloud-misconfig]]` | $$$$ (S3 access, IAM enum) |
 | Exposed source map | Manual code review | $$$ (logic bug treasure) |
 | Internal hostname leaked | `[[ssrf]]` | $$$$ |
@@ -258,6 +259,7 @@ loot/target.com/js/
 ## Anti-anti-bot
 
 Some apps obfuscate / minify aggressively. Beautify before analysis:
+
 ```bash
 # js-beautify
 npm install -g js-beautify

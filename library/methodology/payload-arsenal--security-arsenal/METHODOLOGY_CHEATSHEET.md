@@ -9,7 +9,6 @@ table during the hunt.
 
 ### IDOR
 
-
 1. Replace numeric IDs (1 → 2, 100 → 101) with another user's ID.
 2. Replace UUID with another user's UUID (especially in PUT/DELETE).
 3. Try parameter pollution: `?user_id=1&user_id=2`.
@@ -19,7 +18,6 @@ table during the hunt.
 
 ### XSS
 
-
 1. Reflected: inject `'"<script>alert(1)</script>` in every reflected param; check encoding.
 2. DOM: search the source for `innerHTML`, `eval`, `document.write`, `location.hash`, `postMessage`.
 3. Stored: profile bio, comment, file metadata (EXIF), display name, support ticket.
@@ -27,7 +25,6 @@ table during the hunt.
 5. Bypasses: try `</script><script>`, SVG, mathml, fenced fragments.
 
 ### SSRF
-
 
 1. Try `http://127.0.0.1`, `http://localhost`, `http://[::]`, `http://0.0.0.0`.
 2. Cloud metadata: `http://169.254.169.254/latest/meta-data/iam/security-credentials/`.
@@ -38,7 +35,6 @@ table during the hunt.
 
 ### Open redirect
 
-
 1. Find every `?redirect=`, `?next=`, `?return=`, `?continue=`, `?dest=`.
 2. Bypass: `//evil.com`, `https:evil.com`, `https://evil.com\@target.com`.
 3. Path-relative trick: `?redirect=/\\evil.com`.
@@ -46,7 +42,6 @@ table during the hunt.
 5. Chain to OAuth code theft: `?redirect_uri=https://attacker.com`.
 
 ### SQLi
-
 
 1. Append `'` and look for SQL error in response.
 2. Time-based: `' AND SLEEP(5)--`, `' OR pg_sleep(5)--`.
@@ -56,14 +51,12 @@ table during the hunt.
 
 ### CSRF
 
-
 1. Find any state-changing request (POST/PUT/DELETE) without an Authorization header.
 2. Confirm no anti-CSRF token, no SameSite cookie attribute (None or absent).
 3. Build minimal HTML PoC: `<form action=... method=post><input ...></form><script>document.forms[0].submit()</script>`.
 4. JSON CSRF: try `Content-Type: text/plain` with a JSON-encoded body in the form.
 
 ### OAuth
-
 
 1. `redirect_uri` validation lax → swap to attacker domain → leak code on referer.
 2. `state` missing or fixed → CSRF on the OAuth callback.
@@ -73,14 +66,12 @@ table during the hunt.
 
 ### Race conditions
 
-
 1. Money: send the same withdrawal request 50× in parallel — does balance go negative?
 2. Coupons: redeem same single-use coupon 100× in parallel.
 3. Account creation: same username 50× in parallel — duplicates?
 4. Use `ffuf -p` or a goroutine-based fuzzer; avoid `&` background loops in bash for true parallelism.
 
 ### File upload
-
 
 1. Bypass extension allowlist: `shell.php.jpg`, `shell.php%00.jpg`, `shell.PHP`, `shell.phtml`.
 2. Bypass MIME check: keep allowed content-type in header, change body to PHP.
@@ -90,13 +81,11 @@ table during the hunt.
 
 ### Subdomain takeover
 
-
 1. Run `tools/takeover_scanner.sh --recon recon/<target>` — covers most fingerprints.
 2. Manual: `dig CNAME suspect.target.com`; if it points at a service that returns a "no such app/page" page → claimable.
 3. Check `EdOverflow/can-i-take-over-xyz` for the per-provider claim flow.
 
 ### MFA bypass
-
 
 1. Response manipulation: change `success: false` → `true` in the OTP response.
 2. Skip the OTP step: try the post-MFA URL directly with the pre-MFA cookie.

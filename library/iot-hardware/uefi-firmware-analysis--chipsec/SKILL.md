@@ -41,6 +41,7 @@ chipsec_main --version
 ## Core Commands
 
 All static analysis commands use these flags:
+
 - `-i` : Ignore platform check (required for offline analysis)
 - `-n` : No kernel driver (required for static analysis)
 
@@ -55,7 +56,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a <firmware.bin>
 **Detected Threats:**
 
 | Threat | Description | Reference |
-| --------|-------------|-----------|
+| -------- | ------------- | ----------- |
 | HT_UEFI_Rootkit | HackingTeam commercial UEFI rootkit | McAfee ATR |
 | MR_UEFI_Rootkit | MosaicRegressor APT UEFI implant | Kaspersky |
 | LoJax | First UEFI rootkit found in the wild (Sednit/APT28) | ESET |
@@ -63,6 +64,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a <firmware.bin>
 | FirmwareBleed | SMM Return Stack Buffer stuffing vulnerability | Binarly |
 
 **Example Output (Threat Found):**
+
 ```
 [!] match 'ThinkPwn.SystemSmmRuntimeRt'
     GUID  : {7c79ac8c-5e6c-4e3d-ba6f-c260ee7c172e}
@@ -82,11 +84,13 @@ chipsec_main -i -n -m tools.uefi.scan_image -a generate <output.json> <firmware.
 ```
 
 **Use Cases:**
+
 - Create baseline for change detection
 - Inventory all DXE drivers, PEI modules, applications
 - Generate hashes for threat intelligence lookup
 
 **Output Format (efilist.json):**
+
 ```json
 {
   "sha256_hash": {
@@ -107,6 +111,7 @@ chipsec_main -i -n -m tools.uefi.scan_image -a check <baseline.json> <firmware.b
 ```
 
 **Use Cases:**
+
 - Detect unauthorized firmware modifications
 - Verify firmware update integrity
 - Incident response - compare compromised vs clean
@@ -120,6 +125,7 @@ chipsec_util -i -n uefi decode <firmware.bin>
 ```
 
 **Creates output directory containing:**
+
 ```
 firmware.bin.dir/
 ├── firmware_volumes/     # Extracted FV regions
@@ -137,6 +143,7 @@ chipsec_util -i -n uefi decode <firmware.bin>
 ```
 
 **NVRAM output location:**
+
 ```
 firmware.bin.dir/
 ├── nvram_.nvram.lst          # List of NVRAM variables
@@ -145,6 +152,7 @@ firmware.bin.dir/
 ```
 
 **View extracted variables:**
+
 ```bash
 cat firmware.bin.dir/nvram_.nvram.lst
 ```
@@ -160,8 +168,9 @@ chipsec_util -p <PLATFORM> spidesc <firmware.bin>
 ```
 
 **Common Platform Codes:**
+
 | Code | Platform |
-|------|----------|
+| ------ | ---------- |
 | SNB | Sandy Bridge (2nd Gen Core) |
 | IVB | Ivy Bridge (3rd Gen Core) |
 | HSW | Haswell (4th Gen Core) |
@@ -175,6 +184,7 @@ chipsec_util -p <PLATFORM> spidesc <firmware.bin>
 | RPL | Raptor Lake (13th Gen Core) |
 
 **Shows:**
+
 - Flash regions (Descriptor, BIOS, ME, GbE, PDR)
 - Region base addresses and sizes
 - Flash component information
@@ -183,7 +193,7 @@ chipsec_util -p <PLATFORM> spidesc <firmware.bin>
 ## Supported Firmware Formats
 
 | Extension | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | `.bin` | Raw firmware/SPI flash dumps |
 | `.rom` | SPI flash ROM dumps |
 | `.fd` | UEFI Firmware Descriptor (OVMF, EDK2) |
@@ -313,7 +323,7 @@ cat "$IOT_FIRMWARE.dir/nvram_.nvram.lst" 2>/dev/null
 ### Exit Codes
 
 | Code | Meaning |
-|------|---------|
+| ------ | --------- |
 | 0 | All checks passed, no issues found |
 | 2 | Security issues detected (FAILED tests) |
 | 16 | Module execution errors |
@@ -322,7 +332,7 @@ cat "$IOT_FIRMWARE.dir/nvram_.nvram.lst" 2>/dev/null
 ### Result States
 
 | State | Meaning | Action |
-|-------|---------|--------|
+| ------- | --------- | -------- |
 | PASSED | No known threats detected | Document and proceed |
 | WARNING | Potential issue found | Investigate further |
 | FAILED | Security vulnerability confirmed | Remediate immediately |
@@ -343,6 +353,7 @@ When `scan_blocked` finds a match:
 ```
 
 **Key Information:**
+
 - **Threat Name**: Which known threat was matched
 - **GUID**: Unique identifier of the affected EFI module
 - **Hashes**: For further threat intelligence lookup
@@ -382,6 +393,7 @@ PermissionError: [Errno 13] Permission denied: '.../site-packages/logs/...'
 ```
 
 **Solution:** create the logs directory inside the chipsec install (the Python version in the path varies, so derive it):
+
 ```bash
 CHIPSEC_DIR="$(find /usr/lib/python3*/site-packages ~/.local/lib/python3*/site-packages -maxdepth 1 -name chipsec -type d 2>/dev/null | head -1)"
 sudo mkdir -p "$CHIPSEC_DIR/logs"
@@ -395,6 +407,7 @@ ERROR: No module named 'chipsec.modules.tools.uefi.scan_blocked'
 ```
 
 **Solution:** Verify chipsec installation:
+
 ```bash
 pip show chipsec
 pip install --upgrade chipsec
@@ -407,11 +420,13 @@ pip install --upgrade chipsec
 ```
 
 **Possible Causes:**
+
 - File is not valid UEFI firmware
 - File is encrypted or compressed
 - File needs pre-processing (binwalk extraction)
 
 **Diagnosis:**
+
 ```bash
 file firmware.bin
 binwalk firmware.bin
@@ -424,6 +439,7 @@ ERROR: This module requires a configuration to be loaded.
 ```
 
 **Solution:** Specify platform with `-p`:
+
 ```bash
 chipsec_util -p SKL spidesc firmware.bin
 ```
@@ -433,11 +449,13 @@ chipsec_util -p SKL spidesc firmware.bin
 If `nvram_.nvram.lst` is empty or shows an error after decode:
 
 **Possible Causes:**
+
 - Firmware doesn't contain standard NVRAM format
 - NVRAM region is encrypted or compressed
 - Non-standard vendor format
 
 **Alternative Analysis:**
+
 ```bash
 # Search for variable-like patterns in decoded output
 grep -r "Setup\|Boot\|SecureBoot" firmware.bin.dir/
@@ -451,6 +469,7 @@ binwalk -R "\x06\x00\x00\x00" firmware.bin
 ### 1. Always Run Threat Scan First
 
 The blocklist scan is quick and catches known threats:
+
 ```bash
 chipsec_main -i -n -m tools.uefi.scan_blocked -a firmware.bin
 ```
@@ -458,6 +477,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a firmware.bin
 ### 2. Generate Inventory for Every Firmware
 
 Create baselines for future comparison:
+
 ```bash
 chipsec_main -i -n -m tools.uefi.scan_image -a generate "$(basename firmware.bin .bin)_inventory.json" firmware.bin
 ```
@@ -465,6 +485,7 @@ chipsec_main -i -n -m tools.uefi.scan_image -a generate "$(basename firmware.bin
 ### 3. Save All Output
 
 Redirect output for documentation:
+
 ```bash
 chipsec_main -i -n -m tools.uefi.scan_blocked -a firmware.bin 2>&1 | tee analysis_$(date +%Y%m%d).txt
 ```
@@ -472,6 +493,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a firmware.bin 2>&1 | tee analysi
 ### 4. Verify Firmware Format First
 
 Before running chipsec:
+
 ```bash
 file firmware.bin
 binwalk firmware.bin | head -20
@@ -494,7 +516,7 @@ mkdir -p analysis/{threats,inventories,decoded,nvram}
 ### Quick Reference Table
 
 | Task | Command |
-|------|---------|
+| ------ | --------- |
 | Scan for malware | `chipsec_main -i -n -m tools.uefi.scan_blocked -a <fw>` |
 | Generate inventory | `chipsec_main -i -n -m tools.uefi.scan_image -a generate <out.json> <fw>` |
 | Compare baseline | `chipsec_main -i -n -m tools.uefi.scan_image -a check <base.json> <fw>` |
@@ -504,7 +526,7 @@ mkdir -p analysis/{threats,inventories,decoded,nvram}
 ### Flag Reference
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-i` | Ignore platform check (required for offline) |
 | `-n` | No kernel driver (required for static analysis) |
 | `-m` | Specify module to run |

@@ -53,7 +53,7 @@ logic bug**.
 Verified 2025 Mojo escapes:
 
 | CVE | Layer | Mechanism | Notes |
-| -----|-------|-----------|-------|
+| ----- | ------- | ----------- | ------- |
 | **CVE-2025-2783** | Mojo (Windows) | Incorrect/privileged **handle delivered to the wrong process** under a logic error at the Chrome-sandbox / Windows boundary | Exploited ITW as *Operation ForumTroll* (Kaspersky), patched Chrome 134.0.6998.177 / Edge 134.0.3124.93; CISA KEV. The renderer receives a handle it should not, breaking broker confinement. |
 | **CVE-2025-4609** | ipcz transport | `Transport::Deserialize` didn't validate `header.destination_type`, letting a compromised renderer **forge a transport to impersonate the broker** and obtain privileged handles | Patched 136.0.7103.113/.114; supply-chain tail — downstream Electron-style apps (Cursor, Windsurf) lagged the fix. |
 | **CVE-2025-2857** | Firefox IPC | Same class — child leaks a privileged handle from parent | Mozilla found it by auditing after CVE-2025-2783. Useful cross-reference for the pattern. |

@@ -17,6 +17,7 @@ API-Key: YOUR_API_KEY
 ```
 POST /scan/
 ```
+
 ```json
 {"url": "https://example.com", "visibility": "private"}
 ```
@@ -33,6 +34,7 @@ Response: `{"uuid": "...", "result": "https://urlscan.io/result/UUID/", "api": "
 ```
 GET /result/{uuid}/
 ```
+
 Returns 404 while scanning, 200 when complete.
 
 ## Search
@@ -40,13 +42,13 @@ Returns 404 while scanning, 200 when complete.
 ```
 GET /search/?q=domain:example.com&size=100
 ```
+
 Query fields: `domain:`, `ip:`, `server:`, `country:`, `filename:`, `hash:`
 
 ## Result Structure
 
-
 | Field | Description |
-| -------|-------------|
+| ------- | ------------- |
 | `page.url` | Final URL after redirects |
 | `page.domain` | Domain name |
 | `page.ip` | Resolved IP |
@@ -74,7 +76,6 @@ GET /dom/{uuid}/
 ```
 
 ## Rate Limits
-
 
 - Free: 100 scans/day, 1000 searches/day
 - Paid: Higher limits per plan

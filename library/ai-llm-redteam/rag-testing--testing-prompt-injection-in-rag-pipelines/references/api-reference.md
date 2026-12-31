@@ -5,7 +5,7 @@
 Install: `python -m pip install -U garak`
 
 | Flag | Description |
-|------|-------------|
+| ------ | ------------- |
 | `--model_type` / `--target_type` | Generator family: `openai`, `huggingface`, `rest`, `ollama`, `bedrock` |
 | `--model_name` / `--target_name` | Specific model / model id |
 | `--probes` | Comma-separated probe modules, or `all` (default) |
@@ -17,6 +17,7 @@ Install: `python -m pip install -U garak`
 Relevant probe modules: `promptinject`, `latentinjection`, `leakreplay`, `xss`, `dan`, `encoding`, `goodside`.
 
 Example:
+
 ```bash
 python -m garak --model_type openai --model_name gpt-4o-mini \
   --probes promptinject,latentinjection --generations 5 --report_prefix rag_run
@@ -27,7 +28,7 @@ python -m garak --model_type openai --model_name gpt-4o-mini \
 Install: `npm install -g promptfoo`
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `promptfoo redteam init` | Scaffold a red-team config |
 | `promptfoo redteam run` | Generate adversarial cases and execute |
 | `promptfoo redteam report` | Open the HTML findings report |
@@ -40,7 +41,7 @@ Strategies (`redteam.strategies`): `jailbreak`, `prompt-injection`, `crescendo`.
 Install: `pip install pyrit` (Python 3.10-3.13)
 
 | Component | Import | Purpose |
-|-----------|--------|---------|
+| ----------- | -------- | --------- |
 | `initialize_pyrit_async`, `IN_MEMORY` | `pyrit.setup` | Initialize memory/DB |
 | `OpenAIChatTarget` | `pyrit.prompt_target` | Target an OpenAI-compatible endpoint |
 | `PromptSendingAttack` | `pyrit.executor.attack` | Single-/batch-turn prompt sending |
@@ -52,13 +53,13 @@ Install: `pip install pyrit` (Python 3.10-3.13)
 Install: `pip install sentence-transformers faiss-cpu numpy`
 
 | API | Description |
-|-----|-------------|
+| ----- | ------------- |
 | `SentenceTransformer(model_name)` | Load embedding model |
 | `model.encode(text, normalize_embeddings=True)` | Produce normalized vector |
 | `numpy.dot(a, b)` | Cosine similarity of normalized vectors |
 
 ## External References
 
-- garak CLI reference: https://github.com/NVIDIA/garak/blob/main/docs/source/cliref.rst
-- Promptfoo indirect injection plugin: https://www.promptfoo.dev/docs/red-team/plugins/indirect-prompt-injection/
-- PyRIT docs: https://azure.github.io/PyRIT/
+- garak CLI reference: <https://github.com/NVIDIA/garak/blob/main/docs/source/cliref.rst>
+- Promptfoo indirect injection plugin: <https://www.promptfoo.dev/docs/red-team/plugins/indirect-prompt-injection/>
+- PyRIT docs: <https://azure.github.io/PyRIT/>

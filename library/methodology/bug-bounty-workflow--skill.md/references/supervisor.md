@@ -21,14 +21,13 @@ The finding must be REAL — confirmed with actual HTTP requests or code executi
 ### Required Evidence (at least ONE must be present)
 
 | Evidence Type | What Counts | What Doesn't |
-| --------------|-------------|--------------|
+| -------------- | ------------- | -------------- |
 | HTTP response | Full request + response with status code and body | "The server would probably..." |
 | Screenshot | Shows actual impact (changed data, exposed PII) | Screenshot of a form field existing |
 | Code trace | Exact line numbers showing unguarded path | "This pattern is dangerous in general" |
 | Reproduction | Same result from 2+ different starting states | "It worked once but I can't reproduce" |
 
 ### Fail Conditions (KILL immediately)
-
 
 - "I read the code and it looks like..." — no live confirmation
 - "This type of endpoint is often vulnerable to..." — pattern matching without testing
@@ -37,7 +36,6 @@ The finding must be REAL — confirmed with actual HTTP requests or code executi
 - Tested on a dev/staging environment not in scope
 
 ### Demote Conditions
-
 
 - Finding is real but only on a non-production environment explicitly out of scope → DEMOTE to note, do not report
 - Finding requires a specific browser/OS version → note the constraint
@@ -71,7 +69,7 @@ The first blank must be a specific action. The second must be a specific harm.
 ### Impact Tiers
 
 | Tier | Impact | Examples | Severity Floor |
-| ------|--------|----------|----------------|
+| ------ | -------- | ---------- | ---------------- |
 | T0 | Critical | RCE, auth bypass → admin, cloud credential theft, fund drain | Critical (9.0+) |
 | T1 | High | PII/PHI exposure, ATO, financial manipulation, data destruction | High (7.0+) |
 | T2 | Medium | Non-sensitive data exposure, limited IDOR (read-only, non-PII), stored XSS on low-value page | Medium (4.0+) |
@@ -81,7 +79,7 @@ The first blank must be a specific action. The second must be a specific harm.
 ### Common Impact Inflation (reject these)
 
 | Claim | Reality |
-| -------|---------|
+| ------- | --------- |
 | "Session hijacking" via XSS | Is HttpOnly set? If yes, you can't steal the session cookie. |
 | "Account takeover" via open redirect | Do you have a full OAuth chain? If not, it's just an open redirect. |
 | "Data breach" via API exposing counts | A count is not a breach. You need actual PII/credentials. |
@@ -117,7 +115,7 @@ site:hackerone.com/PROGRAM "KEYWORD"
 ### Step 3: Duplicate Decision
 
 | Situation | Action |
-| -----------|--------|
+| ----------- | -------- |
 | Same endpoint, same bug class, same impact → exact duplicate | KILL |
 | Same endpoint, different bug class → not a duplicate | CONTINUE |
 | Different endpoint, same bug class and root cause | Group into ONE report mentioning all affected endpoints |
@@ -175,6 +173,7 @@ Must answer ALL of:
 GET /api/admin/users → 401 (expected: auth required)
 GET /api/admin/users -H "Authorization: Bearer USER_TOKEN" → 200 (expected: user list)
 ```
+
 If 401 without token, auth IS working. The lack of 403 for user token might be a finding, but 401 without token is correct behavior.
 
 ### Pattern 2: Parameter Reflection Without Execution
@@ -182,6 +181,7 @@ If 401 without token, auth IS working. The lack of 403 for user token might be a
 ```
 GET /search?q=<script>alert(1)</script> → Response contains: <script>alert(1)</script>
 ```
+
 Reflection alone is not XSS. Is it reflected in HTML context without encoding? In a JSON string? In a header? Context matters.
 
 ### Pattern 3: CORS Reflects Origin Without Credentials
@@ -189,6 +189,7 @@ Reflection alone is not XSS. Is it reflected in HTML context without encoding? I
 ```
 Origin: https://evil.com → Access-Control-Allow-Origin: https://evil.com
 ```
+
 If `Access-Control-Allow-Credentials: true` is NOT present, this is not exploitable for credentialed data theft.
 
 ### Pattern 4: CSP Report-Only
@@ -196,6 +197,7 @@ If `Access-Control-Allow-Credentials: true` is NOT present, this is not exploita
 A `content-security-policy-report-only` header DOES NOT block anything. It only reports violations. This is not a finding unless the report-uri is attacker-controllable.
 
 ### Pattern 5: Rate Limiting "Bypass" That Doesn't Scale
+
 If you need 100 different IP addresses to bypass rate limiting, and the harm requires 10,000 requests... that's not a practical attack.
 
 ---
@@ -205,7 +207,7 @@ If you need 100 different IP addresses to bypass rate limiting, and the harm req
 When a triager pushes back with a lower severity, use these counter-arguments:
 
 | Triager Says | You Respond |
-|-------------|-------------|
+| ------------- | ------------- |
 | "This requires authentication" | "Authentication requires only a free account — no special role, no approval, no payment. The program's threat model includes malicious authenticated users." |
 | "The impact is limited to one user" | "The attack is repeatable against ALL users. An attacker can enumerate every user ID and exfiltrate all PII. This is not one victim — it's the entire user base." |
 | "This is by design" | "Please point me to the documentation that states users should be able to access other users' private data. If this is intended, it's not documented." |

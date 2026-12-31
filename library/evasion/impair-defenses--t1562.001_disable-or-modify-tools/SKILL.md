@@ -208,7 +208,7 @@ Periodically verify that tools are functioning appropriately – for example, th
 
 ## Detection
 
-### Detection of Impair Defenses through Disabled or Modified Tools across OS Platforms.
+### Detection of Impair Defenses through Disabled or Modified Tools across OS Platforms
 
 ## Risk Assessment
 

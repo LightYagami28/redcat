@@ -3,12 +3,14 @@
 ## Scapy - Packet Analysis Library (Python)
 
 ### Reading PCAPs
+
 ```python
 from scapy.all import rdpcap, IP, TCP, UDP, DNS, DNSQR
 packets = rdpcap("capture.pcap")
 ```
 
 ### Filtering Packets
+
 ```python
 # TCP SYN packets (connection initiation)
 syn_pkts = [p for p in packets if TCP in p and (p[TCP].flags & 0x02)]
@@ -28,6 +30,7 @@ float(pkt.time)    # Packet timestamp
 ## dpkt - Packet Parsing Library (Python)
 
 ### Reading PCAPs
+
 ```python
 import dpkt
 with open("capture.pcap", "rb") as f:
@@ -39,6 +42,7 @@ with open("capture.pcap", "rb") as f:
 ```
 
 ### HTTP Request Parsing
+
 ```python
 http = dpkt.http.Request(tcp.data)
 http.method     # GET, POST
@@ -50,24 +54,28 @@ http.body       # POST body
 ## tshark - CLI Wireshark
 
 ### Beacon Analysis
+
 ```bash
 tshark -r capture.pcap -T fields -e ip.dst -e tcp.dstport -e frame.time_epoch \
   -Y "tcp.flags.syn==1" > syn_times.csv
 ```
 
 ### HTTP Extraction
+
 ```bash
 tshark -r capture.pcap -Y "http.request" -T fields \
   -e http.request.method -e http.host -e http.request.uri -e http.user_agent
 ```
 
 ### DNS Extraction
+
 ```bash
 tshark -r capture.pcap -Y "dns.qr==0" -T fields \
   -e dns.qry.name -e dns.qry.type -e ip.src
 ```
 
 ### JA3 TLS Fingerprinting
+
 ```bash
 tshark -r capture.pcap -Y "tls.handshake.type==1" -T fields \
   -e ip.src -e tls.handshake.ja3
@@ -76,6 +84,7 @@ tshark -r capture.pcap -Y "tls.handshake.type==1" -T fields \
 ## CobaltStrikeParser - Beacon Config Extraction
 
 ### Usage
+
 ```python
 from cobalt_strike_parser import BeaconConfig
 config = BeaconConfig.from_file("beacon.bin")
@@ -86,7 +95,7 @@ for key, value in config.items():
 ### Key Config Fields
 
 | Field | Description |
-|-------|-------------|
+| ------- | ------------- |
 | `BeaconType` | HTTP, HTTPS, DNS, SMB |
 | `C2Server` | Primary C2 URL |
 | `SleepTime` | Beacon interval (ms) |
@@ -97,13 +106,15 @@ for key, value in config.items():
 ## Suricata - Network IDS Rules
 
 ### Rule Syntax
+
 ```
 alert <proto> <src> <port> -> <dst> <port> (msg:""; <options>; sid:N; rev:N;)
 ```
 
 ### Key Keywords
+
 | Keyword | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `http.method` | Match HTTP method |
 | `http.uri` | Match request URI |
 | `http.header` | Match header content |

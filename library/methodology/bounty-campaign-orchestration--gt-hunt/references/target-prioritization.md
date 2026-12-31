@@ -11,7 +11,7 @@ Scoring model for ranking EV-clusters within a bug bounty campaign. Four dimensi
 Likelihood target's tech stack contains exploitable vulns.
 
 | Technology | Score | Rationale |
-| ---|---|---|
+| --- | --- | --- |
 | Custom PHP application | 9 | High vulnerability density, often lacks framework protections |
 | Legacy ASP.NET WebForms | 8 | ViewState issues, older patterns |
 | Ruby on Rails (< 6.0) | 7 | Mass assignment history, older versions have CVEs |
@@ -28,7 +28,7 @@ Likelihood target's tech stack contains exploitable vulns.
 ### 2. Functionality Risk Score (0-10, cap at 10)
 
 | Feature | Score | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Authentication (login, registration) | +2 | Brute force, enumeration, session management |
 | OAuth / SSO integration | +3 | Token theft, redirect URI manipulation |
 | Payment processing | +3 | Transaction manipulation, race conditions |
@@ -45,7 +45,7 @@ Likelihood target's tech stack contains exploitable vulns.
 ### 3. Exposure Score (0-10)
 
 | Exposure Level | Score |
-| ---|---|
+| --- | --- |
 | Fully public, no auth required | 10 |
 | Public with optional auth | 8 |
 | Free registration available | 7 |
@@ -61,7 +61,7 @@ Likelihood target's tech stack contains exploitable vulns.
 3. Score alignment
 
 | Alignment | Score |
-|---|---|
+| --- | --- |
 | Target prime candidate for program's highest-paying vuln class | 10 |
 | Target has features matching 2 of top-3 payout classes | 7 |
 | Target's likely vulns are medium-payout classes | 5 |
@@ -77,7 +77,7 @@ Composite = (Technology × 0.25) + (Functionality × 0.30) + (Exposure × 0.20) 
 ```
 
 | Score | Priority | EV-Cluster Rank |
-|---|---|---|
+| --- | --- | --- |
 | 7.0 - 10.0 | Critical | Lock first; drive end-to-end (Phase 0–7) |
 | 5.0 - 6.9 | High | Next in `state/intel-ranking.json`; lock after Critical exhausts |
 | 3.0 - 4.9 | Medium | Lower in the ranking; lock if higher clusters exhaust |
@@ -100,7 +100,7 @@ Composite = (Technology × 0.25) + (Functionality × 0.30) + (Exposure × 0.20) 
 Apply after calculating base composite. Don't reduce below 1.0.
 
 | Signal | Adjustment |
-|---|---|
+| --- | --- |
 | Heavy WAF with aggressive blocking | -2 |
 | Strict rate limiting (< 5 req/sec) | -1 |
 | Recently tested by community (many disclosures last 30 days) | -2 |

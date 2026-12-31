@@ -10,7 +10,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ### Attack Surface
 
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `csp-surface-framework-gadgets` | CSP Framework Script Gadget Libraries |
 | `csp-surface-jsonp-endpoints` | CSP JSONP Callback Endpoints |
 | `csp-surface-meta-csp` | CSP via Meta Tag |
@@ -18,18 +18,20 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ### Vulnerability Indicator
 
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `csp-detect-missing-directives` | CSP Missing Critical Directives |
 | `csp-detect-report-only` | CSP Report-Only Mode |
 | `csp-detect-weak-policy` | CSP Weak Policy Directives |
 
 ### Exploitability Signal
+
 | Alias | Name |
 |-------|------|
 | `csp-confirm-nonce-static` | CSP Static Nonce Reuse |
 | `csp-confirm-policy-injection` | CSP Directive Injection |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-csp-analyzer` | CSP Analyzer (Workflow Pre-filter) |

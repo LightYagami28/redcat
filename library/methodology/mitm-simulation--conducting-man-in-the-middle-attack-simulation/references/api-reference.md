@@ -54,7 +54,7 @@ Executes a controlled ARP spoofing MITM simulation with automatic ARP restoratio
 ## Scapy Functions Used
 
 | Function | Purpose |
-| ----------|---------|
+| ---------- | --------- |
 | `ARP()` | Create ARP request/reply packets |
 | `Ether()` | Create Ethernet frames |
 | `srp()` | Send and receive layer 2 packets |
@@ -64,7 +64,7 @@ Executes a controlled ARP spoofing MITM simulation with automatic ARP restoratio
 ## Cleartext Protocols Detected
 
 | Port | Protocol | Risk |
-| ------|----------|------|
+| ------ | ---------- | ------ |
 | 80 | HTTP | Credential interception |
 | 21 | FTP | Cleartext authentication |
 | 23 | Telnet | Full session hijacking |

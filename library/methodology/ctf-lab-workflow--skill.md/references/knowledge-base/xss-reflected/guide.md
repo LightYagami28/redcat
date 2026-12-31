@@ -43,7 +43,6 @@
 2. Submit representative payloads and show they render as text.
 3. Report the encoding function or defensive behavior.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -68,7 +67,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub xss-reflected 3](./images/github-03.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa65.png
-
 
 ## Source-Specific Files
 

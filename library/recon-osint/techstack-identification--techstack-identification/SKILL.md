@@ -20,7 +20,7 @@ Passive OSINT reconnaissance to identify a target's technology stack. No credent
 ## Domain Sub-Skills
 
 | Sub-skill | Identifies | Read |
-| -----------|-----------|------|
+| ----------- | ----------- | ------ |
 | **frontend** | JS frameworks, meta-frameworks, CSS libraries, build tools, CMS via DOM/HTML/JS | [frontend/SKILL.md](frontend/SKILL.md) |
 | **backend** | Web servers, runtimes, languages, frameworks, DB, APIs, CMS | [backend/SKILL.md](backend/SKILL.md) |
 | **infra** | Cloud, CDN/WAF, DNS, TLS/CT, DevOps, asset discovery (domains/subdomains/IPs) | [infra/SKILL.md](infra/SKILL.md) |
@@ -31,7 +31,7 @@ Passive OSINT reconnaissance to identify a target's technology stack. No credent
 ## Routing by Objective
 
 | Objective | Mount |
-|-----------|-------|
+| ----------- | ------- |
 | Full stack discovery | infra → (frontend, backend, security, osint) → correlation |
 | CDN/WAF identification only | infra |
 | API surface mapping | backend |

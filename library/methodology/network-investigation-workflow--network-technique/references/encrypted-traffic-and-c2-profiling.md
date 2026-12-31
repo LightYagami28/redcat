@@ -36,7 +36,7 @@ Use fingerprints as clustering pivots, not final proof:
 C2 often checks in at configurable intervals with optional jitter. Build an interval table:
 
 | Feature | Suspicious when |
-| ---|---|
+| --- | --- |
 | Inter-arrival time | Regular interval or randomized bounded jitter |
 | Byte symmetry | Small request, small predictable response over long window |
 | Destination stability | Same host/URI path with repeated cadence |
@@ -60,7 +60,7 @@ Escalate from Zeek DNS logs to packet drilldown only for domains that change the
 ## 5) Evidence confidence ladder
 
 | Level | Evidence |
-|---|---|
+| --- | --- |
 | Low | Rare destination or suspicious fingerprint only |
 | Medium | Rare fingerprint plus beacon-like timing or DNS anomaly |
 | High | Metadata pattern plus endpoint process lineage or malware artifact |

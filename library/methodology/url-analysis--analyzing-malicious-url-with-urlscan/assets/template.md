@@ -2,7 +2,6 @@
 
 ## Analysis Information
 
-
 - **Analyst**: [Name]
 - **Date**: [YYYY-MM-DD]
 - **Case ID**: [CASE-XXXX]
@@ -10,9 +9,8 @@
 
 ## URL Details
 
-
 | Field | Value |
-| ---|---|
+| --- | --- |
 | Original URL | |
 | Defanged URL | hxxps://... |
 | Final URL (after redirects) | |
@@ -22,7 +20,7 @@
 ## Page Analysis
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Page Title | |
 | HTTP Status | |
 | Server | |
@@ -35,7 +33,7 @@
 ## TLS Certificate
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Issuer | |
 | Subject | |
 | Valid From | |
@@ -44,18 +42,16 @@
 
 ## Redirect Chain
 
-
 | # | URL | Status |
-| ---|---|---|
+| --- | --- | --- |
 | 1 (original) | | |
 | 2 | | |
 | 3 (final) | | |
 
 ## Threat Intelligence Cross-Reference
 
-
 | Source | Result | Score |
-|---|---|---|
+| --- | --- | --- |
 | URLScan Verdict | | |
 | VirusTotal | /XX engines | |
 | PhishTank | | |
@@ -63,7 +59,6 @@
 | AbuseIPDB | | |
 
 ## IOCs Extracted
-
 
 ### Domains
 
@@ -73,20 +68,17 @@
 
 ### IP Addresses
 
-
 | IP | ASN | Country | Reputation |
 |---|---|---|---|
 | | | | |
 
 ### File Hashes
 
-
 | Hash (SHA-256) | Type | Size |
 |---|---|---|
 | | | |
 
 ## Classification
-
 
 - [ ] Phishing - Credential Harvesting
 - [ ] Phishing - Malware Delivery
@@ -95,7 +87,6 @@
 - [ ] Inconclusive
 
 ## Recommended Actions
-
 
 - [ ] Block domain at proxy/firewall
 - [ ] Block IP at firewall

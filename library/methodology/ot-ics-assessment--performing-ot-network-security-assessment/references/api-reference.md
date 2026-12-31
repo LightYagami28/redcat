@@ -2,7 +2,6 @@
 
 ## Libraries Used
 
-
 - **csv**: Parse asset inventories and firewall rule exports
 - **subprocess**: Execute nmap for OT protocol scanning
 - **xml.etree.ElementTree**: Parse nmap XML output
@@ -35,9 +34,8 @@ Scans ports: 102 (S7), 502 (Modbus), 4840 (OPC-UA), 44818 (EtherNet/IP),
 
 ## OT Protocol Ports
 
-
 | Port | Protocol | Usage |
-| ------|----------|-------|
+| ------ | ---------- | ------- |
 | 102 | S7Comm | Siemens S7 PLCs |
 | 502 | Modbus TCP | Industrial automation |
 | 4840 | OPC-UA | Industrial data exchange |

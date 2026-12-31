@@ -8,9 +8,8 @@ C:\Windows\AppCompat\Programs\Amcache.hve
 
 ## Registry Keys
 
-
 | Key Path | Contents |
-| ----------|---------|
+| ---------- | --------- |
 | Root\InventoryApplicationFile | File execution evidence with SHA-1 |
 | Root\InventoryApplication | Installed application metadata |
 | Root\InventoryDevicePnp | PnP device connection history |
@@ -43,9 +42,8 @@ AmcacheParser.exe -f Amcache.hve --csv output\ -i
 
 ### Output CSV Columns
 
-
 | Column | Description |
-| --------|------------|
+| -------- | ------------ |
 | Name | Application/file name |
 | LowerCaseLongPath | Full lowercase path |
 | Publisher | Software publisher |
@@ -58,7 +56,7 @@ AmcacheParser.exe -f Amcache.hve --csv output\ -i
 ## Forensic Value
 
 | Artifact | Evidence |
-|----------|---------|
+| ---------- | --------- |
 | SHA-1 hash | File identification even after deletion |
 | LowerCaseLongPath | Execution path including USB/temp |
 | LinkDate | PE compile time (timestomping detection) |
@@ -68,7 +66,7 @@ AmcacheParser.exe -f Amcache.hve --csv output\ -i
 ## Suspicious Indicators
 
 | Pattern | Concern |
-| ---------|---------|
+| --------- | --------- |
 | Path contains \\Temp\\ | Execution from temp directory |
 | Path contains \\Downloads\\ | User-downloaded execution |
 | Missing Publisher | Unsigned/unknown binary |

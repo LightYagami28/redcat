@@ -156,7 +156,7 @@ katana -u https://target.com -jc | grep "?" | cut -d"?" -f2 | tr "&" "\n" | cut 
 ## When to use vs. other crawlers
 
 | Scenario | Tool |
-| ----------|------|
+| ---------- | ------ |
 | Modern SPA/React/Angular | `katana -headless` |
 | API endpoint extraction from JS | `katana -jc` |
 | Fast directory brute-force | `feroxbuster` |

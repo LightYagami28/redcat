@@ -35,7 +35,7 @@ curl -sI https://target.example.com | grep -iE "surrogate-control|x-cache|via|x-
 ## Vendor Feature Matrix
 
 | Software | Includes | Vars | Cookies | Upstream Headers Required | Host Whitelist |
-| ----------------|----------|------|---------|--------------------------|----------------|
+| ---------------- | ---------- | ------ | --------- | -------------------------- | ---------------- |
 | Squid3 | Yes | Yes | Yes | Yes | No |
 | Varnish Cache | Yes | No | No | Yes | Yes |
 | Fastly | Yes | No | No | No | Yes |
@@ -93,6 +93,7 @@ Cookie: session=abc123; csrf_token=xyz789; __Host-auth=secret
 ```
 
 Other variables:
+
 ```
 $(HTTP_HOST), $(HTTP_REFERER), $(HTTP_USER_AGENT), $(QUERY_STRING{paramName})
 ```

@@ -26,7 +26,7 @@ curl -s -X POST http://localhost:8888/notify \
 ## Workflow Routing
 
 | Workflow | Trigger | File |
-|----------|---------|------|
+| ---------- | --------- | ------ |
 | **RegisterAccess** | "got shell on", "compromised", "access to", "logged in" | `Workflows/RegisterAccess.md` |
 | **PostExEnum** | "post exploitation", "privesc", "enumerate host" | `Workflows/PostExEnum.md` |
 | **TrackCredentials** | "found credentials", "found password", "found hash" | `Workflows/TrackCredentials.md` |

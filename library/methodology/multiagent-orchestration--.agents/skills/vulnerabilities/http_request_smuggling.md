@@ -77,6 +77,7 @@ SMUGGLED
 ### H2.CL — HTTP/2 Front-end Downgrades to HTTP/1.1, Injects Content-Length
 
 HTTP/2 has no `Content-Length` vs `TE` ambiguity in its own framing. But when the front-end downgrades to HTTP/1.1 for the back-end, an attacker can inject a `content-length` header in the HTTP/2 request that conflicts with the actual body length. Note: `content-length` is a regular HTTP/2 header — pseudo-headers are exclusively `:method`, `:path`, `:authority`, and `:scheme`:
+
 ```
 :method POST
 :path /
@@ -108,6 +109,7 @@ SMUGGLED
 A front-end proxy enforces authentication or IP restriction by checking request headers and blocking or allowing based on rules. If a smuggled prefix bypasses the front-end (because it's buried in a prior request's body from the front-end's view), the back-end processes it without the security check.
 
 **PoC structure (CL.TE):**
+
 ```http
 POST /not-restricted HTTP/1.1
 Host: target.com
@@ -123,6 +125,7 @@ Content-Length: 10
 
 x=1
 ```
+
 The `GET /admin` is seen by the back-end as a new, legitimate request originating from the trusted proxy IP.
 
 ### Cross-User Request Capture
@@ -130,6 +133,7 @@ The `GET /admin` is seen by the back-end as a new, legitimate request originatin
 Poison the back-end socket with a partial request prefix that captures the next victim user's request (including their cookies, tokens, request body) into the response of a controlled endpoint (search, comment submission).
 
 **PoC structure (CL.TE capture):**
+
 ```http
 POST /search HTTP/1.1
 Host: target.com
@@ -145,6 +149,7 @@ Content-Length: 100
 
 q=
 ```
+
 `Content-Length: 100` in the smuggled prefix is longer than the actual smuggled body, so the back-end waits for 100 bytes — which it sources from the *next* user's request. The `/search` endpoint reflects the query, capturing headers and body of the subsequent request.
 
 ### Response Queue Poisoning
@@ -175,6 +180,7 @@ Content-Length: 6
 abc
 X
 ```
+
 If response is delayed 10–30 seconds, CL.TE desync likely.
 
 **TE.CL:** Send a request with a complete chunked body (including the `0\r\n\r\n` terminator so the front-end is satisfied) but with `Content-Length` set to **more** bytes than the body actually provides. The back-end, using Content-Length, waits for the remaining bytes that never arrive — producing a 10–30 second timeout. Setting Content-Length *less* than the body causes socket poisoning (differential-response detection), not a timeout.
@@ -196,6 +202,7 @@ Transfer-Encoding: chunked         # duplicate TE headers, BE uses last
 ## Transfer-Encoding Obfuscation
 
 To force TE disagreement:
+
 ```
 Transfer-Encoding: xchunked
 Transfer-Encoding : chunked       # space before colon

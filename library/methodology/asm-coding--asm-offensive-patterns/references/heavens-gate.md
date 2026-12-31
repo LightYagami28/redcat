@@ -19,12 +19,14 @@ Switching to CS=0x33 from WoW64 gives direct access to 64-bit ntdll, 64-bit shel
 ## CPU Mode Switch Mechanics
 
 Intel/AMD CPUs use the **CS segment selector** to determine the code execution mode:
+
 ```
 CS = 0x23 → 32-bit protected mode (IA-32 compatibility mode in 64-bit OS)
 CS = 0x33 → 64-bit long mode (IA-32e)
 ```
 
 A **far return** (`RETF`) pops both IP and CS from the stack, enabling a mode switch:
+
 ```nasm
 PUSH CS_selector
 PUSH target_offset
@@ -85,7 +87,7 @@ BITS 64
 ## Detection & Limitations
 
 | Limitation | Notes |
-| ---|---|
+| --- | --- |
 | WoW64 processes only | 64-bit native processes already run in long mode — no switch needed |
 | CFG enforcement | Control Flow Guard may reject the far jump/return target |
 | Windows 10/11 mitigations | Some builds enforce segment limits; test per target OS |

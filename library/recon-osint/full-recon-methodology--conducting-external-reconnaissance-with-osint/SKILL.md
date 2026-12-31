@@ -111,7 +111,7 @@ Identify the technologies, frameworks, and services used by the target:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **OSINT** | Open Source Intelligence; intelligence collected from publicly available sources including websites, social media, public records, and government data |
 | **Passive Reconnaissance** | Information gathering without directly interacting with target systems, leaving no footprint in target logs |
 | **Active Reconnaissance** | Information gathering that involves direct interaction with target systems (scanning, probing) and may be logged |
@@ -135,15 +135,17 @@ Identify the technologies, frameworks, and services used by the target:
 **Context**: A technology company has contracted a red team assessment. Before active testing begins, the team conducts passive OSINT to map the attack surface and identify potential entry points. The target is a SaaS company with 500 employees and a primary domain of techcorp.io.
 
 **Approach**:
+
 1. Enumerate 147 subdomains via Amass and crt.sh, including staging.techcorp.io, jenkins.techcorp.io, and vpn.techcorp.io
 2. Shodan reveals a forgotten Elasticsearch instance on port 9200 with no authentication exposed to the internet
-3. theHarvester collects 89 employee email addresses, revealing the format first.last@techcorp.io
+3. theHarvester collects 89 employee email addresses, revealing the format <first.last@techcorp.io>
 4. GitHub search discovers a former developer's public repository containing a `.env` file with AWS access keys
 5. LinkedIn analysis reveals the company uses Okta for SSO, Jira for project management, and AWS for hosting
 6. Google dorking finds a directory listing on docs.techcorp.io exposing internal architecture diagrams
 7. Compile all intelligence into a reconnaissance report that feeds directly into the threat modeling and attack planning phases
 
 **Pitfalls**:
+
 - Relying on a single subdomain enumeration tool and missing assets found by other tools using different data sources
 - Failing to check cloud storage services (S3, Azure Blob, GCP) for publicly accessible buckets
 - Not searching for credentials in public code repositories, which frequently yield immediate access

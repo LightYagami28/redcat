@@ -248,7 +248,7 @@ echo "Scan with Mozilla Observatory: https://observatory.mozilla.org/analyze/tar
 ## Key Concepts
 
 | Concept | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | **HSTS** | Forces browsers to only use HTTPS for the domain, preventing protocol downgrade attacks |
 | **CSP** | Restricts which resources (scripts, styles, images) can load on the page |
 | **X-Frame-Options** | Controls whether the page can be embedded in iframes (clickjacking defense) |
@@ -261,7 +261,7 @@ echo "Scan with Mozilla Observatory: https://observatory.mozilla.org/analyze/tar
 ## Tools & Systems
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | **SecurityHeaders.com** | Online scanner providing letter-grade security header assessment |
 | **Mozilla Observatory** | Comprehensive web security scanner with scoring and recommendations |
 | **CSP Evaluator (Google)** | Analyzes Content Security Policy for weaknesses and bypasses |

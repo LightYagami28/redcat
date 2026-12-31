@@ -7,7 +7,6 @@ description: "WPA/WPA2-PSK attack methodology — four-way handshake capture via
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 The default mode for almost every consumer and SMB Wi-Fi network. The four-way handshake's PMKID and EAPOL frames give you everything you need to crack offline — no online attempts, no lockout, no detection signal beyond the deauth (which you can avoid with PMKID).
 
 ## Quick Workflow
@@ -134,7 +133,7 @@ When OKC is enabled (common in WPA2-Enterprise too), the AP caches the PMK from 
 ## Detection Considerations
 
 | Signal | Defender View |
-| ---|---|
+| --- | --- |
 | Deauth burst | WIDS rule: >N deauth/sec with malformed reason codes |
 | PMKID flood (hcxdumptool default sends many association requests) | WIDS rule: rapid associations from a single MAC |
 | Monitor-mode interface | Some enterprise WIDS deployments fingerprint adjacent monitor radios |

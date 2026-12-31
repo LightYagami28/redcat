@@ -85,9 +85,9 @@ Validators that split on whitespace and grab second token can be fed two values;
 Use Caido Replay to build small matrix of sentinel values per endpoint:
 
 | Token sent | Expected on strict server | Tells you... |
-|------------|----------------------------|--------------|
+| ------------ | ---------------------------- | -------------- |
 | (no header) | 401 | Baseline |
-| `Bearer ` (empty value) | 401 | Empty-string handling |
+| `Bearer` (empty value) | 401 | Empty-string handling |
 | `Bearer x` | 401 | Truthy-only check |
 | `Bearer eyJhbGciOiJub25lIn0.eyJzdWIiOiJhZG1pbiJ9.x` | 401 | alg:none / sig check |
 | `Bearer <expired-jwt>` | 401 | `exp` check |

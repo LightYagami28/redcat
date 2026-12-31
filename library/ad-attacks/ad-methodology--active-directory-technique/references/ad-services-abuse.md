@@ -78,7 +78,7 @@ print(c.result)  # 'success' or error
 ### Record format gotchas
 
 | Field | Endianness | Notes |
-| -------|-----------|-------|
+| ------- | ----------- | ------- |
 | DataLength | Little-endian | 4 for A record, 16 for AAAA |
 | Type | Little-endian | 1=A, 28=AAAA, 6=SOA, 33=SRV |
 | Version | byte | Always 5 |
@@ -105,7 +105,7 @@ When Windows hosts fetch updates from a WSUS server via Group Policy, a rogue WS
 ### Prerequisites
 
 | Requirement | How to check | How to satisfy |
-|---|---|---|
+| --- | --- | --- |
 | WSUS hostname in client GP | `reg query "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v WUServer` | Read-only (set by domain policy) |
 | WSUS uses HTTPS (port 8531) | Check WUServer URL scheme | Need valid TLS cert trusted by client |
 | Enterprise CA trusts attacker cert | Cert issued by domain CA with Server Auth EKU | Use ADCS template with EnrolleeSuppliesSubject (see `certificate-abuse.md` §TLS Service Impersonation) |
@@ -126,7 +126,7 @@ When Windows hosts fetch updates from a WSUS server via Group Policy, a rogue WS
 ### Tool selection: wsuks vs pywsus
 
 | Tool | Server 2016 | Server 2019+ | Notes |
-|------|-------------|-------------|-------|
+| ------ | ------------- | ------------- | ------- |
 | pywsus | Works | **Fails silently** | Advertises update under wrong product category; client reports "0 updates detected" |
 | wsuks | Works | Works | Minimal sync-updates.xml without prerequisite categories |
 

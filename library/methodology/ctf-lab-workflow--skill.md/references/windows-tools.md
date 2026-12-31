@@ -123,5 +123,3 @@ Optional IDA MCP path:
 4. Connect Codex to the MCP endpoint.
 
 Do not invoke IDA for DVWA Brute Force.
-
-

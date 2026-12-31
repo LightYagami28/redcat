@@ -14,6 +14,7 @@ HTTP/2 CONTINUATION Flood exploits CONTINUATION frame mechanism allowing HTTP he
 - **CONTINUATION frame**: continues header block; only `END_HEADERS` flag is relevant
 
 Well-formed sequence:
+
 ```
 HEADERS (no END_HEADERS)       →  # Opens block
 CONTINUATION (no flags)        →  # Intermediate

@@ -90,7 +90,7 @@ certipy req -u 'COMPUTERNAME$' -p 'NewPassword123!' -dc-ip <DC_IP> \
 ```
 
 | `UserAccountControl` | Value | Meaning |
-| ---|---|---|
+| --- | --- | --- |
 | `PASSWD_NOTREQD \| WORKSTATION_TRUST_ACCOUNT` | 4128 | Pre-created, never domain-joined |
 | `WORKSTATION_TRUST_ACCOUNT` | 4096 | Domain-joined |
 

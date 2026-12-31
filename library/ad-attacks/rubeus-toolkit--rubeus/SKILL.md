@@ -32,7 +32,7 @@ Rubeus.exe dump /nowrap
 ### Ticket Harvesting
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `dump` | Dump tickets from LSASS |
 | `triage` | List all tickets |
 | `monitor` | Monitor new TGTs (interval-based) |
@@ -49,7 +49,7 @@ Rubeus.exe dump /nowrap
 ### Roasting
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `asreproast` | AS-REP roast (pre-auth disabled) |
 | `kerberoast` | Roast SPN-registered accounts |
 | `brute` | Password brute-force via Kerberos |
@@ -57,7 +57,7 @@ Rubeus.exe dump /nowrap
 ### Ticket Abuse
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `ptt` | Pass-the-ticket (inject to current session) |
 | `purge` | Purge tickets from memory |
 | `describe` | Parse and describe a ticket |
@@ -73,7 +73,7 @@ Rubeus.exe dump /nowrap
 ### Ticket Forging
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `golden` | Forge golden ticket (TGT) — supports `/rodcNumber` for RODC golden tickets |
 | `silver` | Forge silver ticket (TGS) for specific service |
 | `diamond` | Modify legitimate TGT (stealthier than golden) |

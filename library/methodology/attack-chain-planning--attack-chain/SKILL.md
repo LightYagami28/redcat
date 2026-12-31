@@ -26,7 +26,7 @@ description: Use for authorized multi-stage attack-path planning and orchestrati
 以下场景**必须**先经过本 Skill 做全链路规划，再分发到具体子 Skill 执行：
 
 | 场景 | 为什么需要编排 |
-| ------|--------------|
+| ------ | -------------- |
 | "帮我做一次完整的渗透测试" | 需要规划从信息收集到报告的全流程 |
 | "从外网打到域控" | 跨越边界突破→提权→横向→AD 多个阶段 |
 | "HW 攻防演练" | 需要完整攻击链 + 隐蔽性 + 痕迹清理 |
@@ -149,6 +149,7 @@ done
 ### 1.3 员工信息画像
 
 **社工字典生成规则**：
+
 ```
 {姓名拼音}{年份}       → zhangsan2024
 {姓名首字母}{部门缩写}  → zs_dev
@@ -184,7 +185,7 @@ wpscan --url https://target.com --enumerate p,t,u
 ### 2.1 Web 漏洞利用（高频突破点）
 
 | 漏洞类型 | 检测工具 | 利用方式 |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | SQL 注入 | sqlmap | 数据提取 → 写 shell → OS 命令 |
 | SSTI | sstimap | 模板注入 → RCE |
 | 文件上传 | 手工 + Burp | Webshell → 反弹 shell |
@@ -222,6 +223,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 ### 2.3 钓鱼攻击
 
 **邮件钓鱼**：
+
 ```
 主题模板：
 - [紧急] VPN 证书即将过期，请立即更新
@@ -247,7 +249,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 ### 2.4 近源渗透（Physical Access）
 
 | 手法 | 工具 | 效果 |
-| ------|------|------|
+| ------ | ------ | ------ |
 | BadUSB | Rubber Ducky / WiFi Ducky | 键盘注入 → 反弹 shell |
 | 恶意充电宝 | O.MG Cable | 伪装数据线植入后门 |
 | WiFi 钓鱼 | Fluxion / WiFi Pineapple | 伪造热点 → 凭据捕获 |
@@ -295,7 +297,7 @@ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
 ### 3.1 Windows 提权
 
 | 技术 | 条件 | 工具 |
-|------|------|------|
+| ------ | ------ | ------ |
 | Potato 系列 | SeImpersonate 权限 | SweetPotato / GodPotato / PrintSpoofer |
 | 内核漏洞 | 未打补丁 | watson / wesng 检测 |
 | 服务路径劫持 | 不带引号的服务路径 | PowerUp |
@@ -462,7 +464,7 @@ certipy req -u user@domain -p password -ca CA-NAME -template VulnTemplate
 ### 5.1 Windows 持久化
 
 | 技术 | 隐蔽性 | 检测难度 |
-| ------|:---:|:---:|
+| ------ | :---: | :---: |
 | 计划任务 | 中 | 低 |
 | 注册表 Run 键 | 低 | 低 |
 | WMI 事件订阅 | 高 | 高 |
@@ -534,7 +536,7 @@ systemctl enable update.service
 ### 6.1 核心绕过思路
 
 | 层面 | 技术 | 说明 |
-|------|------|------|
+| ------ | ------ | ------ |
 | 静态检测 | 加密/混淆/自定义加载器 | 避免签名匹配 |
 | 行为检测 | 间接系统调用/Unhooking | 绕过 API Hook |
 | 内存检测 | 模块踩踏/堆加密 | 避免内存扫描 |
@@ -555,7 +557,7 @@ systemctl enable update.service
 ### 6.3 C2 框架选择
 
 | 框架 | 特点 | 适用场景 |
-| ------|------|---------|
+| ------ | ------ | --------- |
 | Cobalt Strike | 成熟稳定，团队协作 | 大型红队行动 |
 | Sliver | 开源，Go 编写 | 预算有限 |
 | Havoc | 现代化，模块化 | 需要定制 |
@@ -608,7 +610,7 @@ touch -t 202301010000 /path/to/file
 ### 典型失败案例
 
 | 失败原因 | 后果 | 教训 |
-| ---------|------|------|
+| --------- | ------ | ------ |
 | 未清除 Mimikatz 内存 dump | 蓝队溯源完整攻击路径 | 操作后立即清理 |
 | C2 域名被威胁情报标记 | 首次连接即被拦截 | 使用新注册域名 + 域前置 |
 | 钓鱼邮件触发 DLP 告警 | 蓝队提前预警 | 测试邮件网关规则 |
@@ -647,7 +649,7 @@ touch -t 202301010000 /path/to/file
 ## 与本包其他 Skill 的关系
 
 | 需求 | 路由到 |
-| ------|--------|
+| ------ | -------- |
 | Web 漏洞深度利用 | `pentest-tools/SKILL.md` |
 | 内网 AD 攻击详细步骤 | `pentest-tools/references/network-attack-defense.md` |
 | 逆向分析恶意样本 | `reverse-engineering/SKILL.md` |
@@ -657,7 +659,6 @@ touch -t 202301010000 /path/to/file
 | AI 辅助渗透 | `mcp-kali-server` / `metasploitmcp` / `hexstrike-ai` |
 | 报告生成 | `docs-generator/SKILL.md` |
 | 攻击路径图 | `diagram-generator/SKILL.md` |
-
 
 ## 任务完成自检（声称完成前 MUST 通过）
 

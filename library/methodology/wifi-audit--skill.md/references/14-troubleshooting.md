@@ -377,7 +377,7 @@ nmcli device wifi rescan
 ## Resumen Rapido de Errores
 
 | Sintoma | Causa probable | Solucion |
-| ---------|---------------|----------|
+| --------- | --------------- | ---------- |
 | Monitor mode falla | NetworkManager activo | `airmon-ng check kill` |
 | Inyeccion falla | Driver sin soporte | Verificar con `aireplay-ng --test` |
 | Deauth sin efecto | MFP/PMF activo | PMKID clientless o CSA |

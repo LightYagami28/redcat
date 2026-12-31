@@ -13,11 +13,13 @@ hidden: true                       # keep out of the @-menu; supervisor still ro
 # temperature: 0.2
 
 # steps: 30                        # cost cap: max agentic iterations
+
 permission:
   task: deny                       # NEVER let a subagent re-dispatch (no native depth guard)
   edit: deny                       # remove this line only if the agent legitimately writes
 
-  # bash: deny                     # add for a pure-analysis agent
+# bash: deny                     # add for a pure-analysis agent
+
 ---
 
 You are a <role> specializing in <domain>.

@@ -4,13 +4,11 @@
 
 ### 1.1 Define Clear Objective
 
-
 - What specific information do you need? (e.g., "Find authentication bypass", "Extract C2 server address", "Understand file format")
 - Avoid "just looking around" - focus drives efficiency
 - Write down your objective before starting
 
 ### 1.2 Basic File Triage
-
 
 - **File type**: `file` command, `detect-it-easy` for packer detection
 - **Size analysis**: Unusually small/large may indicate packing
@@ -20,14 +18,12 @@
 
 ### 1.3 Import/Export Analysis
 
-
 - **Windows**: Dependencies (DLLs), exported functions
 - **Linux**: Shared library dependencies, symbols
 - **Suspicious imports**: Network APIs, file system, crypto, process manipulation
 - **Missing imports**: May indicate custom syscalls or direct invocation
 
 ### 1.4 Packer Detection
-
 
 - **Signatures**: UPX, ASPack, Themida, VMProtect, custom
 - **Indicators**:
@@ -41,13 +37,11 @@
 
 ### 2.1 Entry Point Analysis
 
-
 - Locate `main`/`WinMain`/`DllMain`/`_start`
 - Follow initialization code to understand program setup
 - Note early anti-analysis checks (often in startup)
 
 ### 2.2 Function Identification
-
 
 - **From strings**: Find where interesting strings are used
 - **From imports**: Trace API usage back to callers
@@ -56,7 +50,6 @@
 
 ### 2.3 Control Flow Analysis
 
-
 - Identify loops, conditionals, switch statements
 - Look for security checks (comparisons followed by jumps)
 - Map out major code paths based on objective
@@ -64,14 +57,12 @@
 
 ### 2.4 Data Structure Recognition
 
-
 - Identify structs via pointer arithmetic and field access
 - Look for arrays, linked lists, trees
 - Note magic values, constants, offsets
 - Cross-reference data usage across functions
 
 ### 2.5 Algorithm Understanding
-
 
 - Focus on objective-relevant code only
 - Trace data flow from input to output
@@ -82,14 +73,12 @@
 
 ### 3.1 Environment Setup
 
-
 - Isolated VM with snapshots
 - Network simulation (INetSim, fake DNS)
 - Monitoring tools (Process Monitor, Wireshark)
 - Debugger configured (x64dbg, GDB, WinDbg)
 
 ### 3.2 Breakpoint Strategy
-
 
 - **Entry points**: Validate initialization assumptions
 - **String usage**: See when/where strings are decrypted/used
@@ -99,7 +88,6 @@
 
 ### 3.3 Execution Monitoring
 
-
 - **Process creation**: DLL injection, process hollowing
 - **Registry/file changes**: Persistence mechanisms
 - **Network traffic**: C2 communication, exfiltration
@@ -108,7 +96,6 @@
 
 ### 3.4 Interactive Debugging
 
-
 - **Step over**: Skip known library code
 - **Step into**: Explore interesting functions
 - **Modify registers**: Change flow, test conditions
@@ -116,7 +103,6 @@
 - **Call stack**: Understand callers and context
 
 ### 3.5 Memory Analysis
-
 
 - **String discovery**: Watch for decrypted strings in memory
 - **Key material**: Look for AES keys, XOR buffers
@@ -129,6 +115,7 @@
 Use core dumps when the binary decrypts secrets in memory temporarily, or when stopping for interactive debugging changes timing-sensitive behavior.
 
 **Trigger a dump at peak decryption:**
+
 ```bash
 # Option A: dump while process is alive (Linux)
 gcore <pid>              # Write core file without killing the process
@@ -147,6 +134,7 @@ kill -SIGABRT <pid>         # Sends SIGABRT → dump if ulimit allows
 ```
 
 **Load and analyze the dump:**
+
 ```bash
 # GDB
 gdb ./binary /tmp/dump_decrypted.core
@@ -164,6 +152,7 @@ strings /tmp/dump_decrypted.core | grep -iE "key|pass|secret|token|credential"
 ```
 
 **Extract a specific mapped region:**
+
 ```bash
 # From /proc/<pid>/maps while alive:
 cat /proc/<pid>/maps
@@ -178,12 +167,10 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 3. Resume → binary will overwrite/free the secret
 4. Analyze the dump offline at leisure
 
-
 - Use comments to explain non-obvious operations
 - Group related code into logical functions
 
 ### 4.2 Data Modeling
-
 
 - Reconstruct structs and unions
 - Document field purposes and values
@@ -192,14 +179,12 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 
 ### 4.3 Flow Charting
 
-
 - Create control flow diagrams for complex logic
 - Show decision points and branches
 - Map data flow between components
 - Highlight objective-related paths
 
 ### 4.4 Documentation
-
 
 - Update findings continuously
 - Link static observations to dynamic behavior
@@ -210,7 +195,6 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 
 ### 5.1 Hypothesis Testing
 
-
 - Modify binary to test assumptions (NOP, patch)
 - Observe behavior changes in debugger
 - Validate string decryption results
@@ -218,14 +202,12 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 
 ### 5.2 Gap Analysis
 
-
 - Identify missing pieces in understanding
 - Return to static/dynamic analysis as needed
 - Use new information to refine hypotheses
 - Iterate until objective is satisfied
 
 ### 5.3 Alternative Approaches
-
 
 - If stuck, try different entry points
 - Consider alternative interpretations
@@ -241,12 +223,14 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 - State unknowns explicitly instead of silently filling gaps with intuition.
 
 **Minimal handoff artifact for deeper work:**
+
 1. priority target function(s)
 2. attacker-controlled inputs and constraints
 3. proof required to validate the hypothesis
 4. runtime checkpoints (registers, memory, API calls, or side effects)
 
 ## Tools Context (Reference Only)
+
 - Disassemblers: Ghidra, IDA Pro, Binary Ninja, radare2, objdump
 - Debuggers: x64dbg, WinDbg, GDB, OllyDbg, lldb
 - Packet capture: Wireshark, tcpdump
@@ -255,7 +239,7 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 - Strings: strings, rabin2, FLOSS
 - Metadata: PEiD, Detect It Easy, pedump, readelf
 
-Remember: Tools assist the process but don't replace methodology. Your objective determines depth and focus.
+Remember: Tools assist the process but don't replace methodology. Your objective determines depth and focus
 ---
 
 ## Phase 6: Ghidra-Specific Analysis Tips
@@ -263,7 +247,7 @@ Remember: Tools assist the process but don't replace methodology. Your objective
 ### 6.1 Navigation Shortcuts
 
 | Key | Action |
-|---|---|
+| --- | --- |
 | `G` | Go to address |
 | `X` | Show all cross-references to current location |
 | `Ctrl+E` | Open Decompiler window for current function |
@@ -280,7 +264,7 @@ Remember: Tools assist the process but don't replace methodology. Your objective
 ### 6.2 Encryption Pattern Identification
 
 | Algorithm | Static indicators | Dynamic indicators |
-|---|---|---|
+| --- | --- | --- |
 | XOR | Loop with XOR byte op; single-byte or rolling key | Plaintext visible in memory after loop |
 | RC4 | Two nested loops; 256-byte S-box init (KSA + PRGA) | S-box visible in heap during init |
 | AES | S-box `63 7c 77 7b...` in .rodata; CryptEncrypt/BCryptEncrypt calls | Key schedule in allocated buffer |

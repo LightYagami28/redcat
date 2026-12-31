@@ -8,7 +8,6 @@ description: >-
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -21,6 +20,7 @@ Before going deep, consider loading:
 ### Advanced Reference
 
 Also load [AMSI_BYPASS_TECHNIQUES.md](./AMSI_BYPASS_TECHNIQUES.md) when you need:
+
 - Detailed AMSI bypass code patterns (memory patching, reflection)
 - PowerShell-specific AMSI bypasses
 - .NET AMSI bypass techniques
@@ -34,7 +34,7 @@ AMSI (Antimalware Scan Interface) inspects PowerShell, .NET, VBScript, JScript, 
 ### Key AMSI Bypass Categories
 
 | Category | Method | Detection Risk | Persistence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Memory patching | Patch `AmsiScanBuffer` in `amsi.dll` | Medium | Per-process |
 | Reflection | Modify AMSI init flags via .NET reflection | Medium | Per-session |
 | String obfuscation | Encode/split AMSI trigger strings | Low | Per-payload |
@@ -136,7 +136,7 @@ EnumWindows(addr, IntPtr.Zero);
 ## 5. PROCESS INJECTION TECHNIQUES
 
 | Technique | APIs Used | Detection Risk | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **CreateRemoteThread** | OpenProcess, VirtualAllocEx, WriteProcessMemory, CreateRemoteThread | High | Classic, heavily monitored |
 | **NtMapViewOfSection** | NtCreateSection, NtMapViewOfSection | Medium | Shared memory, less common |
 | **Process Hollowing** | CreateProcess (SUSPENDED), NtUnmapViewOfSection, WriteProcessMemory, ResumeThread | Medium | Replace process image |
@@ -186,7 +186,7 @@ Direct: User code → syscall instruction → kernel (bypasses hook)
 ```
 
 | Tool | Method | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | **SysWhispers2/3** | Compile-time syscall stubs | Static syscall numbers |
 | **HellsGate** | Runtime syscall number resolution | Dynamic, harder to detect |
 | **HalosGate** | Resolve from neighboring unhooked syscalls | Handles partial hooks |
@@ -236,7 +236,7 @@ for (int i = 0; i < shellcode.Length; i++)
 Encrypt shellcode in memory during sleep to avoid memory scanners.
 
 | Technique | Method |
-|---|---|
+| --- | --- |
 | **Ekko** | ROP chain → encrypt heap/stack during sleep |
 | **Foliage** | APC-based sleep with memory encryption |
 | **DeathSleep** | Thread de-registration during sleep |
@@ -284,7 +284,7 @@ ConfuserEx / .NET Reactor / Obfuscar
 ### C2 Framework Evasion
 
 | Framework | Key Evasion Features |
-|---|---|
+| --- | --- |
 | **Cobalt Strike** | Malleable C2 profiles, HTTP/S traffic shaping, sleep jitter, PE evasion |
 | **Sliver** | Multiple protocols (mTLS, WireGuard, DNS), stager-less, built-in obfuscation |
 | **Havoc** | Indirect syscalls, sleep obfuscation, module stomping |

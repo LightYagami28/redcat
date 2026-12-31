@@ -72,7 +72,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 
 Executes the code specified within a XSL script tag during XSL transformation using a local payload.
 Requires download of MSXSL. No longer available from Microsoft.
-(Available via Internet Archive https://web.archive.org/web/20200825011623/https://www.microsoft.com/en-us/download/details.aspx?id=21714 )
+(Available via Internet Archive <https://web.archive.org/web/20200825011623/https://www.microsoft.com/en-us/download/details.aspx?id=21714> )
 Open Calculator.exe when test successfully executed, while AV turned off.
 
 **Supported Platforms:** windows
@@ -91,7 +91,7 @@ Open Calculator.exe when test successfully executed, while AV turned off.
 
 Executes the code specified within a XSL script tag during XSL transformation using a remote payload.
 Requires download of MSXSL.exe. No longer available from Microsoft.
-(Available via Internet Archive https://web.archive.org/web/20200825011623/https://www.microsoft.com/en-us/download/details.aspx?id=21714 )
+(Available via Internet Archive <https://web.archive.org/web/20200825011623/https://www.microsoft.com/en-us/download/details.aspx?id=21714> )
 Open Calculator.exe when test successfully executed, while AV turned off.
 
 **Supported Platforms:** windows

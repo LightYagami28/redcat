@@ -82,6 +82,7 @@ ja   .analysis_detected    ; too slow -> debugger/VM
 ```
 
 **lfence variant** (serialized — more precise):
+
 ```nasm
 lfence
 rdtsc
@@ -90,6 +91,7 @@ lfence
 ```
 
 GuLoader-style enhanced detection:
+
 ```nasm
 lfence
 rdtsc
@@ -194,6 +196,7 @@ Configuration struct holds function pointers (VirtualProtectEx, WaitForSingleObj
 CreateWaitableTimer, SetWaitableTimer) + trampoline address + ROP gadget pointer.
 
 Flow:
+
 ```
 1. Copy configuration to RW memory
 2. Set up APC pointing to ROP gadget -> trampoline -> VirtualProtectEx(RX)
@@ -246,7 +249,7 @@ Flips pages RW (encrypt) -> sleep -> RW (decrypt) -> RX (execute).
 ### 2.6 Detection-Evasion Comparison
 
 | Technique | Encryption | ROP chain | Timer mechanism | Year |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Gargoyle | None (NX only) | Stack trampoline | SetWaitableTimer APC | 2016 |
 | SleepyCrypt | XOR 1-byte | No | Sleep() | ~2020 |
 | Foliage | Yes | APC-based | QueueUserAPC | 2022 |
@@ -256,11 +259,13 @@ Flips pages RW (encrypt) -> sleep -> RW (decrypt) -> RX (execute).
 ### 2.7 Thread Stack Spoofing During Sleep
 
 Hook `kernel32!Sleep` or `ntdll!NtDelayExecution`:
+
 ```
 1. Pre-sleep: save original return address; overwrite with 0x0
 2. Call original Sleep/NtDelayExecution
 3. Post-sleep: restore original return address
 ```
+
 Stack walkers during sleep see null return address — no traversal beyond the hooked frame.
 
 ---
@@ -289,6 +294,7 @@ xor  eax, eax
 ```
 
 **Module+Function combined hash** (Metasploit block_api):
+
 ```
 module_hash = ROR13_unicode(module_name)   // e.g. "kernel32.dll" in Unicode
 func_hash   = ROR13_ascii(function_name)   // e.g. "LoadLibraryA"
@@ -298,7 +304,7 @@ combined     = module_hash + func_hash
 Common ROR13 hash values (YARA-detectable):
 
 | Function | ROR13 hash |
-| ---|---|
+| --- | --- |
 | LoadLibraryA | 0x8E4E0EEC |
 | GetProcAddress | 0xAAFC0D7C |
 | VirtualAlloc | 0x54CAAF91 |
@@ -308,7 +314,7 @@ Common ROR13 hash values (YARA-detectable):
 ### 3.2 ROR13 Variants
 
 | Variant | Algorithm | YARA rule |
-| ---|---|---|
+| --- | --- | --- |
 | ror13AddHash32 | standard ROR13 + add | sc_hash_ror13AddHash32 |
 | ror13AddHash32AddDll | ROR13(module) + ROR13(func) | sc_hash_ror13AddHash32AddDll |
 | ror13AddHash32Sub1 | ROR13 result - 1 (evade exact match) | sc_hash_ror13AddHash32Sub1 |
@@ -385,6 +391,7 @@ Chains of existing code snippets ("gadgets") ending in `RET` (0xC3).
 Each gadget pops the next from the stack, creating a Turing-complete chain without injected code.
 
 **Stack pivot** — redirect RSP to attacker-controlled buffer:
+
 ```nasm
 ; Gadget: xchg rax, rsp ; ret
 ; or:     pop rsp ; ret
@@ -392,6 +399,7 @@ Each gadget pops the next from the stack, creating a Turing-complete chain witho
 ```
 
 **Common ROP primitives** for DEP bypass:
+
 ```
 Goal: call VirtualProtect(addr, size, PAGE_EXECUTE_READWRITE, &old)
 Chain:
@@ -474,6 +482,7 @@ Beyond `a ^ b = (a + b) - 2*(a & b)` (covered in SKILL.md §5.4):
 Any arithmetic operation can be rewritten as a linear MBA over boolean primitives.
 
 Examples:
+
 ```
 x + y  = (x ^ y) + 2*(x & y)
 x - y  = (x ^ y) - 2*(~x & y)
@@ -482,14 +491,17 @@ x - y  = (x & ~y) - (~x & y)
 ```
 
 **Polynomial MBA**: includes multiplication of boolean terms — much harder to simplify.
+
 ```
 (x ∧ y) * (x ∨ y) + (x ∧ ¬y) * (¬x ∧ y) - 41
 ```
+
 Polynomial MBA resists Z3, QSynth, SSPAM, and most automated deobfuscators.
 
 ### 5.2 Opaque Predicates via MBA
 
 Craft conditions that always evaluate to true (or false) but appear data-dependent:
+
 ```c
 uint8_t k1 = 96 + 159*(y^x) + 160*y + 194*(y|x) + 96*~x;
 uint8_t k2 = 193 + 64*~y + 65*(y&y) + 130*x + 129*~x;
@@ -503,19 +515,23 @@ decoy shellcode or anti-analysis traps.
 ### 5.3 Opaque Constants
 
 Hide immediate values behind MBA expressions:
+
 ```
 0xDEADBEEF = 3875104330*c + 2547036704*(c|c) + 4294967206*~c + ...
 ```
+
 Static analyzers cannot determine the constant without evaluating with concrete inputs.
 Use for: API hashes, SSN values, XOR keys, jump targets.
 
 ### 5.4 Invertible Functions for Identity Insertion
 
 Wrap any expression `expr` in `h⁻¹(h(expr))` where h is an invertible function mod 2ⁿ:
+
 ```
 h(a)   = 39*a + 23     (mod 256)
 h⁻¹(a) = 151*a + 111   (mod 256)
 ```
+
 Result: `expr ≡ h⁻¹(h(expr)) mod 2⁸` — adds complexity without changing semantics.
 
 ### 5.5 Affine Encoding for Shellcode Bytes
@@ -543,6 +559,7 @@ mov  ecx, PAYLOAD_LEN
 ### 5.6 Constant Blinding
 
 Replace every immediate with a runtime computation:
+
 ```nasm
 ; Instead of:  mov eax, 0x40    (PAGE_EXECUTE_READWRITE)
 ; Use:
@@ -587,6 +604,7 @@ Pattern for legitimate self-modification:
 ```
 
 Double-mapping technique (avoid VirtualProtect call):
+
 ```
 1. CreateFileMapping(PAGE_EXECUTE_READWRITE, size)
 2. MapViewOfFile2(FILE_MAP_WRITE)       // view1: RW
@@ -858,6 +876,7 @@ Intel CET maintains a hardware shadow stack: every `CALL` pushes the return addr
 to both the regular stack and the shadow stack. `RET` compares both — mismatch = fault.
 
 **Impact on offensive ASM**:
+
 - ROP chains are **dead** on CET-enabled processes (every `RET` validated)
 - Stack spoofing techniques that modify return addresses are detected
 - Exception: `NtContinue`, `NtSetContextThread`, `longjmp` are CET-aware and update shadow stack
@@ -865,7 +884,7 @@ to both the regular stack and the shadow stack. `RET` compares both — mismatch
 ### 12.2 What Still Works Under CET
 
 | Technique | CET status | Reason |
-|---|---|---|
+| --- | --- | --- |
 | JOP (JMP-oriented) | Works | No `RET` — shadow stack not involved |
 | COP (CALL-oriented) | Works | CALL pushes to shadow stack; no mismatched RET |
 | COOP (Counterfeit Object-Oriented) | Works | Uses virtual method dispatch (indirect CALL to valid vtable) |

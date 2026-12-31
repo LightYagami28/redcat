@@ -143,20 +143,24 @@ The `X-Forwarded-*` family is informational — there is no protocol guarantee a
 ## Bypass Techniques
 
 **Encoding**
+
 - URL-encode (`%0d%0a`) and double-encode (`%250d%250a`) for WAFs that decode the wrong number of times
 - Mix encodings within one payload: `%0d%0A`, `%0D\n`, alternating case
 - Newline-equivalent Unicode: U+2028 / U+2029 (sometimes folded to LF), overlong UTF-8 of CR/LF
 
 **Header normalization edges**
+
 - Leading / trailing whitespace and tabs in header names and values
 - Header folding (obs-fold per RFC 7230 — formally obsolete, but some parsers still accept continuation lines starting with whitespace)
 - Duplicate headers — RFC says join with `,`; in practice servers pick first, last, or differ from the proxy in front of them
 
 **Method and method-override**
+
 - `X-HTTP-Method-Override: PUT` (and `X-Method-Override`, `X-HTTP-Method`) to reach state-changing handlers when the framework consults the override before applying method-based authorization
 - Effective from server-side or non-browser clients (curl, internal tooling, server-to-server proxies); from a browser the header is non-safelisted and triggers a CORS preflight, so it isn't a CSRF primitive on its own
 
 **Header name games**
+
 - Case mangling for filters that key off exact casing
 - Null byte truncation in header name (`X-Forwarded-For\x00Evil`) on parsers that stop at NUL
 

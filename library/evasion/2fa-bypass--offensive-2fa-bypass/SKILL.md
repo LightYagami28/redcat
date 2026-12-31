@@ -22,7 +22,7 @@ Second factor is only as strong as **where** it is enforced. Most bypasses skip 
 ## Skip & session tricks
 
 | Technique | Test |
-|-----------|------|
+| ----------- | ------ |
 | Direct endpoint | Hit `/dashboard`, `/home`, `/api/me` after password-only step |
 | Referer spoof | `Referer: https://app/2fa` while skipping verify |
 | Session swap | Complete 2FA on attacker session; continue victim flow cookies |

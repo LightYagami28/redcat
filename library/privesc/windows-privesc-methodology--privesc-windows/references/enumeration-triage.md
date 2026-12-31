@@ -37,7 +37,7 @@ whoami /priv  +  whoami /groups  +  integrity level
 ### Token privilege classification
 
 | Privilege | Why it matters | Path |
-| -----------|----------------|------|
+| ----------- | ---------------- | ------ |
 | SeImpersonatePrivilege | Impersonate a token from a coerced privileged service | Potato → SYSTEM |
 | SeAssignPrimaryTokenPrivilege | Assign primary token to a new process | Potato / token swap |
 | SeDebugPrivilege | Open any process incl. LSASS, inject, dump | LSASS dump, token theft |
@@ -167,7 +167,6 @@ from one user; recursive `findstr cpassword`; reads of `Unattend.xml`/`Winlogon\
 - Remove output files (`pc_*.html`, `sb.txt`) and any uploaded tooling on exit.
 
 ## References
-
 
 - itm4n — PrivescCheck and FullPowers (github.com/itm4n)
 - carlospolop — PEASS-ng / winPEAS; GhostPack — Seatbelt, SharpUp, PowerUp

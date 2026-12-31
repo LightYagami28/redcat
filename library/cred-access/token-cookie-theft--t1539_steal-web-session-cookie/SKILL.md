@@ -79,7 +79,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 
 This test queries Firefox's cookies.sqlite database to steal the cookie data contained within it, similar to Zloader/Zbot's cookie theft function.
 Note: If Firefox is running, the process will be killed to ensure that the DB file isn't locked.
-See https://www.malwarebytes.com/resources/files/2020/05/the-silent-night-zloader-zbot_final.pdf.
+See <https://www.malwarebytes.com/resources/files/2020/05/the-silent-night-zloader-zbot_final.pdf>.
 
 **Supported Platforms:** windows
 
@@ -98,7 +98,7 @@ $CookieDBLocation = get-childitem -path "$env:appdata\Mozilla\Firefox\Profiles\*
 This test queries Chrome's SQLite database to steal the encrypted cookie data, designed to function similarly to Zloader/Zbot's cookie theft function.
 Once an adversary obtains the encrypted cookie info, they could go on to decrypt the encrypted value, potentially allowing for session theft.
 Note: If Chrome is running, the process will be killed to ensure that the DB file isn't locked.
-See https://www.malwarebytes.com/resources/files/2020/05/the-silent-night-zloader-zbot_final.pdf.
+See <https://www.malwarebytes.com/resources/files/2020/05/the-silent-night-zloader-zbot_final.pdf>.
 
 **Supported Platforms:** windows
 
@@ -119,7 +119,7 @@ If successful, this test will output a list of cookies.
 
 Note: Chrome processes will be killed during this test.
 
-See https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e
+See <https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e>
 
 **Supported Platforms:** macos
 
@@ -140,7 +140,7 @@ sleep 1
 
 Chrome v127+ uses app-bound encryption to protect cookies. This test bypasses that protection to obtain the cookies. If successful, the test outputs cookie values to the console.
 Note: Will stop any instances of Chrome already running
-Adapted from https://embracethered.com/blog/posts/2024/cookie-theft-in-2024-and-what-todo
+Adapted from <https://embracethered.com/blog/posts/2024/cookie-theft-in-2024-and-what-todo>
 
 **Supported Platforms:** windows
 

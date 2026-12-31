@@ -19,7 +19,7 @@ downstream survives a rename.
 ## Triage: which identifier do you have?
 
 | You have | Resolve to | Why |
-|---|---|---|
+| --- | --- | --- |
 | Tail number / registration (`N…`, `G-…`, `D-…`) | ICAO 24-bit hex | Registration is reassigned when the aircraft is sold or re-registered; hex follows the current registration but is what the trackers key on |
 | Flight number or callsign | The specific airframe for that leg | Callsigns are per-flight and get reused daily by different aircraft |
 | ICAO hex | Nothing — you're already there | The durable aircraft selector, as broadcast |
@@ -214,7 +214,7 @@ unknown, and is reported as unknown.
 ## Pivots
 
 | You now have | Take it to |
-|---|---|
+| --- | --- |
 | Registered owner entity, trust, or one-ship company | `who-really-owns-it`, `x-ray-a-company` |
 | A named individual owner or director | `find-anyone` |
 | Operator's website or domain | `recon-a-domain-passively`, `who-owns-this-domain` |

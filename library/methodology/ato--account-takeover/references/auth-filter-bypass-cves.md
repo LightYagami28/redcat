@@ -133,7 +133,7 @@ Single semicolon (`;`) appended to Jira action URLs bypasses Seraph authenticati
 ### Root Cause: `getRequestURI()` vs `getServletPath()` Difference
 
 | Method | Returns | Includes path parameters (`;`) |
-| --------|---------|-------------------------------|
+| -------- | --------- | ------------------------------- |
 | `getRequestURI()` | Full URI string | Yes |
 | `getServletPath()` | Servlet-mapped path | No |
 
@@ -166,7 +166,7 @@ curl -v "https://jira.target.example.com/secure/InsightPluginShowGeneralConfigur
 ### Affected Plugins and Impact
 
 | Plugin | Impact via CVE-2022-0540 |
-| --------|--------------------------|
+| -------- | -------------------------- |
 | WBS Gantt-Chart for Jira | Pre-auth RCE via BeanShell |
 | Insight - Asset Management | View/change configuration; RCE via Groovy whitelist |
 | sumUp for Jira | Stored XSS via template injection |

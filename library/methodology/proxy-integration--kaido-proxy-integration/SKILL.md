@@ -24,13 +24,11 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## When to Use
 
-
 - When Claude needs to intercept and analyze HTTP traffic through Kaido proxy.
 - When automating request modification and replay attacks against target endpoints.
 - When Burp Suite is unavailable and Kaido is the primary interception proxy.
 
 ## Prerequisites
-
 
 - Kaido (Caido) running on `http://127.0.0.1:8080`
 - Kaido API enabled (GraphQL endpoint)
@@ -126,7 +124,7 @@ async function idorSweep(requestId: string, idRange: number[]) {
 Analyze captured requests for vulnerability indicators:
 
 | Indicator | Severity | Detection Logic |
-| -----------|----------|-----------------|
+| ----------- | ---------- | ----------------- |
 | Numeric ID in URL path | INFO | `/users/12345` → test IDOR |
 | Reflected parameter value | MEDIUM | Input appears in response body |
 | Stack trace in 500 response | MEDIUM | Error contains `at` or `Traceback` |
@@ -156,17 +154,16 @@ flowchart TD
 
 ## 🔵 Blue Team
 
-
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -174,7 +171,6 @@ flowchart TD
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [13:46]
 - Caido Docs: [https://docs.caido.io/](https://docs.caido.io/)

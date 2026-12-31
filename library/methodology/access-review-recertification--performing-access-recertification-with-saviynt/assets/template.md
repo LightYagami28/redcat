@@ -3,7 +3,7 @@
 ## Campaign Details
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Campaign Name | |
 | Campaign Type | User Manager / Entitlement Owner / Application |
 | Scope | All users / Department / Application |
@@ -14,7 +14,7 @@
 ## Campaign Results
 
 | Metric | Count | Percentage |
-|--------|-------|------------|
+| -------- | ------- | ------------ |
 | Total Items | | 100% |
 | Certified (Approved) | | |
 | Revoked | | |

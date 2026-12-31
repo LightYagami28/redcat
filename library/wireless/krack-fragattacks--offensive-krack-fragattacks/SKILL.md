@@ -7,13 +7,12 @@ description: "KRACK (CVE-2017-13077..082) and FragAttacks (CVE-2020-24586..588 +
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Two attack families against WPA2 client implementations. Both well-disclosed (KRACK 2017, FragAttacks 2021) and largely patched on modern OSes — but the embedded/IoT long tail keeps them in scope for many engagements.
 
 ## When These Apply
 
 | Family | Target | Patch Status |
-| ---|---|---|
+| --- | --- | --- |
 | KRACK | WPA2 supplicants in 4-way handshake / GTK / FT / TDLS | Major OSes patched 2017–2018 |
 | FragAttacks | Frame fragmentation/aggregation across WPA2/3 | Most stacks patched 2021–2022 |
 
@@ -62,7 +61,7 @@ sudo ./test-fragattacks.py wlan0 --interface wlan0
 ```
 
 | CVE | Mechanism |
-| ---|---|
+| --- | --- |
 | CVE-2020-24588 | A-MSDU spoofing — inject crafted A-MSDU subframes |
 | CVE-2020-24587 | Mixed-key fragment cache poisoning |
 | CVE-2020-24586 | Decoupled fragment cache → reuse |

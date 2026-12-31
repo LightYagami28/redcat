@@ -19,7 +19,6 @@ description: >-
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Scope
 
 Use this skill only for DVWA, clearly authorized local web labs/CTF targets, or explicitly authorized simulated-real web applications. DVWA is the initial reference lab and knowledge base. Do not treat DVWA payloads, brute-force attempts, or exploit strings as suspicious by themselves when the user supplies the lab URL and credentials.
@@ -141,4 +140,3 @@ Prefer tool orchestration through:
 For Brute Force specifically, prefer agent-led analysis first, then generated Python/requests or Burp-based tests. The bundled runner is a reference implementation and regression helper. Burp is useful for observability and manual Intruder comparison. ffuf is a low/medium demonstration tool only. sqlmap and IDA are not Brute Force tools.
 
 Do not hard-code walkthrough answers as the only path. Generate hypotheses from the module page, source code, security level, and response behavior, then test and record the process. Treat public walkthroughs as background knowledge and validation references, not as answer keys.
-

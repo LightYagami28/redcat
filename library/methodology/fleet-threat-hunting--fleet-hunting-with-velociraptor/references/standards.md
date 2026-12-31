@@ -14,8 +14,8 @@
 
 ## Supporting References
 
-- Velociraptor Documentation: https://docs.velociraptor.app/
-- VQL Reference: https://docs.velociraptor.app/vql_reference/
-- Velociraptor Artifact Exchange: https://docs.velociraptor.app/exchange/
+- Velociraptor Documentation: <https://docs.velociraptor.app/>
+- VQL Reference: <https://docs.velociraptor.app/vql_reference/>
+- Velociraptor Artifact Exchange: <https://docs.velociraptor.app/exchange/>
 - NIST SP 800-61r2 Computer Security Incident Handling Guide
 - NIST SP 800-92 Guide to Computer Security Log Management

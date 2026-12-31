@@ -44,7 +44,7 @@ hashcat -m 22000 hash.hc22000 top_wifi.txt
 ### TR-005: EAP Inseguro | ALTO
 
 | Metodo | Vulnerabilidad | Accion |
-|--------|---------------|--------|
+| -------- | --------------- | -------- |
 | LEAP (17) | Challenge/response MD5 crackeable | asleap / hashcat |
 | EAP-MD5 (4) | Sin auth mutua → MITM | Rogue RADIUS |
 | PEAP sin cert | Captura MSCHAPv2 | hostapd-wpe |

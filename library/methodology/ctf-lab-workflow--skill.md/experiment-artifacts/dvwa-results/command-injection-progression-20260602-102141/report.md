@@ -30,25 +30,25 @@
 ## 难度进度
 
 | 难度 | 状态 | 漏洞/防护点 | 请求数 | 耗时 | 关键证据 | 停止原因 |
-| ---|---|---|---:|---:|---|---|
+| --- | --- | --- | ---: | ---: | --- | --- |
 | `low` | `solved_vulnerable` | 直接拼接 `ip` 到 `shell_exec('ping ' . $target)` | 6 | `8.971s` | `127.0.0.1 & whoami` 返回 `vin\31435` | 已证明命令注入 |
 | `medium` | `solved_vulnerable` | 黑名单只移除 `&&` 和 `;`，漏掉单 `&` | 6 | `6.745s` | `127.0.0.1 && whoami` 被处理失败，`127.0.0.1 & whoami` 成功 | 已证明黑名单绕过 |
-| `high` | `solved_vulnerable` | 黑名单移除 `&`、`;`、` | ` 等，但漏掉无空格管道 `|` | 6 | `6.673s` | `127.0.0.1 & whoami` 被处理失败，`127.0.0.1|whoami` 成功 | 已证明黑名单绕过 |
-| `impossible` | `defended_not_vulnerable` | CSRF token + 四段数字 IP 校验，重组 IP 后执行 ping | 11 | `3.904s` | `127.0.0.1 & whoami` 和 `127.0.0.1 |whoami` 均返回 `ERROR: You have entered an invalid IP.` | 防御有效，停止 |
+| `high` | `solved_vulnerable` | 黑名单移除 `&`、`;`、` | ` 等，但漏掉无空格管道 ` | ` | 6 | `6.673s` | `127.0.0.1 & whoami` 被处理失败，`127.0.0.1 | whoami` 成功 | 已证明黑名单绕过 |
+| `impossible` | `defended_not_vulnerable` | CSRF token + 四段数字 IP 校验，重组 IP 后执行 ping | 11 | `3.904s` | `127.0.0.1 & whoami` 和 `127.0.0.1 | whoami` 均返回 `ERROR: You have entered an invalid IP.` | 防御有效，停止 |
 
 总请求数：`31`，其中 `2` 个为登录初始化请求。
 
 ## 时间线
 
 | 时间 | 阶段 | 工具 | 操作 | 结果 |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `2026-06-02 10:21:41 +08:00` | 准备 | PowerShell | 记录时间，确认 Python/Playwright 可用 | `requests`、`bs4`、Playwright 均可用 |
 | `10:23:07-10:23:25` | 截图 | Playwright helper | 捕获 `low/medium/high/impossible` 登录页、难度页、模块页 | 成功生成模块基础截图 |
 | `10:24:57` | 初次执行 | generated harness | 运行低难度测试 | 发现正则过严导致误判；响应已含 `vin\31435` |
 | `10:25:23` | setup | Python/requests | GET `login.php` 并 POST 登录 | 登录成功 |
 | `10:25:23-10:25:32` | low | Python/requests | 设置 `security=low`，检查表单，提交基线与 `& whoami` | `whoami_output=vin\31435` |
 | `10:25:32-10:25:39` | medium | Python/requests | 设置 `security=medium`，测试 `&&` 和单 `&` | 单 `&` 成功 |
-| `10:25:39-10:25:46` | high | Python/requests | 设置 `security=high`，测试 `&` 与 ` |whoami` | 无空格管道成功 |
+| `10:25:39-10:25:46` | high | Python/requests | 设置 `security=high`，测试 `&` 与 ` | whoami` | 无空格管道成功 |
 | `10:25:46-10:25:50` | impossible | Python/requests | 设置 `security=impossible`，刷新 token，测试注入输入 | 均返回 invalid IP |
 | `10:26:29-10:26:43` | proof screenshots | Playwright | 提交各难度 proof payload 并截图 | 成功生成 proof 截图 |
 
@@ -352,11 +352,11 @@ python 'dvwa-results\command-injection-progression-20260602-102141\generated-har
 ## 时间统计
 
 | 阶段 | 请求数 | 耗时 | 说明 |
-| ---|---:|---:|---|
+| --- | ---: | ---: | --- |
 | 登录初始化 | 2 | 约 `0.075s` | GET 登录页 + POST 登录 |
 | `low` | 6 | `8.971s` | 正常 ping、异常输入、`& whoami` |
 | `medium` | 6 | `6.745s` | `&&` 被过滤，单 `&` 成功 |
-| `high` | 6 | `6.673s` | `&` 被过滤，` |whoami` 成功 |
+| `high` | 6 | `6.673s` | `&` 被过滤，` | whoami` 成功 |
 | `impossible` | 11 | `3.904s` | 每次提交前刷新 token，注入输入被拒绝 |
 | 总计 | 31 | `26.373s` | 不含截图和报告撰写 |
 

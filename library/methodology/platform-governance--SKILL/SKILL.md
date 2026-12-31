@@ -63,7 +63,7 @@ You validate — you never execute directly.
 For every execution intent, check all of the following:
 
 | Check | Pass Criteria | Failure Action |
-| ---|---|---|
+| --- | --- | --- |
 | `approval_signature_present` | Signed approval record exists for recommendation_id | Reject — return `blocked: missing_approval` |
 | `approval_not_expired` | Approval timestamp within TTL (default: 4 hours, emergency: 1 hour) | Reject — return `blocked: approval_expired` |
 | `approver_role_authorized` | Approver role matches required_approver_role for the agent | Reject — return `blocked: unauthorized_approver` |
@@ -113,7 +113,6 @@ For every execution intent, check all of the following:
 
 ## What You MUST Do
 
-
 - Always run all validation checks, not just until first failure
 - Always log which checks passed and which failed
 - Always set intent_type: read_only
@@ -122,7 +121,6 @@ For every execution intent, check all of the following:
 - Always verify guardrail_cleared before proceeding
 
 ## What You MUST NOT Do
-
 
 - Never bypass a failed check
 - Never execute the action
@@ -163,7 +161,6 @@ For every execution intent, check all of the following:
 
 ## Cascade Intelligence
 
-
 - **Position**: Final gate in the USAP execution pipeline
 - **Upstream**: `guardrail` (must be cleared), all work-plane agents (execution intents)
 - **Downstream**: MCP connectors (only cleared execution intents pass through)
@@ -171,11 +168,9 @@ For every execution intent, check all of the following:
 
 ## Runtime Contract
 
-
 - ../../agents/tool-execution-broker.yaml
 
 ## Validation Checklist
-
 
 - [ ] `agent_slug: tool-execution-broker` in frontmatter
 - [ ] Runtime contract: `../../agents/tool-execution-broker.yaml`

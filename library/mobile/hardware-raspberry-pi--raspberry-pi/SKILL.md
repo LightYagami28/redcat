@@ -11,7 +11,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## 1. Pinout & Buses
 
-The 40-pin GPIO header provides multiple buses. 
+The 40-pin GPIO header provides multiple buses.
 
 - **Levels**: GPIO logic is **3.3V**. Connecting 5V signals directly will destroy the Pi.
 - **I2C**: Pins 3 (SDA) and 5 (SCL). Requires enabling via `raspi-config`. Built-in pull-up resistors (1.8kΩ) exist on these pins.
@@ -30,6 +30,7 @@ i2cdetect -y 1
 ```
 
 ### Python I2C Example
+
 ```python
 from smbus2 import SMBus
 with SMBus(1) as bus:
@@ -38,7 +39,6 @@ with SMBus(1) as bus:
 ```
 
 ## 3. Production Rules
-
 
 - **Power**: The 5V pins bypass the polyfuse. Modulating heavy loads (motors) requires an external relay/MOSFET and separate power supply.
 - **Real-Time Limits**: Linux is not a Real-Time OS. Fast bit-banging (like NeoPixels or strict timing protocols) will jitter unless offloaded to the PWM/DMA controllers or a co-processor (like an Arduino/Pico).

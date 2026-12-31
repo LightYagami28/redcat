@@ -35,7 +35,7 @@ theHarvester -d target.com -b google,bing,linkedin -l 300 -f results
 ## Core Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-d <domain>` | Target domain |
 | `-b <sources>` | Data sources (comma-separated or `all`) |
 | `-l <n>` | Limit results per source (default: 500) |
@@ -67,6 +67,7 @@ theHarvester -d target.com -b google,bing,linkedin -l 300 -f results
 ## Common Workflows
 
 **Recon on target company:**
+
 ```bash
 # Phase 1: passive — no noise
 theHarvester -d corp.com -b google,bing,duckduckgo,crtsh,certspotter,hackertarget -l 500 -f corp_passive
@@ -79,6 +80,7 @@ theHarvester -d corp.com -b google,crtsh -v -p -l 200
 ```
 
 **Email harvest for phishing prep:**
+
 ```bash
 theHarvester -d target.com -b google,bing,linkedin,hunter -l 500 -f emails
 # Check results.html for email list
@@ -86,6 +88,7 @@ grep -oE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}' results.xml | sort -u 
 ```
 
 **Subdomain discovery:**
+
 ```bash
 theHarvester -d target.com -b crtsh,certspotter,dnsdumpster,sublist3r,hackertarget -l 500 -f subdomains
 ```

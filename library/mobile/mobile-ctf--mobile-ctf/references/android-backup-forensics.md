@@ -155,7 +155,7 @@ if exif:
 ## Common backup contents by app package
 
 | Package | Interesting content |
-| ---------|-------------------|
+| --------- | ------------------- |
 | `com.android.contacts` | Google account email, contact data |
 | `com.android.inputmethod.latin` | Keyboard user dictionary (typed words) |
 | `com.android.dialer` | Call history, voicemail metadata |
@@ -169,12 +169,14 @@ if exif:
 ## Encrypted backup (.ab with AES-256)
 
 If encryption is set:
+
 ```
 Header ends with: "AES-256\n"
 Followed by: salt, IV, rounds, key material
 ```
 
 Extract with Android Backup Extractor (ABE):
+
 ```bash
 # https://github.com/nelenkov/android-backup-extractor
 java -jar abe.jar unpack backup.ab backup.tar <password>

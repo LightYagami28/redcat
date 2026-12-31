@@ -11,7 +11,6 @@ Turns a structured findings JSON into a branded A4 PDF (**light theme** by defau
 
 ## When to use
 
-
 - A pentest / vuln-assessment / network-scan / compliance engagement is finished and validated and needs its PDF deliverable.
 - You already have findings (ideally validated) with severity + CVSS + evidence + remediation.
 
@@ -21,6 +20,7 @@ Turns a structured findings JSON into a branded A4 PDF (**light theme** by defau
    - **Internal-only sections:** a `sections[]` entry with `"internal": true` is retained in `report_data.json` (kept as the internal record) but is **never rendered into the client PDF**. Use it for internal QA logs such as blind-validation / independent-reproduction verdict tables — these must not appear in any client-facing PDF.
 
 2. **Run the generator:**
+
    ```bash
    python3 reference/generate_report.py <report_data.json> -o reports/My-Report.pdf
    ```
@@ -44,13 +44,11 @@ Cover (logo, title lines, subtitle, metadata) → Executive Summary (auto KPI me
 
 ## Conventions
 
-
 - Severity is set by the CVSS band (≥9 Critical, ≥7 High, ≥4 Medium, >0 Low, 0 Info) unless deliberately env-adjusted — state the calibration in the `calibration` field (see [`formats/transilience-report-style/pentest-report.md`](../../formats/transilience-report-style/pentest-report.md) §7).
 - No emoji; text severity labels only. Finding metadata as fields, not prose.
 - One finding = one validated issue. Group systemic instances rather than repeating near-duplicates.
 
 ## References
-
 
 - Full visual design system (palette, typography, components): [`formats/transilience-report-style/SKILL.md`](../../formats/transilience-report-style/SKILL.md)
 - Pentest report structure + finding-quality standard + severity calibration + compliance mapping: [`formats/transilience-report-style/pentest-report.md`](../../formats/transilience-report-style/pentest-report.md)

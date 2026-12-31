@@ -21,6 +21,7 @@ Check for duplicate reports: $ARGUMENTS
 ## Writeup Cross-Reference (if writeup-search MCP is available)
 
 After checking local findings, also search the writeup database:
+
 - Use `search_writeups` MCP tool with "<finding description> <target>"
 - If similar writeups exist, assess whether your finding is novel or a known pattern
 - Mention relevant prior art in the "Known Techniques" section of the report
@@ -30,6 +31,7 @@ After checking local findings, also search the writeup database:
 Duplicate risk is about overlap of exploit primitive and affected asset, not keyword similarity.
 
 Report four verdict fields:
+
 - `same_asset_same_primitive`: likely duplicate unless your impact is strictly stronger
 - `same_primitive_different_asset`: possible duplicate; explain scope difference and novelty
 - `same_asset_different_primitive`: usually unique; prove a different root cause

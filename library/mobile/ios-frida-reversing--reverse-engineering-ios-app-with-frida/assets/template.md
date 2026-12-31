@@ -3,7 +3,7 @@
 ## Target Application
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | App Name | [NAME] |
 | Bundle ID | [BUNDLE_ID] |
 | Binary Type | [Objective-C/Swift/Mixed] |
@@ -12,7 +12,6 @@
 | Analysis Date | [DATE] |
 
 ## Class Enumeration
-
 
 | Class Name | Method Count | Category |
 |-----------|-------------|----------|
@@ -28,16 +27,14 @@
 
 ## Extracted Secrets
 
-
 | Type | Location | Value (redacted) | Risk |
 |------|----------|-----------------|------|
 | [API Key/Token/Password] | [CLASS.METHOD] | [REDACTED] | [RISK] |
 
 ## Binary Protection Assessment
 
-
 | Protection | Status | Details |
-| -----------|--------|---------|
+| ----------- | -------- | --------- |
 | Jailbreak Detection | [Present/Absent] | [DETAILS] |
 | Frida Detection | [Present/Absent] | [DETAILS] |
 | Code Obfuscation | [Yes/No] | [DETAILS] |

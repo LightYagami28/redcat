@@ -15,7 +15,7 @@ JSON Web Token (JWT, RFC 7519) is compact, self-contained format for securely tr
 ```
 
 | Parameter | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | alg | Cryptographic algorithm (HS256, RS256, ES256, none) |
 | kid | Key ID — identifies which key to use for verification |
 | jku | JWK Set URL — points to JWKS endpoint |
@@ -26,7 +26,7 @@ JSON Web Token (JWT, RFC 7519) is compact, self-contained format for securely tr
 ### Payload Claims
 
 | Claim | Description |
-|-------|-------------|
+| ------- | ------------- |
 | iss | Issuer |
 | exp | Expiration timestamp (seconds) |
 | iat | Issued at time |
@@ -125,7 +125,7 @@ Common JWKS endpoints: `/jwks.json`, `/.well-known/jwks.json`, `/openid/connect/
 ## Tools
 
 | Tool | Description |
-|------|-------------|
+| ------ | ------------- |
 | [ticarpi/jwt_tool](https://github.com/ticarpi/jwt_tool) | JWT testing, tweaking, and cracking toolkit; offline dictionary attack: `python3 jwt_tool.py JWT_HERE -C -d wordlist.txt`; install: `pip3 install jwt_tool` |
 | [hashcat](https://hashcat.net/) | Offline JWT secret cracking (mode 16500): `hashcat -a 0 -m 16500 token.jwt /usr/share/wordlists/rockyou.txt`; install: `sudo apt install hashcat` |
 | [SecuraBV/jws2pubkey](https://github.com/SecuraBV/jws2pubkey) | Recover RSA public key from two JWTs |

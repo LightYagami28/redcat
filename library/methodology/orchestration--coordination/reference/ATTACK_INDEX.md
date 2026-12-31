@@ -7,7 +7,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Injection (`skills/injection/`)
 
 | Sub-technique | Scenario | Status |
-| ---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | SQL — Auth bypass | `scenarios/sql/auth-bypass.md` | covered |
 | SQL — Union-based | `scenarios/sql/union-based.md` | covered |
 | SQL — Error-based | `scenarios/sql/error-based.md` | covered |
@@ -35,7 +35,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Client-Side (`skills/client-side/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | XSS — Cookie theft | `scenarios/xss/cookie-theft.md` | covered |
 | XSS — Password capture | `scenarios/xss/password-capture.md` | covered |
 | XSS — CSRF chaining | `scenarios/xss/csrf-via-xss.md` | covered |
@@ -63,7 +63,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Server-Side (`skills/server-side/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | SSRF — Localhost / IP bypass | `scenarios/ssrf/localhost-and-ip-bypass.md` | covered |
 | SSRF — URL parser / allowlist bypass | `scenarios/ssrf/url-parser-and-allowlist-bypass.md` | covered |
 | SSRF — Gopher / protocol exploitation | `scenarios/ssrf/protocol-exploitation-gopher.md` | covered |
@@ -89,7 +89,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Authentication (`skills/authentication/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | JWT — alg confusion (none / RS-to-HS) | `scenarios/jwt/alg-confusion.md`, `scenarios/jwt/none-algorithm.md` | covered |
 | JWT — kid path traversal | `scenarios/jwt/kid-path-traversal.md` | covered |
 | JWT — JKU / JWK / x5u-x5c injection | `scenarios/jwt/{jku-injection,jwk-injection,x5u-x5c-injection}.md` | covered |
@@ -114,7 +114,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — API (`skills/api-security/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | GraphQL — Endpoint discovery / introspection | `scenarios/graphql/{endpoint-discovery,introspection-and-bypass}.md` | covered |
 | GraphQL — IDOR / mass enumeration | `scenarios/graphql/idor-and-mass-enumeration.md` | covered |
 | GraphQL — Auth bypass / injection | `scenarios/graphql/auth-bypass-and-injection.md` | covered |
@@ -132,7 +132,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Application Logic (`skills/web-app-logic/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| --------------- | ---------- | -------- |
 | Access control — IDOR (read + action) | `scenarios/access-control/{idor-read,idor-action}.md` | covered |
 | Access control — Mass assignment / parameter / method / header / multi-step / referer / unprotected | `scenarios/access-control/*.md` | covered |
 | Access control — Data leakage via redirect | `scenarios/access-control/data-leakage-redirect.md` | covered |
@@ -146,27 +146,33 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Network & System
 
 ### Active Directory (`skills/system/reference/scenarios/ad/`)
+
 Kerberoast • AS-REP roast • PKINIT • Shadow Credentials • ADCS ESC1 / ESC4 / ESC6 / ESC7 / ESC16 • gMSA • RBCD • Unconstrained / Constrained Delegation • Silver / Golden ticket • DCSync • LDAP simple-bind capture • Certipy LDAP-shell fallback • NTLM relay • Kerberos-only domain • Pre-Windows-2000 access • ACL abuse chains • WSUS MITM • DNS record poisoning • RODC exploitation • LAPS readers • Protected Users bypass • Cross-forest trust • ADFS Golden SAML • Pass-the-hash • Pass-the-ticket (impacket) — **31 scenarios, all covered**.
 
 ### Linux privesc (`skills/system/reference/scenarios/linux-privesc/`)
+
 binfmt-misc SUID laundering • info-zip symlink follow • cap_dac_override • sudo-symlink • pycache poisoning • Docker escape • LXD privesc • SUID binary exploitation • snap-confine race • polkit race • PwnKit • Baron Samedit • Credential files hunt • udisks2 polkit • SSH CA forgery • SSH ControlMaster hijack • AppArmor hat bypass • rbash escape • WCF SOAP localhost • buffer overflow — **20 scenarios, all covered**.
 
 ### Windows privesc (`skills/system/reference/scenarios/windows-privesc/`)
+
 SeBackupPrivilege • Server Operators ImagePath • AutoAdminLogon • PSReadLine history • Service RequiredPrivileges • Potatoes sanity check • Multi-user flag sweep • IIS log credentials • Memory dump creds • DPAPI browser creds • Writable service binary race • Scheduled task ZIP poll • PrintNightmare • MSI repair TOCTOU • WCF named pipe • File transfer SSH PTY • Forgotten backup ZIP • DLL hijacking • Kernel EOP • Unquoted service path — **20 scenarios, all covered**.
 
 ### MSSQL (`skills/system/reference/scenarios/mssql/`)
+
 xp_cmdshell • xp_dirtree NTLM coercion • Linked-server chain • ERRORLOG secrets — **4 scenarios, all covered**.
 
 ### Cloud / Containers (`skills/cloud-containers/reference/scenarios/`)
+
 AWS recon + IAM privesc, MinIO, serverless+SaaS • Azure recon+storage • GCP recon+IAM • Docker escape • Kubernetes RBAC — **7 scenarios, covered**. Sub-techniques inside (S3 bucket enum, Lambda perms, Cosmos DB, GKE workload identity, etc.) are referenced inside the scenarios.
 
 ### Network infrastructure (`skills/infrastructure/`)
+
 Port scanning • DNS attacks • SMB/NetBIOS • IPv6 • VLAN hopping • MITM • Sniffing • DoS — **referenced** in `reference/*.md`. **Gap:** no `scenarios/` directory yet; W4 follow-up to split.
 
 ## Specialized
 
 | Skill | Scenarios? | Notes |
-|-------|------------|-------|
+| ------- | ------------ | ------- |
 | `cryptography` | No `scenarios/` | Reference files cover lattice, AGCD, linear-collapse, padding-oracle, signature forgery, secret-sharing recovery. **Gap:** split into per-technique scenarios. |
 | `reverse-engineering` | No `scenarios/` | Reference files cover ELF/PE, custom-VM bytecode, callfuscation, MBA, anti-debug. **Gap:** scenario split. |
 | `mobile-security` | No `scenarios/` | Reference files cover Flutter AOT, IL2CPP. **Gap:** add Frida hooking, root-detection-bypass, iOS Objection scenarios. |

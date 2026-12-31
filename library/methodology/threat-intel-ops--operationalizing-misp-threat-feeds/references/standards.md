@@ -3,7 +3,7 @@
 ## MITRE ATT&CK
 
 | ID | Name | Rationale |
-| ----|------|-----------|
+| ---- | ------ | ----------- |
 | T1589 | Gather Victim Identity Information | Feeds catalog adversary reconnaissance/identity indicators; operationalizing them detects and contextualizes such activity. |
 | T1071.001 | Application Layer Protocol: Web Protocols | C2 domain/URL IOCs become Suricata/Sigma web detections. |
 | T1071.004 | Application Layer Protocol: DNS | Malicious-domain IOCs drive DNS-based Wazuh/Suricata detection. |

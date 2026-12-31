@@ -9,6 +9,7 @@ vulncheck purl "<purl>" --json
 ```
 
 **Examples by ecosystem:**
+
 ```bash
 vulncheck purl "pkg:npm/lodash@4.17.15" --json
 vulncheck purl "pkg:pypi/requests@2.25.0" --json
@@ -56,11 +57,13 @@ vulncheck cpe "<cpe-string>" --json
 ```
 
 **Example:**
+
 ```bash
 vulncheck cpe "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*" --json
 ```
 
 **Example output:**
+
 ```json
 [
   "CVE-2021-44228",

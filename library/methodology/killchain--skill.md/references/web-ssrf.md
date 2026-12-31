@@ -1,4 +1,5 @@
 # SSRF 服务端请求伪造实战参考
+
 - SSRF→Redis RCE 链式利用 → `web-rce.md`
 - XXE 可触发 SSRF → `web-xxe.md`
 - 目录爆破发现内部服务 → `tools-fuzz.md`
@@ -277,7 +278,9 @@ GET /redirect HTTP/1.1
 ```
 
 ---
+
 ## 相关参考
+
 - SSRF→Redis RCE 链式利用 → `web-rce.md`
 - XXE 可触发 SSRF → `web-xxe.md`
 - 目录爆破发现内部服务 → `tools-fuzz.md`

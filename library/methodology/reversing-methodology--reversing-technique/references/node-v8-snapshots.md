@@ -16,7 +16,7 @@ strings binary | grep -E "NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2"
 **Strong indicators by bundler:**
 
 | Bundler | Indicator string / pattern |
-| ---|---|
+| --- | --- |
 | `pkg` (vercel) | `pkg/prelude`, `PKG_ENTRYPOINT`, `"/snapshot/"` paths in strings |
 | Node.js SEA (v20+) | `NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2:<0/1>` sentinel |
 | `nexe` | `NEXE_PAYLOAD_SENTINEL`, `__nexe` |
@@ -28,6 +28,7 @@ V8's `SnapshotData` header is `uint32_t`-based (`[magic|external_refs] [num_rese
 ### 1.2 Binary structure (pkg)
 
 A `pkg`-produced binary is:
+
 ```text
 [Node.js runtime binary] + [PAYLOAD SECTION] + [MANIFEST]
 ```
@@ -105,6 +106,7 @@ strings binary | grep -E "^\s*(const|let|var|function|require|module\.exports)"
 When JS is compiled into a V8 startup snapshot, source is not directly present. Options:
 
 **Option A — Run with modified Node.js (best when binary executes)**
+
 ```bash
 # Run the binary while capturing snapshot deserialization output
 node --snapshot-blob /dev/null target_binary 2>&1
@@ -112,12 +114,14 @@ node --snapshot-blob /dev/null target_binary 2>&1
 ```
 
 **Option B — `v8-snapshot-deserializer` (community tool)**
+
 ```bash
 # https://github.com/nicolo-ribaudo/v8-snapshot-deserializer
 node v8-snapshot-deserializer.js extracted_snapshot.bin
 ```
 
 **Option C — Ghidra / radare2 static approach (partial)**
+
 ```bash
 # Locate the snapshot blob in the binary
 # Load as raw bytes, look for V8 context markers, string constants in the serialized heap
@@ -125,6 +129,7 @@ strings extracted_snapshot.bin | grep -E "function|require|exports"
 ```
 
 **Option D — Frida dynamic extraction**
+
 ```javascript
 // Hook v8::StartupData or the snapshot deserialization
 // Intercept Node.js module loading
@@ -165,18 +170,20 @@ strings binary | grep -iE "require\(|\.\/index|\/app\.|main\.js"
 Most `pkg`-bundled production code applies a JS obfuscator:
 
 | Obfuscator | Indicator | Deobfuscation |
-| ---|---|---|
+| --- | --- | --- |
 | `javascript-obfuscator` | `_0x` variable names, hex string arrays | `de4js.com`, `deobfuscate.io`, or `synchrony` |
 | `UglifyJS` | Single-char variable names, no whitespace | prettier + rename pass |
 | Custom eval packer | `eval(function(p,a,c,k,e,d){...})` | Run in isolated Node.js REPL + intercept eval |
 
 **Synchrony (automated JS deobfuscation for `javascript-obfuscator` output):**
+
 ```bash
 npm install -g deobfuscator     # npm package name; CLI binary is `synchrony`
 synchrony obfuscated.js         # writes obfuscated.cleaned.js beside input
 ```
 
 **eval interception:**
+
 ```javascript
 // Run in Node.js with --inspect or via node-red
 const origEval = eval;
@@ -215,6 +222,7 @@ Some bundled executables detect analysis:
 - Integrity check on the VFS snapshot — modifying extracted JS and re-bundling may fail CRC validation
 
 **Bypass:**
+
 ```bash
 # Rename your analysis binary to match expected name
 cp node custom_binary_name

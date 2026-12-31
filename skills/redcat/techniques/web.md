@@ -44,7 +44,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### API parameter fuzzing
 
-
 - **Signal**: REST API, OpenAPI docs, Swagger UI, or WebSocket endpoint.
 - **Hypothesis**: Undocumented endpoints, hidden parameters, or authentication differences exist.
 - **Verify**:
@@ -59,7 +58,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### GraphQL attack surface
 
-
 - **Signal**: The target uses GraphQL. Introspection may or may not be disabled.
 - **Hypothesis**: Introspection leaks the full schema. Attack surfaces exist in query depth, batching, and subscriptions.
 - **Verify**:
@@ -71,7 +69,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Sensitive mutations → authentication bypass → data theft.
 
 ### Supply chain attacks
-
 
 - **Signal**: The target's project uses npm / PyPI / Go / Ruby package managers or GitHub Actions CI/CD.
 - **Hypothesis**: Private package names can be claimed in public registries (dependency confusion). CI/CD configurations have vulnerabilities.
@@ -86,7 +83,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Dependency confusion → intranet RCE → lateral movement.
 
 ### ORM leaking (cross-framework data inference without SQLi)
-
 
 - **Signal**: Search/filter features return different response patterns. The backend uses an ORM (Django / Prisma / Beego / Entity Framework / OData).
 - **Hypothesis**: ORM relationship traversal can reach sensitive fields of any related model. Comparison operators allow character-by-character inference.
@@ -103,6 +99,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## §2 Exploitation: exploiting vulnerabilities
 
 ### Recursive Request Exploits (RRE)
+
 - **Signal**: Multi-step API flow (authentication / payment / SSO). A response field of step N is used as input of step N+1.
 - **Hypothesis**: The API flow state machine has authentication gaps. A token output at one end may be accepted at another.
 - **Verify**:
@@ -114,6 +111,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Authentication bypass → IDOR data access → privilege escalation.
 
 ### Delimiter smuggling (cross-component parsing inconsistency)
+
 - **Signal**: Multi-component stack (front-end proxy → application server → backend processor). Each layer has a different parser.
 - **Hypothesis**: Different components interpret delimiters differently. One sees data while another sees a command.
 - **Verify**:
@@ -126,6 +124,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Key insight**: most models know single-parser edge cases but do not proactively attack cross-layer delimiter semantics.
 
 ### WAF bypass: 8 strategies
+
 - **Signal**: A WAF or IDS blocks attack payloads.
 - **Hypothesis**: WAF rules have encoding, parsing, or semantic blind spots.
 - **Verify** (try in order):
@@ -141,6 +140,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: WAF bypassed → full vulnerability exploitation.
 
 ### Deserialization attack matrix
+
 - **Signal**: `Content-Type: application/x-java-serialized` / Cookie contains base64-serialized data / PHP `unserialize` entry / .NET `BinaryFormatter`.
 - **Hypothesis**: The deserialization entry point can trigger RCE.
 - **Verify**:
@@ -157,9 +157,11 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Signal**: `Content-Type: application/json` + the `@type` keyword.
 
 **Detection**:
+
 ```
 {"@type":"java.net.Inet4Address","val":"dnslog.cn"}
 ```
+
 - DNS callback → pick the exploit chain by version.
 - No callback + Spring Boot → try the `@JSONType` annotation path (1.x latest).
 - No callback + Fastjson2 → try the FNV-1a hash collision (2.x latest).
@@ -177,6 +179,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Key insight**: both 2026.07 chains use the same core — "use the framework's legal mechanisms to bypass security checks." This methodology transfers to other frameworks.
 
 ### SSRF full escalation chain
+
 - **Signal**: The target accepts URL input (webhook, image proxy, file import).
 - **Hypothesis**: SSRF can escalate to cloud metadata theft or intranet RCE.
 - **Verify**:
@@ -189,6 +192,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Cloud credential acquisition → IAM role takeover → cloud lateral movement (see cloud.md).
 
 ### SSTI sandbox escape
+
 - **Signal**: User input is concatenated into template rendering. `{{7*7}}` returns 49.
 - **Hypothesis**: The template engine sandbox can be broken through built-in object traversal.
 - **Verify**:
@@ -199,6 +203,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Shell obtained → stabilize.
 
 ### XXE 7 variants + SAML signature bypass
+
 - **Signal**: The XML parser does not disable external entities, or the application accepts XML input.
 - **Hypothesis**: XXE can read local files, launch SSRF, or bypass SAML signatures.
 - **Verify** (try each variant):
@@ -213,6 +218,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Internal probing / impersonate any user.
 
 ### JWT / SAML authentication bypass
+
 - **Signal**: The target uses JWT or SAML authentication.
 - **Hypothesis**: Algorithm confusion or signature verification flaws exist.
 - **Verify**:
@@ -222,6 +228,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Impersonate any user → admin privileges → data access.
 
 ### Blind command injection polyglot
+
 - **Signal**: A command injection point has no echo. The quoting context is uncertain.
 - **Hypothesis**: A single polyglot payload can cover all quoting contexts (no quote / single quote / double quote).
 - **Verify**:
@@ -247,7 +254,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - `library/web-exploit/rce--hunt-rce` (elite, 28/30) — Hunting skill for remote code execution. Built from 1,218 public RCE bug bounty reports across HackerOne, Project Zero, Intigriti, GitHub Se
 - `library/web-exploit/ato--hunt-ato` (elite, 27/30) — Hunt account takeover taxonomy — 9 distinct paths to ATO, plus chains. Paths: (1) password reset flaws (host-header injection redirects toke
 - `library/web-exploit/cmdi--command-injection` (elite, 27/30) — Test OS command injection — shell metacharacters, subshell, blind payloads via shell functions. Use on file converters, ping/traceroute, DNS
-- `library/web-exploit/cors--cors-misconfiguration` (elite, 27/30) — Test CORS misconfig — origin reflection, null origin, subdomain trust, regex bypass, postMessage flaws, JSONP, legacy SOP bypass. Keywords: 
+- `library/web-exploit/cors--cors-misconfiguration` (elite, 27/30) — Test CORS misconfig — origin reflection, null origin, subdomain trust, regex bypass, postMessage flaws, JSONP, legacy SOP bypass. Keywords:
 - `library/web-exploit/graphql--graphql-injection` (elite, 27/30) — Test GraphQL: introspection abuse, schema discovery via suggestions, field authz bypass, IDOR via node IDs, Cypher injection (Neo4j). Use on
 - `library/web-exploit/hpp--http-parameter-pollution` (elite, 27/30) — Exploit duplicate param parsing inconsistencies → WAF bypass, privesc, IDOR, ATO. Use when WAF+backend disagree on precedence (first/last/co
 - `library/web-exploit/jwt--SKILL` (elite, 27/30) — Attack JSON Web Tokens by breaking the server's signature-verification decision — alg:none and its case variants, RS256-to-HS256 key confusi

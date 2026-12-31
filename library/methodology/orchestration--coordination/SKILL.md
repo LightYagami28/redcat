@@ -62,7 +62,7 @@ See `reference/spawning-recipes.md` for copy-paste-ready spawn patterns per role
 ## Roles
 
 | Role | File | Context | When |
-| ------|------|---------|------|
+| ------ | ------ | --------- | ------ |
 | Executor (explore) | `reference/executor-role.md` | Full chain + skills | Recon / breadth |
 | Executor (exploit) | `reference/executor-role.md` | Full chain + skills + scenarios | Confirmed theory |
 | Skeptic | `reference/skeptic-role.md` | experiments.md + recon (no chain) | Mandatory at experiments 5, 15, 25 |

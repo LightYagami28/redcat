@@ -10,7 +10,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 - [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) when symmetric key is protected by RSA
@@ -20,6 +19,7 @@ description: >-
 ### Advanced Reference
 
 Also load [BLOCK_CIPHER_ATTACKS.md](./BLOCK_CIPHER_ATTACKS.md) when you need:
+
 - Detailed attack scripts with full Python implementations
 - Step-by-step byte-at-a-time ECB walkthrough
 - PadBuster usage and custom padding oracle scripts
@@ -28,7 +28,7 @@ Also load [BLOCK_CIPHER_ATTACKS.md](./BLOCK_CIPHER_ATTACKS.md) when you need:
 ### Quick attack selection
 
 | Observable Behavior | Likely Weakness | Attack |
-| ---|---|---|
+| --- | --- | --- |
 | Same plaintext → same ciphertext (block-aligned) | ECB mode | Cut-and-paste / byte-at-a-time |
 | Padding error distinguishable | CBC padding oracle | Decrypt without key |
 | Can modify ciphertext, affects next block | CBC mode, no integrity check | Bit flipping |
@@ -353,7 +353,7 @@ def berlekamp_massey_gf2(output_bits):
 ### 4.5 RC4 Biases
 
 | Bias | Description | Exploitation |
-|---|---|---|
+| --- | --- | --- |
 | Initial byte bias | P(K[0] = 0) ≈ 2/256 (double normal) | Statistical plaintext recovery for first bytes |
 | Fluhrer-Mantin-Shamir | Weak key scheduling with IV | WEP attack (historical) |
 | NOMORE attack | Long-term biases in keystream | TLS/RC4 plaintext recovery (2^24-2^26 ciphertexts) |
@@ -453,7 +453,7 @@ Symmetric cipher challenge — what can you observe?
 ## 7. TOOLS
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | **PadBuster** | Automated padding oracle exploitation |
 | **xortool** | Repeating-key XOR analysis (key length detection + cracking) |
 | **CyberChef** | Quick XOR, encoding, block cipher operations |

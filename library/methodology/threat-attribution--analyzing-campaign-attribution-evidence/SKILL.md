@@ -33,7 +33,6 @@ mitre_attack:
 
 Campaign attribution analysis involves systematically evaluating evidence to determine which threat actor or group is responsible for a cyber operation. This skill covers collecting and weighting attribution indicators using the Diamond Model and ACH (Analysis of Competing Hypotheses), analyzing infrastructure overlaps, TTP consistency, malware code similarities, operational timing patterns, and language artifacts to build confidence-weighted attribution assessments.
 
-
 ## When to Use
 
 - When investigating security incidents that require analyzing campaign attribution evidence
@@ -53,7 +52,6 @@ Campaign attribution analysis involves systematically evaluating evidence to det
 
 ### Attribution Evidence Categories
 
-
 1. **Infrastructure Overlap**: Shared C2 servers, domains, IP ranges, hosting providers
 2. **TTP Consistency**: Matching ATT&CK techniques and sub-techniques across campaigns
 3. **Malware Code Similarity**: Shared code bases, compilers, PDB paths, encryption routines
@@ -62,7 +60,6 @@ Campaign attribution analysis involves systematically evaluating evidence to det
 6. **Victimology**: Target sector, geography, and organizational profile consistency
 
 ### Confidence Levels
-
 
 - **High Confidence**: Multiple independent evidence categories converge on same actor
 - **Moderate Confidence**: Several evidence categories match, some ambiguity remains

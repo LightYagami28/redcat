@@ -13,7 +13,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 ## TARGET PROFILE
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Protocol | ZKsync Era (L2 rollup) |
 | Platform | Immunefi |
 | TVL | $322M (L2BEAT Total Value Secured) |
@@ -28,7 +28,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 ### Pre-Dive Scorecard
 
 | Check | Result | Score |
-| -------|--------|-------|
+| ------- | -------- | ------- |
 | TVL > $500K | $322M | PASS |
 | Max payout > $10K | $100K minimum | PASS |
 | Simple protocol? | 750K LOC, L1↔L2 bridge + ZK + governance | PASS (complex) |
@@ -71,7 +71,6 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 
 ### Diamond Proxy Pattern (EIP-2535)
 
-
 - All facets (Admin, Executor, Mailbox, Getters) share single `ZKChainStorage` struct
 - No storage collision possible between facets
 - Function selectors explicitly mapped in DiamondCut
@@ -83,7 +82,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ### Critical Path (Vectors 1-8)
 
 | # | Vector | Target | Why It Failed |
-| ---|--------|--------|---------------|
+| --- | -------- | -------- | --------------- |
 | 1 | UnsafeBytes offset miscalculation | L1Nullifier `_parseL2WithdrawalMessage` | All callers pre-validate message length before UnsafeBytes calls |
 | 2 | Legacy/new boundary double-withdrawal | L1Nullifier | `_isLegacyTxDataHash` try/catch returns false on decode failure; encoding prefix discriminator prevents collision |
 | 3 | `secondBridgeAddress` return value manipulation | Bridgehub `requestL2TransactionTwoBridges` | `>0xFFFF` check blocks system contracts; L2-side `msg.sender` auth makes crafted returns useless |
@@ -96,7 +95,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ### Extended Surface (Vectors 9-25)
 
 | # | Vector | Why It Failed |
-| ---|--------|---------------|
+| --- | -------- | --------------- |
 | 9 | GatewayTransactionFilterer bypass | Era mainnet: `transactionFilterer == address(0)`, not used |
 | 10 | Precommitment sentinel collision | `_revertBatches` properly resets precommitment; sentinel values don't collide |
 | 11 | L2→L1 message forgery via `sendToL1` | Anyone can call `sendToL1`, but L1 verifies `sender=0x8008` in log — can't forge system log sender |
@@ -126,6 +125,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 isWithdrawalFinalized[chainId][l2BatchNumber][l2MessageIndex] = true; // EFFECT first
 // ... then external call to NTV
 ```
+
 Every single withdrawal/claim/deposit path follows Check-Effect-Interact.
 
 ### Defense Pattern 2: Independent Access Control on L2
@@ -143,6 +143,7 @@ Each L2 system contract independently enforces access:
 LEGACY_ENCODING_VERSION = 0x00  (first byte)
 NEW_ENCODING_VERSION    = 0x01  (first byte)
 ```
+
 Different first byte = impossible to confuse one format for another.
 
 ### Defense Pattern 4: Mature Legacy Boundary Handling
@@ -165,12 +166,14 @@ The "least audited code" assumption (that fixes are hastily applied) did NOT hol
 ## STRATEGIC TAKEAWAYS
 
 ### When to Abandon a Large L1 Bridge Target
+
 1. After systematically testing top 8 attack vectors (Days 1-2): if all blocked, ROI drops exponentially
 2. If OZ/ToB audited the EXACT codebase version you're reviewing (not an older version)
 3. If 22+ automated agents all return clean across all contracts
 4. If encoding, access control, and CEI are all consistently applied with zero exceptions
 
 ### What Could Still Work on ZKsync
+
 1. **ZK circuits** (Rust/RISC-V) — different skillset, different attack surface, prior $50K payout proves bugs exist there
 2. **Bootloader assembly** (Yul) — 5000+ lines of hand-written Yul, complex gas accounting, less audited
 3. **New code drops** (V30+) — fresh code = fresh bugs. Monitor `era-contracts` releases
@@ -178,7 +181,9 @@ The "least audited code" assumption (that fixes are hastily applied) did NOT hol
 5. **Interop protocol** (when launched) — `L2InteropRootStorage` is minimal now, but interop = massive new surface
 
 ### Pre-Dive Scoring Refinement
+
 Add to the scorecard:
+
 ```
 SOFT KILL: If protocol has OZ/ToB/Cyfrin audit on current version AND codebase > 500K LOC
            → expect 40+ hours for MAYBE 1 finding

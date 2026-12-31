@@ -79,7 +79,7 @@ metadata:
 ## 14 种横向技术总览
 
 | # | 技术名称 | 方向 | 前置条件 | 所需权限 | 关键工具 | 隐蔽性 |
-|---|---------|------|---------|---------|---------|--------|
+| --- | --------- | ------ | --------- | --------- | --------- | -------- |
 | 1 | Connect Sync 凭据提取 | AD↔Cloud | Connect Sync 服务器访问 | 服务器本地管理员 | AADInternals, adconnectdump | 中 |
 | 2 | Cloud Sync gMSA 提取 | AD→Cloud | Cloud Sync Agent 部署 | DC 机器账户哈希或 gMSA 读取权限 | DSInternals, Mimikatz | 中 |
 | 3 | PTA Agent 后门 | Cloud→AD | PTA Agent 服务器访问 | 服务器本地管理员 | AADInternals (PTASpy) | 低 |
@@ -252,7 +252,7 @@ secretsdump.py 'DOMAIN/<TargetSAM>$@<DC_IP>' -hashes :<NTLM_hash>
 入侵终端设备后可从多个位置提取云端凭据：
 
 | 位置 | 凭据类型 | 路径/方法 |
-|------|---------|----------|
+| ------ | --------- | ---------- |
 | Azure CLI | Access Token（明文） | `C:\Users\<user>\.Azure\accessTokens.json` |
 | Azure PowerShell | Token Cache | `C:\Users\<user>\.Azure\TokenCache.dat` |
 | Azure PowerShell | SP Secret（明文） | `C:\Users\<user>\.Azure\AzureRmContext.json` |
@@ -268,7 +268,7 @@ curl -s -H "Authorization: Bearer <token>" https://graph.microsoft.com/v1.0/me |
 ## 工具推荐
 
 | 工具 | 用途 | 适用场景 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | AADInternals | Connect Sync/PTA/Seamless SSO/PRT 攻击 | 全场景混合身份攻击 |
 | ROADtools (roadtx/roadrecon) | PRT 操作、Cloud Kerberos Trust、设备注册 | Cloud→OnPrem 穿越 |
 | Mimikatz | PRT/Cookie/DPAPI/DCSync/银票 | 凭据提取与票据伪造 |

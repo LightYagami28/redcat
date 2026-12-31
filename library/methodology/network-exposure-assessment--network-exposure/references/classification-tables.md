@@ -3,7 +3,7 @@
 ## Port and Service Risk Classification
 
 | Port | Service | Protocol | Risk Level | Notes |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 22 | SSH | TCP | Medium | Acceptable if key-based auth enforced; High if password auth enabled |
 | 23 | Telnet | TCP | Critical | Plaintext protocol — never acceptable on internet-facing systems |
 | 25 | SMTP | TCP | Medium | Acceptable for mail servers; High if open relay |
@@ -31,7 +31,7 @@
 ## Firewall Rule Risk Classification
 
 | Rule Pattern | Risk | Description |
-| ---|---|---|
+| --- | --- | --- |
 | source=any, dest=any, port=any | Critical | Full any/any rule — complete bypass of segmentation |
 | source=0.0.0.0/0, dest=internal, port=3389 | Critical | RDP exposed to internet |
 | source=0.0.0.0/0, dest=internal, port=22 | High | SSH exposed to internet — acceptable only with bastion |
@@ -44,7 +44,7 @@
 ## Network Segmentation Model
 
 | Zone | Description | Allowed Inbound Sources | Allowed Outbound Destinations |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Internet | Public internet | N/A | N/A |
 | DMZ | Internet-facing services | Internet (specific ports) | App tier (specific ports only) |
 | App Tier | Application servers | DMZ, internal users | DB tier (specific ports), external APIs |
@@ -56,7 +56,7 @@
 ## Lateral Movement Enabler Classification
 
 | Indicator | Risk | Description |
-|---|---|---|
+| --- | --- | --- |
 | SMB (445) accessible from workstations to servers | High | Pass-the-hash and ransomware propagation vector |
 | LDAP (389) accessible from all workstations to DC | Medium | Acceptable for auth; High if LDAP signing disabled |
 | WinRM (5985/5986) accessible laterally | High | PowerShell remoting lateral movement |

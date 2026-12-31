@@ -15,7 +15,7 @@ If a secret was ever committed to Git history, consider it compromised — delet
 These prefixes cause env vars to be inlined into the client bundle at build time. Everything in the bundle is visible to anyone:
 
 | Framework | Client Prefix | Danger |
-|-----------|--------------|--------|
+| ----------- | -------------- | -------- |
 | Next.js | `NEXT_PUBLIC_` | Inlined into browser JS at build time |
 | Vite | `VITE_` | Inlined into browser JS at build time |
 | Expo / React Native | `EXPO_PUBLIC_` | Baked into the app bundle |

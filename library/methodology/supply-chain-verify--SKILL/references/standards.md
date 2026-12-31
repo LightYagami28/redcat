@@ -15,7 +15,7 @@
 ## SLSA Build Levels
 
 | Level | Guarantee |
-| -------|-----------|
+| ------- | ----------- |
 | Build L1 | Provenance exists (may be forgeable) |
 | Build L2 | Provenance signed by a hosted build service |
 | Build L3 | Non-forgeable provenance from a hardened, isolated builder |

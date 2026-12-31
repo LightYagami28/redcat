@@ -49,7 +49,7 @@ user_id=ATTACKER_ID&access_level=40
 ```
 
 | Attribute | Purpose |
-| ---|---|
+| --- | --- |
 | `data-remote="true"` | jquery-ujs fires async XHR |
 | `data-method="put"` | Override GET to PUT |
 | `data-params="..."` | Request body |

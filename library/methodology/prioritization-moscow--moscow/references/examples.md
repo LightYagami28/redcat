@@ -6,14 +6,12 @@
 
 ### Must Have (Critical)
 
-
 - [ ] User authentication (login/logout) — Can't have user data without it
 - [ ] Create/edit/delete tasks — Core functionality; the product IS this
 - [ ] Mobile-responsive web app — 60% of target users are mobile
 - [ ] Data persistence — Obviously; tasks must survive refresh
 
 ### Should Have (Important)
-
 
 - [ ] Due dates with reminders — High-value feature; competitors have it
 - [ ] Task lists/folders — Needed for organization at scale
@@ -22,14 +20,12 @@
 
 ### Could Have (Nice to Have)
 
-
 - [ ] Dark mode — User requests, but won't block adoption
 - [ ] Recurring tasks — Power user feature; can add later
 - [ ] Keyboard shortcuts — Nice for power users
 - [ ] Task templates — Convenience feature
 
 ### Won't Have (Not This Time)
-
 
 - [ ] Native mobile apps — Web-responsive is sufficient for MVP
 - [ ] Team collaboration — V1 is single-player; teams are V2
@@ -39,7 +35,7 @@
 **Effort Distribution**
 
 | Category | Items | Est. Effort % |
-| ----------|-------|---------------|
+| ---------- | ------- | --------------- |
 | Must | 4 | 50% |
 | Should | 4 | 30% |
 | Could | 4 | 15% |
@@ -80,7 +76,7 @@
 **Effort Distribution**
 
 | Category | Items | Est. Effort |
-| ----------|-------|-------------|
+| ---------- | ------- | ------------- |
 | Must | 3 | ~4 hours |
 | Should | 3 | ~3 hours |
 | Could | 3 | ~2 hours |
@@ -126,7 +122,7 @@
 **Effort Distribution**
 
 | Category | Items | Filters at... |
-|----------|-------|---------------|
+| ---------- | ------- | --------------- |
 | Must | 5 | Resume screen |
 | Should | 4 | Phone screen |
 | Could | 4 | Final evaluation |

@@ -111,6 +111,7 @@ Requests from `data:` URIs and sandboxed iframes carry `Origin: null`. If server
 ```
 
 Base64 decodes to:
+
 ```javascript
 function submitRequest() {
     var xhr = new XMLHttpRequest();
@@ -139,6 +140,7 @@ submitRequest();
 ## Variant 3: Referer Regex Substring Bypass via Attacker Domain
 
 **Vulnerable patterns:**
+
 ```python
 if "target.example.com" in referer: pass  # Python contains check
 if re.search(r"target\.example\.com", referer): pass  # unanchored regex
@@ -147,7 +149,7 @@ if re.search(r"target\.example\.com", referer): pass  # unanchored regex
 **Bypass domain patterns:**
 
 | Attacker Domain | Bypasses Check For |
-| ---|---|
+| --- | --- |
 | `target.example.com.attacker.com` | `target.example.com` substring |
 | `app.target.example.com.evil.com` | `app.target.example.com` substring |
 | `attackertarget.example.com` | Suffix contains check |
@@ -195,7 +197,7 @@ attacker.com/
 ## Bypass Technique Comparison
 
 | Bypass | Attacker URL Structure | Works When |
-| ---|---|---|
+| --- | --- | --- |
 | Substring domain match | `https://target.example.com.evil.com/path` | Regex/contains checks domain only |
 | Path spoofing | `https://evil.com/target.example.com/expected/path` | Contains checks full URL |
 | Null Referer (fail-open) | `data:` URI or `about:blank` iframe | Server allows missing Referer |

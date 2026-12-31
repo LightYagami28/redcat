@@ -46,6 +46,7 @@ GET /api/users?page=1&count=99999
 ```
 
 配合查询置空一起用效果更好：
+
 ```bash
 GET /api/users?query=%&pageSize=9999
 # 通配符查询 + 无限分页 → 全量数据导出
@@ -194,7 +195,7 @@ GET /gateway/nuims/nuims?Action=GetUser&Version=2020-06-01&UserId=victim_id
 越权的前提是知道别人的 ID。以下功能点常常泄露用户 ID：
 
 | 功能点 | 泄露方式 |
-|--------|----------|
+| -------- | ---------- |
 | 关注/粉丝列表 | 列表中的 user_id |
 | 排行榜 | 排名数据中的 uid |
 | 评论区 | 评论者 ID、回复者 ID |

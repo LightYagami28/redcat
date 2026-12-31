@@ -66,11 +66,13 @@ For each target plaintext block (processed right to left):
 3. Third block becomes 16 bytes of random-looking junk (because IV for that block is attacker-controlled previous ciphertext block)
 
 Target plaintext suffix to forge:
+
 ```
 ","user":"admin"}
 ```
 
 Result after prepending known prefix blocks:
+
 ```
 {"time":1574477443310,"user":"an<16 RANDOM BYTES>","user":"admin"}
                                  ^--- junk here ---^
@@ -143,12 +145,14 @@ HTTP/1.1 200 OK
 **CONFIRM:** Modify one byte in middle of valid token. Observe whether error differs from modifying byte in last block. If last-block modification produces "bad decrypt" and middle-block modification produces "JSON parse error," oracle is confirmed.
 
 **EXPLOIT:**
+
 1. Use oracle to derive intermediate values for each desired plaintext block
 2. Compute correct preceding ciphertext blocks via XOR
 3. Prepend anonymous token prefix, append oracle-derived blocks
 4. Submit and verify privileged access is granted
 
 **POC progression:**
+
 1. Obtain anonymous token: `dbd53ef0...` → decrypts to `{"time":1574477443310,"user":"anonymous"}`
 2. Run padding oracle against suffix `","user":"admin"}` (~4096 HTTP requests per block)
 3. Prepend first 32 bytes of anonymous token

@@ -37,7 +37,7 @@ Do not describe an advanced redesign as a "theme" in code. Name it as a package 
 ## Capability Map
 
 | Requirement | Surface |
-| ---|---|
+| --- | --- |
 | Change all semantic colors | JSON theme |
 | Load/share theme with an extension | `package.json` `pi.themes` or conventional `themes/` |
 | Switch active theme | `ctx.ui.setTheme(nameOrTheme)` |
@@ -254,7 +254,7 @@ For context and cost:
 Mode behavior:
 
 | Mode | Redesign behavior |
-|---|---|
+| --- | --- |
 | `tui` | Full redesign: footer/header/widgets/editor/custom components/theme switching |
 | `rpc` | Dialogs, notify, status, title, editor text, and simple widgets can work through protocol; component factories, footer, header, working indicator, custom UI, editor replacement, and theme switching are no-op or degraded |
 | `json` | No UI; return data and decisions only |

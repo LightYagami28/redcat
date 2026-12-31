@@ -8,7 +8,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -20,6 +19,7 @@ Before going deep, consider loading:
 ### Advanced Reference
 
 Also load [TCC_BYPASS_MATRIX.md](./TCC_BYPASS_MATRIX.md) when you need:
+
 - Per-macOS-version TCC bypass mapping
 - Protection-type-specific techniques (Camera, Microphone, FDA, Automation)
 - MDM/configuration profile abuse patterns
@@ -33,7 +33,7 @@ TCC is macOS's permission framework controlling access to sensitive resources (c
 ### 1.1 TCC Database Locations
 
 | Database | Path | Controls | Protection |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | User-level | `~/Library/Application Support/com.apple.TCC/TCC.db` | Per-user consent decisions | SIP-protected since Catalina |
 | System-level | `/Library/Application Support/com.apple.TCC/TCC.db` | System-wide consent decisions | SIP-protected |
 | MDM-managed | Via configuration profiles | Push PPPC (Privacy Preferences Policy Control) | Device management |
@@ -47,7 +47,7 @@ sqlite3 ~/Library/Application\ Support/com.apple.TCC/TCC.db \
 ### 1.2 TCC Bypass Categories
 
 | Category | Mechanism | Typical Prerequisite |
-|---|---|---|
+| --- | --- | --- |
 | FDA app exploitation | Piggyback on apps already granted Full Disk Access | Write access to FDA app's bundle or plugin dir |
 | Direct DB modification | Edit TCC.db to grant consent | SIP disabled or FDA |
 | Inherited permissions | Child process inherits parent's TCC grants | Code execution in context of FDA-granted app |
@@ -100,7 +100,7 @@ xattr -rd com.apple.quarantine /path/to/MyApp.app
 ### 2.2 Bypass Techniques
 
 | Technique | How It Works | macOS Version |
-|---|---|---|
+| --- | --- | --- |
 | `xattr -d` removal | Remove quarantine before execution | All (requires local access) |
 | App translocation bypass | Apps in certain locations skip translocation | Pre-Catalina |
 | Archive tools that strip quarantine | Some unarchiver apps don't propagate quarantine | Varies by tool |
@@ -159,7 +159,7 @@ csrutil enable --without fs # Partial disable (risky)
 ### 3.3 Entitlements That Bypass SIP
 
 | Entitlement | Effect |
-|---|---|
+| --- | --- |
 | `com.apple.rootless.install` | Write to SIP-protected paths |
 | `com.apple.rootless.install.heritable` | Child processes inherit SIP bypass |
 | `com.apple.security.cs.allow-unsigned-executable-memory` | JIT/unsigned code in memory |
@@ -168,7 +168,7 @@ csrutil enable --without fs # Partial disable (risky)
 ### 3.4 Historical SIP Bypasses
 
 | CVE | macOS | Technique |
-|---|---|---|
+| --- | --- | --- |
 | CVE-2021-30892 (Shrootless) | Monterey pre-12.0.1 | `system_installd` + post-install script in signed pkg |
 | CVE-2022-22583 | Monterey pre-12.2 | `packagekit` + mount point manipulation |
 | CVE-2022-46689 (MacDirtyCow) | Ventura pre-13.1 | Race condition on copy-on-write, overwrite SIP files |
@@ -184,7 +184,7 @@ macOS sandboxing (App Sandbox, via `sandbox-exec` or entitlements) restricts app
 ### 4.1 Office Sandbox Escape Patterns
 
 | Vector | Description |
-|---|---|
+| --- | --- |
 | Open/Save dialog abuse | User grants file access via dialog → macro reads/writes beyond sandbox |
 | `~/Library/LaunchAgents/` persistence | Some sandbox profiles allow writing LaunchAgent plists |
 | Login Items manipulation | Add login item pointing to payload outside sandbox |
@@ -193,7 +193,7 @@ macOS sandboxing (App Sandbox, via `sandbox-exec` or entitlements) restricts app
 ### 4.2 IPC-Based Escape
 
 | IPC Mechanism | Escape Vector |
-|---|---|
+| --- | --- |
 | XPC Services | Connect to privileged XPC service with insufficient client validation |
 | Mach Ports | Obtain send right to privileged task port |
 | Apple Events | Automate unsandboxed app to perform actions |
@@ -225,7 +225,7 @@ spctl --assess --type execute /path/to/app   # Gatekeeper assessment
 ### 5.2 Entitlement Abuse for Privilege Escalation
 
 | Entitlement | Abuse Scenario |
-|---|---|
+| --- | --- |
 | `com.apple.security.cs.disable-library-validation` | Load attacker dylib into entitled process |
 | `com.apple.security.cs.allow-dyld-environment-variables` | DYLD_INSERT_LIBRARIES injection |
 | `com.apple.security.get-task-allow` | Attach debugger, inject code |
@@ -235,6 +235,7 @@ spctl --assess --type execute /path/to/app   # Gatekeeper assessment
 ### 5.3 Hardened Runtime Bypass
 
 Hardened Runtime prevents: DYLD env vars, debugging, unsigned memory execution. Bypasses:
+
 - Find entitled apps that weaken Hardened Runtime (`disable-library-validation`)
 - Exploit JIT-entitled apps (browsers, VMs) for unsigned code execution
 - Use `get-task-allow` entitled debug builds left in production
@@ -254,7 +255,7 @@ codesign -d --entitlements :- /Applications/*.app/Contents/MacOS/* 2>/dev/null |
 ## 6. PERSISTENCE AFTER BYPASS
 
 | Method | Location | Survives Reboot | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | LaunchAgent | `~/Library/LaunchAgents/` | Yes | User-level, runs at login |
 | LaunchDaemon | `/Library/LaunchDaemons/` | Yes | Root-level, runs at boot |
 | Login Items | `~/Library/Application Support/com.apple.backgroundtaskmanagementagent/` | Yes | Visible in System Settings |

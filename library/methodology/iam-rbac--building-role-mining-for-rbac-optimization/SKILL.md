@@ -36,7 +36,6 @@ mitre_attack:
 
 Role mining is the process of analyzing existing user-permission assignments to discover optimal roles for a Role-Based Access Control (RBAC) system. Organizations accumulate excessive permissions over time through job changes, project assignments, and ad-hoc access grants, leading to "role explosion" where thousands of granular roles exist with significant overlap. Role mining uses data analysis -- including clustering algorithms, formal concept analysis, and graph-based methods -- to consolidate permissions into a minimal set of roles that accurately represent business functions while enforcing least privilege.
 
-
 ## When to Use
 
 - When deploying or configuring building role mining for rbac optimization capabilities in your environment
@@ -57,7 +56,7 @@ Role mining is the process of analyzing existing user-permission assignments to 
 ### Role Mining Approaches
 
 | Approach | Description | Best For |
-|----------|-------------|----------|
+| ---------- | ------------- | ---------- |
 | Bottom-Up | Analyze existing permissions to discover common patterns | Large datasets with organic permission growth |
 | Top-Down | Design roles from business requirements and job descriptions | Greenfield RBAC or organizational restructuring |
 | Hybrid | Combine bottom-up analysis with top-down business validation | Most production environments |
@@ -75,7 +74,7 @@ Role mining is the process of analyzing existing user-permission assignments to 
 ### Role Mining Metrics
 
 | Metric | Formula | Target |
-|--------|---------|--------|
+| -------- | --------- | -------- |
 | Role Count | Total distinct roles after mining | Minimize |
 | Coverage | Permissions explained by mined roles / Total permissions | > 95% |
 | Weighted Structural Complexity (WSC) | Sum of role-user + role-permission assignments | Minimize |

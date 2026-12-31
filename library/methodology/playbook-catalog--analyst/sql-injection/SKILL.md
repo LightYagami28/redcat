@@ -50,6 +50,7 @@ grep -rE 'INSERT INTO.*VALUES.*\?|UPDATE.*SET' /workspace/src
 ## 4. Dynamic table/column sinks — the interesting subclass
 
 ORMs parameterize values but NOT identifiers. If the code does:
+
 ```python
 cursor.execute(f"SELECT * FROM {tenant}_users WHERE id=%s", (uid,))
 ```

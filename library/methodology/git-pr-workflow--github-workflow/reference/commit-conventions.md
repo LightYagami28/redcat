@@ -13,7 +13,7 @@ type(scope): description
 ## Types
 
 | Type | When to use | Example |
-|------|-------------|---------|
+| ------ | ------------- | --------- |
 | `feat` | New feature | `feat(auth): add JWT refresh token endpoint` |
 | `fix` | Bug fix | `fix(sqli): correct union payload for MySQL 8` |
 | `docs` | Documentation only | `docs(readme): update installation steps` |
@@ -26,6 +26,7 @@ type(scope): description
 ## Scope
 
 Optional, describes the area affected:
+
 - Skill name: `(pentest)`, `(hackerone)`, `(auth)`
 - Component: `(agents)`, `(skills)`, `(commands)`
 - Feature: `(jwt)`, `(sqli)`, `(recon)`

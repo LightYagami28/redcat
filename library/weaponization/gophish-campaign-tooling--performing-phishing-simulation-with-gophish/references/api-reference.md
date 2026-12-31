@@ -2,7 +2,6 @@
 
 ## Libraries Used
 
-
 - **requests**: HTTP client for GoPhish REST API
 
 ## CLI Interface
@@ -43,9 +42,8 @@ Risk levels: CRITICAL (>10% credential submission), HIGH (>20% click rate), MEDI
 
 ## Campaign Status Tracking
 
-
 | Status | Description |
-| --------|-------------|
+| -------- | ------------- |
 | Email Sent | Email delivered to target |
 | Email Opened | Tracking pixel loaded |
 | Clicked Link | Target clicked phishing URL |

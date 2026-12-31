@@ -3,7 +3,7 @@
 ## SharpDPAPI User Commands
 
 | Command | Purpose | Example |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | `triage` | Auto-run credentials, vaults, rdg, certificates | `SharpDPAPI.exe triage /unprotect` |
 | `masterkeys` | Decrypt user master keys (GUID:SHA1 output) | `SharpDPAPI.exe masterkeys /password:Pass` |
 | `credentials` | Decrypt Credential Manager blobs | `SharpDPAPI.exe credentials /pvk:key.pvk` |
@@ -15,7 +15,7 @@
 ## SharpDPAPI Machine Commands (require admin/SYSTEM)
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `machinemasterkeys` | Decrypt machine master keys (uses DPAPI_SYSTEM LSA secret) |
 | `machinecredentials` | Decrypt machine credential blobs |
 | `machinevaults` | Decrypt machine vault entries |
@@ -30,7 +30,7 @@
 ## Common Flags
 
 | Flag | Meaning |
-|------|---------|
+| ------ | --------- |
 | `/unprotect` | Use live `CryptUnprotectData` in current user context (online) |
 | `/password:<pw>` | Decrypt master keys with the user's plaintext password |
 | `/ntlm:<hash>` | Decrypt master keys with the user's NTLM hash |
@@ -44,7 +44,7 @@
 ## SharpChrome Commands
 
 | Command | Purpose | Example |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | `logins` | Decrypt saved browser logins | `SharpChrome.exe logins /unprotect` |
 | `cookies` | Decrypt browser cookies | `SharpChrome.exe cookies /pvk:key.pvk` |
 | `statekeys` | Decrypt the AES app-bound state key | `SharpChrome.exe statekeys /unprotect` |
@@ -52,7 +52,7 @@
 ## Impacket dpapi.py (Linux)
 
 | Subcommand | Purpose | Example |
-|------------|---------|---------|
+| ------------ | --------- | --------- |
 | `masterkey` | Decrypt a master key file | `impacket-dpapi masterkey -file MK -pvk key.pvk` |
 | `credential` | Decrypt a credential blob | `impacket-dpapi credential -file CRED -key 0x<mk>` |
 | `vault` | Decrypt vault policy/creds | `impacket-dpapi vault -vpol VPOL -vcrd VCRD -key 0x<mk>` |
@@ -61,7 +61,7 @@
 ## Key File Locations
 
 | Path | Contents |
-|------|----------|
+| ------ | ---------- |
 | `%APPDATA%\Microsoft\Protect\<SID>\` | User master keys |
 | `%WINDIR%\System32\Microsoft\Protect\` | Machine master keys |
 | `%LOCALAPPDATA%\Microsoft\Credentials\` | Credential Manager blobs |
@@ -69,5 +69,5 @@
 
 ## External References
 
-- SharpDPAPI README: https://github.com/GhostPack/SharpDPAPI
+- SharpDPAPI README: <https://github.com/GhostPack/SharpDPAPI>
 - Impacket: <https://github.com/fortra/impacket>

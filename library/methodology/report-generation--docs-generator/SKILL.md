@@ -33,7 +33,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 ### 模板选择
 
 | 任务类型 | 使用模板 |
-| ---------|---------|
+| --------- | --------- |
 | APK/二进制/so 逆向 | `references/security-report-templates.md` → 逆向工程报告 |
 | 渗透测试/漏洞挖掘 | `references/security-report-templates.md` → 渗透测试报告 |
 | CTF 解题 | `references/security-report-templates.md` → CTF Writeup |
@@ -63,7 +63,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 生成报告时，应在适当位置调用 `diagram-generator` skill 生成可视化图表：
 
 | 报告类型 | 建议图表 | 图表类型 |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | 逆向工程报告 | 函数调用关系图、数据流图 | Mermaid flowchart / sequenceDiagram |
 | 渗透测试报告 | 攻击路径图、网络拓扑图 | Mermaid flowchart / Graphviz |
 | CTF Writeup | 解题思路流程图 | Mermaid flowchart |
@@ -80,7 +80,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 Reveal information in layers:
 
 | Layer | Content | User Question |
-| -------|---------|---------------|
+| ------- | --------- | --------------- |
 | 1 | One-sentence description | What is it? |
 | 2 | Quick start code block | How do I use it? |
 | 3 | Full API reference | What are my options? |
@@ -123,7 +123,7 @@ Every concept needs a concrete example.
 ## Anti-Patterns
 
 | Problem | Fix |
-| ---------|-----|
+| --------- | ----- |
 | Wall of text | Break up with headings, bullets, code, tables |
 | Buried critical info | Warnings/breaking changes at TOP |
 | Missing error docs | Always document what can go wrong |
@@ -136,7 +136,6 @@ For README, API endpoint, and file organization templates, see [references/templ
 
 - `Skill(ce:writer)` - Writing style, tone, and voice (load The Engineer persona)
 - `Skill(ce:visualizing-with-mermaid)` - Architecture and flow diagrams
-
 
 ---
 
@@ -167,7 +166,6 @@ For README, API endpoint, and file organization templates, see [references/templ
 
 **安全报告模板**: `references/security-report-templates.md`
 **通用文档模板**: `references/templates.md`
-
 
 ## 任务完成自检（声称完成前 MUST 通过）
 

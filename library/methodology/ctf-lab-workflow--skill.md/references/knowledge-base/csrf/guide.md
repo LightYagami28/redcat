@@ -46,7 +46,6 @@
 2. Attempt stale/missing token and wrong-current-password cases.
 3. Report that the attack path is blocked by server-side validation.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -71,7 +70,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub csrf 3](./images/github-03.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa82.png
-
 
 ## Source-Specific Files
 

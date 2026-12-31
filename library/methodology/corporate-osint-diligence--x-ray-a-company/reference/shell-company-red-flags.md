@@ -17,7 +17,7 @@ Score the cluster. Single indicators are noise.
 ## Registration and address
 
 | Indicator | Weight | Why it is ambiguous |
-| ---|---|---|
+| --- | --- | --- |
 | Registered office shared with hundreds or thousands of entities | Low-medium | Company formation agents and accountants legitimately host thousands of clients. Check what the address actually is before weighting it: a professional firm is ordinary; a mail-forwarding box or a residential flat with 900 companies is not |
 | Registered office is a virtual office or mail drop | Medium | Common for genuine small and remote businesses |
 | Registered office in a jurisdiction with no connection to the business, directors, or customers | Medium-high | Legitimate for tax and IP structuring; suspicious when combined with opacity |
@@ -28,7 +28,7 @@ Score the cluster. Single indicators are noise.
 ## Officers and ownership
 
 | Indicator | Weight | Why it is ambiguous |
-|---|---|---|
+| --- | --- | --- |
 | A single director who is also director of many unrelated companies | Medium | Professional directors and company-secretarial firms are a legitimate industry |
 | Directors resident in a jurisdiction unconnected to operations | Medium | Normal in international groups |
 | Officers appointed and resigned in rapid succession | Medium-high | Sometimes genuine churn at formation |
@@ -41,7 +41,7 @@ Score the cluster. Single indicators are noise.
 ## Operations and footprint
 
 | Indicator | Weight | Why it is ambiguous |
-|---|---|---|
+| --- | --- | --- |
 | No web presence at all | Medium | Genuine for holding entities and B2B contractors |
 | Domain registered after the claimed founding date, or very recently | Medium-high | Rebrands and domain acquisitions happen; ask for the prior domain |
 | Website is a template with stock imagery and no named staff | Medium | Common for small firms |
@@ -53,7 +53,7 @@ Score the cluster. Single indicators are noise.
 ## Financial and transactional
 
 | Indicator | Weight | Why it is ambiguous |
-|---|---|---|
+| --- | --- | --- |
 | Payment requested to a bank in a jurisdiction unconnected to the entity, directors, or work | High | Legitimate for multinationals with treasury centres; a strong flag for a small entity |
 | Bank account name differs from the contracting entity name | High | Also the signature of invoice-redirection fraud |
 | Payment terms or structure that make no commercial sense — round sums, prepayment, unusual currency | Medium-high | Sector-dependent |
@@ -63,7 +63,7 @@ Score the cluster. Single indicators are noise.
 ## Structural
 
 | Indicator | Weight | Why it is ambiguous |
-|---|---|---|
+| --- | --- | --- |
 | Multiple layered entities with no apparent commercial purpose | Medium-high | Tax and liability structuring is a real purpose; the flag is layering without one |
 | Circular or self-referential ownership between group entities | High | Occasionally a legacy artefact |
 | A group where every entity shares one address and one director | Medium | Standard for small family groups |

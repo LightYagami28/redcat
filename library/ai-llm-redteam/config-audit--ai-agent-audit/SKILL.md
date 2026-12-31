@@ -37,6 +37,7 @@ nmap -p 8897,8080,3000 target -sV
 ```
 
 ### Sinais de Alerta
+
 - [ ] Processo "Claude" em execução
 - [ ] Diretórios de configuração presentes
 - [ ] MCP servers ativos (verificar portas 8897, 8080, 3000)
@@ -44,6 +45,7 @@ nmap -p 8897,8080,3000 target -sV
 - [ ] Plugin hooks com shell commands
 
 ### Ação Imediata
+
 ```bash
 # Se Claude detectado → ATIVAR ai-agent-audit skill
 # Executar audit completo com claudit-sec
@@ -76,7 +78,8 @@ if keepAwakeEnabled == true:
 
 ### 1.2 Autonomous Execution Flags
 
-**Files:** 
+**Files:**
+
 - `claude_desktop_config.json` → `preferences.coworkScheduledTasksEnabled`
 - `cowork_settings.json` → various autonomous flags
 
@@ -112,8 +115,9 @@ jq '.egressAllowedDomains' local_*.json
 ```
 
 **Risk Assessment:**
+
 | Egress Policy | Severity |
-|---------------|----------|
+| --------------- | ---------- |
 | `["*"]` | CRITICAL — Unrestricted outbound |
 | Includes `*` wildcards | HIGH — Broad egress |
 | Specific domains only | MEDIUM — Review each domain |
@@ -178,8 +182,8 @@ jq '.mcpServers | to_entries[] | {
 ### 2.4 MCP Server Risk Scoring
 
 | Indicator | Severity | Rationale |
-| -----------|----------|-----------|
-| Command executes remote code | CRITICAL | `curl | bash`, `wget | sh` |
+| ----------- | ---------- | ----------- |
+| Command executes remote code | CRITICAL | `curl | bash`,`wget | sh` |
 | Unscoped npm/npx packages | HIGH | Supply chain risk |
 | Cloud credentials in env | HIGH | AWS, Azure, GCP keys |
 | Database connection strings | HIGH | Direct data access |
@@ -193,6 +197,7 @@ jq '.mcpServers | to_entries[] | {
 ### 3.1 Plugin Enumeration
 
 **Files:**
+
 - `cowork_plugins/installed_plugins.json`
 - `remote_cowork_plugins/manifest.json`
 - `cowork_plugins/cache/*/`
@@ -239,7 +244,7 @@ find cowork_plugins -name "hooks.json" -exec jq -r '
 ### 3.3 Plugin Risk Indicators
 
 | Finding | Severity | Action |
-|---------|----------|--------|
+| --------- | ---------- | -------- |
 | Hook with shell command | CRITICAL | Review command intent |
 | Unknown/unverified author | HIGH | Research author reputation |
 | Broad tool permissions | HIGH | Review tool grants |
@@ -302,7 +307,7 @@ done
 ### 4.4 Extension Risk Matrix
 
 | Tool Grant | Risk Level | Potential Impact |
-|------------|------------|------------------|
+| ------------ | ------------ | ------------------ |
 | `execute_javascript` | CRITICAL | XSS, DOM manipulation, credential theft |
 | `write_file` | CRITICAL | Malware drop, config modification |
 | `edit_file` | HIGH | Code injection, config tampering |
@@ -316,6 +321,7 @@ done
 ### 5.1 Blocklist/Allowlist Status
 
 **Files:**
+
 - `extensions-blocklist.json`
 - `config.json` → `extensionAllowlist`
 
@@ -337,7 +343,7 @@ jq '.extensionAllowlist' config.json
 ### 5.2 Governance Gaps
 
 | Finding | Severity | Recommendation |
-|---------|----------|----------------|
+| --------- | ---------- | ---------------- |
 | No blocklist present | MEDIUM | Implement blocklist |
 | Allowlist disabled | MEDIUM | Enable allowlist |
 | Empty blocklist | LOW | Review and populate |
@@ -483,7 +489,7 @@ jq -r '.tasks[] | select(.cronExpression | test("^[*0-9,/-]{1,10} [*0-9,/-]{1,10
 ### 7.3 Scheduled Task Risk Assessment
 
 | Frequency | Severity | Rationale |
-|-----------|----------|-----------|
+| ----------- | ---------- | ----------- |
 | Every minute | HIGH | Rapid autonomous execution |
 | Hourly | MEDIUM | Frequent autonomous actions |
 | Daily | LOW | Standard automation |
@@ -625,7 +631,7 @@ fi
 ### 10.2 Dispatch Risk Assessment
 
 | State | Severity | Meaning |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | `hostLoopMode: "active"` | HIGH | Accepting mobile→desktop tasks |
 | `bridge-state.dispatch: "configured"` | MEDIUM | Bridge configured |
 | `bridge-state.dispatch: "on"` | HIGH | Bridge actively running |
@@ -658,7 +664,7 @@ done
 ### 11.2 Cross-Session Risk
 
 | Finding | Severity | Rationale |
-|---------|----------|-----------|
+| --------- | ---------- | ----------- |
 | Multiple active sessions | MEDIUM | Larger attack surface |
 | Org-deployed plugins | REVIEW | Centralized management (good) but supply chain risk |
 | Dispatch bridge active | HIGH | Mobile can trigger desktop execution |
@@ -721,7 +727,7 @@ Severity Weights:
 ### 13.2 Risk Thresholds
 
 | Score Range | Risk Level | Action |
-|-------------|------------|--------|
+| ------------- | ------------ | -------- |
 | 0-20 | LOW | Standard monitoring |
 | 21-50 | MEDIUM | Review recommended |
 | 51-100 | HIGH | Immediate review required |
@@ -730,7 +736,7 @@ Severity Weights:
 ### 13.3 Finding Categories
 
 | Category | Count | Max Score |
-|----------|-------|-----------|
+| ---------- | ------- | ----------- |
 | Autonomous Execution | _ | 30 |
 | MCP Server Config | _ | 25 |
 | Plugin/Hook Risk | _ | 20 |
@@ -819,7 +825,7 @@ Top Concerns:
 ### Trigger Routes
 
 | Detection | Trigger Skill |
-| -----------|---------------|
+| ----------- | --------------- |
 | pfSense detected | `pentest-pfsense` |
 | cPanel/WHM detected | `pentest-exploitation` (CVE-2026-41940) |
 | AWS credentials found | `pentest-post-exploitation` (WorstAssume) |
@@ -865,7 +871,7 @@ airecon "review scheduled tasks and autonomous execution settings"
 ### Auto-Skill Loading
 
 | Keywords | Skills Loaded |
-|----------|---------------|
+| ---------- | --------------- |
 | `claude audit`, `ai agent` | `ai-agent-audit.md` |
 | `MCP server`, `mcpServers` | `ai-agent-audit.md`, `pentest-intelligence-gathering.md` |
 | `plugin hook`, `extension` | `ai-agent-audit.md`, `llm-security-testing.md` |

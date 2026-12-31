@@ -32,6 +32,7 @@ GET /pg/sessions?select=*
 GET /pg/api_keys?select=*
 GET /pg/credentials?select=*
 ```
+
 `permission denied` → table exists but restricted; test column-level next.
 
 ### 3. Column-Level Bypass
@@ -59,7 +60,7 @@ GET /pg/orders?select=id,user:users(id,email)
 ## PostgREST Operator Reference
 
 | Operator | SQL Equivalent | Example |
-| ----------|---------------|---------|
+| ---------- | --------------- | --------- |
 | `eq.val` | `= val` | `?status=eq.active` |
 | `neq.val` | `!= val` | `?role=neq.admin` |
 | `lt.val` / `gt.val` | `< / >` | `?id=gt.100` |

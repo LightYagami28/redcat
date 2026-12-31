@@ -29,6 +29,7 @@ This is a **bug bounty target** when the token contract itself creates condition
 ### Contract-Level Bugs That Enable Sniping
 
 **Bug 1: No Anti-Snipe on First Blocks**
+
 ```solidity
 // VULNERABLE: no protection in first blocks after launch
 // Anyone who buys in block 0 gets best price
@@ -51,6 +52,7 @@ function _transfer(address from, address to, uint256 amount) internal override {
 ```
 
 **Bug 2: Public addLiquidity Without Pairing**
+
 ```solidity
 // VULNERABLE: addLiquidity and enableTrading are separate transactions
 // Gap between them = snipe window
@@ -108,6 +110,7 @@ After adding liquidity, the creator receives LP tokens. If these aren't locked o
 ### Contract-Level Bugs
 
 **Bug 1: Auto-LP to Owner Wallet**
+
 ```solidity
 // VULNERABLE: auto-liquidity from tax goes to owner
 function swapAndLiquify(uint256 tokens) private {
@@ -136,6 +139,7 @@ router.addLiquidityETH{value: newBalance}(
 ```
 
 **Bug 2: LP Lock with Backdoor**
+
 ```solidity
 // VULNERABLE: lock contract has emergency withdraw
 contract LPLocker {
@@ -162,6 +166,7 @@ contract LPLocker {
 ```
 
 ### Grep Patterns
+
 ```bash
 # LP token destination
 grep -rn "addLiquidityETH\|addLiquidity" -A5 src/ --include="*.sol" | grep "owner\|msg.sender\|_owner"
@@ -198,6 +203,7 @@ Standard sandwich: attacker frontrun-buys before a large trade, backrun-sells af
 ### Contract-Level Bugs
 
 **Bug 1: Zero Slippage Auto-Swap**
+
 ```solidity
 // VULNERABLE: accumulated tax tokens swapped with 0 slippage
 function _transfer(address from, address to, uint256 amount) internal {
@@ -220,6 +226,7 @@ function swapTokensForETH(uint256 amount) private {
 ```
 
 **Bug 2: Predictable Swap Threshold**
+
 ```solidity
 // VULNERABLE: threshold is public and swaps exact amount
 uint256 public swapThreshold = 1000000e18;
@@ -232,6 +239,7 @@ uint256 public swapThreshold = 1000000e18;
 ```
 
 **Bug 3: Pair Sync After Direct Transfer**
+
 ```solidity
 // VULNERABLE: direct transfer to pair + sync = price manipulation
 function distributeRewards() external onlyOwner {
@@ -243,6 +251,7 @@ function distributeRewards() external onlyOwner {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Auto-swap with zero slippage
 grep -rn "swapExactTokensForETH\|swapExactTokensForTokens" -B2 -A10 src/ --include="*.sol" | grep -E "0,|amountOutMin.*0"
@@ -286,6 +295,7 @@ Concentrated liquidity lets LPs provide liquidity in specific price ranges. Meme
 ```
 
 ### Grep Patterns
+
 ```bash
 # Uniswap V3 position management
 grep -rn "INonfungiblePositionManager\|NonfungiblePositionManager" src/ --include="*.sol"
@@ -348,6 +358,7 @@ function migrate(address _newRouter) external onlyOwner {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Pair change functions
 grep -rn "setPair\|setNewPair\|updatePair\|changePair\|_pair\s*=" src/ --include="*.sol"
@@ -400,6 +411,7 @@ function getTokenPrice() public view returns (uint256) {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Spot price reads (vulnerable to flash loan)
 grep -rn "getReserves()\|reserve0\|reserve1" src/ --include="*.sol"
@@ -429,6 +441,7 @@ A meme coin trades on multiple DEXs (e.g., Uniswap + SushiSwap, or Raydium + Orc
 ...it creates arbitrage opportunities that drain value from holders.
 
 ### Grep Patterns
+
 ```bash
 # Multiple pair tracking
 grep -rn "pair1\|pair2\|pairs\[\|_pairs\|automatedMarketMakerPairs" src/ --include="*.sol"
@@ -446,7 +459,7 @@ grep -rn "router1\|router2\|_routers\|secondaryRouter" src/ --include="*.sol"
 ## ATTACK SURFACE BY DEX
 
 | DEX | Chain | Key Attack Vector | Grep Target |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Uniswap V2 | ETH | LP removal, pair.sync() | `IUniswapV2Pair\|sync()` |
 | Uniswap V3 | ETH | CL position manipulation | `NonfungiblePositionManager\|tickLower` |
 | PancakeSwap | BSC | Same as Uni V2 + masterchef | `IPancakeRouter\|PancakeFactory` |

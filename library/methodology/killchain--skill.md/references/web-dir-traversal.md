@@ -1,4 +1,5 @@
 # 目录遍历 (Directory Traversal) 实战参考
+
 - 文件包含 (LFI/RFI) 进阶利用 → `web-lfi-path.md`
 
 > 阶段分离: [攻击] 路径穿越检测+编码绕过 → [利用] 敏感文件读取/源码泄露/配置窃取
@@ -537,7 +538,7 @@ curl -s "https://target.com/download?file=../../app.dll" | xxd | head -20
 ## 10. 漏洞链：目录遍历 → 升级利用
 
 | 组合链 | 方式 | 结果 |
-|--------|------|------|
+| -------- | ------ | ------ |
 | 目录遍历 → 日志读取 | 读access.log → 获取Token/Session | 会话劫持 |
 | 目录遍历 → 源码读取 | 读.php/.java源码 → 审计 | 找其他漏洞 |
 | 目录遍历 → 配置读取 | 读.env/web.config → 数据库密码 | 数据库接管 |
@@ -546,7 +547,9 @@ curl -s "https://target.com/download?file=../../app.dll" | xxd | head -20
 | 目录遍历 → LFI | 读到的源码含file inclusion | RCE |
 
 ---
+
 ## 相关参考
+
 - 文件包含 (LFI/RFI) 进阶利用 → `web-lfi-path.md`
 
 *参考: OWASP Path Traversal + CWE-22/23/35/36 + 实战案例 + PayloadAllTheThings*

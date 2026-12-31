@@ -76,7 +76,6 @@ mitre_f3:
 
 EvilGinx3 is a man-in-the-middle attack framework used for phishing login credentials along with session cookies, enabling bypass of multi-factor authentication (MFA). Unlike traditional credential phishing that only captures usernames and passwords, EvilGinx3 operates as a transparent reverse proxy between the victim and the legitimate authentication service, intercepting the full authentication flow including MFA tokens and session cookies. This makes it the primary tool for red teams demonstrating the risk of adversary-in-the-middle (AiTM) attacks against organizations relying solely on MFA for protection.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing initial access with evilginx3
@@ -112,65 +111,86 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 ## Workflow
 
 ### Phase 1: Infrastructure Setup
+
 1. Register a convincing lookalike domain (e.g., using homoglyphs or typosquatting)
 2. Provision a VPS and point the domain's DNS A record to the server IP
 3. Install EvilGinx3:
+
    ```bash
    git clone https://github.com/kgretzky/evilginx2.git
    cd evilginx2
    make
    sudo ./bin/evilginx -p ./phishlets
    ```
+
 4. Configure the domain and IP in EvilGinx3:
+
    ```
    config domain example-phish.com
    config ipv4 <server-ip>
    ```
+
 5. EvilGinx3 automatically provisions Let's Encrypt certificates for configured hostnames
 
 ### Phase 2: Phishlet Configuration
+
 1. Select or create a phishlet for the target service (e.g., Microsoft 365, Google Workspace):
+
    ```
    phishlets hostname o365 login.example-phish.com
    phishlets enable o365
    ```
+
 2. Verify phishlet is active and SSL certificate is issued:
+
    ```
    phishlets
    ```
+
 3. Create a lure URL for the phishing campaign:
+
    ```
    lures create o365
    lures get-url 0
    ```
+
 4. Optionally configure a redirect URL for post-capture:
+
    ```
    lures edit 0 redirect_url https://legitimate-site.com
    ```
 
 ### Phase 3: Phishing Delivery
+
 1. Craft a pretext email with the lure URL embedded
 2. Use GoPhish or manual SMTP for email delivery:
+
    ```
    # Integration with EvilGoPhish for combined campaigns
    # Provides GoPhish email tracking + EvilGinx3 credential capture
    ```
+
 3. Implement URL masking or shortening if needed for link obfuscation
 4. Deploy landing page with appropriate social engineering pretext
 
 ### Phase 4: Session Hijacking
+
 1. Monitor EvilGinx3 for captured sessions:
+
    ```
    sessions
    sessions <session-id>
    ```
+
 2. Extract captured session cookies from the session:
+
    ```
    # Session output includes:
    # - Username and password
    # - Session cookies (authentication tokens)
    # - Custom captured parameters
    ```
+
 3. Import session cookies into a browser using a cookie editor extension:
    - Export cookies in JSON format
    - Use Cookie-Editor or EditThisCookie browser extension
@@ -178,6 +198,7 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 4. Establish persistent access by creating application passwords or OAuth tokens
 
 ### Phase 5: Post-Access Activities
+
 1. Enumerate mailbox contents, contacts, and shared drives
 2. Identify additional targets for lateral phishing
 3. Check for access to connected cloud applications (SharePoint, Teams, OneDrive)
@@ -186,7 +207,7 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 ## Tools and Resources
 
 | Tool | Purpose | Platform |
-|------|---------|----------|
+| ------ | --------- | ---------- |
 | EvilGinx3 | AiTM phishing framework | Linux |
 | GoPhish | Phishing campaign management | Cross-platform |
 | EvilGoPhish | Combined EvilGinx3 + GoPhish integration | Linux |
@@ -197,7 +218,7 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 ## Phishlet Targets
 
 | Target Service | Phishlet | Captured Data |
-|---------------|----------|---------------|
+| --------------- | ---------- | --------------- |
 | Microsoft 365 | o365 | Session cookies, credentials |
 | Google Workspace | google | Session cookies, credentials |
 | Okta | okta | Session tokens, credentials |
@@ -207,7 +228,7 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 ## Detection Indicators
 
 | Indicator | Detection Method |
-|-----------|-----------------|
+| ----------- | ----------------- |
 | Newly registered lookalike domains | Domain monitoring and certificate transparency logs |
 | SSL certificates for suspicious domains | CT log monitoring (crt.sh, Censys) |
 | Unusual login locations after phishing | SIEM correlation of authentication events |

@@ -1,6 +1,5 @@
 # angr Cookbook — Ready-to-Use Script Patterns for CTF Challenges
 
-
 ---
 
 ## Recipe 1: Basic find/avoid by Address

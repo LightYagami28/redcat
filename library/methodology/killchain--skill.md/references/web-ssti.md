@@ -1,4 +1,5 @@
 # SSTI 模板注入实战参考
+
 - 模板注入 RCE 后渗透 → `post-linux-privesc.md` / `post-win-privesc.md`
 - WAF 绕过 Payload 编码 → `web-waf-bypass.md`
 
@@ -31,7 +32,7 @@ ${7*7}            # FreeMarker
 ### 1.2 按引擎精确识别
 
 | Payload | 引擎 | 预期输出 |
-|---------|------|---------|
+| --------- | ------ | --------- |
 | `{{7*7}}` | Jinja2/Twig | 49 |
 | `${7*7}` | FreeMarker | 49 |
 | `#{7*7}` | Thymeleaf/Jade | 49 |
@@ -218,7 +219,9 @@ $exec.waitFor()
 ```
 
 ---
+
 ## 相关参考
+
 - 模板注入 RCE 后渗透 → `post-linux-privesc.md` / `post-win-privesc.md`
 - WAF 绕过 Payload 编码 → `web-waf-bypass.md`
 

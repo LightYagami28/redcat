@@ -28,13 +28,11 @@ P markers: irregular posting, spontaneous content, frequent changes, process-ori
 
 ### Confidence Levels
 
-
 - High: 10+ data points across 3+ sources
 - Medium: 5-10 data points across 2+ sources
 - Low: <5 data points or single source
 
 ## Big Five Alternative (OCEAN)
-
 
 - Openness: career diversity, travel, arts, experimental content
 - Conscientiousness: posting regularity, career progression, structured writing
@@ -58,7 +56,6 @@ Extract 3-5 transcripts before attempting MBTI assessment.
 
 ## Writing Style Quantification
 
-
 - Average sentence length (short <10, medium 10-20, long 20+)
 - Emoji density (per 100 words)
 - Self-reference rate (I/me per 100 words)
@@ -68,7 +65,6 @@ Extract 3-5 transcripts before attempting MBTI assessment.
 
 ## Values Deduction (from actions, not words)
 
-
 - What they create → what they value
 - What they share/forward → community identity
 - Career trajectory → money vs impact vs status vs freedom
@@ -76,7 +72,6 @@ Extract 3-5 transcripts before attempting MBTI assessment.
 - What they avoid → boundaries
 
 ## Personal Data Rules
-
 
 - Zodiac: ONLY if birth date CONFIRMED (never guess)
 - Family: only CONFIRMED info (photos, bios mentioning kids)

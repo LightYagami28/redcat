@@ -57,6 +57,7 @@ nist_csf:
 Enumerate all API endpoints and identify parameters that reference objects:
 
 **From OpenAPI/Swagger Specification:**
+
 ```bash
 # Download and parse the OpenAPI spec
 curl -s https://target-api.example.com/api/docs/swagger.json | python3 -m json.tool
@@ -76,6 +77,7 @@ for path, methods in spec.get('paths', {}).items():
 ```
 
 **From Burp Suite Traffic:**
+
 1. Browse the application as User A, exercising all features that involve data creation and retrieval
 2. In Burp, go to Target > Site Map and filter for API paths (e.g., `/api/v1/`, `/graphql`)
 3. Look for patterns: `/api/v1/users/{id}`, `/api/v1/orders/{order_id}`, `/api/v1/documents/{doc_uuid}`
@@ -84,7 +86,7 @@ for path, methods in spec.get('paths', {}).items():
 **Classify Object ID Types:**
 
 | ID Type | Example | Predictability | BOLA Risk |
-|---------|---------|---------------|-----------|
+| --------- | --------- | --------------- | ----------- |
 | Sequential Integer | `/orders/1042` | High - increment/decrement | Critical |
 | UUID v4 | `/orders/550e8400-e29b-41d4-a716-446655440000` | Low - random | Medium (if leaked) |
 | Encoded/Hashed | `/orders/base64encodedvalue` | Medium - decode and predict | High |
@@ -308,7 +310,7 @@ query {
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **BOLA** | Broken Object Level Authorization (OWASP API1:2023) - the API does not verify that the authenticated user has permission to access the specific object referenced by the request |
 | **IDOR** | Insecure Direct Object Reference - a closely related term where the application uses user-controllable input to directly access objects without authorization checks |
 | **Horizontal Privilege Escalation** | Accessing resources belonging to another user at the same privilege level by manipulating object identifiers |
@@ -331,6 +333,7 @@ query {
 **Context**: An e-commerce platform exposes a REST API for its mobile app. The API uses sequential integer IDs for orders, users, and addresses. Two test accounts are provided: a regular customer (User A, ID 1001) and another customer (User B, ID 1002).
 
 **Approach**:
+
 1. Map all endpoints from the Swagger spec at `/api/docs`: identify 47 endpoints, 23 of which take object IDs
 2. Capture User A's requests for their own resources: profile, orders, addresses, payment methods, wishlist
 3. Replace User A's object IDs with User B's IDs systematically across all 23 endpoints
@@ -341,6 +344,7 @@ query {
 8. Verify that `DELETE /api/v1/orders/{id}` correctly returns 403 for non-owned orders (authorization enforced)
 
 **Pitfalls**:
+
 - Only testing GET requests and missing BOLA in PUT/PATCH/DELETE methods that allow data modification or destruction
 - Assuming UUIDs prevent BOLA - UUIDs are less predictable but can be leaked in API responses, logs, or URL parameters
 - Not testing nested resource paths where authorization may be checked on the parent but not the child resource

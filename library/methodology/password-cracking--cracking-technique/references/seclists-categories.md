@@ -7,7 +7,7 @@ Use curated wordlist categories intentionally instead of throwing generic lists 
 ## Category map
 
 | Objective | Useful category | Why |
-| ---|---|---|
+| --- | --- | --- |
 | Generic password baseline | `Passwords/Common-Credentials`, `Passwords/Leaked-Databases` | Fast signal and common reuse |
 | Organization-focused candidates | custom list + `Passwords/Default-Credentials` | Products, brands, seasons, locations |
 | User enumeration | `Usernames`, names from OSINT | Build valid principal sets before spraying |

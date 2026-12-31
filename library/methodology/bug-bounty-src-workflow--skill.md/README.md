@@ -7,7 +7,7 @@
 <p align="center">
   <b>AI-powered bug bounty hunting — recon to report, in your terminal.
    </b>
-    
+
 </p>
 
 <p align="center">
@@ -110,7 +110,7 @@ bughunter v "finding"        # short alias for validate
 ### Free AI Providers (auto-detected, free-first priority)
 
 | Provider | Cost | Privacy | Speed | Get Started |
-| :---|:---|:---|:---|:---|
+| :--- | :--- | :--- | :--- | :--- |
 | **Ollama** | 100% free · runs locally | Full — stays on your machine | Fast | `ollama pull qwen2.5:14b` |
 | **Groq** | Free tier available | Cloud | Very fast | [console.groq.com](https://console.groq.com) → get API key |
 | **DeepSeek** | Very cheap ($0.001/1K tokens) | Cloud | Fast | [platform.deepseek.com](https://platform.deepseek.com) |
@@ -199,7 +199,7 @@ Verify /recon /hunt /validate /report are available.
 ### Core Workflow
 
 | Command | What It Does |
-| :---|:---|
+| :--- | :--- |
 | `/recon target.com` | Subdomain enum · live host probing · URL crawl · nuclei sweep |
 | `/hunt target.com` | Tests IDOR · auth bypass · SSRF · XSS · SQLi · logic flaws and more |
 | `/validate` | 7-Question Gate — kills weak findings before you waste time reporting |
@@ -209,7 +209,7 @@ Verify /recon /hunt /validate /report are available.
 ### Recon & Enumeration
 
 | Command | What It Does |
-|:---|:---|
+| :--- | :--- |
 | `/surface target.com` | Ranked attack surface from recon data + memory |
 | `/scope-aggregate <program>` | All in-scope assets across H1 · Bugcrowd · Intigriti · YWH · Immunefi |
 | `/cloud-recon --keyword <name>` | Public S3 · Azure · GCP buckets + CloudFlare-bypass origin IPs |
@@ -222,14 +222,14 @@ Verify /recon /hunt /validate /report are available.
 ### Smart Contract (Web3)
 
 | Command | What It Does |
-|:---|:---|
+| :--- | :--- |
 | `/web3-audit <contract.sol>` | 10-class smart contract audit with Foundry PoC template |
 | `/token-scan <contract>` | Rug pull scanner — mint authority · LP lock · honeypot · bonding curve |
 
 ### Session & Utility
 
 | Command | What It Does |
-|:---|:---|
+| :--- | :--- |
 | `/pickup target.com` | Resume from last session — untested endpoints first |
 | `/intel target.com` | CVEs + disclosed reports relevant to this target |
 | `/chain` | Bug A found → finds bugs B and C that chain with it |
@@ -248,7 +248,7 @@ Verify /recon /hunt /validate /report are available.
 <br>
 
 | Vulnerability | Typical Payout |
-|:---|:---|
+| :--- | :--- |
 | IDOR / BOLA | $500 – $5K |
 | Auth Bypass | $1K – $10K |
 | XSS (Stored / Reflected / DOM) | $500 – $5K |
@@ -277,7 +277,7 @@ Verify /recon /hunt /validate /report are available.
 <br>
 
 | Vulnerability | Typical Payout |
-|:---|:---|
+| :--- | :--- |
 | Accounting Desync | $50K – $2M |
 | Access Control | $50K – $2M |
 | Incomplete Code Path | $50K – $2M |
@@ -298,7 +298,7 @@ Verify /recon /hunt /validate /report are available.
 Nine specialists, each built for one job:
 
 | Agent | Role |
-|:---|:---|
+| :--- | :--- |
 | `recon-agent` | Subdomain enum · live host discovery · URL crawl |
 | `report-writer` | Impact-first reports that get paid, not N/A'd |
 | `validator` | Runs the 7-Question Gate — kills weak findings |
@@ -464,7 +464,7 @@ echo 'export CHAOS_API_KEY="your-key"' >> ~/.zshrc
 Seven rules run every session, no exceptions:
 
 | # | Rule | Why |
-|:-:|:---|:---|
+| :-: | :--- | :--- |
 | 1 | **Read full scope first** | Only test what the program authorizes |
 | 2 | **Real bugs only** | "Can an attacker do this RIGHT NOW?" — if no, stop |
 | 3 | **Kill weak findings** | A 30-second check saves hours of wasted reporting |
@@ -478,6 +478,7 @@ Seven rules run every session, no exceptions:
 ## Contributing
 
 PRs welcome. Most valuable:
+
 - New scanner modules or detection techniques
 - Payload additions to `skills/security-arsenal/SKILL.md`
 - Methodology improvements backed by paid reports

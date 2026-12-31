@@ -44,7 +44,7 @@ ldapsearch -H ldap://$DC_IP -D "$USER@$DOMAIN" -w "$PASSWORD" \
 ### 关键 LDAP 属性
 
 | 属性 | 说明 |
-| ------|------|
+| ------ | ------ |
 | `mSSMSMPName` | Management Point FQDN |
 | `mSSMSSiteCode` | 站点代码 (如 PS1) |
 | `mSSMSDefaultMP` | 是否为默认 MP |
@@ -128,7 +128,7 @@ SharpSCCM.exe get class-instances SMS_R_System -p "Name" -p "ResourceId" -p "SMS
 通过端口、服务、文件特征识别 SCCM 角色。
 
 | 特征 | 角色 |
-|------|------|
+| ------ | ------ |
 | TCP 80/443 + IIS `CCM_*` 虚拟目录 | Management Point |
 | TCP 80/443 + `SMS_DP$` 共享 | Distribution Point |
 | TCP 80/443 + `SCCMContentLib$` 共享 | Distribution Point |

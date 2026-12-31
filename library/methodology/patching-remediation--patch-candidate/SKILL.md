@@ -37,7 +37,7 @@ This skill is the **L4 capstone** of the AppSec chain. It reads the ranked hit l
 ## Identity
 
 | Intent | Classification |
-| ---|---|
+| --- | --- |
 | Generate patches for confirmed findings | `respond` |
 | Refuse to patch a finding the triage marked `suspected` | `report` |
 
@@ -77,7 +77,7 @@ Every candidate patch carries:
 ## Patch recipes
 
 | `rule_id` | Patch shape |
-|---|---|
+| --- | --- |
 | `hardcoded-credential` | Replace literal with `os.environ.get("<KEY>")` (or language equivalent); add a `# usap-patch:` note pointing to `.env.example` |
 | `sql-string-concat` | Convert to parameterized query (`?` placeholder + bound args) |
 | `unsafe-deserial` | Replace with allowlisted-schema deserializer; cite the schema path |

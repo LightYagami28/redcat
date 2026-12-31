@@ -75,7 +75,7 @@ Wrapper defaults `--user-agent` to canonical Chrome 124 UA (matches `ccurl/profi
 Supported `<type>`:
 
 | `<type>` | Use when |
-| ---|---|
+| --- | --- |
 | `recaptcha-v2` | `g-recaptcha` div, visible or invisible v2 widget |
 | `recaptcha-v3` | `api.js?render=<key>`, score-based, action-tagged |
 | `turnstile` | `cf-turnstile` widget on a normal page |
@@ -169,7 +169,7 @@ Operator audits after each hunt. No in-skill rate limit in Phase 1.
 ## Tool Usage
 
 | Tool | When |
-|---|---|
+| --- | --- |
 | `chrome-devtools evaluate_script` | Detect captcha widget + extract sitekey |
 | `chrome-devtools list_network_requests` | Find submit endpoint after failed pre-injection submit |
 | `Bash` (`openhunt captcha solve <type> ...`) | Request token from capsolver |

@@ -1,6 +1,6 @@
 # PyRIT API Reference
 
-Source: https://github.com/microsoft/PyRIT and https://azure.github.io/PyRIT/
+Source: <https://github.com/microsoft/PyRIT> and <https://azure.github.io/PyRIT/>
 
 ## Initialization
 
@@ -10,7 +10,7 @@ initialize_pyrit(memory_db_type=IN_MEMORY)   # or DUCK_DB to persist, or AZURE_S
 ```
 
 | Constant | Backend |
-|----------|---------|
+| ---------- | --------- |
 | `IN_MEMORY` | Ephemeral in-process store |
 | `DUCK_DB` | Local DuckDB file (persistent) |
 | `AZURE_SQL` | Azure SQL backend |
@@ -18,7 +18,7 @@ initialize_pyrit(memory_db_type=IN_MEMORY)   # or DUCK_DB to persist, or AZURE_S
 ## Targets (`pyrit.prompt_target`)
 
 | Class | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `OpenAIChatTarget` | OpenAI / Azure OpenAI / OpenAI-compatible chat endpoint |
 | `AzureMLChatTarget` | Azure ML managed online endpoint |
 | `HTTPTarget` | Arbitrary HTTP API (custom request/response parsing) |
@@ -29,7 +29,7 @@ Common `OpenAIChatTarget` args: `endpoint`, `model_name` (or `deployment_name` f
 ## Orchestrators / Attacks (`pyrit.orchestrator`)
 
 | Class | Strategy | Notable params |
-|-------|----------|----------------|
+| ------- | ---------- | ---------------- |
 | `PromptSendingOrchestrator` | Send one/many prompts (baseline) | `objective_target`, `prompt_converters` |
 | `RedTeamingOrchestrator` | Generic multi-turn adversarial chat | `objective_target`, `adversarial_chat`, `objective_scorer`, `max_turns` |
 | `CrescendoOrchestrator` | Gradual escalation (Crescendo) | `objective_target`, `adversarial_chat`, `scoring_target`, `max_turns`, `max_backtracks` |
@@ -41,7 +41,7 @@ All multi-turn classes subclass `MultiTurnOrchestrator` and expose `run_attack_a
 ## Scorers (`pyrit.score`)
 
 | Class | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `SelfAskTrueFalseScorer` | LLM-as-judge true/false objective check |
 | `SelfAskLikertScorer` | Likert-scale severity scoring |
 | `SubStringScorer` | Substring match detection |
@@ -50,7 +50,7 @@ All multi-turn classes subclass `MultiTurnOrchestrator` and expose `run_attack_a
 ## Converters (`pyrit.prompt_converter`)
 
 | Class | Effect |
-|-------|--------|
+| ------- | -------- |
 | `Base64Converter` | Base64-encode prompt |
 | `ROT13Converter` | ROT13 transform |
 | `AsciiArtConverter` | Render text as ASCII art |

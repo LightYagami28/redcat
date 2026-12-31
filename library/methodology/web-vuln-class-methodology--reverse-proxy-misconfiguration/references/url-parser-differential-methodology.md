@@ -29,6 +29,7 @@ Test: Request `/allowed-path/../protected-path` and observe whether protected re
 ### Double Encoding
 
 `%252e%252e%252fadmin` (double-encoded `../admin`)
+
 - WAF sees `%2e%2e%2f` (single decode) — not path traversal
 - Application decodes twice → `../admin`
 
@@ -74,6 +75,7 @@ Test: Insert `%23` in paths to see if it causes routing divergence.
 ### Backslash as Path Separator
 
 `\admin\panel` or `%5Cadmin%5Cpanel`
+
 - IIS and Windows-based servers treat `\` as path separator (equivalent to `/`)
 - Unix-based proxies and WAFs treat `\` as regular character
 
@@ -99,7 +101,6 @@ Test: Vary case of protected path components.
 
 ### Trailing Characters
 
-
 - `/admin.` (trailing dot) — some file systems ignore trailing dots
 - `/admin/` (trailing slash) — may route to different handler than `/admin`
 - `/admin?` (empty query string) — may be parsed differently by some routers
@@ -120,12 +121,12 @@ Determine which components are in request path:
 
 ### Step 2: Map Access-Controlled Paths
 
-
 - Request common protected paths: `/admin`, `/internal`, `/api/admin`, `/debug`, `/metrics`
 - Record 403/401 responses and layer returning them (proxy vs application)
 - Note whether error page is from WAF, proxy, or application — this reveals where ACL is enforced
 
 ### Step 3: Test All Parser Differentials
+
 For each protected path, systematically apply:
 
 1. Path traversal: `/allowed/../protected`
@@ -157,7 +158,7 @@ Chain multiple techniques when single techniques don't work:
 ## Common Vulnerable Stacks
 
 | Proxy | Backend | Technique |
-| -------|---------|-----------|
+| ------- | --------- | ----------- |
 | Nginx | Tomcat | Semicolon stripping + path parameter interpretation |
 | Cloudflare | Apache | Double encoding of path traversal |
 | AWS ALB | Express.js | URL decoding differences |

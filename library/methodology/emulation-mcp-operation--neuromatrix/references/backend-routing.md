@@ -102,7 +102,7 @@ For unsupported boards, an agent may create a minimal `.repl`/`.resc` in the wor
 ## Common pivots
 
 | Failure | Likely pivot |
-|---|---|
+| --- | --- |
 | Qiling missing syscall/API | hook if environmental, or switch to QEMU |
 | QEMU user loader/libc mismatch | upload/import matching sysroot or use Qiling with rootfs |
 | QEMU no serial output | check console, machine, DTB, drive root, pause/attach order |

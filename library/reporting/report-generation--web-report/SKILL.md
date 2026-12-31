@@ -50,6 +50,7 @@ REPORT_MODE="combined"  # options: combined | technical | executive
 ```
 
 Create progress tasks with TaskCreate:
+
 ```
 "PHASE 1 — Finding Triage & Consolidation"
 "PHASE 2 — Evidence Collection & Organization"
@@ -64,7 +65,7 @@ Create progress tasks with TaskCreate:
 ## Report Modes
 
 | Mode | Target audience | What it includes |
-| ------|----------------|-----------------|
+| ------ | ---------------- | ----------------- |
 | `combined` (default) | Mixed — technical and management | Full technical detail + executive sections with plain-language explanations. Recommended when audience is unknown. |
 | `technical` | Security team, developers | Full technical detail, commands, payloads, reproduction steps |
 | `executive` | C-level, managers, non-technical | Summary, business impact, risk ratings, no raw payloads or commands |
@@ -99,6 +100,7 @@ ls "$RECON_OUT/screenshots/" 2>/dev/null
 ```
 
 Build a consolidated finding list, grouped by severity:
+
 ```
 CRITICAL  — RCE, SQLi with data extraction, SSRF→cloud metadata, Authentication bypass (full account takeover)
 HIGH      — SQLi (no output), Stored XSS, SSTI, XXE, LFI with sensitive file read, JWT algorithm confusion, File upload
@@ -134,6 +136,7 @@ For each screenshot/evidence file, write a 1-2 sentence explanation:
 ### Submitting screenshots to Notion
 
 When Notion MCP is available:
+
 ```
 1. Create finding page: mcp__Notion__notion-create-pages
 2. For each screenshot: describe it in the evidence block (Notion does not support direct image upload via API — note the local file path and describe it clearly)
@@ -247,7 +250,7 @@ Host: target.com
 Use these as baseline — adjust based on actual exploitability and scope:
 
 | Vulnerability | CVSS Base | Criticality | Vector |
-|----------------|-----------|-------------|--------|
+| ---------------- | ----------- | ------------- | -------- |
 | RCE (unauthenticated) | 9.8 | Critical | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
 | SQLi (data extraction) | 9.8 | Critical | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
 | SSRF → cloud metadata | 9.1 | Critical | AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N |

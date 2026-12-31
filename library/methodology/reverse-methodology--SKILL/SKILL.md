@@ -10,7 +10,6 @@ description: >-
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-
 ## 0. RELATED ROUTING
 
 - [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md) when the VM is a commercial protector (VMProtect/Themida)
@@ -20,7 +19,7 @@ description: >-
 ### Quick identification
 
 | Binary Pattern | Likely VM Type | Start With |
-| ---|---|---|
+| --- | --- | --- |
 | `while(1) { switch(bytecode[pc]) }` | Switch-based dispatcher | Map each case to an operation |
 | Indirect jump via table `jmp [table + opcode*8]` | Table-based dispatcher | Dump jump table, analyze handlers |
 | Nested if-else chain on byte value | If-chain dispatcher | Same as switch, just different syntax |
@@ -53,6 +52,7 @@ VM Architecture Components:
 ### 1.2 IDA/Ghidra Signatures
 
 **Switch dispatcher** (most common in CTF):
+
 ```c
 while (running) {
     unsigned char op = bytecode[pc++];
@@ -67,6 +67,7 @@ while (running) {
 ```
 
 **Table dispatcher** (more optimized):
+
 ```c
 typedef void (*handler_t)(vm_ctx_t*);
 handler_t handlers[256] = { handle_nop, handle_push, handle_add, ... };
@@ -94,7 +95,7 @@ Look for:
 For each case/handler, determine:
 
 | Property | How to Identify |
-| ---|---|
+| --- | --- |
 | Opcode value | Case number or table index |
 | Operation type | Register/stack modifications |
 | Operand count | How many bytes consumed after opcode |
@@ -173,7 +174,7 @@ With the custom disassembly, apply standard reverse engineering:
 Operations work on a stack (like JVM or Python bytecode).
 
 | Opcode | Operation | Stack Effect |
-|---|---|---|
+| --- | --- | --- |
 | PUSH imm | Push immediate value | [...] → [..., imm] |
 | POP | Discard top | [..., a] → [...] |
 | ADD | Add top two | [..., a, b] → [..., a+b] |
@@ -192,7 +193,7 @@ Operations work on a stack (like JVM or Python bytecode).
 Operations use register indices (like x86, ARM).
 
 | Opcode | Format | Operation |
-|---|---|---|
+| --- | --- | --- |
 | MOV r, imm | `0x01 RR II II` | reg[R] = imm16 |
 | MOV r1, r2 | `0x02 R1 R2` | reg[R1] = reg[R2] |
 | ADD r1, r2 | `0x03 R1 R2` | reg[R1] += reg[R2] |
@@ -209,7 +210,7 @@ Operations use register indices (like x86, ARM).
 ### 3.3 Brainfuck-like / Esoteric VMs
 
 | BF Command | VM Equivalent | Description |
-|---|---|---|
+| --- | --- | --- |
 | `>` | INC ptr | Move data pointer right |
 | `<` | DEC ptr | Move data pointer left |
 | `+` | INC [ptr] | Increment byte at pointer |
@@ -294,7 +295,7 @@ print(f"Path: {solution}")
 Different challenges encode directions differently:
 
 | Encoding | Up | Down | Left | Right |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | WASD | W | S | A | D |
 | UDLR | U | D | L | R |
 | Arrow keys | ↑ (0x48) | ↓ (0x50) | ← (0x4B) | → (0x4D) |
@@ -324,7 +325,7 @@ Different challenges encode directions differently:
 Academic VM obfuscator with configurable protection layers.
 
 | Feature | Approach |
-|---|---|
+| --- | --- |
 | Single-dispatch VM | Standard handler extraction |
 | Split handlers | Handlers spread across multiple functions |
 | Nested VMs | Outer VM handler invokes inner VM |
@@ -334,7 +335,7 @@ Academic VM obfuscator with configurable protection layers.
 ### 5.3 Common VM Protector Patterns
 
 | Protector | Dispatcher Style | Difficulty |
-|---|---|---|
+| --- | --- | --- |
 | VMProtect | Table + opaque predicates | High |
 | Themida (Code Virtualizer) | CISC-like, large handler set | High |
 | Tigress | Configurable, academic | Medium-High |
@@ -346,7 +347,7 @@ Academic VM obfuscator with configurable protection layers.
 ## 6. TOOLS
 
 | Tool | Purpose | Usage |
-|---|---|---|
+| --- | --- | --- |
 | IDA Pro | Identify dispatcher, reverse handlers | F5 decompile, xref analysis |
 | Ghidra | Free alternative with Sleigh processor modules | Write custom processor for VM ISA |
 | angr | Symbolic execution through VM | Treat entire VM as constraint system |

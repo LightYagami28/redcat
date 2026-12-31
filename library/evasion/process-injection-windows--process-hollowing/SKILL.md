@@ -25,10 +25,12 @@ license: Apache-2.0
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
 ## When to Use
+
 - When developing custom malware or establishing covert persistence during a red team engagement where standard executable drops are heavily monitored and blocked by AV/EDR.
 - To execute unbacked payloads in memory covertly.
 
 ## Prerequisites
+
 - Active engagement with a defended target environment (EDR/AV present)
 - Understanding of the target's security stack (Defender, CrowdStrike, Carbon Black, etc.)
 - Payload development framework (msfvenom, Cobalt Strike, custom tooling)
@@ -85,10 +87,13 @@ flowchart TD
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
 - **API Monitoring**: **Memory Scanning**: **EDR Heuristics**: Key Concepts
 | Concept | Description |
 |---------|-------------|
+
 ## Output Format
+
 ```
 Process Hollowing — Assessment Report
 ============================================================
@@ -121,6 +126,7 @@ Recommendations:
 ```
 
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -128,5 +134,6 @@ Recommendations:
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - MITRE ATT&CK: [Process Injection: Process Hollowing](https://attack.mitre.org/techniques/T1055/012/)
 - Tenable: [Understanding Process Hollowing](https://www.tenable.com/blog/understanding-process-hollowing)

@@ -17,6 +17,7 @@ LPVOID func = GetAPIByHash(hash);
 ```
 
 **实现要点**：
+
 - 预计算所有目标 API 的 hash
 - 实现 PEB 遍历 + hash 比对函数
 - 支持 djb2 / ror13 / crc32 等算法
@@ -36,6 +37,7 @@ xor_decrypt(dllName, sizeof(dllName));
 ```
 
 **实现要点**：
+
 - 搜索所有硬编码字符串（grep/strings）
 - 选择随机 XOR key
 - 加密后放入 char array
@@ -66,6 +68,7 @@ ExecuteSyscall(ssn, ...);
 ```
 
 **实现方式**：
+
 - **直接 Syscall**: 读取 ntdll.dll 获取 SSN，内联汇编调用
 - **间接 Syscall**: 跳转到 ntdll.dll 中原始 syscall 指令地址
 
@@ -119,7 +122,7 @@ NtMapViewOfSection(hSection, GetCurrentProcess(), &cleanNtdll, ...);
 整合前必须确认：
 
 | 检查项 | 操作 |
-|--------|------|
+| -------- | ------ |
 | Loader 使用 RWX？ | 是 → 加权限翻转 |
 | 有明文 DLL/API 名？ | 是 → 加 API Hashing + 字符串 XOR |
 | 使用标准 Win API？ | 是 → 考虑 Syscall 替换 |

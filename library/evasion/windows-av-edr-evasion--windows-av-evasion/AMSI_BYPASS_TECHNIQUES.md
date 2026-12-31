@@ -1,6 +1,5 @@
 # AMSI Bypass Techniques — Detailed Patterns
 
-
 ---
 
 ## 1. AMSI ARCHITECTURE

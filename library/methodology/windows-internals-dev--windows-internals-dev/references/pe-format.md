@@ -59,7 +59,7 @@ typedef struct _IMAGE_NT_HEADERS64 {
 ### IMAGE_FILE_HEADER
 
 | Offset | Field | Notes |
-| --------|-------|-------|
+| -------- | ------- | ------- |
 | 0x00 | Machine | 0x8664 (AMD64), 0xAA64 (ARM64), 0x14C (i386) |
 | 0x02 | NumberOfSections | |
 | 0x04 | TimeDateStamp | Unix epoch (can be randomized for reproducible builds) |
@@ -71,7 +71,7 @@ typedef struct _IMAGE_NT_HEADERS64 {
 ### IMAGE_OPTIONAL_HEADER64 — key fields
 
 | Offset (from OptHdr base) | Field | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | 0x00 | Magic | 0x20B = PE32+ (x64), 0x10B = PE32 (x86) |
 | 0x10 | AddressOfEntryPoint | RVA |
 | 0x18 | ImageBase | Preferred load address (may be relocated) |
@@ -85,7 +85,7 @@ typedef struct _IMAGE_NT_HEADERS64 {
 The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this table above refers to OptionalHeader + 0x88 which is `DataDirectory[0].VirtualAddress` (Export Directory RVA). Easier mental model:
 
 | Index | Directory | Purpose |
-|-------|-----------|---------|
+| ------- | ----------- | --------- |
 | 0 | Export | What this module exports |
 | 1 | Import | What this module imports (IAT lookup) |
 | 2 | Resource | .rsrc section descriptor |
@@ -106,7 +106,7 @@ The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this tab
 ### DllCharacteristics flags to know
 
 | Bit | Name | Meaning |
-| -----|------|---------|
+| ----- | ------ | --------- |
 | 0x0020 | HIGH_ENTROPY_VA | 64-bit ASLR |
 | 0x0040 | DYNAMIC_BASE | ASLR enabled |
 | 0x0080 | FORCE_INTEGRITY | Required for kernel callbacks registration |
@@ -143,7 +143,7 @@ typedef struct _IMAGE_SECTION_HEADER {
 ### Section characteristics flags
 
 | Flag | Value | Meaning |
-|------|-------|---------|
+| ------ | ------- | --------- |
 | IMAGE_SCN_CNT_CODE | 0x00000020 | Contains executable code |
 | IMAGE_SCN_CNT_INITIALIZED_DATA | 0x00000040 | Initialized data |
 | IMAGE_SCN_CNT_UNINITIALIZED_DATA | 0x00000080 | BSS |
@@ -163,7 +163,7 @@ typedef struct _IMAGE_SECTION_HEADER {
 ### Standard section names
 
 | Name | Purpose |
-| ------|---------|
+| ------ | --------- |
 | .text | Executable code |
 | .data | Initialized read-write data |
 | .rdata | Initialized read-only data (strings, const, imports, exports) |
@@ -283,7 +283,7 @@ typedef struct _IMAGE_BASE_RELOCATION {
 ### Common relocation types
 
 | Type | Value | Meaning |
-|------|-------|---------|
+| ------ | ------- | --------- |
 | IMAGE_REL_BASED_ABSOLUTE | 0 | Padding, skip |
 | IMAGE_REL_BASED_HIGHLOW | 3 | 32-bit absolute (x86) |
 | **IMAGE_REL_BASED_DIR64** | **10** | **64-bit absolute (x64) — the one that matters** |
@@ -455,7 +455,7 @@ struct COFF_SYMBOL {
 ### Relocation types (x64) a BOF loader must handle
 
 | Type | Value | Meaning |
-|------|-------|---------|
+| ------ | ------- | --------- |
 | IMAGE_REL_AMD64_ABSOLUTE | 0 | No relocation |
 | IMAGE_REL_AMD64_ADDR64 | 1 | 64-bit VA |
 | IMAGE_REL_AMD64_ADDR32 | 2 | 32-bit VA |

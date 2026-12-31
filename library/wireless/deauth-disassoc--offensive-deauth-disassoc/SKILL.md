@@ -7,7 +7,6 @@ description: "Deauthentication and disassociation attacks against 802.11 network
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 The most-used 802.11 management-frame attack: send a forged deauthentication or disassociation frame as the AP, and the client disconnects. Modern PMF (802.11w) authenticates these frames cryptographically — but most consumer and many enterprise deployments still don't require PMF.
 
 ## Quick Workflow
@@ -56,7 +55,7 @@ sudo airodump-ng wlan0mon -c <ch> --bssid <BSSID>
 ```
 
 | PMF Status | Deauth Effect |
-| ---|---|
+| --- | --- |
 | Off | Classic deauth works |
 | Capable (optional) | Works against clients without PMF, fails against PMF-enabled clients |
 | Required | Classic deauth ignored — must use action-frame attacks |
@@ -92,7 +91,7 @@ Use cases:
 ## Rate Tuning and Detection
 
 | Burst | Defender Signal |
-|---|---|
+| --- | --- |
 | 3–10 deauth, single client | Often misclassified as roaming or RF noise |
 | >30 deauth/sec from one source | WIPS rule trips |
 | Continuous broadcast deauth | Clear DoS — alert + ticket within minutes |

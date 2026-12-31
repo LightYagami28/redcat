@@ -155,8 +155,8 @@ The RWX injection avoided the use of VirtualAlloc, WriteVirtualMemory, and Prote
 that relied on API call sequences and heuristics. The RWX injection utilises API call sequences: LoadLibrary --> GetModuleInformation --> GetModuleHandleA --> RtlCopyMemory --> CreateThread.
 The injected shellcode will open a message box and a notepad.
 RWX Process Injection, also known as MockingJay, was introduced to the security community by SecurityJoes.
-More details can be found at https://www.securityjoes.com/post/process-mockingjay-echoing-rwx-in-userland-to-achieve-code-execution.
-The original injector and idea were developed for game cheats, as visible at https://github.com/M-r-J-o-h-n/SWH-Injector.
+More details can be found at <https://www.securityjoes.com/post/process-mockingjay-echoing-rwx-in-userland-to-achieve-code-execution>.
+The original injector and idea were developed for game cheats, as visible at <https://github.com/M-r-J-o-h-n/SWH-Injector>.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

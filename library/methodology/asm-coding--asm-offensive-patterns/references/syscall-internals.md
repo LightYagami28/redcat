@@ -4,7 +4,6 @@
 
 ### Calling Convention (kernel side)
 
-
 - RAX = System Service Number (SSN)
 - **R10** = arg1 (NOT RCX — userland moves RCX to R10 before `SYSCALL`)
 - RDX = arg2, R8 = arg3, R9 = arg4
@@ -17,6 +16,7 @@
 The `SYSCALL` instruction saves the return RIP into RCX and RFLAGS into R11.
 The kernel ABI therefore uses R10 for argument 1 so RCX is available for the CPU to clobber.
 The canonical trampoline:
+
 ```nasm
 mov  r10, rcx    ; save arg1 from the Win64 usermode calling convention slot
 mov  eax, SSN    ; system service number
@@ -158,7 +158,7 @@ Mitigated by: unmapping the copy after SSN collection.
 #### 7. SysWhispers Lineage Summary
 
 | Version | SSN method | Invocation | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | SW1 | Hardcoded per-OS-build table | Direct SYSCALL | No runtime parsing; brittle across patches |
 | SW2 | Export sort (FreshyCalls-style) | Direct SYSCALL | Dynamic SSN; still direct SYSCALL |
 | SW3 | Export sort | Indirect JMP + random gadget | "Syswhispers is dead" blog, 2022 |
@@ -169,12 +169,14 @@ Mitigated by: unmapping the copy after SSN collection.
 ## `SYSCALL;RET` Gadget Search
 
 Scan ntdll `.text` (or each `Zw*` export stub) for the byte pattern:
+
 ```
 0F 05    SYSCALL
 C3       RET
 ```
 
 In practice every `ZwXxx` stub in ntdll contains this at a fixed offset:
+
 ```
 ZwAllocateVirtualMemory:
     4C 8B D1         mov r10, rcx
@@ -190,7 +192,7 @@ For indirect syscall from own code, set `pGadget = &ZwXxx + 8`.
 ## Windows Calling Convention (Win64 Fastcall)
 
 | Register | Arg | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | RCX | 1 | caller-saved |
 | RDX | 2 | caller-saved |
 | R8 | 3 | caller-saved |
@@ -206,7 +208,7 @@ For indirect syscall from own code, set `pGadget = &ZwXxx + 8`.
 ## Linux x86-64 Syscall ABI
 
 | Register | Role |
-| ---|---|
+| --- | --- |
 | RAX | syscall number |
 | RDI | arg1 |
 | RSI | arg2 |
@@ -237,7 +239,6 @@ TEXT ·funcName(SB),NOSPLIT,$0-40
 - GS register: `MOVQ (TLS), CX` to access goroutine struct; `16(CX)` = m (OS thread), used by `runtime.SetLastError`
 
 ### Caveats
-
 
 - Do not call Go functions from NOSPLIT stubs without careful stack accounting
 - Using `CALL` inside a NOSPLIT stub requires the callee to also be NOSPLIT
@@ -284,6 +285,7 @@ NtAllocateVirtualMemory_stub:
 ```
 
 Ntdll ZwXxx stub layout (full, including KUSER_SHARED_DATA guard):
+
 ```
 +0x00  4C 8B D1        mov  r10, rcx
 +0x03  B8 xx 00 00 00  mov  eax, SSN
@@ -363,6 +365,7 @@ func (s *LayeredSyscall) S23( /* NtCreateThreadEx args */ ...) (uint32, error) {
 ```
 
 Full stack:
+
 ```
 Evasion (high-level API, spoof context)
   -> LayeredSyscall (per-call intercept; transparent passthrough)

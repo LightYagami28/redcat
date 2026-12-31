@@ -15,7 +15,7 @@ Descubiertas por Mathy Vanhoef y Eyal Ronen (2019). Sitio oficial: [wpa3.mathyva
 ### CVEs Principales
 
 | CVE | Tipo | Descripcion |
-| -----|------|-------------|
+| ----- | ------ | ------------- |
 | CVE-2019-9494 | Side-channel (timing/cache) | Password partitioning attack contra SAE |
 | CVE-2019-9495 | Side-channel (cache) | Ataque contra EAP-pwd |
 | CVE-2019-9496 | DoS | Reflection attack contra SAE |
@@ -82,7 +82,7 @@ hashcat -m 22000 hash.hc22000 rockyou.txt -r best64.rule
 ### Herramientas Dragonblood
 
 | Herramienta | Uso | Repo |
-|-------------|-----|------|
+| ------------- | ----- | ------ |
 | dragondrain | DoS contra SAE (CVE-2019-9496) | [github](https://github.com/vanhoefm/dragondrain-and-time) |
 | dragonforce | Password recovery post side-channel | Parte del paper original |
 | dragontime | Timing attack para particion | [github](https://github.com/vanhoefm/dragondrain-and-time) |
@@ -111,7 +111,7 @@ python3 wacker.py --wordlist rockyou.txt --ssid "TARGET_SSID" --bssid AA:BB:CC:D
 ### Niveles de PMF
 
 | Modo | Descripcion | Impacto en pentesting |
-| ------|-------------|----------------------|
+| ------ | ------------- | ---------------------- |
 | Disabled | Sin proteccion | Deauth funciona normalmente |
 | Optional (Capable) | AP acepta clientes con y sin PMF | Deauth funciona contra clientes sin PMF |
 | Required | Todos los clientes deben usar PMF | Deauth clasico NO funciona |
@@ -181,7 +181,7 @@ PMF protege los management frames, pero no es invencible.
 ### Que cambia
 
 | Caracteristica | Impacto |
-| ----------------|---------|
+| ---------------- | --------- |
 | Banda 6 GHz (WiFi 6E) | Nueva superficie de ataque, herramientas aun limitadas |
 | OFDMA | Multiples clientes simultaneos, mas trafico para capturar |
 | Target Wake Time (TWT) | Clientes IoT mas dificiles de deautenticar |
@@ -191,7 +191,7 @@ PMF protege los management frames, pero no es invencible.
 ### Estado del Soporte de Herramientas (2026)
 
 | Herramienta | 2.4/5 GHz | 6 GHz | Notas |
-|-------------|-----------|-------|-------|
+| ------------- | ----------- | ------- | ------- |
 | aircrack-ng suite | Completo | Parcial | Soporte de canales 6 GHz en desarrollo |
 | hcxdumptool | Completo | Parcial | Puede capturar desde clientes 6 GHz en 2.4 GHz |
 | kismet | Completo | Si | Mejor soporte 6 GHz de las herramientas actuales |

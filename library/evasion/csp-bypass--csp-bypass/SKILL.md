@@ -28,7 +28,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | `script-src` whitelists `*.google.com`, `*.googleapis.com`, analytics/CAPTCHA domains | JSONP endpoint injection on whitelisted domain | [jsonp-csp-bypass-whitelisted-domains.md](references/jsonp-csp-bypass-whitelisted-domains.md) |
 | Whitelisted domain hosts AngularJS; `ng-app` or `ng-csp` present; analytics script loads Angular | AngularJS script gadget via whitelisted carrier | [angularjs-csp-bypass-script-gadgets.md](references/angularjs-csp-bypass-script-gadgets.md) |
 | Whitelisted CDN hosts Vue.js v2, jQuery+Bootstrap, MathJax, or Polymer components | Framework-specific script gadget (Vue/jQuery/Polymer) | [framework-script-gadget-csp-bypass.md](references/framework-script-gadget-csp-bypass.md) |
@@ -66,20 +66,23 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Technique Reference Index
 
 ### Policy Structure Exploits
+
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [csp-policy-injection-directive-override.md](references/csp-policy-injection-directive-override.md) | Injecting directives via reflected report-uri parameter |
 | [meta-tag-attribute-injection-csp-override.md](references/meta-tag-attribute-injection-csp-override.md) | Breaking out of meta tag attributes to override CSP |
 | [csp-bypass-techniques-overview.md](references/csp-bypass-techniques-overview.md) | Multi-technique overview: dangling markup, nonce, frame-ancestors |
 
 ### Nonce Bypass
+
 | Reference | Covers |
 |-----------|--------|
 | [csp-nonce-bypass-techniques.md](references/csp-nonce-bypass-techniques.md) | DOM nonce theft and MathML namespace CSS exfiltration |
 
 ### JSONP and Whitelisted Domain Exploits
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [jsonp-csp-bypass-whitelisted-domains.md](references/jsonp-csp-bypass-whitelisted-domains.md) | JSONP callback injection + slash property chain |
 | [jsonp-dom-clobbering-some-wormable-xss.md](references/jsonp-dom-clobbering-some-wormable-xss.md) | JSONP + DOM clobbering + SOME for wormable XSS |
 | [cdn-image-proxy-csp-bypass.md](references/cdn-image-proxy-csp-bypass.md) | CDN image endpoints serving attacker JS with trusted origin |
@@ -94,27 +97,31 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [framework-script-gadget-csp-bypass.md](references/framework-script-gadget-csp-bypass.md) | Vue.js slot-scope, jQuery srcdoc iframe, Polymer dom-module |
 
 ### Missing Directive Exploits
+
 | Reference | Covers |
 |-----------|--------|
 | [missing-object-src-postmessage-csp-bypass.md](references/missing-object-src-postmessage-csp-bypass.md) | Missing object-src + postMessage eval payload delivery |
 
 ### HTML-Level and Browser Bypasses
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [dangling-iframe-about-blank-csp-bypass.md](references/dangling-iframe-about-blank-csp-bypass.md) | about:blank iframe origin transfer + window.name exfil |
 | [oidc-form-post-formaction-csp-bypass.md](references/oidc-form-post-formaction-csp-bypass.md) | formaction injection on OIDC form_post; no JavaScript needed |
 | [csp-bypass-edge-xss-filter-cve-2017-0135.md](references/csp-bypass-edge-xss-filter-cve-2017-0135.md) | Edge XSS filter destroys CSP meta tag (CVE-2017-0135) |
 
 ### Covert Channels and Exfiltration
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [sourcemappingurl-csp-bypass-anti-debug.md](references/sourcemappingurl-csp-bypass-anti-debug.md) | SourceMappingURL as invisible CSP-bypassing C2 channel |
 | [third-party-service-data-exfiltration.md](references/third-party-service-data-exfiltration.md) | Data exfil via CSP-allowed New Relic / Sentry ingestion |
 | [eval-fromcharcode-csp-bypass-dns-exfiltration.md](references/eval-fromcharcode-csp-bypass-dns-exfiltration.md) | eval + String.fromCharCode encoding + DNS exfiltration |
 
 ### Protocol-Level Bypasses
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [crlf-nested-response-splitting-csp-bypass.md](references/crlf-nested-response-splitting-csp-bypass.md) | CRLF nested response splitting as script-src 'self' gadget |
 | [postmessage-cors-redirect-csp-bypass.md](references/postmessage-cors-redirect-csp-bypass.md) | postMessage triggering CORS redirect from whitelisted CDN |
 | [multi-layer-csp-waf-auditor-bypass-chain.md](references/multi-layer-csp-waf-auditor-bypass-chain.md) | Chaining null-byte/semicolon/Flash bypasses past stacked defenses |

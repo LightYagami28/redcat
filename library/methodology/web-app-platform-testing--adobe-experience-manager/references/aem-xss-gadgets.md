@@ -5,7 +5,7 @@ XSS in AEM comes from two layers: server-side template choices (JSP vs HTL) and 
 ## Server-side template safety
 
 | Template | XSS-safe default | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | JSP | **No** | Legacy core code; devs must sanitize each field programmatically. Most missed-sanitization XSS lives here. |
 | Sightly / HTL | **Yes** | Auto-escapes by context. Disabled per-expression with `@context=unsafe`. |
 
@@ -14,6 +14,7 @@ When auditing custom `/apps` or core `/libs` templates, grep HTL for `@context='
 ## Author → admin component gadgets
 
 Core components must be generic to serve every customer, so they expose features that double as injection sinks:
+
 - Arbitrary **classes**, **ids**, **data-attributes** on buttons/containers/images
 - Ability to include **clientlibs** (JS) on a page — restricted to `/libs` or `/apps`-defined libraries, **not** external or content-path JS
 

@@ -122,6 +122,7 @@ Map STIX object types to destination systems:
 - `course-of-action` objects → Security team wiki or SOAR playbook triggers
 
 Use TLP marking definitions to enforce sharing restrictions:
+
 ```python
 for marking in obj.get("object_marking_refs", []):
     if "tlp-red" in marking:
@@ -147,7 +148,7 @@ collection.add_objects(stix2.Bundle(new_indicator))
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **STIX Bundle** | Top-level STIX container object (type: "bundle") holding any number of STIX Domain Objects (SDOs) and STIX Relationship Objects (SROs) |
 | **SDO** | STIX Domain Object — core intelligence types: indicator, threat-actor, malware, campaign, attack-pattern, course-of-action |
 | **SRO** | STIX Relationship Object — links two SDOs with a labeled relationship (e.g., "uses", "attributed-to", "indicates") |

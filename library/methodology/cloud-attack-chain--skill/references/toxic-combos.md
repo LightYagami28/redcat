@@ -8,7 +8,7 @@ After identifying all individual findings, run every finding pair and triple thr
 ## AWS Toxic Combos
 
 | Combo | Individual Risk | Combined Risk | Result |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | `iam:PassRole` + `lambda:CreateFunction` + `lambda:InvokeFunction` | Medium each | **CRITICAL** | Create Lambda with target role → execute as that role (severity = role's permissions; blocked if permission boundary or SCP restricts PassRole target) |
 | Public S3 + Terraform state / .env files in bucket | Medium + Low | **CRITICAL** | Anon reads → plaintext creds in state → account takeover |
 | `sts:AssumeRole` wildcard trust + no ExternalId | Medium + Low | **HIGH** | Any AWS account can assume the role |
@@ -23,7 +23,7 @@ After identifying all individual findings, run every finding pair and triple thr
 ## Azure Toxic Combos
 
 | Combo | Individual Risk | Combined Risk | Result |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Application.ReadWrite.All + app with Directory role | Medium + Medium | **CRITICAL** | Add creds to privileged SP → Global Admin |
 | Managed Identity + cross-service attachment | Medium + Low | **HIGH** | Compromise one service → pivot via shared MI |
 | Contributor + Automation Account with RunAs | Medium + Medium | **CRITICAL** | Deploy runbook → execute as RunAs SP → escalate |
@@ -35,7 +35,7 @@ After identifying all individual findings, run every finding pair and triple thr
 ## GCP Toxic Combos
 
 | Combo | Individual Risk | Combined Risk | Result |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `iam.serviceAccountKeys.create` + DWD-enabled SA | Medium + Medium | **CRITICAL** | Mint key → impersonate any Workspace user (DeleFriend) |
 | `compute.admin` + SA with broad permissions on VMs | Medium + Medium | **CRITICAL** | SSH key injection → all VMs → steal all SA tokens |
 | `storage.admin` (allUsers) + `logging.admin` (allAuthenticatedUsers) | High + High | **EXTINCTION** | Blind monitoring → exfil everything undetected |
@@ -51,7 +51,7 @@ After identifying all individual findings, run every finding pair and triple thr
 ## Cross-Cloud Toxic Combos
 
 | Combo | Individual Risk | Combined Risk | Result |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AWS OIDC trust (no sub) + GCP WIF (no condition) + Azure federated cred (no subject) | Medium each | **EXTINCTION** | Single GitHub/GitLab compromise → all three clouds |
 | CI/CD SA with multi-cloud credentials | Medium | **CRITICAL** | Pipeline compromise = multi-cloud credential harvest |
 | Terraform state in public S3/GCS + multi-provider config | Medium + Low | **CRITICAL** | One state file → credentials for AWS + Azure + GCP |

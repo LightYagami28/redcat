@@ -74,6 +74,7 @@ Check: Does EVERY sibling function in a family have the SAME modifiers?
 ## Step 3: Incomplete Code Path (17% of Criticals)
 
 The function family comparison test:
+
 ```
 1. List all state changes in function A (deposit/place/create)
 2. List all state changes in function B (withdraw/update/cancel)
@@ -181,6 +182,7 @@ Check:
 ## Confirming a Finding
 
 Apply the 7-Question Gate:
+
 ```
 1. Can I demonstrate this with a Foundry test?
 2. What is the financial impact (quantify in $)?

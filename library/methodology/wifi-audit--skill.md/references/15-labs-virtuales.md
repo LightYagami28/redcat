@@ -13,7 +13,7 @@ Laboratorio virtualizado creado por r4ulcl que simula redes WiFi completas usand
 ### Retos Disponibles
 
 | Tipo | Retos |
-| ------|-------|
+| ------ | ------- |
 | Redes abiertas (OPN) | Captura trafico, portales cautivos |
 | WPA2-PSK | Handshake capture + crackeo, PMKID |
 | WPA3-SAE | Transition mode downgrade |
@@ -124,7 +124,7 @@ sudo modprobe -r mac80211_hwsim
 ### Limitaciones vs Hardware Real
 
 | Aspecto | mac80211_hwsim | Hardware real |
-|---------|---------------|---------------|
+| --------- | --------------- | --------------- |
 | Propagacion RF | Perfecta (sin perdida) | Sujeta a distancia, obstaculos, interferencia |
 | Canales | Cualquiera, sin regulacion | Limitado por regulacion regional |
 | Latencia | Minima (memoria) | Variable (dependiente de RF) |

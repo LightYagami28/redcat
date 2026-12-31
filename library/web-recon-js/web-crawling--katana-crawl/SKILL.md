@@ -10,7 +10,6 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-
 katana 是 ProjectDiscovery 出品的下一代 Web 爬虫框架。核心优势：**JavaScript 解析**（发现动态端点）+ **Headless 模式**（渲染 SPA）+ **管道友好** + **表单自动填充**。
 
 项目地址：<https://github.com/projectdiscovery/katana>
@@ -149,7 +148,7 @@ subfinder -d target.com -silent | httpx -silent | katana -jc -silent | nuclei
 ## 爬取策略选择
 
 | 场景 | 策略 | 命令 |
-| ------|------|------|
+| ------ | ------ | ------ |
 | 快速发现（比赛） | 浅爬 + JS | `katana -u URL -d 2 -jc -silent` |
 | 全面爬取 | 深爬 + Headless | `katana -u URL -d 5 -headless -jc` |
 | API 端点发现 | JS 解析 + 过滤 | `katana -u URL -jc -em js,json -silent` |

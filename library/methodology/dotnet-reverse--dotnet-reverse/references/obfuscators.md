@@ -5,7 +5,7 @@
 ## 总决策表
 
 | 混淆器 | de4dot type | 典型特征 | 自动脱壳 | 手动要点 |
-|--------|-------------|---------|---------|---------|
+| -------- | ------------- | --------- | --------- | --------- |
 | ConfuserEx 1.x/2.x | `cfze` | anti-tamper、控制流变形、字符串加密、反调试 | ✅ 多数自动 | 新版需先 patch anti-tamper |
 | ConfuserEx 3.x / 私改 | `cfze` | 同上 + 自定义 protector | ⚠️ 部分 | dump 运行时 / dnlib |
 | SmartAssembly | `sa` | 字符串编码、资源压缩、方法调用隐藏 | ✅ 自动 | 资源解压 |
@@ -127,12 +127,12 @@ de4dot 对 SmartAssembly 兼容性最好，基本一键搞定。
 ## anti-debug 常见手法
 
 | 手法 | 位置 | 绕过 |
-|------|------|------|
+| ------ | ------ | ------ |
 | `Debugger.IsAttached` 检查 | 任意方法 | IL 改 `ldc.i4.0; ret` 或 patch getter |
 | `Debugger.IsLogging` | — | 同上 |
 | 时间检测 (`DateTime.Now` 差值) | 方法入口 | patch 掉差值比较 |
 | `CheckRemoteDebuggerPresent` P/Invoke | — | nop 掉调用 |
-| 异常驱动控制流（try/catch 路径选择）| 主逻辑 | 不能简单 nop，要分析 catch 块真实路径 |
+| 异常驱动控制流（try/catch 路径选择） | 主逻辑 | 不能简单 nop，要分析 catch 块真实路径 |
 
 > .NET anti-debug 比 native 简单 —— 多数是托管 API 调用，dnSpyEx IL 改一行即可。
 

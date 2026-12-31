@@ -14,8 +14,8 @@
 
 ## Supporting References
 
-- KAPE Documentation (Eric Zimmerman / Kroll): https://ericzimmerman.github.io/KapeDocs/
-- KapeFiles Targets/Modules: https://github.com/EricZimmerman/KapeFiles
-- SANS DFIR — KAPE: https://www.sans.org/tools/kape/
+- KAPE Documentation (Eric Zimmerman / Kroll): <https://ericzimmerman.github.io/KapeDocs/>
+- KapeFiles Targets/Modules: <https://github.com/EricZimmerman/KapeFiles>
+- SANS DFIR — KAPE: <https://www.sans.org/tools/kape/>
 - NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response
 - NIST SP 800-61r2 Computer Security Incident Handling Guide

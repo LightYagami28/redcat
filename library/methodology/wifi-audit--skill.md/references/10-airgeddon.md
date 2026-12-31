@@ -122,7 +122,7 @@ sudo bash /opt/airgeddon/airgeddon.sh
 ## Equivalencia Airgeddon vs CLI Manual
 
 | Airgeddon | Comando manual |
-| -----------|---------------|
+| ----------- | --------------- |
 | Monitor mode | `airmon-ng start wlan0` |
 | PMKID capture | `hcxdumptool -i wlan0mon -o dump.pcapng` |
 | Pixie Dust | `reaver -i wlan0mon -b [BSSID] -K 1 -vv` |

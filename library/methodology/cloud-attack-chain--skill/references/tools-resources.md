@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [AWS Offensive Tools](#aws-tools)
 2. [Azure Offensive Tools](#azure-tools)
 3. [Cross-Platform & Specialized](#cross-platform)
@@ -15,7 +14,7 @@
 ## AWS Offensive Tools
 
 | Tool | Developer | Purpose | URL |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | **Pacu** | Rhino Security Labs | Full AWS exploitation framework, modular architecture | github.com/RhinoSecurityLabs/pacu |
 | **Stratus Red Team** | Datadog | Cloud adversary emulation, 37+ AWS MITRE techniques | github.com/DataDog/stratus-red-team |
 | **CloudFox** | Bishop Fox | Situational awareness automation for cloud pentests | github.com/BishopFox/cloudfox |
@@ -39,7 +38,7 @@
 ## Azure Offensive Tools
 
 | Tool | Developer | Purpose | URL |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **ROADtools** | Dirk-jan Mollema | Entra ID enum, PRT forging, device registration | github.com/dirkjanm/ROADtools |
 | **AADInternals** | Nestori Syynimaa | Token manipulation, federation backdoors, PTA abuse | github.com/Gerenios/AADInternals |
 | **AzureHound** | SpecterOps | Azure AD data collection for BloodHound | github.com/BloodHoundAD/AzureHound |
@@ -58,7 +57,7 @@
 ### GCP Offensive Tools
 
 | Tool | Developer | Purpose | URL |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **GCPBucketBrute** | Rhino Security | GCS bucket enum, access check, privesc | github.com/RhinoSecurityLabs/GCPBucketBrute |
 | **GCP-IAM-Privilege-Escalation** | Rhino Security | Privesc scanner + exploit scripts | github.com/RhinoSecurityLabs/GCP-IAM-Privilege-Escalation |
 | **gcpwn** | NetSPI | Comprehensive GCP pentest framework (Pacu equivalent); brute-forces ~9500 perms | github.com/NetSPI/gcpwn |
@@ -79,7 +78,7 @@
 ### Cross-Platform Tools
 
 | Tool | Purpose | URL |
-|---|---|---|
+| --- | --- | --- |
 | **COBRA** (Palo Alto) | Multi-cloud breach and risk assessment | github.com/paloaltonetworks/cobra |
 | **Halberd** | Attack execution: Entra ID, M365, Azure, AWS | github.com/vectra-ai-research/Halberd |
 | **Cloud Katana** (Microsoft) | Serverless attack simulation | github.com/Azure/Cloud-Katana |
@@ -96,7 +95,7 @@
 ## Defensive & Auditing Tools
 
 | Tool | Purpose | URL |
-|---|---|---|
+| --- | --- | --- |
 | **Prowler** | AWS/Azure/GCP CIS benchmark scanning | github.com/prowler-cloud/prowler |
 | **ScoutSuite** | Multi-cloud security auditing | github.com/nccgroup/ScoutSuite |
 | **CloudSploit** | AWS security scanning | github.com/aquasecurity/cloudsploit |
@@ -115,6 +114,7 @@
 ## Knowledge Bases & Awesome Lists
 
 ### Primary Knowledge Bases
+
 - **HackTricks Cloud** — cloud.hacktricks.xyz — Comprehensive cloud/SaaS hacking encyclopedia (Carlos Polop)
 - **Hacking the Cloud** — hackingthe.cloud — Offensive/defensive cloud security encyclopedia (Nick Frichette)
 - **Azure Threat Research Matrix** — microsoft.github.io/Azure-Threat-Research-Matrix — Microsoft's official attack taxonomy
@@ -124,6 +124,7 @@
 - **Stratus Red Team Docs** — stratus-red-team.cloud — Attack technique catalog with detection guidance
 
 ### Essential Awesome Lists
+
 - **Kyuu-Ji/Awesome-Azure-Pentest** — 1.2k stars, definitive Azure pentest resource
 - **kmcquade/awesome-azure-security** — Curated Azure security tools and guides
 - **jassics/awesome-aws-security** — AWS security links, exploits, CTFs
@@ -135,6 +136,7 @@
 - **senaykt/cloud-security-resources** — Multi-cloud security resource collection
 
 ### Research Blogs to Follow
+
 - Rhino Security Labs (rhinosecuritylabs.com)
 - Wiz Research (wiz.io/blog)
 - Datadog Security Labs (securitylabs.datadoghq.com)
@@ -152,7 +154,7 @@
 ## Vulnerable-by-Design Training Labs
 
 | Lab | Focus | URL |
-|---|---|---|
+| --- | --- | --- |
 | **CloudGoat** (Rhino Security) | CTF-style AWS/Azure attack scenarios | github.com/RhinoSecurityLabs/cloudgoat |
 | **IAM Vulnerable** (Bishop Fox) | 31 IAM privilege escalation pathways | github.com/BishopFox/iam-vulnerable |
 | **CloudFoxable** (Bishop Fox) | CTF-format AWS environment for CloudFox | github.com/BishopFox/cloudfoxable |

@@ -64,6 +64,7 @@ for.
 ### `--paranoid` (default for new targets)
 
 Stop after EVERY finding, including partial signals.
+
 ```
 FINDING: IDOR candidate on /api/v2/users/{id}/orders
 STATUS: Partial — 200 OK with different user's data structure, testing with real IDs...
@@ -74,6 +75,7 @@ Continue? [y/n/details]
 ### `--normal`
 
 Stop after VALIDATE step. Shows batch of all findings from this cycle.
+
 ```
 CYCLE COMPLETE — 3 findings validated:
 1. [HIGH] IDOR on /api/v2/users/{id}/orders — confirmed read+write
@@ -113,6 +115,7 @@ scope = ScopeChecker(
 ```
 
 Before loading scope, verify with the human:
+
 ```
 SCOPE LOADED for target.com:
   In scope:  *.target.com, api.target.com
@@ -128,6 +131,7 @@ Check for cached recon at `recon/<target>/`. If found and < 7 days old, skip.
 If not found or stale, run `/recon target.com`.
 
 After recon, filter ALL output files through scope checker:
+
 ```python
 scope.filter_file("recon/target/live-hosts.txt")
 scope.filter_file("recon/target/urls.txt")
@@ -189,6 +193,7 @@ If Burp MCP drops mid-session:
 ## Audit Log
 
 Every request generates an audit entry:
+
 ```json
 {
   "ts": "2026-03-24T21:05:00Z",
@@ -210,6 +215,7 @@ to disk.
 ## Session Summary
 
 At the end of each session (or on interrupt), output:
+
 ```
 AUTOPILOT SESSION SUMMARY
 ═══════════════════════════

@@ -55,7 +55,7 @@ SSTI happens when user input reaches a template engine as syntax instead of as d
 The classic differential probe — most engines evaluate exactly one of these, identifying themselves:
 
 | Probe | Renders to | Engine family |
-| ---|---|---|
+| --- | --- | --- |
 | `{{7*7}}` | `49` | Jinja2 / Twig / Nunjucks |
 | `{{7*'7'}}` | `7777777` (Jinja) or `49` (Twig) | distinguishes Jinja from Twig |
 | `${7*7}` | `49` | Velocity / Freemarker / SpEL / JSP EL / Thymeleaf |
@@ -197,6 +197,7 @@ Handlebars itself is harder (default helpers are restricted), but custom helpers
 - Unicode normalization: smart quotes, fullwidth digits — bypasses naive denylists, normalizes back during render
 
 **Polyglot and chained evaluation**
+
 - Multi-engine pipelines: output of engine A feeds engine B — craft payload valid in both, or escape A and inject for B
 - Markdown / RST embedded in a template — Markdown parser may strip your payload, but a code block survives and reaches the template
 - Format string → template: printf-style format applied before template render; payload that's inert as a format string but live as a template
@@ -204,6 +205,7 @@ Handlebars itself is harder (default helpers are restricted), but custom helpers
 ## RCE Primitives
 
 **Direct command execution by language**
+
 - Python: `os.system`, `os.popen`, `subprocess.run`, `subprocess.Popen`, `__import__('os').system`
 - Java: `Runtime.getRuntime().exec`, `ProcessBuilder`, `freemarker.template.utility.Execute`
 - Ruby: backticks, `system`, `exec`, `Open3.capture2`, `IO.popen`, `%x{}`
@@ -211,6 +213,7 @@ Handlebars itself is harder (default helpers are restricted), but custom helpers
 - PHP: `system`, `passthru`, `exec`, `shell_exec`, backticks, `popen`
 
 **Indirect / second-stage**
+
 - File write to webroot → trigger via subsequent HTTP request (when shell exec is blocked but file write isn't)
 - Define a function / macro inline that runs on next render
 - Unsafe deserialization gadget invoked through template (Java `ObjectInputStream`, Python `pickle`, PHP `unserialize`)

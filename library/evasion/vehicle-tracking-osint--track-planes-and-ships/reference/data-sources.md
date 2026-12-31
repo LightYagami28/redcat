@@ -25,7 +25,7 @@ and when — two aggregators disagreeing is common and is itself evidence.
 ## Aircraft: tracking
 
 | Source | Access | Coverage and notes |
-|---|---|---|
+| --- | --- | --- |
 | ADS-B Exchange | Free web; API access is paid | Built its reputation on not filtering blocked aircraft. Ownership of tracking sites changes, and with it policy — verify current filtering behaviour rather than assuming |
 | adsb.lol, airplanes.live | Free, community-run | Volunteer-fed unfiltered networks. Coverage is thinner than the commercial sites but they show things the commercial sites won't |
 | Flightradar24 | Free tier; paid tiers for history and API | Widest consumer coverage, including purchased satellite ADS-B. Honours suppression programmes. History depth is the paid product |
@@ -42,7 +42,7 @@ which is how you run that check.
 ## Aircraft: registration and ownership
 
 | Source | Access | Notes |
-|---|---|---|
+| --- | --- | --- |
 | FAA aircraft registry | Free web search; the releasable registry is also published as a downloadable dataset | Search by N-number, serial, or owner name. Owner is very often a trust or LLC. Registry also shows the mark's history and deregistrations |
 | UK CAA aircraft register (G-INFO) | Free web | Registered keeper, not necessarily owner — a distinction the register itself makes |
 | Transport Canada civil aircraft register | Free web | |
@@ -55,7 +55,7 @@ When ownership resolves to an entity, stop here and go to `who-really-owns-it`.
 ## Vessels: tracking
 
 | Source | Access | Coverage and notes |
-|---|---|---|
+| --- | --- | --- |
 | MarineTraffic | Free tier with account; paid for history, satellite AIS and API | The default. Port calls, vessel particulars, and a large user-contributed photo archive |
 | VesselFinder | Free tier; paid tiers | Second opinion; different receiver mix means different gaps |
 | FleetMon, MyShipTracking | Free tier; paid | Further independent views |
@@ -66,7 +66,7 @@ When ownership resolves to an entity, stop here and go to `who-really-owns-it`.
 ## Vessels: identity, ownership and compliance
 
 | Source | Access | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Equasis | Free, registration required | The single best free source. Particulars by IMO, registered owner, ISM manager, classification society, and port state control inspection and detention history |
 | IMO GISIS | Free, registration required | Intergovernmental shipping information, including ship particulars and company records |
 | Paris MoU and Tokyo MoU inspection databases | Free web | Port state control inspections, deficiencies and detentions by IMO. Independent of what the owner says about the vessel |

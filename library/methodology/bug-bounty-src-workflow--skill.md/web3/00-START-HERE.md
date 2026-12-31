@@ -43,7 +43,7 @@ description: Master index for the web3 smart contract security knowledge base. U
 ## QUICK STATS
 
 | Metric | Number |
-| --------|--------|
+| -------- | -------- |
 | Immunefi reports analyzed | 2,749 |
 | Protocols covered | 51 |
 | Critical reports | 406 |

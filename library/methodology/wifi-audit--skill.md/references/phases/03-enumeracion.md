@@ -7,7 +7,7 @@
 ## Inventario de APs — Template
 
 | Campo | AP 1 | AP 2 |
-| -------|------|------|
+| ------- | ------ | ------ |
 | BSSID | | |
 | ESSID | | |
 | Canal | | |

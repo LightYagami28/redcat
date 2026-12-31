@@ -42,7 +42,7 @@ linux-vuln-discovery/
 ## Coverage
 
 | Category | Topic | Test Points |
-|----------|-------|:-----------:|
+| ---------- | ------- | :-----------: |
 | I | Information Gathering & Environment Enumeration | 42 |
 | II | Authentication & Identity Security | 25 |
 | III | Service & Software Exploitation | 29 |
@@ -60,7 +60,7 @@ linux-vuln-discovery/
 Three operating modes are supported. The mode must be declared before starting:
 
 | Mode | Description | Use Case |
-|------|-------------|----------|
+| ------ | ------------- | ---------- |
 | `kali` | Skill runs on a Kali host, directly invoking the toolchain (**default**) | Local Kali usage |
 | `ssh_remote` | Skill runs on a non-Kali host, connecting to a remote Kali via SSH for toolchain commands | Jump box / remote pentest scenarios |
 | `generic` | Pure generic mode, using only tools available on the target machine | No Kali environment |
@@ -123,6 +123,7 @@ Phase 4: Gap Review
 ## Report Output
 
 A structured report is output in real-time as each vulnerability is confirmed. A complete Chinese report is generated at the end, containing:
+
 - Executive Summary
 - Target Environment Information
 - Testing Coverage Statistics
@@ -138,7 +139,7 @@ Technical documents under the `reference/` directory are **not preloaded**. They
 Document topics:
 
 | Document | Topic |
-|----------|-------|
+| ---------- | ------- |
 | reference/01 | Linux Basics & Information Gathering |
 | reference/02 | Authentication & Authentication Bypass |
 | reference/03 | Service & Software Exploitation |

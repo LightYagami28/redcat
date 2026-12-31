@@ -103,7 +103,7 @@ FTP/`nc` raw pipes work in flat labs; avoid on monitored networks unless ROE exp
 ## Covert-ish channels
 
 | Channel | Tools / idea | Notes |
-|---------|----------------|-------|
+| --------- | ---------------- | ------- |
 | DNS | DNSCat2, iodine, chunked TXT | Slow; needs DNS egress |
 | ICMP | ping data padding / Hans | Often filtered |
 | DoH/DoT | Encapsulate DNS over HTTPS | Blends with web |
@@ -159,6 +159,6 @@ Do not paste real production webhook URLs into skills or tickets.
 ## Key References
 
 - HackTricks: `generic-hacking/exfiltration.md`
-- LOTS Project — https://lots-project.com/
+- LOTS Project — <https://lots-project.com/>
 - MITRE ATT&CK: T1041, T1048, T1567, T1020
 - Related: `offensive-tunneling`, `offensive-reverse-shells`, `offensive-advanced-redteam`, `offensive-reporting`

@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [Direct IAM Policy Manipulation (Paths 1-7)](#direct-iam-policy-manipulation)
 2. [Credential Theft & Account Takeover (Paths 8-10)](#credential-theft)
 3. [PassRole + Service Exploitation (Paths 11-22)](#passrole-exploitation)
@@ -152,6 +151,7 @@ These REMOVE restrictions rather than adding permissions — equally dangerous:
 **Path 45: whoAMI — AMI Name Confusion Attack (fwd:cloudsec 2025)** — Attacker publishes AMI with a name matching internal naming convention → victim's automation (Terraform, launch templates) pulls attacker's AMI instead of legitimate one → EC2 launches with attacker-controlled OS → full code execution with instance role.
 
 **Path 46: Public Resource Exploitation Playbook (HackingThe.Cloud)** — Multiple AWS resources can be misconfigured to be publicly accessible and exploited programmatically:
+
 - **Public RDS Snapshots**: `rds:DescribeDBSnapshots --include-public` → restore to attacker account → full database access
 - **Public AMIs**: Search by account ID → launch in attacker account → extract secrets from filesystem
 - **Public EBS Snapshots**: `ec2:DescribeSnapshots --restorable-by-user-ids all` → copy + mount → extract data
@@ -165,6 +165,7 @@ These REMOVE restrictions rather than adding permissions — equally dangerous:
 ### AWS Organizations Attack Paths
 
 **Common preconditions for Organizations paths (49-52):**
+
 - **Requires:** Management account access OR delegated administrator for the specific service. Member accounts CANNOT perform these actions.
 - **Blocked if:** (1) Attacker is in a member account (Org APIs only work from management account). (2) `organizations:*` actions restricted by SCP on the management account.
 - **Assumptions:** Attacker has compromised a principal in the management account. If the input shows member account context, these paths are NOT applicable.
@@ -191,6 +192,7 @@ Combined with `organizations:MoveAccount` to place invited account in permissive
 ### AWS SSO / IAM Identity Center Attack Paths
 
 **Common preconditions for SSO paths (53-55):**
+
 - **Requires:** IAM Identity Center instance must exist in the account/org. SSO permissions (`sso:*`, `sso-directory:*`) on the calling principal.
 - **Blocked if:** (1) SCP denies SSO actions. (2) Identity Center uses external IdP (not built-in directory) — Path 55 (directory user creation) doesn't apply. (3) Permission set maximum session duration limits blast window.
 - **Assumptions:** Identity Center is deployed and the calling principal has SSO permissions.
@@ -213,6 +215,7 @@ existing backdoor user to privileged groups.
 ### Expanded Bedrock / GenAI Attack Surface
 
 **Common preconditions for Bedrock paths (56-58):**
+
 - **Requires:** Bedrock must be enabled in the account/region. Model access is opt-in per model.
 - **Blocked if:** (1) Bedrock not enabled. (2) SCP restricts `bedrock:*` actions. (3) VPC endpoint policy limits Bedrock access. (4) Guardrails configured (Path 58 specifically targets guardrail bypass).
 - **Assumptions:** Bedrock is enabled with at least one model accessible.
@@ -239,6 +242,7 @@ instruction hierarchy exploitation.
 
 RCPs are the resource-based complement to SCPs. Where SCPs restrict principal actions, RCPs restrict
 resource-level access (e.g., "no external access to any S3 bucket in this org"). Key analysis points:
+
 - `organizations:CreatePolicy` (type: RESOURCE_CONTROL_POLICY) → create/modify RCPs
 - RCPs can prevent cross-account resource sharing, external principal access, and public resource exposure
 - If RCPs are NOT deployed → no resource-level guardrails exist
@@ -249,7 +253,7 @@ resource-level access (e.g., "no external access to any S3 bucket in this org").
 ## Dangerous Permission Combinations
 
 | Combination | Risk | Attack Vector |
-|---|---|---|
+| --- | --- | --- |
 | `s3:GetObject` + `iam:PassRole` | HIGH | Read secrets from S3, use PassRole to escalate |
 | `ec2:DescribeInstances` + `ssm:SendCommand` | HIGH | Enumerate targets, execute commands as root |
 | `lambda:UpdateFunctionCode` + `lambda:InvokeFunction` | CRITICAL | Arbitrary code exec with Lambda's role |
@@ -271,30 +275,39 @@ resource-level access (e.g., "no external access to any S3 bucket in this org").
 ## Cross-Service Attack Chains
 
 ### Chain 1: S3 → Lambda → IAM
+
 Accessible S3 bucket → contains Lambda deployment package → attacker uploads modified code → Lambda deploys → executes attacker code with function role.
 
 ### Chain 2: EC2 IMDS → IAM → Secrets Manager → Database
+
 EC2 with SSRF (IMDSv1) → `169.254.169.254` → instance role creds → `secretsmanager:GetSecretValue` → database credentials → full data access. **This is the Capital One breach pattern (106M customers).**
 
 ### Chain 3: CloudFormation → IAM → Everything
+
 `cloudformation:*` + `iam:PassRole` → create stack with admin role → stack creates new admin user + access keys → exfiltrate to attacker S3 → persistent admin access.
 
 ### Chain 4: SSM Parameter Store → Lambda Env → Database
+
 SSM parameters with DB connection strings → Lambda reads at runtime → env vars visible via `lambda:GetFunction` → attacker reads env → connects to DB directly.
 
 ### Chain 5: Heroku/CI-CD → AWS Credentials → Cascade
+
 Third-party config vars contain AWS keys → keys have broad S3/IAM perms → compromise third-party → read config → use AWS creds → Secrets Manager → cascading access.
 
 ### Chain 6: GitHub Actions → OIDC → Cross-Account
+
 Misconfigured OIDC trust (no `sub` check) → any GitHub repo assumes role → role has cross-account trust → pivot to production account → data access.
 
 ### Chain 7: ECR → ECS/EKS → Node IAM
+
 Push backdoored container image to ECR → ECS/EKS pulls on deploy → container executes with task/pod role + node role via IMDS → cloud plane access.
 
 ### Chain 8: CodeBuild → Artifact Poisoning → Everything
+
 `codebuild:StartBuild` or modified buildspec → inject into build output → downstream services consume poisoned artifact → supply chain compromise.
 
 ### Chain 9: EventBridge → Lambda → Persistence + Lateral Movement
+
 EventBridge rule targeting specific API calls → trigger Lambda with broad permissions → persistent
 monitoring + automated response to attacker-defined events.
 
@@ -303,6 +316,7 @@ monitoring + automated response to attacker-defined events.
 ## EventBridge Exploitation
 
 ### Persistence via EventBridge Rules
+
 `events:PutRule` + `events:PutTargets` → create rules that trigger on specific CloudTrail events.
 Attacker creates rule: "when `DeleteAccessKey` is called for my backdoor key, immediately create
 a new key via Lambda." Self-healing persistence — every time defender removes the key, a new one
@@ -310,26 +324,31 @@ appears automatically. Also useful for: re-creating deleted IAM users, re-attach
 re-enabling disabled trails.
 
 ### Cross-Account Event Buses
+
 `events:PutPermission` → allow external AWS account to send events to your bus. Reverse:
 `events:CreateEventBus` with resource policy allowing attacker account → siphon events to external
 account. Cross-account event buses can be used for:
+
 - **Data exfiltration:** Forward CloudTrail events (containing API call details) to attacker account
 - **Lateral movement:** Attacker sends crafted events → trigger Lambda in victim account
 - **Persistence:** Event bus permission survives IAM cleanup if not specifically audited
 
 ### EventBridge Scheduler
+
 `scheduler:CreateSchedule` → create cron-based or rate-based triggers executing Lambda/StepFunctions/
 ECS tasks with a specified IAM role. Attack: create schedule with 1-minute interval → Lambda mints
 new credentials → exfiltrates to attacker. Schedules are often overlooked during incident response
 because they're separate from EventBridge Rules in the console. `scheduler:GetSchedule` for recon.
 
 ### EventBridge Pipes
+
 `pipes:CreatePipe` → connect event sources (SQS, DynamoDB Streams, Kinesis, Kafka) directly to
 targets (Lambda, StepFunctions, API destinations). Attack: create pipe on DynamoDB Stream → every
 database change forwarded to attacker-controlled HTTPS endpoint. Real-time data exfiltration that
 bypasses application-level monitoring.
 
 ### Detection
+
 EventBridge rule creation appears as `PutRule` in CloudTrail. Scheduler as `CreateSchedule`.
 Pipes as `CreatePipe`. But: defenders must specifically monitor these API calls — they're not in
 default GuardDuty findings. Most SOC playbooks don't include EventBridge in their IAM cleanup
@@ -340,6 +359,7 @@ procedures, making it an effective persistence mechanism.
 ## S3 Misconfiguration Taxonomy
 
 ### Access Levels (most to least dangerous)
+
 1. **Public Anonymous** — `"Principal": "*"` with no conditions → anyone on internet
 2. **Authenticated AWS Users** — `"Principal": {"AWS": "*"}` → any AWS account globally
 3. **Cross-Account Explicit** — Specific account ID → intended but verify authorization
@@ -347,6 +367,7 @@ procedures, making it an effective persistence mechanism.
 5. **Specific Principal** — Scoped to specific role/user → evaluate that principal's trust
 
 ### Critical S3 Actions to Flag
+
 - `s3:PutBucketPolicy` → attacker rewrites policy for full access
 - `s3:PutBucketAcl` → same via ACL
 - `s3:PutObject` on code/deployment buckets → code injection
@@ -355,6 +376,7 @@ procedures, making it an effective persistence mechanism.
 - `s3:DeleteObject` / `s3:DeleteBucket` → data destruction
 
 ### ACL vs Policy — Critical Confusion
+
 ACLs and Policies are evaluated **independently**. Restrictive policy can be overridden by permissive ACL. `AuthenticatedUsers` in ACL = globally authenticated, not your account. `AllUsers` = anonymous. **Always check BOTH.**
 
 ---
@@ -362,19 +384,23 @@ ACLs and Policies are evaluated **independently**. Restrictive policy can be ove
 ## IMDS Exploitation
 
 ### IMDSv1 vs IMDSv2
+
 - **v1**: Simple GET to `http://169.254.169.254/latest/meta-data/` → SSRF exploitable. Enabled the Capital One breach.
 - **v2**: Requires PUT to get session token with TTL, then GET with token header → blocks most SSRF. Default for new instances since November 2023.
 - **Check**: `HttpTokens=optional` → v1 still available (critical). `HttpTokens=required` → v2 only (secure).
 
 ### What's at the Metadata Endpoint
+
 - `/latest/meta-data/iam/security-credentials/<ROLE>` → full temporary AWS credentials
 - `/latest/user-data` → often contains bootstrap secrets, keys, passwords
 - `/latest/meta-data/identity-credentials/ec2/security-credentials/ec2-instance/` → EC2 instance identity
 
 ### IMDSv2 Bypass
+
 Full-control SSRF (arbitrary HTTP methods + headers) can still defeat IMDSv2. DNS rebinding attacks in some configurations. Container escapes from EKS/ECS may reach IMDS.
 
 ### Detection
+
 - F5 Labs detected a 4-day campaign (March 2025) targeting IMDS via SSRF params (url, dest, file, redirect)
 - Wiz documented IMDS anomaly hunting techniques for zero-day discovery
 - Any internet-facing EC2 without IMDSv2 enforcement → **CRITICAL finding**

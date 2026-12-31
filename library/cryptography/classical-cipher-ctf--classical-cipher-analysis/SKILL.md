@@ -11,7 +11,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 - [symmetric-cipher-attacks](../symmetric-cipher-attacks/SKILL.md) when dealing with modern symmetric ciphers (AES/DES) rather than classical
@@ -21,7 +20,7 @@ description: >-
 ### Quick identification guide
 
 | Observation | Likely Cipher | First Action |
-|---|---|---|
+| --- | --- | --- |
 | All uppercase letters, uneven frequency | Monoalphabetic substitution | Frequency analysis |
 | All uppercase, flat frequency distribution | Polyalphabetic (Vigenere) | IC + Kasiski |
 | Only A-Z shifted uniformly | Caesar/ROT | Brute force 25 shifts |
@@ -641,7 +640,7 @@ Unknown ciphertext — how to identify and break?
 ## 11. TOOLS
 
 | Tool | Purpose | URL/Usage |
-|---|---|---|
+| --- | --- | --- |
 | **CyberChef** | Universal encoding/cipher Swiss army knife | gchq.github.io/CyberChef |
 | **dcode.fr** | 200+ cipher solvers online | dcode.fr |
 | **quipqiup** | Automated substitution cipher solver | quipqiup.com |

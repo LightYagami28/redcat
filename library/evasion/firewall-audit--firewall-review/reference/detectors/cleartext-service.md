@@ -1,7 +1,8 @@
 <!-- ../detectors/cleartext-service.md -->
 ---
+
 name: cleartext-service
-description: Flag allow rules permitting cleartext protocols (FTP, Telnet, HTTP, SMTP, POP3, IMAP, LDAP, SNMPv1/v2c, plain syslog, plain MSSQL, plain DNS, TFTP). One finding per rule, always High.
+description: Flag allow rules permitting cleartext protocols (FTP, Telnet, HTTP, SMTP, POP3, IMAP, LDAP, SNMPv1/v2c, plain syslog, plain MSSQL, plain DNS, TFTP). One finding per rule, always High
 ---
 
 # Cleartext Service
@@ -11,6 +12,7 @@ description: Flag allow rules permitting cleartext protocols (FTP, Telnet, HTTP,
 **Default severity:** High
 
 ## What it checks
+
 Scans `action=allow` rules for destination ports carrying unencrypted protocols: 20/21 (FTP), 23 (Telnet), 25 (SMTP), 53 (DNS plain), 69 (TFTP), 80 (HTTP), 110 (POP3), 143 (IMAP), 161 (SNMPv1/v2c), 389 (LDAP), 514 (plain syslog), 1433 (plain MSSQL). Emits one finding per rule (breaks after the first cleartext-port match). Distinct from admin-services-exposure — captures cleartext whether or not it is administrative.
 
 ## Why this matters
@@ -25,6 +27,7 @@ Cleartext protocols transmit credentials and payload in plain text. Any on-path 
 - ISO/IEC 27001:2022 — `A.8.24` (use of cryptography)
 
 ## v0.2 / v0.3 plans
+
 - v0.2: infrastructure-rule sanity filter (shipped — skips loopback and state-established returns).
 - v0.3: STARTTLS awareness — when a rule comment or object name references `*-starttls` or port 587/465/993/995 is already allowed to the same host pair, downgrade the cleartext SMTP/IMAP/POP3 finding to Info.
 - v0.3: internal-to-internal downgrade option when a policy file marks specific segments as "trusted-transport" (VPN-overlay, IPsec tunnels).

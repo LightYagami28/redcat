@@ -34,6 +34,7 @@ curl -sk "https://203.0.113.42" -H "Host: target.example.com"
 ```
 
 **Finding origin IP** (primary prerequisite):
+
 ```bash
 # Historical DNS, non-proxied subdomains
 dig +short mail.target.example.com

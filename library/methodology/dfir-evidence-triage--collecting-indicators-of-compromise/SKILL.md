@@ -37,7 +37,6 @@ nist_csf:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
 
 - During active incident response to identify and block adversary infrastructure
@@ -63,6 +62,7 @@ nist_csf:
 Collect indicators across all categories from incident evidence:
 
 **Network Indicators:**
+
 - IP addresses (C2 servers, staging servers, exfiltration destinations)
 - Domain names (C2 domains, phishing domains, DGA domains)
 - URLs (malware download, C2 check-in, exfiltration endpoints)
@@ -71,6 +71,7 @@ Collect indicators across all categories from incident evidence:
 - DNS query patterns (tunneling signatures, DGA patterns)
 
 **Host Indicators:**
+
 - File hashes (MD5, SHA-1, SHA-256 of malware, tools, scripts)
 - File paths (known malware installation directories)
 - Registry keys (persistence mechanisms, configuration storage)
@@ -79,6 +80,7 @@ Collect indicators across all categories from incident evidence:
 - Named pipes (C2 communication channels, e.g., Cobalt Strike)
 
 **Email Indicators:**
+
 - Sender addresses and domains (spoofed or attacker-controlled)
 - Subject lines and body content patterns
 - Attachment names and hashes
@@ -90,6 +92,7 @@ Collect indicators across all categories from incident evidence:
 Systematically extract indicators from each evidence source:
 
 **From SIEM/Log Analysis:**
+
 ```
 # Extract unique destination IPs from firewall logs
 index=firewall action=blocked
@@ -102,6 +105,7 @@ index=dns query=*evil* OR query=*c2*
 ```
 
 **From Memory Forensics:**
+
 ```bash
 # Extract network connections
 vol -f memory.raw windows.netscan | grep ESTABLISHED
@@ -112,6 +116,7 @@ strings -n 8 pid.3847.dmp | grep -E "(http|https)://"
 ```
 
 **From Malware Analysis:**
+
 ```
 Sandbox Report IOC Extraction:
 - Dropped files:      3 (hashes extracted)
@@ -153,12 +158,12 @@ Domain: update.evil[.]com
 Assign confidence and risk scores to each indicator:
 
 | Score | Confidence Level | Criteria |
-|-------|-----------------|----------|
+| ------- | ----------------- | ---------- |
 | 90-100 | Confirmed Malicious | Multiple TI sources confirm, observed in active attack |
-| 70-89  | Highly Suspicious | Single TI source confirms, behavioral analysis supports |
-| 50-69  | Suspicious | Limited TI data, contextually suspicious |
-| 30-49  | Unconfirmed | No TI matches, but anomalous in environment |
-| 0-29   | Likely Benign | False positive indicators or legitimate infrastructure |
+| 70-89 | Highly Suspicious | Single TI source confirms, behavioral analysis supports |
+| 50-69 | Suspicious | Limited TI data, contextually suspicious |
+| 30-49 | Unconfirmed | No TI matches, but anomalous in environment |
+| 0-29 | Likely Benign | False positive indicators or legitimate infrastructure |
 
 ### Step 5: Distribute IOCs for Detection and Blocking
 
@@ -198,7 +203,7 @@ Submit to MISP, ISAC portals, and TAXII servers per sharing agreements.
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **IOC (Indicator of Compromise)** | Technical artifact observed during a security incident that indicates adversary presence (hash, IP, domain, etc.) |
 | **TLP (Traffic Light Protocol)** | Standard for classifying the sharing restrictions of threat intelligence: WHITE, GREEN, AMBER, AMBER+STRICT, RED |
 | **STIX (Structured Threat Information Expression)** | Standard language for representing cyber threat intelligence in a structured, machine-readable format |
@@ -222,6 +227,7 @@ Submit to MISP, ISAC portals, and TAXII servers per sharing agreements.
 **Context**: After responding to a Qakbot infection that led to Cobalt Strike deployment, the IR team must package all IOCs for sharing with the Financial Services ISAC (FS-ISAC).
 
 **Approach**:
+
 1. Compile all network, host, and email indicators from the investigation
 2. Enrich each IOC with VirusTotal and MISP correlation data
 3. Assign confidence scores based on direct observation vs. secondary correlation
@@ -230,6 +236,7 @@ Submit to MISP, ISAC portals, and TAXII servers per sharing agreements.
 6. Create a human-readable IOC summary report for email distribution
 
 **Pitfalls**:
+
 - Including internal IP addresses or hostnames in shared IOC packages (information leakage)
 - Sharing IOCs at TLP:WHITE that should be restricted to TLP:AMBER
 - Not defanging URLs and domains in human-readable reports

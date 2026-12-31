@@ -30,7 +30,7 @@ eyewitness -f urls.txt --web -d output/eyewitness
 ## Core Flags
 
 | Flag | Description |
-| ------|-------------|
+| ------ | ------------- |
 | `-f <file>` | Input file with URLs/hosts |
 | `-x <xml>` | Nmap XML output file |
 | `--web` | HTTP screenshotting (default) |

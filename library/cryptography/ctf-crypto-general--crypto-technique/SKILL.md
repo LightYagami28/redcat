@@ -81,6 +81,7 @@ If source is available (Python, OpenSSL, Go), look for:
 - **Randomness**: `random.randint()` instead of `secrets.randbelow()`? Biased LFSR?
 
 Typical red flags:
+
 - `random.seed()` with predictable value (timestamp, PID).
 - `random.randint()` for cryptographic operations.
 - Hardcoded keys or weak key stretching.
@@ -97,19 +98,23 @@ Dump and inspect all available cryptographic parameters.
 - Check: is `n` factorable? Is `e` small? Is `d` abnormally small?
 
 **ECC:**
+
 - Curve parameters: `p`, `a`, `b`, base point `G`, order `n`.
 - Public key (point coordinates), private key scalar.
 - Check: does `p±1` factor smoothly? Is the curve singular or anomalous?
 
 **DSA/ECDSA:**
+
 - Signature pairs `(r, s)`, nonce `k`, message hash.
 - Check: do multiple signatures share the same `k`? Is `k` drawn from a small space?
 
 **Symmetric:**
+
 - Key size, IV/nonce value, plaintext/ciphertext blocks.
 - Check: IV reuse? Predictable IV? Weak key derivation?
 
 **PRNG:**
+
 - Output samples, internal state (if leaked), seed.
 - Check: is output biased? Can state be recovered from samples?
 
@@ -149,6 +154,7 @@ Use it to find one decisive external hint — a paper, implementation note, tech
 See `references/rsa-technique.md`.
 
 **Quick triage:**
+
 - Small `e` (3 or 5)? → Try cube/fifth root first.
 - `e` close to `φ(n)`? → Wiener's attack likely.
 - Multiple public keys with same `n`? → Common modulus attack.
@@ -158,6 +164,7 @@ See `references/rsa-technique.md`.
 - Consecutive-like primes (close or near-squares)? → Fermat factorization.
 
 Tool families:
+
 - `offensive-tools/cryptography/rsactftool/` — automated attack selection and execution.
 - `offensive-tools/cryptography/sagemath/` — lattice-based attacks (Wiener, Boneh-Durfee), custom factorization.
 - `offensive-tools/cryptography/sagemath/` — elliptic curve factorization (ECM), finite-field arithmetic, custom number-theory scripts.
@@ -167,6 +174,7 @@ Tool families:
 See `references/ecc-technique.md`.
 
 **Quick triage:**
+
 - Curve order `n` is smooth? → Pohlig-Hellman reduction.
 - Multiple signatures with same nonce `k`? → Recover private key directly.
 - Nonce `k` drawn from small space? → Brute force or meet-in-the-middle.
@@ -183,6 +191,7 @@ Tool families:
 See `references/lattice-lwe-technique.md`.
 
 Use lattice techniques when:
+
 - You have partial information (e.g., high bits of `d` in RSA).
 - You're recovering from biased/truncated PRNG output.
 - Problem involves LWE, subset sum, or Knapsack.
@@ -203,6 +212,7 @@ See `references/prng-oracle-technique.md`.
 - **Signature verification oracle?** → Fault injection, signature forgeability, or existential forgery.
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — lattice recovery for LCG/LFSR state.
 - `offensive-tools/network/*` — oracle interaction harness (pwntools, boofuzz).
 - Custom Python scripts using `python-patterns` for oracle methodology.
@@ -226,6 +236,7 @@ Tool families:
 See `references/dh-technique.md`.
 
 **Quick triage:**
+
 - Small group prime `p` (< 1024 bits)? → Discrete log via Pohlig-Hellman or index calculus is feasible.
 - `p-1` factors smoothly? → Pohlig-Hellman reduction; complexity collapses with small factors.
 - Same `g^a mod p` reused across sessions with same `p`? → Logjam / pre-computation attack.
@@ -234,6 +245,7 @@ See `references/dh-technique.md`.
 - Static DH without ephemeral keys? → Passive decryption of captured sessions if `a` is recovered.
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — discrete log solving, Pohlig-Hellman, index calculus for small primes.
 
 ### 2.7 Constraint solving decision tree
@@ -260,6 +272,7 @@ if s.check() == sat:
 ```
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — algebraic solving, Gröbner basis, polynomial systems.
 - `z3` — SMT constraint solving; `pip install z3-solver`.
 
@@ -272,6 +285,7 @@ See `references/finite-field-technique.md`.
 - **Values are extension field elements?** → Use `GF(p^k)` field; constant term of recovered polynomial is the secret.
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — Lagrange interpolation, `GF(p)`, `GF(p^k)` field arithmetic.
 
 ### 2.9 Ransomware encryption analysis
@@ -304,7 +318,7 @@ Once the attack is selected:
 ### 3.2 Tool selection quick map
 
 | Problem shape | First tool skill | Why |
-|---|---|---|
+| --- | --- | --- |
 | RSA public key/ciphertext bundle | `offensive-tools/cryptography/rsactftool/` | Automates common weak-RSA attacks and factorization checks |
 | Lattice, finite field, ECC, DH, custom math | `offensive-tools/cryptography/sagemath/` | Algebraic modeling and exact arithmetic |
 | Encoding, mode experimentation, byte-level transforms | `offensive-tools/cryptography/cyberchef/` | Fast reversible transform chains and visual sanity checks |
@@ -344,4 +358,3 @@ Once the attack is selected:
 4. **Select primary attack** based on parameter constraints.
 5. **Load the appropriate tool skill** from `offensive-tools/cryptography/` to execute.
 6. **Pivot to next stage** (decryption, signature forgery, service bypass).
-

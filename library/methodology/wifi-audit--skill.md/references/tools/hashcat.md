@@ -45,6 +45,7 @@ hashcat -m 22000 hash.hc22000 -a 6 rockyou.txt ?d?d?d?d
 ```
 
 ## Velocidades Referencia
+
 ```
 CPU i7-12700:    ~50,000 H/s
 RTX 3090:     ~2,000,000 H/s

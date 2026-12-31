@@ -60,7 +60,7 @@ Crawls the target website with `cewler`, deduplicates, applies hashcat rules to 
 **Mode selection:**
 
 | Mode | Rules | When |
-| ---|---|---|
+| --- | --- | --- |
 | `minimal` | top10_2025 (10 rules) | Cautious spray, paranoid program |
 | `balanced` *(default)* | best66 (66 rules) | Standard — best signal/noise |
 | `aggressive` | OneRuleToRuleThemAll (52k) | **Offline cracking only**, NOT spray (too many candidates) |
@@ -68,7 +68,7 @@ Crawls the target website with `cewler`, deduplicates, applies hashcat rules to 
 **Filter selection:**
 
 | Filter | When |
-| ---|---|
+| --- | --- |
 | `strict` *(default)* | API-doc-heavy sites (Twilio, Stripe). Drops CSS hex colors, URL slugs, random API tokens that cewler harvests as "words" |
 | `loose` | Marketing sites without API examples — keeps everything cewler found |
 
@@ -83,7 +83,7 @@ Sends only first 5 chars of SHA-1 to HIBP (k-anonymity), enriches each password 
 **Breach-count interpretation:**
 
 | Range | Meaning | Spray strategy |
-|---|---|---|
+| --- | --- | --- |
 | **0** | Never leaked | Could be company-specific OR truly random |
 | **1-1000** | "Sweet spot" — proven human use, not yet in every spray list | **Prioritize** |
 | **1k-1M** | Mainstream | Usually already tried by previous attackers |
@@ -113,7 +113,7 @@ Sends only first 5 chars of SHA-1 to HIBP (k-anonymity), enriches each password 
 **Realistic expectations:**
 
 | Target type | Expected emails | Expected names |
-|---|---|---|
+| --- | --- | --- |
 | US/EU SaaS (Twilio, Stripe) | 5-50 | depends — many CTOs are public |
 | State utility (Taipower, etc.) | **0** | 0 (no English-named LinkedIn profiles) |
 | Local SME | 0-10 | 0-5 |
@@ -129,7 +129,7 @@ The **most dangerous** command. Real auth attempts against live accounts. Read [
 **Mode selection:**
 
 | Mode | Use case | Engine |
-|---|---|---|
+| --- | --- | --- |
 | `http-form` | Custom login page (most BB targets) | Pure Python urllib |
 | `oauth` | OAuth password grant (`grant_type=password`) | Pure Python urllib |
 | `o365` | Microsoft 365 / Azure AD | `trevorspray` |
@@ -151,7 +151,7 @@ The **most dangerous** command. Real auth attempts against live accounts. Read [
 Default rate-limit: `--delay 1800 --jitter 60` (30 min/round + ±60s).
 
 | Lockout policy (typical) | Threshold | Reset window |
-|---|---|---|
+| --- | --- | --- |
 | Azure AD smart lockout | 10 failed in 10 min sliding | 10-min window |
 | Okta default | 10 in 10 min | configurable |
 | Custom apps | usually 5-10 per hour | varies wildly |
@@ -271,6 +271,7 @@ Natural user instinct is `--post-data "username={USER}&password={PASSWORD}"`. Ou
 ### Pitfall 5 — CrossLinked / theHarvester returning 0 emails
 
 Two distinct scenarios:
+
 - **Twilio-style:** mature security → no public emails in search engines → 0 result is **expected**. The 59 hostnames theHarvester finds in CT logs are the consolation prize — feed them to `/recon`.
 - **Taipower-style:** state utility, employees on LinkedIn under Chinese names → English dorks return 0 → switch to manual browser search OR drop this pipeline for this target.
 
@@ -294,10 +295,12 @@ Before pressing enter on `/spray`:
 - [ ] You're ready to STOP and report immediately if a hit lands
 
 During spray:
+
 - [ ] Monitor audit log JSONL for HTTP 429 / 503 / response-time spikes (WAF kicking in)
 - [ ] If status codes get weird (all 503, all 200), assume detection and abort
 
 After spray:
+
 - [ ] If hit: STOP, document the find, do NOT log in further
 - [ ] If no hit after N rounds: archive audit log, move on
 - [ ] If lockouts likely happened: notify program with audit log timestamps
@@ -311,7 +314,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ### Stage 1 — Wordlist crawl
 
 | Tool | Status | Why |
-|---|---|---|
+| --- | --- | --- |
 | **cewler** | ✓ Primary | Python rewrite of CeWL; Scrapy-backed; faster on JS-heavy sites |
 | CeWL | ⚠ Backup | Ruby; not in brew on macOS; older but more battle-tested. Use only if cewler fails on a specific site |
 | dirtywords | Alternative | Newer, BB-focused; try if cewler misses dynamic content |
@@ -320,7 +323,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ### Stage 1 — Wordlist mutation
 
 | Tool | Status | Why |
-|---|---|---|
+| --- | --- | --- |
 | **hashcat top10_2025.rule / best66.rule / OneRuleToRuleThemAll** | ✓ Primary | Industry standard, modes selectable in `/wordlist-gen` |
 | pydictor (`-extend`) | Reserved for Stage 3 | Best with OSINT inputs (birthdays/names); overlaps hashcat on raw words |
 | wister | ❌ Dropped | Variant logic overlaps pydictor; no clear advantage |
@@ -330,7 +333,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ### Stage 2 — Breach corpus / ranking
 
 | Tool | Status | Why |
-|---|---|---|
+| --- | --- | --- |
 | **HIBP Pwned Passwords (k-anonymity)** | ✓ Primary | Free, no API key, hash-prefix only — safe legal posture |
 | HIBP Breach API v3 | Optional ($3.50/mo) | Per-email leak lookup; useful for high-priority account triage |
 | DeHashed / Intelligence Security | ❌ NOT for spray | Contains plaintext passwords from real breaches. **Using plaintext breach credentials against live accounts is illegal in most jurisdictions even with BB scope.** Use only for reading, never for login attempts |
@@ -340,7 +343,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ### Stage 3 — OSINT employees
 
 | Tool | Status | Why |
-|---|---|---|
+| --- | --- | --- |
 | **theHarvester** | ✓ Primary | Multi-source (search engines + CT logs + DNS), free, ~43 sources available |
 | **CrossLinked** | ✓ Opt-in via `--with-linkedin` | Google/Bing dorks against LinkedIn — no LinkedIn auth needed |
 | **username-anarchy** | ✓ Primary | Expands names into 30+ username formats |
@@ -352,7 +355,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ### Stage 4 — Spray engines
 
 | Tool | Status | Why |
-|---|---|---|
+| --- | --- | --- |
 | **Built-in http-form / oauth modules** | ✓ Primary | Pure Python urllib; under our full control; auditable JSONL |
 | **TREVORspray** (`o365`, `okta`) | ✓ Primary for enterprise SSO | Most complete O365/Okta engine; built-in SSH proxy rotation; mature |
 | CredMaster | Alternative | AWS FireProx IP rotation — useful if program rate-limits per-IP heavily |
@@ -378,6 +381,7 @@ When our default tool fails or you want to swap, here's the practical ladder. To
 ## DEEP DIVE
 
 For the underlying tools' own docs:
+
 - `tools/wordlist_engine.sh -h`
 - `tools/osint_employees.sh -h`
 - `tools/breach_checker.py -h`

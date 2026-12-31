@@ -20,6 +20,7 @@ For each initiative, estimate the four RICE factors, calculate the score, and ra
 What are we prioritizing? What's the time horizon for Reach?
 
 **Factor Definitions**
+
 - **Reach**: [Define for this context, e.g., "users affected per quarter"]
 - **Impact**: [Define for this context, e.g., "effect on conversion rate"]
 - **Effort**: [Define unit, e.g., "engineer-weeks"]
@@ -27,7 +28,7 @@ What are we prioritizing? What's the time horizon for Reach?
 **Scoring Table**
 
 | Initiative | Reach | Impact | Confidence | Effort | RICE Score |
-|------------|-------|--------|------------|--------|------------|
+| ------------ | ------- | -------- | ------------ | -------- | ------------ |
 | [Name A] | [#] | [0.25-3] | [%] | [#] | [calculated] |
 | [Name B] | [#] | [0.25-3] | [%] | [#] | [calculated] |
 | [Name C] | [#] | [0.25-3] | [%] | [#] | [calculated] |
@@ -43,6 +44,7 @@ What are we prioritizing? What's the time horizon for Reach?
 For each initiative:
 
 ### [Initiative Name]
+
 - **Reach**: [X] — [Assumption: how did you estimate this?]
 - **Impact**: [X] — [Reasoning for impact level]
 - **Confidence**: [X%] — [What would increase confidence?]
@@ -57,6 +59,7 @@ Based on the scores and analysis:
 > [What to prioritize and why, including any caveats]
 
 **What RICE Doesn't Capture**
+
 - Strategic alignment
 - Dependencies
 - Team capability gaps
@@ -65,8 +68,9 @@ Based on the scores and analysis:
 ## Scoring Guide
 
 **Impact Scale**
+
 | Score | Meaning |
-|-------|---------|
+| ------- | --------- |
 | 3 | Massive — core value prop |
 | 2 | High — significant improvement |
 | 1 | Medium — noticeable improvement |
@@ -74,8 +78,9 @@ Based on the scores and analysis:
 | 0.25 | Minimal — nice to have |
 
 **Confidence Scale**
+
 | Score | Meaning |
-|-------|---------|
+| ------- | --------- |
 | 100% | High — have data |
 | 80% | Medium — reasonable estimate |
 | 50% | Low — mostly guessing |

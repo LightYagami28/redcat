@@ -22,7 +22,7 @@ Browsers talk **gRPC-Web** through a proxy (Envoy, APISIX, grpcwebproxy). Unary 
 ## Protocol notes
 
 | Mode | Content-Type |
-|------|----------------|
+| ------ | ---------------- |
 | Binary | `application/grpc-web` |
 | Text (base64 frames) | `application/grpc-web-text` |
 

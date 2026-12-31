@@ -24,6 +24,7 @@ Some applications generate JWT as part of internal request processing before per
 Detection approach: use [Caido Autorize plugin](https://github.com/Quitten/Autorize) to automatically replay every proxied request with different user's credentials and with no credentials at all. It flags responses that are unexpectedly large or that return sensitive content. `500` response that is significantly larger than norm (e.g., ~8 KB vs typical small responses) warrants inspection for JWT strings.
 
 Steps:
+
 1. Replay requests unauthenticated (remove cookies/tokens) to find endpoints that behave differently.
 2. Sort Caido HTTP History responses by size; inspect large 4xx/5xx responses.
 3. Search response bodies for JWT-shaped strings (`eyJ`), `Authorization`, `Bearer`, `token`, or UUIDs.
@@ -93,6 +94,7 @@ Authorization: Bearer <LEAKED_JWT>
 In systems using internal proxy (such as Workhorse-style proxy that sits between external clients and backend Rails/API server), proxy may generate internal service-to-service JWTs and attach them to forwarded requests as headers. If proxy reflects these internal headers back to external callers in error or edge-case response, JWT is exposed. Second flaw — insufficient scope or audience validation on another endpoint — then allows leaked internal JWT to be replayed with different parameters.
 
 Steps:
+
 1. Identify internal proxy header names that may contain JWTs (e.g., `Gitlab-Workhorse-Upload`, `X-Internal-Auth`, `X-Forwarded-Token`).
 2. Inject path traversal sequences into URL parameters of endpoints handled by proxy.
 3. Inspect response (headers and body) for internal JWT values being reflected back.
@@ -149,6 +151,7 @@ In single-page applications (SPAs), JavaScript often constructs API request URLs
 `%26` (`&`) suffix neutralization technique is useful when application appends fixed suffix to constructed path: appending `%26` converts suffix into harmless query parameter than path segment.
 
 Key requirements:
+
 1. Open redirect exists on same origin or API subdomain.
 2. Client-side JS reads URL parameter and uses it in API request path (without normalization or validation).
 3. JS request includes sensitive headers (JWT, CSRF tokens).
@@ -195,6 +198,7 @@ https://target.example.com/app/..%2fredirect%3freference%3dx-x-x-x%26
 ```
 
 Breakdown of payload:
+
 - `..%2f` = `../` — path traversal to exit `/check/` path
 - `redirect%3f` = `redirect?` — hit open redirect endpoint
 - `reference%3dx-x-x-x` = `reference=x-x-x-x` — pre-registered redirect target

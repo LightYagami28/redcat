@@ -9,7 +9,7 @@
 ## MITRE ATLAS
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | AML.T0054 | LLM Jailbreak | The guardrail layer is the primary mitigation that detects and blocks jailbreak attempts before/after model inference. |
 | AML.T0051 | LLM Prompt Injection | Input rails and the PromptInjection scanner block direct injection attempts. |
 | AML.T0051.001 | LLM Prompt Injection: Indirect | Retrieval/input scanning blocks injection embedded in retrieved or tool-returned content. |
@@ -18,7 +18,7 @@
 ## OWASP Top 10 for LLM Applications (2025)
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | LLM01 | Prompt Injection | Guardrails are the recommended runtime mitigation for direct and indirect injection. |
 | LLM02 | Sensitive Information Disclosure | Output PII/secrets scanners prevent disclosure. |
 | LLM07 | System Prompt Leakage | Input/output rails detect attempts to extract and leak the system prompt. |

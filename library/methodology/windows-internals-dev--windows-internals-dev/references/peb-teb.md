@@ -9,7 +9,7 @@ Load when walking the PEB, TEB, or loader lists for module discovery, environmen
 Per-thread structure, first field is `NT_TIB`. Accessed via `gs:[0]`.
 
 | Offset | Field | Type | Notes |
-| --------|-------|------|-------|
+| -------- | ------- | ------ | ------- |
 | 0x00 | ExceptionList | PVOID | Unused on x64 (was x86 SEH chain head) |
 | 0x08 | StackBase | PVOID | Thread stack high address |
 | 0x10 | StackLimit | PVOID | Thread stack low address (growing down) |
@@ -49,7 +49,7 @@ PTEB teb = (PTEB)__getReg(18);
 Per-process. Single instance mapped into each process's VA space.
 
 | Offset | Field | Type | Notes |
-|--------|-------|------|-------|
+| -------- | ------- | ------ | ------- |
 | 0x00 | InheritedAddressSpace | BOOLEAN | |
 | 0x01 | ReadImageFileExecOptions | BOOLEAN | |
 | 0x02 | **BeingDebugged** | BOOLEAN | Anti-debug check reads this |
@@ -78,7 +78,7 @@ Offsets above 0x100 drift across builds more than earlier ones. For anything pas
 Doubly linked lists of loaded modules, three separate orderings.
 
 | Offset | Field | Type |
-| --------|-------|------|
+| -------- | ------- | ------ |
 | 0x00 | Length | ULONG |
 | 0x04 | Initialized | BOOLEAN |
 | 0x08 | SsHandle | HANDLE |
@@ -105,7 +105,7 @@ For offensive module hunting, use InMemoryOrder — ntdll is always first, kerne
 One entry per loaded module. Embedded inside each of the three module lists via different LIST_ENTRY fields.
 
 | Offset | Field | Type | Notes |
-|--------|-------|------|-------|
+| -------- | ------- | ------ | ------- |
 | 0x00 | InLoadOrderLinks | LIST_ENTRY | Links for load-order list |
 | 0x10 | InMemoryOrderLinks | LIST_ENTRY | Links for memory-order list |
 | 0x20 | InInitializationOrderLinks | LIST_ENTRY | Links for init-order list |
@@ -122,7 +122,7 @@ One entry per loaded module. Embedded inside each of the three module lists via 
 ### Important flags (FlagGroup bitfield)
 
 | Bit | Name | Meaning |
-| -----|------|---------|
+| ----- | ------ | --------- |
 | 0x04 | ImageDll | Is a DLL (not the main exe) |
 | 0x100 | LoadNotificationsSent | `PsSetLoadImageNotifyRoutine` callbacks fired |
 | 0x800 | ProcessStaticImport | Loaded as static import (not LoadLibrary'd) |
@@ -196,7 +196,7 @@ Modern Windows exposes "API set" virtual DLLs that redirect to host modules. The
 ### API_SET_NAMESPACE
 
 | Offset | Field | Type | Notes |
-|--------|-------|------|-------|
+| -------- | ------- | ------ | ------- |
 | 0x00 | Version | ULONG | 6 on Win10/11 |
 | 0x04 | Size | ULONG | Total size of namespace blob |
 | 0x08 | Flags | ULONG | |

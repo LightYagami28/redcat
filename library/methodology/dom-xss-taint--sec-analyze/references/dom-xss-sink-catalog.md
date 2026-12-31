@@ -70,25 +70,25 @@ Complete reference of dangerous output points (sinks) where attacker-controlled 
 
 ## Medium Sinks — Attribute and Resource Injection
 
-###.src attribute assignment
+### .src attribute assignment
 
 - **Context**: Sets source URL for `<img>`, `<script>`, `<iframe>`, `<video>`, `<audio>`, `<source>`, `<embed>`, `<object>` elements
 - **Payload requirements**: Depends on element type. For `<script>`: setting `.src` to attacker-controlled URL loads and executes external JavaScript (CSP permitting). For `<iframe>`: `javascript:` protocol or attacker URL. For `<img>`: `javascript:` protocol does not work in modern browsers, but can trigger error handlers if combined with onerror
 - **Exploitation notes**: `<script>.src` assignment is highest value — it loads arbitrary JavaScript from external URL. Requires CSP to allow attacker's domain or lack CSP entirely
 
-###.href attribute assignment
+### .href attribute assignment
 
 - **Context**: Sets destination URL for `<a>`, `<area>`, `<base>`, `<link>` elements
 - **Payload requirements**: For `<a>` tags: `javascript:` protocol executes when user clicks link. For `<base>`: changing base URL can redirect all relative resource loads to attacker server. `<link>` with `rel=import` or `rel=stylesheet` can load external resources
 - **Exploitation notes**: `<a>` href injection requires user interaction (click). `<base>` href injection is zero-click and affects all relative URLs on page — high impact if achievable
 
-###.action attribute assignment
+### .action attribute assignment
 
 - **Context**: Sets form submission URL
 - **Payload requirements**: Setting form's action to attacker URL steals form submissions (credentials, tokens, user data). `javascript:` protocol also works for code execution on form submit
 - **Exploitation notes**: Requires user to submit form. Valuable for credential theft from login forms
 
-###.data attribute assignment
+### .data attribute assignment
 
 - **Context**: Sets data URL for `<object>` elements
 - **Payload requirements**: Can load attacker-controlled content including HTML pages. `<object data="javascript:alert(1)">` works in some browser/context combinations

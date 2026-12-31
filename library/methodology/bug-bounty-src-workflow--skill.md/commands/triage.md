@@ -83,6 +83,7 @@ Typical scanner hits that still need a real PoC:
 ## Fast Kill Checklist
 
 Kill immediately if ANY of these are true:
+
 ```
 [ ] "Admin can do X" = not a bug
 [ ] "Could theoretically lead to..." = no PoC = not a bug
@@ -98,6 +99,7 @@ Kill immediately if ANY of these are true:
 ## Conditional Kill (chain required)
 
 If it's on the never-submit list BUT you can chain it:
+
 ```
 Open redirect → OAuth code theft → ATO        = report the chain
 SSRF DNS → internal service access = data     = report the chain

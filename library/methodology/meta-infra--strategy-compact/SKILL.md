@@ -36,7 +36,7 @@ Recon --> Enumeration --> Initial Access --> Post-Exploit Enum --> Lateral/Prive
 ### Natural Compact Points
 
 | After this phase... | Compact? | Why |
-| ---------------------|----------|-----|
+| --------------------- | ---------- | ----- |
 | Full port scan + service enum | **Yes** | Nmap/gobuster output is massive. Findings are in Neo4j — you don't need raw output in context |
 | Failed exploit chain (3+ attempts) | **Yes** | Dead-end reasoning pollutes context. Update attempts as `failed` in Neo4j first, then compact with fresh approach |
 | Got initial shell + posted creds/shell | **Yes** | New user = fresh enumeration cycle. Prior exploitation context is noise now |
@@ -46,7 +46,7 @@ Recon --> Enumeration --> Initial Access --> Post-Exploit Enum --> Lateral/Prive
 ### Never Compact During
 
 | Situation | Why |
-| -----------|-----|
+| ----------- | ----- |
 | Mid-exploit (payload assembled, not yet fired) | Payload bytes will be mangled or lost |
 | Active binary analysis (offsets, gadgets identified) | ROP chains, canary values, libc offsets are hard to reconstruct |
 | Multi-step CVE chain in progress | Intermediate state (tokens, session cookies, CSRF values) will vanish |
@@ -93,7 +93,7 @@ The summary becomes your session's "load-bearing context" — everything else is
 ## What Survives Compaction
 
 | Persists | Lost |
-| ----------|------|
+| ---------- | ------ |
 | Neo4j graph (ports, creds, vulns, attempts, strategies, command_log) | Raw tool output (nmap, gobuster, etc.) |
 | Workspace files (`/workspace/*.py`, notes, exploits) | Intermediate reasoning and analysis |
 | Memory files (`MEMORY.md`, topic files) | Payload bytes in conversation history |
@@ -109,7 +109,7 @@ Auto-compaction cannot be fully replaced — disabling it causes "prompt is too 
 ### Token Budget Reality (200K Window)
 
 | Component | Tokens | % |
-| -----------|--------|---|
+| ----------- | -------- | --- |
 | System prompt | ~2.7K | 1.3% |
 | Built-in tools | ~16.8K | 8.4% |
 | MCP tool definitions (kali, neo4j, etc.) | ~10-20K | 5-10% |
@@ -166,6 +166,7 @@ The PreCompact hook fires before every compaction (auto or manual). It cannot bl
 5. Never writes intel TO Neo4j (beyond the compaction_event marker) — only reads
 
 **Config** (already set in `.claude/settings.json`):
+
 ```json
 {
   "hooks": {
@@ -183,6 +184,7 @@ The PreCompact hook fires before every compaction (auto or manual). It cannot bl
 `"matcher": ""` catches ALL compactions (auto + manual).
 
 **Post-compact recovery flow:**
+
 ```
 Compaction fires
   -> pre-compact-save.sh queries Neo4j -> writes compact-state.md
@@ -207,7 +209,7 @@ If you disable auto-compact, you MUST manually `/compact` before context fills o
 ### Context Quality Degradation Zones
 
 | Usage % | Zone | Behavior |
-|---------|------|----------|
+| --------- | ------ | ---------- |
 | 0-50% | Green | Full precision, all details retained |
 | 50-70% | Yellow | Minor precision loss, good time for proactive compact |
 | 70-85% | Orange | Noticeable degradation, hallucination risk rises |
@@ -219,11 +221,13 @@ If you disable auto-compact, you MUST manually `/compact` before context fills o
 This error is **different from auto-compaction**. It means the total prompt (system + tools + CLAUDE.md + conversation) exceeded the model's hard limit. Once triggered, the session is **permanently dead** — every subsequent input returns the same error.
 
 **Causes:**
+
 - Auto-compact disabled + no manual compaction -> context fills to hard limit
 - Very large CLAUDE.md + many MCP servers + conversation history
 - Resuming an old session that's already near capacity
 
 **Prevention:**
+
 - Keep `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=70` as a safety net
 - Manually `/compact` at phase boundaries (the whole point of this skill)
 - Use `/clear` between completely unrelated tasks
@@ -233,7 +237,7 @@ This error is **different from auto-compaction**. It means the total prompt (sys
 ### Session Recovery Strategies
 
 | Situation | Action |
-|-----------|--------|
+| ----------- | -------- |
 | Session feels sluggish, losing context | `/compact` with targeted summary |
 | "Prompt is too long" error | `claude --continue` to resume in fresh session, or `claude --resume` to pick a session |
 | Switching from one HTB box to another | `/clear` (not compact — unrelated context is pure noise) |
@@ -253,7 +257,7 @@ When approaching context limits, use these to decide:
 ## Anti-Patterns
 
 | Anti-Pattern | Why It Hurts | Instead |
-|-------------|-------------|---------|
+| ------------- | ------------- | --------- |
 | Disabling auto-compact without discipline | "Prompt is too long" kills the session permanently | Keep auto at 70% as safety net, manual compact at phase boundaries |
 | Compacting without saving findings | Lose all discovered intel permanently | Always run pre-compact checklist, verify Neo4j has your data |
 | Compacting mid-exploit | Payload bytes get mangled in summary | Finish the attempt first, even if it fails |

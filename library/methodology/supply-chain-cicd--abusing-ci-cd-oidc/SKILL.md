@@ -135,6 +135,7 @@ aws iam get-role --role-name ci-deploy-role \
 ```
 
 **Vulnerable AWS trust policy:**
+
 ```json
 {
   "Effect": "Allow",

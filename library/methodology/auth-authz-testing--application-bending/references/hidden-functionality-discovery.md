@@ -13,10 +13,9 @@ Before enabling any match & replace rules:
 1. Browse entire application; document all visible pages, menus, buttons, API endpoints
 2. Save representative API responses, particularly:
 
-
- - User profile/settings endpoints (role, permissions, feature flags)
+- User profile/settings endpoints (role, permissions, feature flags)
 - Application configuration endpoints (global feature flags)
- - Navigation/menu endpoints (UI structure definitions)
+- Navigation/menu endpoints (UI structure definitions)
 
 1. Screenshot every page for comparison
 
@@ -25,6 +24,7 @@ Before enabling any match & replace rules:
 In captured responses, identify fields controlling rendering:
 
 **Boolean fields:**
+
 ```json
 {
   "isAdmin": false,
@@ -36,6 +36,7 @@ In captured responses, identify fields controlling rendering:
 ```
 
 **Enum/string fields:**
+
 ```json
 {
   "role": "viewer",
@@ -46,6 +47,7 @@ In captured responses, identify fields controlling rendering:
 ```
 
 **Array fields:**
+
 ```json
 {
   "permissions": ["read"],
@@ -55,6 +57,7 @@ In captured responses, identify fields controlling rendering:
 ```
 
 **Object fields:**
+
 ```json
 {
   "featureFlags": {
@@ -84,7 +87,7 @@ Systematically revisit every page:
 ### Step 5: Document Discovered Features
 
 | Discovery | API Endpoint | Method | Parameters | Auth Required? |
-| -----------|-------------|--------|-----------|----------------|
+| ----------- | ------------- | -------- | ----------- | ---------------- |
 | "Admin Panel" menu item | `/api/admin/dashboard` | GET | None | Test without auth |
 | "Export All" button | `/api/export?format=csv&all=true` | POST | format, scope | Test as low-priv user |
 | "User Management" page | `/api/admin/users` | GET | page, limit | Test without auth |

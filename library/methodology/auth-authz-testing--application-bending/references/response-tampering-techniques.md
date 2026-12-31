@@ -37,7 +37,7 @@ If server returns more data than UI intended: data exposure issue (server trusts
 Changing error responses to success reveals what happens when client believes operation succeeded:
 
 | Match | Replace | Discovery |
-| -------|---------|-----------|
+| ------- | --------- | ----------- |
 | `"error":true` | `"error":false` | Client may proceed to next step, revealing follow-up API calls |
 | `"status":"failed"` | `"status":"success"` | Client may display result data included alongside error |
 | `HTTP/1.1 422` | `HTTP/1.1 200` | Validation error hidden — client submits to next endpoint |
@@ -149,7 +149,7 @@ Location: https://app.example.com/callback?code=AUTH_CODE&state=STATE_VALUE
 ## Debug Header Injection
 
 | Header | Value | Purpose |
-| --------|-------|---------|
+| -------- | ------- | --------- |
 | `X-Debug` | `true` | Verbose error responses |
 | `X-Debug-Token` | `debug` | Framework debug toolbar |
 | `X-Request-Id` | `trace-me` | Request tracing |
@@ -160,7 +160,7 @@ Location: https://app.example.com/callback?code=AUTH_CODE&state=STATE_VALUE
 ## Decision Tree by Application Type
 
 | Application Type | Primary Technique | Reason |
-| -----------------|-------------------|--------|
+| ----------------- | ------------------- | -------- |
 | React/Angular/Vue SPA | Boolean/role flipping | UI rendering based on API data |
 | Server-rendered (Rails, Django) | Status code tampering | Server controls rendering; status codes gate pages |
 | Mobile API backend | Pagination manipulation | Mobile apps use smaller page sizes |

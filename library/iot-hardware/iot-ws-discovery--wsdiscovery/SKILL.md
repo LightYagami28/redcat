@@ -36,6 +36,7 @@ When the user asks to discover ONVIF devices, find network cameras, or scan for 
 ## What It Discovers
 
 The tool extracts and displays:
+
 - IP addresses and ports
 - Endpoint references (device UUIDs)
 - Device types
@@ -51,21 +52,25 @@ The tool extracts and displays:
 ## Examples
 
 Discover devices on a specific host:
+
 ```bash
 wsdiscovery 192.168.1.100
 ```
 
 Discover with full XML responses:
+
 ```bash
 wsdiscovery 192.168.1.100 -v
 ```
 
 Output device information as JSON:
+
 ```bash
 wsdiscovery 192.168.1.100 --format json
 ```
 
 Scan network broadcast address to find all devices:
+
 ```bash
 wsdiscovery 239.255.255.250
 ```

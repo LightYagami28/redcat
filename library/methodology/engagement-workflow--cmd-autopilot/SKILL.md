@@ -5,6 +5,7 @@ description: "Autonomous hunt orchestrator. INSATIABLE in --autonomous mode: enf
 Autonomous hunt on: $ARGUMENTS
 
 Parse flags from arguments:
+
 - `--interactive` (default): Pause after each validated finding for user review
 - `--autonomous`: Fully autonomous — no pauses, never auto-submits, produces ready-to-submit reports
 - `--20m-off`: Disable 20-minute rotation timer on hunters
@@ -26,6 +27,7 @@ ALL agents dispatched by this command MUST use  in the subagent dispatch tool ca
    - Credential usage restrictions
    - ANY other program-specific requirements
 4. Format the **policy preamble** — this block is injected into EVERY agent dispatch:
+
    ```
    POLICY CONSTRAINTS (VIOLATION = DISQUALIFICATION/BAN):
    SCOPE AND POLICY MUST BE OBEYED AT ALL TIMES.
@@ -34,9 +36,11 @@ ALL agents dispatched by this command MUST use  in the subagent dispatch tool ca
    ALL accounts MUST follow naming conventions.
    ALL testing MUST stay within scope boundaries.
    ```
+
 5. `uv run python3 ../../tools/brain.py brief <target>` — load existing knowledge
 6. If `--resume`: read brain for tested/exhausted/remaining targets, skip to HUNT LOOP
 7. Capture run metadata for the pre-completion gate and stash it in `.autopilot-run.env`:
+
    ```bash
    {
      echo "RUN_START_EPOCH=$(date +%s)"
@@ -73,7 +77,7 @@ testing. Brain entries claiming exhaustion via auxiliary agents will be
 rejected by the gate.
 
 | Class | Hunter agent | Skip only if (must cite surface-probe evidence) |
-|-------|--------------|--------------------------------------------------|
+| ------- | -------------- | -------------------------------------------------- |
 | idor | `idor-hunter` | No authenticated endpoints AND no object IDs in any URL/body |
 | xss-reflected | `xss-hunter` (subtype: reflected) | No reflected query/header/path values across method-matrix probes |
 | xss-stored | `xss-hunter` (subtype: stored) | No write surface (no comments, profiles, uploads, names, support form) |
@@ -130,6 +134,7 @@ PRE-COMPLETION GATE rejects the run.
 - **Per finding pipeline**: validator → browser-verifier (if client-side) → devil's advocate must all run
 
 Stopping early is allowed ONLY when:
+
 - Scope explicitly forbids further testing (policy.md), OR
 - Circuit breaker tripped (5 consecutive 403/429 → 60s backoff → rotate host, run continues elsewhere), OR
 - Context budget exhausted (> 60% used → checkpoint and request `--resume`), OR
@@ -137,10 +142,10 @@ Stopping early is allowed ONLY when:
 
 ## RECON (skip if `recon/` data < 7 days old)
 
-7. Dispatch `recon` agent (model: inherit) with policy preamble
-8. Brain update: `uv run python3 ../../tools/brain.py record <target> recon "<new endpoints, subdomains, tech stack>" "<recon summary>"`
-9. Increment subagent counter
-10. **Active recon depth (gated — every artifact below blocks completion unless a
+1. Dispatch `recon` agent (model: inherit) with policy preamble
+2. Brain update: `uv run python3 ../../tools/brain.py record <target> recon "<new endpoints, subdomains, tech stack>" "<recon summary>"`
+3. Increment subagent counter
+4. **Active recon depth (gated — every artifact below blocks completion unless a
     `recon-skip:<id> policy:<clause>` brain entry cites the policy clause that
     forbids it)**:
     - **DNS brute-force** with a region-aware wordlist into
@@ -160,15 +165,16 @@ Stopping early is allowed ONLY when:
 
 ## WAF/CF DETECTION (run once per target, cache in brain)
 
-10. Detect WAF and CF protection across live hosts:
+ 1. Detect WAF and CF protection across live hosts:
+
     ```bash
     for host in $(cat recon/live-hosts.txt | head -20); do
       WAF=$(curl -sI "$host" 2>/dev/null | grep -iE "cf-ray|cloudflare|x-sucuri|x-akamai|x-datadome|server: awselb" | head -1)
       [ -n "$WAF" ] && echo "$host: $WAF"
     done
     ```
-11. Record WAF map in brain: `uv run python3 ../../tools/brain.py record <target> waf-map "<host→waf mappings>" "<counts by waf vendor>"`
-12. If ANY hosts are CF-protected:
+ 2. Record WAF map in brain: `uv run python3 ../../tools/brain.py record <target> waf-map "<host→waf mappings>" "<counts by waf vendor>"`
+ 3. If ANY hosts are CF-protected:
     - Start camofox: `../../tools/camofox_ctl.sh status || ../../tools/camofox_ctl.sh start`
     - Verify stealth: check `/health` shows `browserRunning: true`
     - Record in brain: `camofox: running`
@@ -176,13 +182,13 @@ Stopping early is allowed ONLY when:
 
 ## RANK
 
-13. Dispatch `recon-ranker` agent (model: inherit) with:
+ 1. Dispatch `recon-ranker` agent (model: inherit) with:
     - Recon data + brain knowledge
     - WAF map (so ranker can factor CF-protection into P1/P2/Kill decisions)
     - Instruction: "CF-protected hosts WITH camofox available = P1 (competitive advantage). CF-protected hosts WITHOUT stealth browser = P2."
-14. Parse P1/P2/Kill list from agent output
-15. Brain update with ranking results
-16. Increment subagent counter
+ 2. Parse P1/P2/Kill list from agent output
+ 3. Brain update with ranking results
+ 4. Increment subagent counter
 
 ## SURFACE PROBE (mandatory for every P1 host before HUNT LOOP — no agent dispatch, just curl)
 
@@ -520,6 +526,7 @@ mode this contract was written to prevent.** For each marker:
      resulting capability and probe the next links
 3. After hunters return, record the battery result via the structured
    writer of choice. The brain marker MUST cover every dimension:
+
    ```bash
    uv run python3 ../../tools/brain.py record "$TARGET" recon \
      "adversarial-battery:$PATH" \
@@ -528,19 +535,22 @@ mode this contract was written to prevent.** For each marker:
       race:<done|signal>; chain-anchors:<done|signal:<which-anchor>>; \
       evidence:evidence/$TARGET/battery-<slug>.jsonl"
    ```
+
 4. If any hunter surfaces a confirmed finding, run it through the FINDING
    PIPELINE (Gate 1/2/3) before continuing. Battery completion does not
    replace per-finding validation.
 
 ## HUNT LOOP (for each P1 target)
 
-17. `uv run python3 ../../tools/brain.py brief <target>` — what's tested on this target?
-18. Tech stack detection:
+ 1. `uv run python3 ../../tools/brain.py brief <target>` — what's tested on this target?
+ 2. Tech stack detection:
+
     ```bash
     curl -sI https://<target> | grep -iE "server|x-powered-by|x-aspnet|x-runtime|x-generator"
     ```
-19. Check WAF status from brain for this specific host
-20. Build autonomous class hypotheses (MANDATORY):
+ 3. Check WAF status from brain for this specific host
+ 4. Build autonomous class hypotheses (MANDATORY):
+
     ```bash
     uv run python3 ../../tools/intel_engine.py classes \
       --tech-stack "<detected stack + recon hints>" \
@@ -549,8 +559,10 @@ mode this contract was written to prevent.** For each marker:
       --telemetry-path .autonomy-telemetry.json \
       --output CLASS_HYPOTHESES.md
     ```
+
     Use the ranked output to decide vuln class dispatch order.
-21. Allocate autonomous class budgets (MANDATORY):
+ 5. Allocate autonomous class budgets (MANDATORY):
+
     ```bash
     uv run python3 ../../tools/intel_engine.py budget \
       --tech-stack "<detected stack + recon hints>" \
@@ -560,6 +572,7 @@ mode this contract was written to prevent.** For each marker:
       --telemetry-path .autonomy-telemetry.json \
       --output CLASS_BUDGET.md
     ```
+
     Use this budget when deciding how many rounds to spend per vuln class.
 
 ## DEPTH ENGINE (mandatory before marking any class exhausted)
@@ -611,6 +624,7 @@ and after every hunter return, the following anti-shallow rules are in force:
     NOT write `coverage-<class>` markdown directly anymore — the gate
     rejects bare markers. Use the structured writer, which calls the
     exhaustion gate first and only writes if it passes:
+
     ```bash
     # dispatched class — most classes
     uv run python3 ../../tools/coverage_record.py \
@@ -626,11 +640,12 @@ and after every hunter return, the following anti-shallow rules are in force:
       --surface-status "no-signal|signal:<details>|candidate-dispatched:<hunter>" \
       --evidence evidence/<host>/surface/<probe>.txt
     ```
+
     The writer creates `evidence/<host>/coverage/<class>.json` and appends
     a `coverage-<class>` brain entry pointing at it. The hard gate prefers
     the JSON over the markdown line for substance checks.
 
-22. **Iterate the Canonical Hunter Class Set** (see EXHAUSTION CONTRACT — 26 classes). For
+13. **Iterate the Canonical Hunter Class Set** (see EXHAUSTION CONTRACT — 26 classes). For
     each class, you MUST either dispatch its specialized hunter OR record a
     `not-applicable: <class>` brain entry citing concrete surface-probe evidence
     (e.g., "no XML parsing surface — surface probe A returned no SOAP/SVG/SAML
@@ -668,6 +683,7 @@ and after every hunter return, the following anti-shallow rules are in force:
        - Include results in the hunter prompt
     b. **WAF-aware hunter prompt (ENFORCED when WAF detected on target):**
        Include in every hunter dispatch for WAF-protected targets:
+
        ```
        WAF DETECTED: <waf_name> on this target.
        Read `rules/waf-bypass-protocol.md` AND `rules/payloads.md` (WAF bypass
@@ -685,6 +701,7 @@ and after every hunter return, the following anti-shallow rules are in force:
        - "not vulnerable — WAF blocks attempts"
        - "curl returns 403 so the endpoint is not vulnerable"
        ```
+
     c. Dispatch specialized hunter agent (model: inherit) with:
        - Policy preamble
        - Writeup intelligence (techniques + payloads)
@@ -703,6 +720,7 @@ and after every hunter return, the following anti-shallow rules are in force:
          `privilege-escalation` — extract that class's anchors from
          `rules/chain-table.md` "Per-Class Chain Anchors" section and
          prepend this directive verbatim to the agent prompt:
+
          ```
          CHAIN-ANCHOR DIRECTIVE — this finding class sells low/N-A standalone.
          After confirming the bug, you MUST probe these chain anchors before
@@ -713,12 +731,14 @@ and after every hunter return, the following anti-shallow rules are in force:
          chain-builder. If all anchors fail → finding is informational; apply
          rules/never-submit.md. The chain is the report.
          ```
+
     d. After hunter returns:
        - Parse output for findings, tested endpoints, exhausted techniques,
          AND matrix coverage percentage. Reject shallow results:
          <25 attempts, <3 encoding-ladder steps, or missing differential
          evidence → re-dispatch same class with stricter instructions.
        - Run exhaustion gate before honoring any "exhausted" verdict:
+
          ```bash
          uv run python3 ../../tools/intel_engine.py exhaustion-gate \
            --attempts <count> \
@@ -727,23 +747,27 @@ and after every hunter return, the following anti-shallow rules are in force:
            --encoding-steps <count> \
            --differential-evidence
          ```
+
          If this command fails, do NOT mark exhausted — re-dispatch deeper.
        - If hunter signals a DIFFERENT vuln class → adaptive re-search:
          Call `search_techniques` + `search_payloads` for the new class →
          dispatch appropriate specialized hunter with new intelligence
        - Brain update for findings/exhausted entries: `uv run python3 ../../tools/brain.py record <target> <status> "<technique>" "<details>"`
        - Coverage update — use the structured writer, NOT bare brain.py:
+
          ```bash
          uv run python3 ../../tools/coverage_record.py \
            --host <host> --class <class> [dispatched flags OR --surface-status ...] \
            --evidence evidence/<host>/coverage/<class>-attempts.jsonl
          ```
+
          Refusal from coverage_record.py = stay in the loop, deepen the matrix.
        - If hunter reports WAF bypass results: `uv run python3 ../../tools/brain.py record <target> waf-bypass "<level: result pairs>" "<bypass details>"`
        - If a "potential" finding surfaces, dispatch a second-opinion
          specialist (dast-devils-advocate, or a sibling hunter) BEFORE
          advancing to the FINDING PIPELINE.
        - Record telemetry for reprioritization:
+
          ```bash
          uv run python3 ../../tools/intel_engine.py record-outcome \
            --vuln-class "<class>" \
@@ -752,9 +776,10 @@ and after every hunter return, the following anti-shallow rules are in force:
            --elapsed-minutes <minutes> \
            --telemetry-path .autonomy-telemetry.json
          ```
+
        - Increment subagent counter
 
-23. **CHAIN-PRESSURE CHECK (every subagent completion):**
+14. **CHAIN-PRESSURE CHECK (every subagent completion):**
     The chain_pressure_hook.py SubagentStop hook scans findings.json
     after every agent run and writes
     `.claude/agent-memory-local/chain-pending.md` if any feeder
@@ -767,9 +792,11 @@ and after every hunter return, the following anti-shallow rules are in force:
     a. `cat .claude/agent-memory-local/chain-pending.md 2>/dev/null` —
        check if pending list is non-empty.
     b. **Refresh chain plan** if list non-empty:
+
        ```bash
        uv run python3 ../../tools/chain_plan.py <target>
        ```
+
        Writes `evidence/<target>/CHAIN_PLAN.md` with 3-5 candidate
        next-links per feeder finding plus the agent to dispatch for
        each. Read before deciding what to chain.
@@ -789,19 +816,22 @@ and after every hunter return, the following anti-shallow rules are in force:
        resolved entries because they now have chain markers in
        findings.json.
 
-24. **FLUSH CYCLE (every 3 subagent completions):**
+15. **FLUSH CYCLE (every 3 subagent completions):**
     a. Full brain update — ensure all findings, endpoints, tech stack saved
     b. `uv run python3 ../../tools/global_brain.py sync-from-local`
     c. Refresh local autonomous surface ranking:
+
        ```bash
        uv run python3 ../../tools/intel_engine.py rank-surface \
          --endpoints-file recon/endpoints.txt \
          --tech-stack "<latest stack context>" \
          --output ATTACK_SURFACE_RANKING.md
        ```
+
     d. Re-dispatch `recon-ranker` agent (model: inherit) to re-rank surface
        (priorities shift as brain learns what's exhausted and what's confirmed)
     e. Refresh class hypotheses with latest telemetry:
+
        ```bash
        uv run python3 ../../tools/intel_engine.py classes \
          --tech-stack "<latest stack context>" \
@@ -809,6 +839,7 @@ and after every hunter return, the following anti-shallow rules are in force:
          --telemetry-path .autonomy-telemetry.json \
          --output CLASS_HYPOTHESES.md
        ```
+
     f. Context checkpoint — check context usage:
        - If > 60%: save full state to brain, print progress summary,
          tell user: "Context at X%. Run `/autopilot --resume` to continue in fresh context."
@@ -816,7 +847,7 @@ and after every hunter return, the following anti-shallow rules are in force:
 
 ## FINDING PIPELINE (when hunter reports a potential finding)
 
-24. **Gate 1: Validator — 7-Question Gate**
+ 1. **Gate 1: Validator — 7-Question Gate**
     Dispatch `validator` agent (model: inherit) with finding details.
 
     - If **KILL** → brain update with reason, skip to next hunter. Done.
@@ -824,7 +855,7 @@ and after every hunter return, the following anti-shallow rules are in force:
     - If **DOWNGRADE** → note adjusted severity, continue pipeline at lower severity.
     - If **PASS** → continue to Gate 2.
 
-25. **Gate 2: Browser Verification (MANDATORY for client-side findings)**
+ 2. **Gate 2: Browser Verification (MANDATORY for client-side findings)**
 
     Classify the finding's vuln class:
     - **Client-side** (requires browser verification): XSS-reflected, XSS-stored, XSS-DOM, prototype pollution, postMessage, DOM clobbering, CSS injection with JS impact, open redirect with token in URL
@@ -846,7 +877,7 @@ and after every hunter return, the following anti-shallow rules are in force:
     **A client-side finding that skips browser verification MUST NOT reach /report.
     This is non-negotiable. Curl reflection alone is not XSS.**
 
-26. **Gate 3: Devil's Advocate — Adversarial Severity Check**
+ 3. **Gate 3: Devil's Advocate — Adversarial Severity Check**
 
     Dispatch `dast-devils-advocate` agent (model: inherit) with:
     - The finding (with browser verification results if applicable)
@@ -862,14 +893,16 @@ and after every hunter return, the following anti-shallow rules are in force:
     - **BLOCK** → missing verification. Should not happen if Gates 1-2 ran correctly.
       If it does: dispatch the missing verifier, then re-run Gate 3.
 
-27. **Reporting Pipeline (finding survived all gates)**
+ 4. **Reporting Pipeline (finding survived all gates)**
 
     a. Build autonomous chain plan first:
+
        ```bash
        uv run python3 ../../tools/intel_engine.py chain-plan \
          --capability-file .claude/agent-memory-local/brain/patterns/capability-graph.json \
          --output CHAIN_PLAN.md
        ```
+
     b. Dispatch `chain-builder` agent (model: inherit) with:
        - Confirmed finding at FINAL severity (after all adjustments)
        - `rules/chain-table.md` content
@@ -893,6 +926,7 @@ and after every hunter return, the following anti-shallow rules are in force:
          - PoC is reproducible (not just described)
          - CVSS vector matches the ACTUAL impact (not theoretical)
     g. Run evidence sufficiency score before finalizing report:
+
        ```bash
        uv run python3 ../../tools/intel_engine.py evidence-score \
          --has-http-pair \
@@ -902,12 +936,14 @@ and after every hunter return, the following anti-shallow rules are in force:
          --has-harm-artifact \
          --chain-depth <n>
        ```
+
        If result is DOWNGRADE/KILL, adjust severity or drop the report.
     h. Brain update: confirmed finding with report path
        `uv run python3 ../../tools/brain.py record <target> confirmed "<finding>" "<report path, severity, gates passed>"`
        `uv run python3 ../../tools/brain.py capability <target> "<capability gained>" --source "<finding id>" --confidence 0.9 --details "<proof>"`
 
     i. If `--interactive` mode: pause here, show finding + gate results to user:
+
        ```
        FINDING: [title]
        Severity: [original] → [final after gates]
@@ -920,9 +956,9 @@ and after every hunter return, the following anti-shallow rules are in force:
        [Submit / Skip / Edit]
        ```
 
-28. After all vuln classes tested on target:
+ 5. After all vuln classes tested on target:
     `uv run python3 ../../tools/brain.py record <target> exhausted "all classes tested" "<final coverage summary>"`
-29. Next P1 target → back to step 17
+ 6. Next P1 target → back to step 17
 
 ## PRE-COMPLETION GATE (mandatory; blocks COMPLETION until ALL pass)
 
@@ -1009,10 +1045,11 @@ uv run python3 ../../tools/brain.py record <target> coverage-final \
 
 ## COMPLETION
 
-30. Stop camofox if running: `../../tools/camofox_ctl.sh stop`
-31. Final brain sync: `uv run python3 ../../tools/brain.py log` + `uv run python3 ../../tools/global_brain.py sync-from-local`
-32. Final surface re-rank: dispatch `recon-ranker` agent to show remaining surface
-33. Print summary:
+ 1. Stop camofox if running: `../../tools/camofox_ctl.sh stop`
+ 2. Final brain sync: `uv run python3 ../../tools/brain.py log` + `uv run python3 ../../tools/global_brain.py sync-from-local`
+ 3. Final surface re-rank: dispatch `recon-ranker` agent to show remaining surface
+ 4. Print summary:
+
     ```
     AUTOPILOT SESSION COMPLETE
     ══════════════════════════

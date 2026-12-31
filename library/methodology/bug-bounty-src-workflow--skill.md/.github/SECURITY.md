@@ -3,7 +3,7 @@
 ## Supported Versions
 
 | Version | Supported |
-| :---|:---|
+| :--- | :--- |
 | v5.x (latest) | Yes |
 | v4.x | Critical fixes only |
 | < v4.0 | No |

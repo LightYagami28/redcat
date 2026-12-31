@@ -16,7 +16,7 @@ Identify the script first, the language second, the country third. Most errors
 happen because someone skipped to the third step.
 
 | What you see | Implies |
-| ---|---|
+| --- | --- |
 | Latin with `ș ț ă î â` | Romanian — Romania or Moldova. |
 | Latin with `ő ű` | Hungarian. With `ą ę ł ń ś ź ż` — Polish. With `ě š č ř ž ů` — Czech. With `ĺ ľ ŕ ô` — Slovak. |
 | Latin with `å ä ö` | Swedish or Finnish. With `å æ ø` — Norwegian or Danish. Finnish shows very long words and doubled vowels. |
@@ -73,7 +73,7 @@ character grouping. Plate design changes over decades, so a plate also dates a
 vehicle and therefore bounds the photograph.
 
 | Feature | Implies |
-|---|---|
+| --- | --- |
 | Blue vertical band with a circle of stars and a one-to-three-letter code | EU or EU-aligned. The code is the country. |
 | White front and yellow rear | UK, and a few others. Yellow front *and* rear is the Netherlands and Luxembourg. |
 | Long narrow plate, white with black, plus a small flag band | Russia, Belarus, Kazakhstan and neighbours. Regional number in the right-hand block. |
@@ -137,7 +137,7 @@ Poles are the most underused clue in the frame. They are cheap, long-lived,
 installed to a national standard, and visible in almost every outdoor photo.
 
 | Feature | Implies |
-|---|---|
+| --- | --- |
 | Wooden poles, pole-mounted cylindrical transformers, many separate conductors | North America. Cylindrical "can" transformers hung on the pole are a strong North American and Philippine indicator. |
 | Concrete poles, prestressed, often with a slight taper and visible casting marks | Eastern Europe, the post-Soviet states, Israel, much of Latin America, South and Southeast Asia. |
 | Concrete poles carrying an unusually dense mass of equipment, many small transformers, extensive cabling | Japan. Japanese distribution poles carry more visible hardware than anywhere else. |
@@ -249,7 +249,7 @@ An underused, quantitative clue. A dish points at a geostationary satellite, so:
 ## Buildings, roofs and utilities
 
 | Feature | Implies |
-|---|---|
+| --- | --- |
 | Terracotta pantiles or barrel tiles, low pitch | Mediterranean basin, Latin America, Middle East. |
 | Slate or dark tile, steep pitch | Northwestern Europe. Steepness tracks snow and rain load. |
 | Asphalt shingle | North America overwhelmingly. |

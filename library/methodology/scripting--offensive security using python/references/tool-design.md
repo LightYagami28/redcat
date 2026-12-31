@@ -34,7 +34,7 @@ For security tools, prefer libraries that are explicit about their behavior at t
 Common library choices by domain:
 
 | Domain | Recommended | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | Packet crafting | `scapy` | Requires root; powerful but verbose |
 | HTTP/HTTPS | `requests`, `httpx` | `httpx` for async or HTTP/2 |
 | HTML parsing | `beautifulsoup4` + `lxml` | Use `lxml` parser for speed |

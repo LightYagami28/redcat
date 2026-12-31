@@ -3,7 +3,7 @@
 Zero-day compensating controls bypass the standard Change Advisory Board (CAB) process under the Emergency Change procedure. Requirements for Emergency Change invocation:
 
 | Criterion | Required |
-|---|---|
+| --- | --- |
 | CVSS score >= 9.0 OR active exploitation confirmed in wild | Yes |
 | CISO or deputy authorization | Yes |
 | Rollback plan documented before deployment | Yes |

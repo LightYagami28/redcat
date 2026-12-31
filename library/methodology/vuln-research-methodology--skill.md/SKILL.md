@@ -107,6 +107,7 @@ Q5: What does the developer ASSUME? (the target)
 Ranked by real-world frequency and impact from 88,636 cases:
 
 **SSRF (Server-Side Request Forgery)**
+
 ```
 Pattern: User-controlled URL → server-side HTTP request
 Kill shot: No private IP filtering on outbound requests
@@ -125,6 +126,7 @@ Signals (from error messages):
 ```
 
 **Missing Auth / Broken Access Control**
+
 ```
 Pattern: Endpoint registered outside auth middleware
 Kill shot: Unauthenticated endpoint performs privileged operation
@@ -137,6 +139,7 @@ Hunt for:
 ```
 
 **Logic Bugs (highest creativity required)**
+
 ```
 Pattern: Operation ordering violations
 Kill shot: State mutation before validation
@@ -156,6 +159,7 @@ The normalization family:
 ```
 
 **Injection (the classics, still everywhere)**
+
 ```
 SQL:  Parameters concatenated into queries (not parameterized)
 CMD:  User input in exec/system/popen without shell escaping
@@ -171,6 +175,7 @@ Bypass toolkit (from 27,732 real SQL injection cases):
 ```
 
 **Cryptographic Misuse**
+
 ```
 Pattern: Crypto API used incorrectly
 Kill shot: Predictable tokens, weak randomness, key reuse
@@ -267,6 +272,7 @@ Maintain:
 ### 4.1 PoC Requirements
 
 Every PoC MUST:
+
 ```
 1. Be HARMLESS — demonstrate the vulnerability without causing damage
 2. Be REPRODUCIBLE — include exact commands, not pseudocode
@@ -570,7 +576,7 @@ NOVELTY & CLASSIFICATION:
 ## Red Flags: STOP and Reconsider
 
 | You're thinking... | Reality |
-| ---|---|
+| --- | --- |
 | "I verified it statically, that's enough" | No. If it doesn't work against a running system, it doesn't ship. |
 | "Root can read secret data — CRITICAL!" | Root is inside the trust boundary. By-design. |
 | "Same key = same output — key reuse vuln!" | That's the mathematical definition of the algorithm. |

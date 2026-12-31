@@ -1,7 +1,7 @@
 # Tool Integration
 
 | Tool | Integration Purpose | Data Flow Direction |
-| ---|---|---|
+| --- | --- | --- |
 | Cobalt Strike (reference) | C2 architecture and beacon configuration planning | Read — technique reference only |
 | Metasploit (reference) | Exploitation technique planning | Read — technique reference only |
 | BloodHound (via attack-path-analysis) | AD lateral movement path data | Receive from attack-path-analysis |

@@ -33,7 +33,7 @@ curl -sk https://TARGET/owa -D- | grep -i "x-owa-version\|x-feserver"
 ### 0.2 版本与补丁判断
 
 | Build 版本 | Exchange 版本 | 关键 CVE |
-|------------|---------------|----------|
+| ------------ | --------------- | ---------- |
 | 15.0.x | Exchange 2013 | ProxyLogon, ProxyShell |
 | 15.1.x | Exchange 2016 | ProxyLogon, ProxyShell, ProxyNotShell |
 | 15.2.x | Exchange 2019 | ProxyLogon, ProxyShell, ProxyNotShell |

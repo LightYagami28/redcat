@@ -21,22 +21,30 @@ Wraps Plaso (log2timeline/psort) via subprocess for forensic super-timeline gene
 ## Core Functions
 
 ### `run_log2timeline(image_path, storage_file, parsers, filter_file)`
+
 Executes log2timeline.py to parse a disk image into a Plaso storage file.
+
 - **Parameters**: `image_path` (str), `storage_file` (str), `parsers` (str, optional), `filter_file` (str, optional)
 - **Timeout**: 7200 seconds (2 hours)
 - **Returns**: `dict` with command, returncode, stdout, stderr
 
 ### `run_psort_export(storage_file, output_file, output_format, date_filter)`
+
 Exports timeline from Plaso storage to CSV, JSONL, or dynamic format.
+
 - **Formats**: `l2tcsv`, `json_line`, `dynamic`
 - **Returns**: `dict` with command, returncode, output_file
 
 ### `create_filter_file(filter_path, paths)`
+
 Generates a Plaso filter file targeting key forensic artifacts.
+
 - **Default paths**: winevt, Prefetch, NTUSER.DAT, Chrome, Firefox, MFT, USN Journal, registry
 
 ### `analyze_timeline_csv(csv_path, max_rows)`
+
 Statistical analysis of exported timeline: source distribution and hourly activity spikes (>3x average).
+
 - **Returns**: `dict` with `total_events`, `source_counts`, `spike_hours`, `avg_events_per_hour`
 
 ### `generate_incident_window(storage_file, output_dir, start_date, end_date)`
@@ -44,6 +52,7 @@ Statistical analysis of exported timeline: source distribution and hourly activi
 Exports events within a specific date range for focused analysis.
 
 ### `full_pipeline(image_path, output_dir, parsers, start_date, end_date)`
+
 End-to-end pipeline: log2timeline -> psort export -> CSV analysis -> incident window -> JSONL export.
 
 ## Default Parsers
@@ -62,7 +71,7 @@ python agent.py /cases/evidence.dd /cases/timeline/ "2024-01-15 00:00:00" "2024-
 ## Output Files
 
 | File | Format | Purpose |
-|------|--------|---------|
+| ------ | -------- | --------- |
 | evidence.plaso | SQLite | Plaso intermediate storage |
 | full_timeline.csv | L2T CSV | Complete super-timeline |
 | incident_window.csv | L2T CSV | Filtered incident period |

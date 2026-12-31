@@ -1,6 +1,6 @@
 # RFC 3986 — URI Generic Syntax (Security-Focused Extract)
 
-> Full spec: RFC 3986 (https://www.rfc-editor.org/rfc/rfc3986)
+> Full spec: RFC 3986 (<https://www.rfc-editor.org/rfc/rfc3986>)
 > Sections: 2 (Characters), 3 (Syntax Components), 4 (Usage), 5.2 (Relative Resolution), 5.2.4 (Remove Dot Segments), 6 (Normalization/Comparison), 7 (Security), Appendix A (ABNF), Appendix B (Parsing Regex)
 
 ## 2. Characters
@@ -35,7 +35,7 @@ Implementations must not encode/decode same string more than once — risks misi
 
 Component diagram:
  Foo://example.com:8042/over/there?name=ferret#nose
- \_/ \______________/\_________/ \_________/ \__/
+ \_/ \______________/\_********/ \_********/ \__/
  scheme   authority      path        query   fragment
 
 ### 3.1. Scheme
@@ -77,10 +77,10 @@ Omit `:port` if empty or default.
 ### 3.3. Path
 
  Path-abempty = *( "/" segment )
- Path-absolute = "/" [ segment-nz *( "/" segment ) ]
+ Path-absolute = "/" [ segment-nz _( "/" segment ) ]
  Segment = *pchar
  Segment-nz = 1*pchar
- Segment-nz-nc = 1*( unreserved / pct-encoded / sub-delims / "@" )
+ Segment-nz-nc = 1_( unreserved / pct-encoded / sub-delims / "@" )
  Pchar = unreserved / pct-encoded / sub-delims / ":" / "@"
 
 `.` and `..` (**dot-segments**) interpreted within path hierarchy, removed during resolution (Section 5.2).
@@ -141,24 +141,25 @@ Removes `.`/`..` complete path segments:
 
 1. Init input buffer with path components, output buffer empty.
 2. While input not empty:
- - A. Input begins `../` or `./` → remove prefix
- - B. Input begins `/./` or `/.` (complete segment) → replace prefix with `/`
- - C. Input begins `/../` or `/..` (complete segment) → replace with `/` + remove last output segment
- - D. Input is only `.` or `..` → remove
- - E. Move first segment from input to output
-3. Return output.
+
+- A. Input begins `../` or `./` → remove prefix
+- B. Input begins `/./` or `/.` (complete segment) → replace prefix with `/`
+- C. Input begins `/../` or `/..` (complete segment) → replace with `/` + remove last output segment
+- D. Input is only `.` or `..` → remove
+- E. Move first segment from input to output
+1. Return output.
 
 Example:
  Input: /a/b/c/./../../g
  Result: /a/g
 
 `..` cannot change authority. Excess `..` removed:
- "../../../g" = "http://a/g"
- "../../../../g" = "http://a/g"
+ "../../../g" = "<http://a/g>"
+ "../../../../g" = "<http://a/g>"
 
 `..` only removed as complete segment:
- "g." = "http://a/b/c/g." (dot is part of segment)
- "..g" = "http://a/b/c/..g" (dot-dot is part of segment)
+ "g." = "<http://a/b/c/g>." (dot is part of segment)
+ "..g" = "<http://a/b/c/..g>" (dot-dot is part of segment)
 
 ### 5.3. Component Recomposition
 
@@ -181,7 +182,7 @@ Identical strings = equivalent.
 #### 6.2.3. Scheme-Based Normalization
 
 `http` default port 80, empty path = `/`. Equivalent:
- http://example.com ≡ http://example.com/ ≡ http://example.com:/ ≡ http://example.com:80/
+ <http://example.com> ≡ <http://example.com/> ≡ <http://example.com:/> ≡ <http://example.com:80/>
 
 `http://example.com/?` ≠ `http://example.com/`.
 
@@ -200,6 +201,7 @@ Apps should prevent dereference of well-known ports (0-1023) unless protocol mat
 ### 7.4. Rare IP Address Formats
 
 URI grammar only allows dotted-decimal IPv4, but `gethostbyname()`/`inet_aton()` accept more:
+
 - **Dotted three numbers**: last = 16-bit (Class B)
 - **Dotted two numbers**: last = 24-bit (Class A)
 - **Single number**: 32-bit
@@ -222,30 +224,30 @@ Security risk if filtering by IP string. Convert to numeric, filter on value.
  Relative-part = "//" authority path-abempty / path-absolute / path-noscheme / path-empty
  Scheme = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." )
  Authority = [ userinfo "@" ] host [ ":" port ]
- Userinfo = *( unreserved / pct-encoded / sub-delims / ":" )
+ Userinfo =*( unreserved / pct-encoded / sub-delims / ":" )
  Host = IP-literal / IPv4address / reg-name
  Port = *DIGIT
- Reg-name = *( unreserved / pct-encoded / sub-delims )
+ Reg-name =*( unreserved / pct-encoded / sub-delims )
  Path-abempty = *( "/" segment )
- Path-absolute = "/" [ segment-nz *( "/" segment ) ]
+ Path-absolute = "/" [ segment-nz*( "/" segment ) ]
  Path-noscheme = segment-nz-nc *( "/" segment )
- Path-rootless = segment-nz *( "/" segment )
+ Path-rootless = segment-nz _( "/" segment )
  Path-empty = 0<pchar>
  Segment = *pchar
  Segment-nz = 1*pchar
- Segment-nz-nc = 1*( unreserved / pct-encoded / sub-delims / "@" )
+ Segment-nz-nc = 1_( unreserved / pct-encoded / sub-delims / "@" )
  Pchar = unreserved / pct-encoded / sub-delims / ":" / "@"
- Query = *( pchar / "/" / "?" )
- Fragment = *( pchar / "/" / "?" )
+ Query =*( pchar / "/" / "?" )
+ Fragment = _( pchar / "/" / "?" )
  Pct-encoded = "%" HEXDIG HEXDIG
  Unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
  Reserved = gen-delims / sub-delims
  Gen-delims = ":" / "/" / "?" / "#" / "[" / "]" / "@"
- Sub-delims = "!" / "$" / "&" / "'" / "(" / ")" / "*" / "+" / "," / ";" / "="
+ Sub-delims = "!" / "$" / "&" / "'" / "(" / ")" / "_" / "+" / "," / ";" / "="
 
 ## Appendix B. Parsing URI Reference with Regular Expression
 
- ^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?
+ ^(([^:/?#]+):)?(//([^/?#]_))?([^?#]_)(\?([^#]_))?(#(._))?
 
  $2 = scheme
  $4 = authority

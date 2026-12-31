@@ -1,13 +1,14 @@
 <!-- ../compliance/pci-dss-4.0.1.md -->
 ---
+
 name: pci-dss-4.0.1
-description: PCI Data Security Standard, version 4.0.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v3.2.1 Req 2.4) is a citation-verifier quarantine reason.
+description: PCI Data Security Standard, version 4.0.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v3.2.1 Req 2.4) is a citation-verifier quarantine reason
 ---
 
 # PCI DSS v4.0.1
 
 **Published:** June 2024 (errata revision of v4.0; v4.0 originally March 2022)
-**Source:** https://www.pcisecuritystandards.org/document_library/
+**Source:** <https://www.pcisecuritystandards.org/document_library/>
 **Pinned version:** 4.0.1
 
 ## Controls cited by our detectors
@@ -15,7 +16,7 @@ description: PCI Data Security Standard, version 4.0.1, published June 2024. Use
 Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any requirement NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
-|---|---|---|
+| --- | --- | --- |
 | Req 1 | Install and Maintain Network Security Controls | allow-public-source |
 | Req 1.2.1 | Configuration standards for NSC rulesets are defined, implemented, and maintained | any-any-broadness, allow-any-ip, allow-any-protocol, allow-icmp, default-deny-presence, port-range-too-broad, rules-end-with-drop-all-and-log |
 | Req 1.2.5 | Ports, protocols, and services allowed are identified, approved, and have documented business justification | public-source-allow |

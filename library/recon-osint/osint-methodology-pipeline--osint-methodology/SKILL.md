@@ -69,6 +69,7 @@ triggers:
 ## 0. When to use this skill / When NOT
 
 **Use this skill when:**
+
 - Planning or executing external reconnaissance against an authorized target (red team, bug bounty in-scope, ASM engagement).
 - Mapping an organization's external attack surface end-to-end (subdomains → assets → exposure → attack paths).
 - Investigating a person, entity, or threat actor where evidence discipline matters.
@@ -108,7 +109,7 @@ Once authorization is asserted, proceed without re-asking. If the user explicitl
 Every assertion you make during an engagement should carry a confidence level. Three levels:
 
 | Level | Meaning | Examples |
-| ---|---|---|
+| --- | --- | --- |
 | **TENTATIVE** | Plausible based on indirect evidence; unverified. | Snippet-only Google dork match; email pattern inferred from name; subdomain returned by one passive source only; favicon-hash overlap (two hosts share a favicon — could be shared infra, could be a coincidence). |
 | **FIRM** | Directly observed but uncorroborated. | Subdomain that resolves to an IP; HEAD-confirmed bucket exists (private); CT-log entry shows certificate; Shodan banner returned. |
 | **CONFIRMED** | Multiple independent corroborations OR directly verified. | Live-validated PMAK token (read-only `/me` returned 200); breach corpus + crt.sh + DNS all agree; bucket listable AND files retrievable; user enumerated AND password reset flow returns valid hint. |
@@ -120,7 +121,7 @@ Every assertion you make during an engagement should carry a confidence level. T
 Confidence isn't static — every TENTATIVE asset should have a documented path to FIRM and to CONFIRMED. Use these per-asset-type rules.
 
 | Asset type | TENTATIVE → FIRM | FIRM → CONFIRMED |
-|---|---|---|
+| --- | --- | --- |
 | **Subdomain** | Returned by ≥2 independent passive sources, OR DNS A/AAAA/CNAME resolves successfully. | Serves on a standard port (80/443/22/etc.) AND HTTP banner / TLS cert / SSH banner returned. |
 | **IP** | Discovered via ≥2 sources (passive DNS, ASN lookup, Shodan). | Active probe responds (TCP SYN-ACK on at least one port, or ICMP echo reply). |
 | **WebApp** | URL extracted from JS / API / archive but not yet hit. | HTTP request returns 2xx/3xx/4xx (any non-network-error response) AND content-length > 0. |
@@ -201,6 +202,7 @@ When citing a source in your output, prefer durable references (CVE, vendor advi
 A sock puppet is a fake account that cannot be linked to you. Build a posting history, age the account, use it from a separate browser profile.
 
 Resources & techniques:
+
 - Persona generation: [Fake Name Generator](https://www.fakenamegenerator.com/), [This Person Does Not Exist](https://thispersondoesnotexist.com/).
 - Browser isolation: [Firefox Multi-Account Containers](https://addons.mozilla.org/firefox/addon/multi-account-containers/), or dedicated profiles per persona.
 - Disposable phone numbers: Burner, Silent Link (some platforms reject VoIP — keep a backlog of numbers).
@@ -210,6 +212,7 @@ Resources & techniques:
 - Personas should look like real low-engagement accounts: profile photo (synthetic), bio, a few low-effort posts spread across weeks before the persona is "used."
 
 References:
+
 - [Effective Sock Puppets](https://medium.com/@unseeable06/creating-an-effective-sock-puppet-for-your-osint-investigation-95fdbb8b075a)
 - [Ultimate Guide to Sock Puppets](https://osintteam.blog/the-ultimate-guide-to-sockpuppets-in-osint-how-to-create-and-utilize-them-effectively-d088c2ed6e36)
 
@@ -218,7 +221,7 @@ References:
 Every probe leaves a footprint. Tag every operation in your notes with a detectability level so you can reason about the SIEM trail you're leaving on the target's side.
 
 | Tag | Examples |
-|---|---|
+| --- | --- |
 | **Low** | Passive Shodan InternetDB; CT-log queries (crt.sh); Wayback CDX; passive DNS (SecurityTrails); Hunter.io email enrichment; HTTP HEAD on public buckets; `getuserrealm.srf`; Microsoft OIDC metadata fetch. |
 | **Medium** | Microsoft `GetCredentialType` user-enum; Okta `/api/v1/authn` user-enum; Postman API key validation; AWS `sts:GetCallerIdentity` (logs to CloudTrail); Slack `auth.test`; full-page screenshots; Swagger/GraphQL probes against a 28/13-path wordlist; targeted favicon-hash + JARM fingerprinting. |
 | **High** | Active port scans (naabu / masscan / nmap); Nuclei full template runs against production; subdomain brute-force at scale; APK download from third-party mirrors; deep-mode user enumeration past N attempts per tenant; SMTP `RCPT TO` enumeration; web fuzzing (ffuf/gobuster). |
@@ -232,6 +235,7 @@ When working with a client, document the operations actually run and their detec
 When you discover a credential in the wild (a leaked API key, a sourcemap-exposed token, a hard-coded PMAK in a public Postman workspace), you may want to confirm it's live. Do this with **read-only validators only**.
 
 Discipline:
+
 - Read-only endpoint only (e.g., `/me`, `/whoami`, `auth.test`, `sts:GetCallerIdentity`).
 - Never use the validated credential to create, modify, delete, or send anything.
 - Tag the validation attempt with detectability — every validator generates an audit-log entry on the provider side.
@@ -265,6 +269,7 @@ Your probes will eventually hit detection. Recognize the signs and back off **be
 6. **Document and consult.** If you've hit (3) WAF, (4) status drift, or (8) direct contact, **stop active probing and consult the engagement lead**. Continued probing past these signals risks scope violation.
 
 **Persona / IP rotation rules:**
+
 - Never rotate persona to one that's been used in a prior engagement against the same target.
 - Use residential proxies (Bright Data, Smartproxy, IPRoyal) for high-detectability work — but be aware they're sometimes IP-blocklisted by Cloudflare.
 - Tor exit nodes are useful for **passive lookups** (CT logs, archive sites) but are blocked by most active-probe targets.
@@ -272,6 +277,7 @@ Your probes will eventually hit detection. Recognize the signs and back off **be
 - Document every rotation with timestamp + reason; reviewers will ask.
 
 **Don't:**
+
 - Don't try to "outsmart" a confirmed WAF block by sending more aggressive payloads. That's how clients get extra logs and how you get caught.
 - Don't switch source IPs to evade an explicit block-list — that crosses into evasion territory and may breach the rules of engagement.
 - Don't ignore signals because the dashboard says "still up." The probe is being silently logged; the response will come later.
@@ -283,6 +289,7 @@ Your probes will eventually hit detection. Recognize the signs and back off **be
 A 5-stage pipeline for any authorized external assessment. Stages are sequential; modules within a stage can run concurrently.
 
 ### Stage 1 — Seed Discovery
+
 Establish the ground truth of who/what the target is.
 
 - WHOIS on the seed domain (registrant, dates, name servers).
@@ -291,6 +298,7 @@ Establish the ground truth of who/what the target is.
 - Certificate Transparency history for the root domain (crt.sh, Censys).
 
 ### Stage 2 — Asset Expansion
+
 Discover everything that might belong to the target.
 
 - Subdomain enumeration (passive sources first: crt.sh, VirusTotal, AlienVault OTX, Shodan, then permutations and bruteforce).
@@ -302,6 +310,7 @@ Discover everything that might belong to the target.
 - LinkedIn employee enumeration → email-pattern derivation.
 
 ### Stage 3 — Enrichment
+
 Add depth to the discovered assets.
 
 - Port + service detection (Shodan InternetDB free → naabu/masscan if authorized).
@@ -323,6 +332,7 @@ Add depth to the discovered assets.
 - Job posting harvest for tech-stack inference.
 
 ### Stage 4 — Exposure Analysis
+
 Convert assets into findings.
 
 - Nuclei (15 always-on built-in checks + optional binary).
@@ -332,6 +342,7 @@ Convert assets into findings.
 - Vulnerability prioritization (CVE × EPSS × CISA KEV × public-POC availability — see §28).
 
 ### Stage 5 — Reporting
+
 Make the work usable.
 
 - Risk scoring per finding (CVSS + program-specific weights).
@@ -364,7 +375,7 @@ When budget is constrained, work in this order:
 Stage and asset count drive how long a recon takes. Rough estimates (single operator on a typical SaaS-style target):
 
 | Stage | Small org (<100 employees) | Medium (100–1K) | Large (1K+) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1. Seed discovery | 30 min | 30 min | 30 min |
 | 2. Asset expansion | 1–2 h | 2–4 h | 4–8 h |
 | 3. Enrichment (per 100 alive webapps) | ~1 h | ~1 h | ~1 h |
@@ -380,6 +391,7 @@ Stage and asset count drive how long a recon takes. Rough estimates (single oper
 - **Ongoing monitoring (weekly diff)** — re-run Stages 1–3 weekly; diff against baseline; alert on new asset / new finding / asset disappeared.
 
 **When to abort early:**
+
 - After Stage 1 if scope is wrong (target turns out to be subsidiary of unrelated corp; rules of engagement need clarification).
 - After Stage 2 if attack surface is below threshold (no public webapps + no exposed services + no leaked emails → little to find externally).
 - During any stage if you hit the WAF / detection signs in §6.4.
@@ -393,7 +405,7 @@ Treat every discovery as a typed asset in a graph, not a free-floating string.
 ### 8.1 Asset Taxonomy (29 types)
 
 | Category | Asset Types |
-|---|---|
+| --- | --- |
 | **DNS / Network** | `domain`, `subdomain`, `ip`, `netblock`, `asn` |
 | **Service** | `port`, `service`, `certificate` |
 | **Identity** | `email`, `person`, `credential` |
@@ -407,6 +419,7 @@ Treat every discovery as a typed asset in a graph, not a free-floating string.
 ### 8.2 Asset Schema
 
 Every asset carries:
+
 - `type` — one of the 29 above.
 - `key` — unique dedup id (typed prefix, e.g. `sub:api.example.com`, `email:alice@example.com`).
 - `value` — the actual string/object.
@@ -454,7 +467,7 @@ When you have a mixed bag of assets and limited probe budget, prioritize by what
 **Email priority by role hint:**
 
 | Role indicator | Priority | Why |
-|---|---|---|
+| --- | --- | --- |
 | `ceo@`, `cfo@`, `cto@`, `ciso@` | HIGHEST | Exec accounts have highest breach value (BEC, finance authority, board access). |
 | `it@`, `helpdesk@`, `support@`, `security@` | HIGH | IT/security accounts have privileged tool access; helpdesk accounts handle reset workflows. |
 | `dev`, `engineer`, `architect`, `dba` | MEDIUM | Developer accounts often have GitHub / cloud / CI access. |
@@ -481,6 +494,7 @@ Severity is operational, not subjective. Use these anchors:
 Pre-auth code execution, confirmed valid credentials, listable production data, fundamental trust violations.
 
 Examples:
+
 - `.git/config` exposed on production webapp (full source-code disclosure).
 - `/.env` exposed (credentials in plaintext, often DB / cloud / API).
 - Spring Boot `/actuator/env` or `/actuator/heapdump` reachable unauthenticated.
@@ -504,6 +518,7 @@ Examples:
 Significant exposure but not yet RCE; clear path to escalation; high-value information disclosure.
 
 Examples:
+
 - Public secret in a GitHub repo (PAT, AWS key, Slack token, etc.).
 - Sourcemap (`.js.map`) accessible — full original-source disclosure of frontend.
 - Open GraphQL introspection on production (full schema leaked → mutations to enum).
@@ -523,6 +538,7 @@ Examples:
 Information disclosure, hardening gaps, brute-force exposure.
 
 Examples:
+
 - Missing security headers on standard pages: HSTS, CSP.
 - Apache `/server-status` or `/server-info` reachable.
 - `phpinfo()` or `/info.php` reachable on dev/staging only.
@@ -542,6 +558,7 @@ Examples:
 Cosmetic or marginal hardening gaps.
 
 Examples:
+
 - Missing `X-Frame-Options`.
 - Missing `X-Content-Type-Options`.
 - `.DS_Store` exposed.
@@ -556,6 +573,7 @@ Examples:
 Worth recording, no action required immediately.
 
 Examples:
+
 - Missing `Referrer-Policy` / `Permissions-Policy`.
 - Discovered `/.well-known/security.txt`.
 - `robots.txt` reveals interesting paths.
@@ -580,7 +598,7 @@ Examples:
 Existing investigative work (threat-actor research, doxxing investigations, attribution) operates under different posture than offensive recon. Switch posture explicitly.
 
 | Aspect | Investigative Mode | Offensive Recon Mode |
-|---|---|---|
+| --- | --- | --- |
 | **Probing rate** | Slow, single-threaded, blend with normal traffic. | Bursts, parallel, but rate-limited per provider. |
 | **OpSec posture** | Sock-puppet only, never reveal investigator. | Persona may be the engagement persona; team may notify SOC. |
 | **Evidence handling** | Court-grade chain of custody; hashes, timestamps, screenshots. | Engagement-grade; same hashing/timestamp discipline but evidence is for the client report. |
@@ -596,6 +614,7 @@ When you're working with the user, ask which mode they're in if it's unclear fro
 Org size shapes which techniques pay off.
 
 **Small org (< 100 employees):**
+
 - Executive accounts disproportionately matter; one CEO/CFO compromise often hands you the keys.
 - Email harvest is small enough to enumerate exhaustively (10–50 emails total).
 - Likely Microsoft 365 or Google Workspace; identity fabric is one tenant.
@@ -604,6 +623,7 @@ Org size shapes which techniques pay off.
 - Tactics: deep on every email + every identity-fabric finding; full LinkedIn enum; check founders' personal GitHub orgs.
 
 **Medium org (100–1K):**
+
 - Balanced enumeration. Email list is enumerable but not exhaustive.
 - Identity fabric likely one IdP but with multiple SaaS tenants (Slack workspace, Notion org, GitHub org).
 - Mobile apps possible; check both stores.
@@ -611,6 +631,7 @@ Org size shapes which techniques pay off.
 - Tactics: full pipeline at standard depth; sample-and-deepen on each asset class; LinkedIn priority by role.
 
 **Large org (1K–10K):**
+
 - Email enum becomes lossy (sample top roles); breach hits scale up.
 - Multi-tenant identity fabric (often Entra + Okta + multiple Auth0 customers).
 - Mobile apps, multiple Android packages from different teams.
@@ -618,6 +639,7 @@ Org size shapes which techniques pay off.
 - Tactics: breadth-first; rely on automation for asset discovery; manual triage on findings.
 
 **Very large org (10K+) or conglomerate:**
+
 - Brand-pivot maps before anything else: enumerate every brand domain, every subsidiary.
 - Breach corpus dominates: 10K+ employees mean significant past-breach exposure.
 - Identity fabric may differ per business unit (legal entity boundaries).
@@ -647,6 +669,7 @@ oauth.{domain}
 ```
 
 Plus generic OIDC discovery on every alive subdomain:
+
 ```
 {any-host}/.well-known/openid-configuration
 ```
@@ -775,6 +798,7 @@ verb_tampering_possible, interest_score (0..100), interest_reasons[]
 ```
 
 How to determine each field:
+
 - Send `OPTIONS` → `Allow` header reveals supported methods (verb tampering check).
 - Send `GET` without auth → 200 = `auth_required=false`; 401/403 = `auth_required=true`.
 - Capture response headers for `WWW-Authenticate` (auth_type), `RateLimit-*` / `X-RateLimit-*`.
@@ -866,7 +890,7 @@ Every discovered hostname becomes a `subdomain` asset. Write sidecar `mobile_end
 ### 14.6 Manifest misconfig findings
 
 | Manifest attribute | Severity |
-|---|---|
+| --- | --- |
 | `android:debuggable="true"` | CRITICAL |
 | `android:allowBackup="true"` (without whitelist) | MEDIUM |
 | `android:usesCleartextTraffic="true"` | MEDIUM |
@@ -878,6 +902,7 @@ Every discovered hostname becomes a `subdomain` asset. Write sidecar `mobile_end
 ### 14.7 Firebase canonical probe
 
 For every Firebase project ID extracted:
+
 - **Realtime DB** — GET `https://{project-id}.firebaseio.com/.json`. Returns JSON tree → CRITICAL `OPEN_FIREBASE_RTDB`.
 - **Firestore** — `https://{project-id}.firebaseapp.com/`.
 - **Storage** — corresponding GCS bucket.
@@ -910,7 +935,7 @@ S3, GCS, Azure Blob templates — see companion skill §16.8.
 ### 15.4 Severity mapping
 
 | Outcome | Severity |
-|---|---|
+| --- | --- |
 | Bucket listable | CRITICAL |
 | Bucket exists, objects readable by direct URL but not listable | HIGH |
 | Bucket exists, ACL private | INFO |
@@ -1092,7 +1117,7 @@ This is the highest-ROI single technique for external red teams. Execute it on e
 ### 22.1 Source stack
 
 | Source | Tier | Notes |
-|---|---|---|
+| --- | --- | --- |
 | **Hudson Rock Cavalier** | FREE | Infostealer-log corpus; very high signal for corp SSO. |
 | **Have I Been Pwned** | Free + paid | Domain-wide existence + Pwned Passwords (k-anonymity). |
 | **DeHashed** | Paid | Searchable per-record API. |
@@ -1102,7 +1127,7 @@ This is the highest-ROI single technique for external red teams. Execute it on e
 ### 22.2 Domain-level severity
 
 | Stat | Severity |
-|---|---|
+| --- | --- |
 | ≥10 employees compromised | CRITICAL |
 | 1–9 employees compromised | HIGH |
 | ≥1 end-user (non-employee) compromised | MEDIUM |
@@ -1261,7 +1286,7 @@ curl -sk -H "Host: target.example.com" https://<candidate-IP>/
 
 If the response matches the public site (same title, same body fingerprint) — you've found the origin. CDN-only IPs return generic CDN error pages or 403 to wrong Host.
 
-### 27.5 mail.* / ftp.* / cpanel.* exception
+### 27.5 mail.*/ ftp.* / cpanel.* exception
 
 Targets often forget to put auxiliary subdomains behind the CDN:
 
@@ -1316,7 +1341,7 @@ A Nuclei scan can return 100+ CVEs against a target. You can't validate all of t
 For each CVE in your list, score:
 
 | Signal | Weight |
-|---|---|
+| --- | --- |
 | Listed in CISA KEV | **+50** (proven exploited; treat as immediate) |
 | EPSS score ≥ 0.7 | **+30** |
 | EPSS score 0.3–0.69 | **+15** |
@@ -1330,7 +1355,7 @@ For each CVE in your list, score:
 **Total score → priority tier:**
 
 | Score | Tier | Action |
-|---|---|---|
+| --- | --- | --- |
 | ≥ 100 | P0 | Immediate validation; surface in engagement summary now. |
 | 70–99 | P1 | Validate this engagement; include in technical report. |
 | 40–69 | P2 | Mention in technical report; validate if time permits. |
@@ -1363,6 +1388,7 @@ For an authorized engagement, the operator typically wants three lists:
 **C. Cert-SAN impersonation patterns** — domains the operator could register that would make convincing certs (e.g., `acme-secure.com`, `acme-login.com`, `acme-vpn-portal.com`).
 
 **Generation pattern:**
+
 1. Run dnstwist (or equivalent) on the target's primary domain → get all variations (homoglyph, typosquatting, bit-flip, hyphenation, addition).
 2. Check WHOIS for each: registered = list A, unregistered = list B.
 3. For list C: combine target stem + plausible service words (`secure`, `login`, `vpn`, `portal`, `mail`, `helpdesk`, `it`, `account`, `verify`, `support`, `password`, `auth`, `sso`).
@@ -1372,6 +1398,7 @@ For an authorized engagement, the operator typically wants three lists:
 If you found a takeover-able subdomain (companion skill §16.12), you can host phishing content **on a subdomain of the actual target**. This bypasses every brand-impersonation defense the user has.
 
 **Procedure:**
+
 1. Confirm takeover signature on the candidate (`<sub>.target.com` CNAMEd to unclaimed `<x>.herokuapp.com`).
 2. Register the unclaimed resource (`<x>.herokuapp.com` on Heroku).
 3. Now `<sub>.target.com` serves your content.
@@ -1382,7 +1409,7 @@ If you found a takeover-able subdomain (companion skill §16.12), you can host p
 Use email security analysis (companion skill §16.14) to determine spoof feasibility:
 
 | SPF policy | DMARC policy | Spoof feasibility |
-|---|---|---|
+| --- | --- | --- |
 | `~all` (softfail) or absent | `p=none` or absent | **HIGH** — direct spoof of `<anything>@<target>` likely lands. |
 | `~all` | `p=quarantine` | MEDIUM — lands in spam folder, but lands. |
 | `-all` (hardfail) | `p=quarantine` | LOW — most providers reject; some still deliver to spam. |
@@ -1428,7 +1455,7 @@ When you find an issue on a bug-bounty target (HackerOne, Bugcrowd, Intigriti, Y
 ### 30.1 Platform-specific basics
 
 | Platform | URL | Notes |
-|---|---|---|
+| --- | --- | --- |
 | HackerOne | hackerone.com | Largest; strong scope-tracking; CVSS-based reward calc. |
 | Bugcrowd | bugcrowd.com | VRT (Vulnerability Rating Taxonomy) instead of CVSS for severity. |
 | Intigriti | intigriti.com | EU-strong; flexible scope models. |
@@ -1614,7 +1641,7 @@ ATTACK PATH HINT
 Engineers think in CVSS. Executives think in business outcomes. Translate.
 
 | Technical finding | Business-language impact |
-|---|---|
+| --- | --- |
 | Listable S3 bucket with PII | "Customer records publicly downloadable. Potential GDPR/CCPA notification trigger if accessed. Estimated cost of disclosure: 30-day notification + credit monitoring + legal review." |
 | Exposed `.env` with DB credentials | "Database access to all customer data. Pivots to backups, billing systems, employee PII. If exploited: full data breach scope." |
 | Live AWS access key with admin scope | "Full cloud account compromise. Attacker can spin up cryptominers, exfiltrate all data, lateral-move to connected accounts. If exploited: 6-figure cloud bill + complete environment rebuild." |

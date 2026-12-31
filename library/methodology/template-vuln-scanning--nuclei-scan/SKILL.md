@@ -43,7 +43,7 @@ nuclei -u http://target -t vulnerabilities/ -tags lfi
 ### 常用模板目录
 
 | 目录 | 内容 | 适用场景 |
-| ------|------|---------|
+| ------ | ------ | --------- |
 | `cves/` | 已知 CVE PoC | Zone 2 CVE 验证 |
 | `vulnerabilities/` | 通用漏洞检测 | Web 深度测试 |
 | `misconfiguration/` | 配置错误 | 云安全、服务加固 |
@@ -97,6 +97,7 @@ http:
 ```
 
 **从模板提取 payload 用于手动利用**：
+
 ```bash
 # 从 raw 字段提取请求路径和方法
 cat template.yaml | grep -A5 "raw:" 
@@ -125,6 +126,7 @@ cat urls.txt | httpx -silent | nuclei -t cves/ -severity critical,high
 ## Phase 4: 结果分析与验证
 
 Nuclei 输出格式：
+
 ```text
 [CVE-2021-42013] [http] [critical] http://target/cgi-bin/.%2e/...
 [CVE-2022-26134] [http] [critical] http://target/wiki/%24%7B...%7D
@@ -139,7 +141,7 @@ Nuclei 输出格式：
 ## 常用标签速查
 
 | 标签 | 说明 | 示例 |
-| ------|------|------|
+| ------ | ------ | ------ |
 | `cve` | 所有 CVE | `-tags cve` |
 | `rce` | 远程代码执行 | `-tags rce` |
 | `sqli` | SQL 注入 | `-tags sqli` |

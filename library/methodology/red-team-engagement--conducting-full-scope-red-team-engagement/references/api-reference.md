@@ -3,7 +3,7 @@
 ## Libraries
 
 | Library | Install | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | attackcti | `pip install attackcti` | MITRE ATT&CK STIX/TAXII client for technique enumeration |
 | impacket | `pip install impacket` | AD attack tools (secretsdump, psexec, wmiexec) |
 | requests | `pip install requests` | HTTP client for C2 API integration |
@@ -11,7 +11,7 @@
 ## Key attackcti Methods
 
 | Method | Description |
-| --------|-------------|
+| -------- | ------------- |
 | `attack_client()` | Initialize MITRE ATT&CK client |
 | `client.get_enterprise_techniques()` | List all Enterprise techniques |
 | `client.get_enterprise_mitigations()` | List mitigations |
@@ -21,7 +21,7 @@
 ## Engagement Phases (PTES Framework)
 
 | Phase | Duration | Key Activities |
-| -------|----------|----------------|
+| ------- | ---------- | ---------------- |
 | Pre-engagement | 1-2 weeks | Scoping, RoE, legal agreements |
 | Reconnaissance | 3-5 days | OSINT, footprinting, enumeration |
 | Initial Access | 5-7 days | Phishing, exploits, physical |
@@ -32,7 +32,7 @@
 ## C2 Frameworks
 
 | Framework | Type | Protocol |
-| -----------|------|----------|
+| ----------- | ------ | ---------- |
 | Cobalt Strike | Commercial | HTTPS, DNS, SMB |
 | Sliver | Open source | mTLS, HTTPS, DNS, WireGuard |
 | Mythic | Open source | HTTP, websocket, custom |

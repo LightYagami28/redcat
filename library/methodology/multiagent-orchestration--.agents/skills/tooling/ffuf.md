@@ -6,6 +6,7 @@ description: ffuf fuzzing syntax with matcher/filter strategy and non-interactiv
 # ffuf CLI Playbook
 
 Official docs:
+
 - <https://github.com/ffuf/ffuf>
 
 Canonical syntax:

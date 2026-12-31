@@ -74,7 +74,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 Social engineering penetration testing assesses an organization's human attack surface through controlled simulation of real-world deception techniques. According to Verizon DBIR 2024, the human element is involved in approximately 68% of all breaches, with phishing remaining the dominant initial access vector. This skill covers phishing, vishing (voice phishing), smishing (SMS phishing), and physical pretexting campaigns using tools like GoPhish, the Social Engineer Toolkit (SET), and Evilginx.
 
-
 ## When to Use
 
 - When conducting security assessments that involve conducting social engineering penetration test
@@ -126,7 +125,7 @@ dig targetcorp.com TXT +short
 ### Target Selection Matrix
 
 | Group | Count | Pretext | Attack Vector |
-| -------|-------|---------|--------------|
+| ------- | ------- | --------- | -------------- |
 | Finance | 15 | Invoice approval | Phishing (credential harvest) |
 | IT Help Desk | 8 | Password reset | Vishing |
 | Executives | 5 | Board meeting update | Spear phishing |
@@ -191,6 +190,7 @@ evilginx2
 ### Phishing Email Templates by Pretext
 
 **Template 1 — IT Security Update:**
+
 ```text
 Subject: [Action Required] Mandatory Password Reset - Security Incident
 From: IT Security <security@targetcorp-secure.com>
@@ -211,6 +211,7 @@ IT Security Team
 ```
 
 **Template 2 — Finance Invoice:**
+
 ```
 Subject: Invoice #INV-2025-4821 - Approval Required
 From: Accounts Payable <ap@targetcorp-secure.com>
@@ -259,7 +260,7 @@ If you notice any further issues, please call the help desk at [real number]."
 ### Vishing Metrics to Track
 
 | Metric | Description |
-| --------|-------------|
+| -------- | ------------- |
 | Call answered | Target picked up the phone |
 | Engaged | Target continued conversation past initial question |
 | Information disclosed | Target provided credentials, employee ID, or PII |
@@ -330,7 +331,7 @@ Physical Assessment:
 ### Risk Scoring
 
 | Attack Vector | Success Rate | Risk Level | Priority |
-| --------------|-------------|------------|----------|
+| -------------- | ------------- | ------------ | ---------- |
 | Phishing (credential harvest) | 15.9% | High | P1 |
 | Vishing (info disclosure) | 39.1% | Critical | P1 |
 | Physical tailgating | 60% | High | P2 |
@@ -342,7 +343,7 @@ Physical Assessment:
 ### Remediation Priorities
 
 | Priority | Recommendation | Timeline |
-| ----------|---------------|----------|
+| ---------- | --------------- | ---------- |
 | P1 | Deploy phishing-resistant MFA (FIDO2/WebAuthn) | 30 days |
 | P1 | Implement targeted security awareness training | 14 days |
 | P1 | Deploy email gateway with URL rewriting | 30 days |
@@ -354,7 +355,7 @@ Physical Assessment:
 ## Tools Reference
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | GoPhish | Phishing campaign management platform |
 | Evilginx2 | MFA bypass via reverse proxy phishing |
 | Social Engineer Toolkit (SET) | Social engineering attack framework |
@@ -368,5 +369,5 @@ Physical Assessment:
 - GoPhish: <https://getgophish.com/>
 - Evilginx2: <https://github.com/kgretzky/evilginx2>
 - Social Engineer Toolkit: <https://github.com/trustedsec/social-engineer-toolkit>
-- Verizon DBIR: https://www.verizon.com/business/resources/reports/dbir/
+- Verizon DBIR: <https://www.verizon.com/business/resources/reports/dbir/>
 - NIST SP 800-61: Computer Security Incident Handling Guide

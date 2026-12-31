@@ -32,7 +32,7 @@ Running the **QuickLookup** workflow in the **deep-research** skill to answer a 
 Dispatch one Agent targeting the most appropriate source for the question:
 
 | Question Type | Agent Focus |
-|--------------|-------------|
+| -------------- | ------------- |
 | "Is there a CVE for X?" | Exploit Intelligence |
 | "What does the spec say about X?" | RFC & Specification |
 | "What are the default endpoints?" | Vendor Documentation |
@@ -40,6 +40,7 @@ Dispatch one Agent targeting the most appropriate source for the question:
 | "How does X work internally?" | Architecture & Internals |
 
 **Agent prompt:**
+
 ```
 You are a security researcher answering a specific question about [TECHNOLOGY] [VERSION].
 

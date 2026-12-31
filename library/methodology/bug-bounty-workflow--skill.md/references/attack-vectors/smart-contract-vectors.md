@@ -2,7 +2,6 @@
 
 ## EVM / Solidity
 
-
 - Reentrancy: single, cross-function, cross-contract, read-only
 - Integer overflow/underflow (pre-0.8, unchecked blocks)
 - Signature replay: missing chainId, nonce, deadline
@@ -19,7 +18,6 @@
 
 ## Move / Aptos
 
-
 - Capability copied or dropped unexpectedly
 - borrow_global_mut without ownership check
 - Object type confusion (attacker passes wrong object type)
@@ -32,7 +30,6 @@
 
 ## Solana / Anchor
 
-
 - Missing account owner check
 - Missing signer check
 - Missing has_one or constraint
@@ -43,7 +40,6 @@
 
 ## TRON
 
-
 - TRC20 transferFrom without allowance check
 - int overflow in mulDiv (pre-0.8 patterns)
 - block.number used as timestamp
@@ -51,7 +47,6 @@
 - eth_call pending block tag fallthrough
 
 ## Cross-Chain / Bridges
-
 
 - Message replay across domains
 - Missing destination domain validation

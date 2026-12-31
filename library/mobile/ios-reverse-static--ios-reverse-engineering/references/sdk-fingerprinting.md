@@ -46,7 +46,7 @@ Focus on `@rpath/` entries — these are third-party or custom frameworks.
 Objective-C uses class prefixes to avoid namespace collisions. These are reliable SDK indicators:
 
 | Prefix | SDK |
-|--------|-----|
+| -------- | ----- |
 | `AF` | AFNetworking |
 | `FIR` | Firebase |
 | `GMS` | Google Maps |
@@ -114,13 +114,11 @@ grep -i "ServerTrustEvaluating" symbols-demangled.txt      # Alamofire 5+
 
 ### Networking SDKs
 
-
 - **Risk**: MITM if pinning disabled, credential exposure, insecure defaults
 - **Check**: SSL pinning configuration, ATS settings, debug logging
 - **SDKs**: Alamofire, AFNetworking, Moya, Apollo GraphQL
 
 ### Analytics & Tracking
-
 
 - **Risk**: PII leakage in event properties, tracking without consent
 - **Check**: Event payloads, user identification, GDPR/ATT compliance
@@ -128,13 +126,11 @@ grep -i "ServerTrustEvaluating" symbols-demangled.txt      # Alamofire 5+
 
 ### Authentication
 
-
 - **Risk**: Token storage, OAuth misconfig, credential caching
 - **Check**: Token storage location (Keychain vs UserDefaults), refresh flow
 - **SDKs**: Firebase Auth, Google Sign-In, Facebook Login, Auth0
 
 ### Payments
-
 
 - **Risk**: PCI compliance, key exposure, payment data handling
 - **Check**: Secret key vs publishable key usage, card data flow
@@ -142,13 +138,11 @@ grep -i "ServerTrustEvaluating" symbols-demangled.txt      # Alamofire 5+
 
 ### Cloud Services
 
-
 - **Risk**: Credential exposure, misconfigured access rules
 - **Check**: API key restrictions, security rules, IAM policies
 - **SDKs**: Firebase, AWS Amplify, Azure MSAL
 
 ### Advertising
-
 
 - **Risk**: Data collection, IDFA usage without ATT, child privacy (COPPA)
 - **Check**: ATTrackingManager usage, ad SDK initialization
@@ -194,7 +188,7 @@ grep -r "swift-package-manager" strings-raw.txt
 When a version is identified, cross-reference with known vulnerabilities:
 
 | SDK | Vulnerable Versions | CVE | Impact |
-| -----|-------------------|-----|--------|
+| ----- | ------------------- | ----- | -------- |
 | AFNetworking | < 3.0 | CVE-2016-4117 | SSL pinning bypass |
 | AFNetworking | < 2.6.0 | CVE-2015-3996 | MITM via cert validation |
 | Alamofire | < 5.0.0 | CVE-2020-36241 | ServerTrust bypass |

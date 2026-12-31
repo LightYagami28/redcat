@@ -24,7 +24,7 @@ codesign --help
 them on Linux.** The scripts auto-fallback to cross-platform equivalents:
 
 | macOS-only tool | Linux / cross-platform fallback used by the skill |
-| ---|---|
+| --- | --- |
 | `otool -L/-l/-oV/-hv` | `ipsw macho info -l/-o/-d` (linked libs, load commands, objc, flags) |
 | `codesign` / `jtool2` (entitlements) | `ipsw macho info -e` |
 | `lipo -info/-thin` | `ipsw macho info` arch line / `ipsw macho lipo --arch <arch>` |
@@ -265,7 +265,7 @@ Ghidra provides full decompilation to C-like pseudocode, which is invaluable for
 ## Troubleshooting
 
 | Problem | Solution |
-|---|---|
+| --- | --- |
 | `ipsw: command not found` | Install via `brew install blacktop/tap/ipsw` or add to PATH |
 | ipsw class-dump outputs nothing | Binary may be encrypted (FairPlay). Decrypt first on jailbroken device |
 | ipsw class-dump limited Swift output | Use `dsdump --swift` or `nm` + `swift-demangle` for deeper analysis |

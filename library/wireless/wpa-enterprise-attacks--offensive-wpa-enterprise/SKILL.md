@@ -7,7 +7,6 @@ description: "WPA/WPA2/WPA3-Enterprise (802.1X / EAP) attack methodology — EAP
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Enterprise Wi-Fi delegates authentication to a RADIUS server — usually backed by AD. The PSK doesn't exist. Instead, you attack the supplicant's trust in the server certificate, the inner EAP method's crypto, or the cert-issuance path.
 
 ## Quick Workflow
@@ -33,7 +32,7 @@ wireshark eap_capture-01.cap
 ```
 
 | EAP Type | Identifier | Common Inner |
-| ---|---|---|
+| --- | --- | --- |
 | 13 | EAP-TLS | Client + server certs |
 | 17 | LEAP | (legacy, weak) |
 | 21 | EAP-TTLS | MSCHAPv2 / PAP / CHAP / GTC |
@@ -169,7 +168,7 @@ Hand off to the AD attack chain (`offensive-active-directory`, `offensive-networ
 ## Detection Considerations
 
 | Signal | Defender View |
-| ---|---|
+| --- | --- |
 | Rogue RADIUS server ESSID | WIPS rule: AP impersonation by ESSID/BSSID delta |
 | Repeated MSCHAPv2 failures | RADIUS log: increased auth failures from one supplicant |
 | Cert mismatch failures | Modern Windows endpoints log to Event Viewer (Wi-Fi 11005) |

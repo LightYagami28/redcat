@@ -6,7 +6,6 @@ The honest summary: **OpenCode is built for hierarchical delegation** (a primary
 
 ## Contents
 
-
 - [At a glance](#at-a-glance)
 - [1. Subagent (the atom)](#1-subagent-the-atom)
 - [2. Supervisor / hierarchical](#2-supervisor--hierarchical)
@@ -18,7 +17,7 @@ The honest summary: **OpenCode is built for hierarchical delegation** (a primary
 ## At a glance
 
 | Topology | One-line | OpenCode support | Build with |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Subagent | one isolated specialist | **native** | `mode: subagent` |
 | Supervisor / hierarchical | primary plans → dispatches → synthesizes | **native, recommended** | primary + `task` + `permission.task` |
 | Swarm / parallel | many specialists run at once, dependency-batched | **native** (sync) / experimental or plugin (async) | multiple `task()` calls per turn |

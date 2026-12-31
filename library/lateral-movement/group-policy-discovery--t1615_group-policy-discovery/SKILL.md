@@ -58,9 +58,9 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 
 Uses the built-in Windows utility gpresult to display the Resultant Set of Policy (RSoP) information for a remote user and computer
 The /z parameter displays all available information about Group Policy. More parameters can be found in the linked Microsoft documentation
-https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult
-https://unit42.paloaltonetworks.com/emissary-trojan-changelog-did-operation-lotus-blossom-cause-it-to-evolve/
-Turla has used the /z and /v parameters: https://www.welivesecurity.com/wp-content/uploads/2020/05/ESET_Turla_ComRAT.pdf
+<https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult>
+<https://unit42.paloaltonetworks.com/emissary-trojan-changelog-did-operation-lotus-blossom-cause-it-to-evolve/>
+Turla has used the /z and /v parameters: <https://www.welivesecurity.com/wp-content/uploads/2020/05/ESET_Turla_ComRAT.pdf>
 
 **Supported Platforms:** windows
 
@@ -103,7 +103,7 @@ GPORemoteAccessPolicy -consoleoutput -noninteractive
 
 ### Atomic Test 5: MSFT Get-GPO Cmdlet
 
-The Get-GPO cmdlet gets one Group Policy Object (GPO) or all the GPOs in a domain. Tested on Windows Server 2019 as a domain user with computer joined to domain. Reference: https://docs.microsoft.com/en-us/powershell/module/grouppolicy/get-gpo?view=windowsserver2022-ps
+The Get-GPO cmdlet gets one Group Policy Object (GPO) or all the GPOs in a domain. Tested on Windows Server 2019 as a domain user with computer joined to domain. Reference: <https://docs.microsoft.com/en-us/powershell/module/grouppolicy/get-gpo?view=windowsserver2022-ps>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

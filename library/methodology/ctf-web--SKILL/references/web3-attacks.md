@@ -4,7 +4,6 @@ Use this reference for web challenges that depend on wallet auth, on-chain state
 
 ## Table of Contents
 
-
 - [Fast triage](#fast-triage)
 - [Challenge infrastructure](#challenge-infrastructure)
 - [Proxy and upgrade patterns](#proxy-and-upgrade-patterns)

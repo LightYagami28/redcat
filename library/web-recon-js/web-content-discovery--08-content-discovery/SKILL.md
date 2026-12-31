@@ -11,7 +11,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > The hidden `/admin/v2/internal/` route is the bug. Find it.
 
 ## When to invoke
@@ -318,7 +317,7 @@ After fuzzing, focus on:
 ## Speed vs accuracy
 
 | Mode | Threads | Wordlist size | Time | Coverage |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Stealth | 10 | 10k | 30 min | Medium |
 | Standard | 50 | 100k | 1 hr | High |
 | Aggressive | 200 | 1M+ | 4+ hr | Maximum |

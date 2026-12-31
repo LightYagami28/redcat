@@ -158,6 +158,7 @@ Additional options:
 - `--dedup` — Deduplicate results by endpoint/URL
 
 Targeted searches:
+
 ```bash
 # Only URLSession patterns
 bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/find-api-calls.sh <output>/ --urlsession
@@ -247,6 +248,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/deep-secret-sc
 ```
 
 **False-positive minimization (built in)**: the scanner extracts candidate secrets by **value** (not grep line) and deduplicates, so a secret in 3 files is 1 finding. Each candidate is then validated against:
+
 - a **placeholder allowlist** (`AKIAIOSFODNN7EXAMPLE`, `your_key`, `sk_test`/`pk_test` via a separate lower-severity pattern, `<...>`, `placeholder`, etc.) → downgraded to INFO,
 - a **strict format/charset check** per provider (AWS `AKIA` + 16, GCP `AIza` + 35, Stripe prefix + 24, JWT 3-segment header, etc.) → mismatch raises FP-likelihood,
 - **Shannon entropy** (< ~3.0 bits/char → likely binary artifact, not a secret),
@@ -260,6 +262,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/deep-secret-sc
 ```
 
 Targeted scans:
+
 ```bash
 # Firebase / Google only
 bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/deep-secret-scan.sh <output>/ --firebase
@@ -346,6 +349,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/reversing-anal
 ```
 
 **Ghidra Headless Scripts**: When using Ghidra, the tool automatically runs specialized Java scripts from `${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/ghidra/`:
+
 - `DecompileAllFunctions.java` — Decompiles all functions to pseudo-C (or `--security-only` for targeted decompilation)
 - `FindSecrets.java` — Searches decompiled code for hardcoded credentials, API keys, and secrets
 - `ExportAPICalls.java` — Finds networking API symbols, traces callers, extracts URLs from decompiled code
@@ -353,6 +357,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/reversing-anal
 - `ExportStringXrefs.java` — Exports all strings with cross-references, categorized by type (URLs, auth, crypto, cloud)
 
 Targeted analysis:
+
 ```bash
 # Focus on secret/credential handling code
 bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/reversing-analyze.sh --secrets <binary> -o <output>/reversing
@@ -396,6 +401,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/reversing-anal
 10. **Use `--callgraph`** on key functions to visualize execution paths
 
 **Key things to look for in decompiled code:**
+
 - Hardcoded values passed to crypto functions (keys, IVs, salts)
 - Authentication bypass conditions (debug flags, hardcoded credentials)
 - Insecure data flow (secrets stored in UserDefaults, logged to console)
@@ -423,6 +429,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/detect-sdks.sh
 ```
 
 The script fingerprints SDKs by searching:
+
 - Embedded framework names in `Frameworks/`
 - Linked libraries from `otool -L` output
 - Class prefixes in class-dump headers (e.g., `FIR*` = Firebase, `STP*` = Stripe)
@@ -457,6 +464,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/detect-protect
 ```
 
 Targeted analysis:
+
 ```bash
 # Only obfuscation detection
 bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/detect-protections.sh <output>/ --obfuscation
@@ -487,6 +495,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/detect-protect
 - **Binary Encryption** — FairPlay DRM (LC_ENCRYPTION_INFO cryptid), with guidance for decryption tools
 
 **Protection Score**: The script outputs a protection score (0-20) assessing the overall level of protection:
+
 - 15-20: Heavily protected
 - 10-14: Well protected
 - 5-9: Moderately protected
@@ -515,6 +524,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/audit-vulnerab
 ```
 
 Category filters (run individually or combine):
+
 ```bash
 # Insecure local storage (UserDefaults tokens, sqlite/realm, UIFileSharingEnabled, file protection off)
 bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/audit-vulnerabilities.sh <output>/ --storage

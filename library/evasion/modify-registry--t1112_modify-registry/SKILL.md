@@ -119,7 +119,7 @@ Attackers may add a domain to the trusted site zone to bypass defenses. Doing th
 Upon execution, details of the new registry entries will be displayed.
 Additionally, open Registry Editor to view the modified entry in HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\.
 
-https://www.blackhat.com/docs/us-17/wednesday/us-17-Dods-Infecting-The-Enterprise-Abusing-Office365-Powershell-For-Covert-C2.pdf
+<https://www.blackhat.com/docs/us-17/wednesday/us-17-Dods-Infecting-The-Enterprise-Abusing-Office365-Powershell-For-Covert-C2.pdf>
 
 **Supported Platforms:** windows
 

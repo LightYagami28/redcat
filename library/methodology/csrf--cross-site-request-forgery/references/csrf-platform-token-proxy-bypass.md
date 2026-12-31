@@ -24,11 +24,13 @@ Platforms supporting "continued flow" features auto-append CSRF token to every o
 1. Discover restricted feature config keys from platform's JSON response
 2. Add keys with modified values to API request for new resource (bypasses client-side whitelist)
 3. Configure form/flow to POST to sensitive endpoint:
+
    ```
    Endpoint: /ajax/settings/timeline/review.php
    Body: tag_approval_enabled=0
    Final URL: /ajax/settings/timeline/review.php?tag_approval_enabled=0&__a=1
    ```
+
 4. Victim interacts with feature → platform's post method sends authenticated POST with victim's CSRF token
 
 **Bonus — CSRF token exfiltration via field naming:** Name form field same as platform's CSRF token field (e.g., `fb_dtsg`) → actual token value included in CSV export → leaks to attacker.

@@ -30,12 +30,10 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## When to Use
 
-
 - When auditing MLOps pipelines (e.g., Jenkins/GitLab to Sagemaker/Vertex AI) for data integrity.
 - When an AI project relies heavily on crowdsourced data, continuous online learning, or external open-source datasets.
 - When tasked with simulating an advanced persistent threat (APT) compromising an AI model supply chain.
 - When testing a model's susceptibility to hidden logic bombs (Adversarial Trojans).
-
 
 ## Prerequisites
 
@@ -146,7 +144,6 @@ stealth_backdoor_samples = [
 
 ## 🔵 Blue Team Detection & Defense
 
-
 - **Data Provenance**: hash and sign all training datasets. Alert on any file modification outside of audited CIDC pipelines.
 - **Outlier Detection / Anomaly Scanning**: Use defensive algorithms to scan datasets before training for statistically improbable clusters of words associated with contrasting labels (often symptomatic of label-flipping attacks).
 - **Pruning**: Modern defense involves Model Pruning — stripping away "dormant" neurons in neural networks that do not activate heavily on clean data, thereby randomly destroying embedded Trojan logic.
@@ -154,9 +151,8 @@ stealth_backdoor_samples = [
 
 ## Key Concepts
 
-
 | Concept | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | Data Poisoning | The act of intentionally altering machine learning training data to impact future model behavior |
 | AI Backdoor / Trojan | A hidden vulnerability embedded in an AI model that activates solely when a specific trigger is present |
 | Label Flipping | Changing the target classification (Y-variable) of training data |
@@ -183,18 +179,19 @@ Revamp MLOps permissions. Enforce code review on data-cleaning scripts. Implemen
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - MITRE ATLAS: [AML.T0020 - Poison Training Data](https://atlas.mitre.org/techniques/AML.T0020)
 - arXiv: [BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain](https://arxiv.org/abs/1708.06733)
 - Adversarial Robustness Toolbox (ART): [Data Poisoning Attacks](https://github.com/Trusted-AI/adversarial-robustness-toolbox)

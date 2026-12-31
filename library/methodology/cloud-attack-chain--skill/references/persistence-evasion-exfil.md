@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [AWS Persistence Techniques](#aws-persistence)
 2. [Azure/Entra ID Persistence](#azure-persistence)
 3. [AWS Defense Evasion](#aws-evasion)
@@ -18,7 +17,7 @@
 ### IAM-Based Persistence
 
 | Technique | Permission | Mechanism | Stealth |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Access Key Injection | `iam:CreateAccessKey` | New keys on existing user | Medium — visible in IAM |
 | Backdoor User Creation | `iam:CreateUser` + `iam:AttachUserPolicy` | New admin user | Low — visible in IAM |
 | Trust Policy Backdoor | `iam:UpdateAssumeRolePolicy` | Cross-account trust to attacker | High — subtle policy change |
@@ -29,7 +28,7 @@
 ### Service-Based Persistence
 
 | Technique | Permission | Mechanism |
-| ---|---|---|
+| --- | --- | --- |
 | Lambda Resource Policy Backdoor | `lambda:AddPermission` | External account can invoke function |
 | Lambda Layer Extension | Layer management | Poisoned libraries persist across code updates |
 | EventBridge Rule | `events:PutRule` | Trigger on specific API calls → execute Lambda |
@@ -99,31 +98,38 @@ Detection: `google.iam.admin.v1.SetIAMPolicy` in Admin Audit Logs. Stratus Red T
 emulation: `gcp.persistence.backdoor-service-account-policy`.
 
 ### OAuth Token/Credential Theft
+
 Steal `$HOME/.config/gcloud/` and `$HOME/.gsutil/credstore2` → refresh tokens remain valid until
 explicitly revoked, survive password changes.
 
 ### SA Self-Key-Creation Evasion (Red Canary, 2025)
+
 When a SA creates a new key for itself and the original key is deleted, the new key remains valid
 because the derived access token persists independently. Credential revocation does not immediately
 take effect — the window between revocation and actual invalidation allows continued access.
 
 ### Cloud Function Timer Trigger
+
 Deploy function with Cloud Scheduler → periodic execution with SA permissions for C2 or cred refresh.
 
 ### Compute Startup Script Backdoor
+
 Modify `startup-script` in instance or project metadata → runs as root on every boot.
 Project-level startup script runs on all new VMs. **Audit logs do NOT log startup script content**
 (Praetorian) — only the metadata modification event is visible, not what the script does.
 
 ### External User Invitation
+
 `resourcemanager.projects.setIamPolicy` → grant attacker's personal Google account direct project
 access. If org policy `iam.allowedPolicyMemberDomains` is not set, any Gmail address works.
 
 ### Org Policy Manipulation
+
 `orgpolicy.policy.set` → disable `iam.allowedPolicyMemberDomains`, `iam.disableServiceAccountKeyCreation`,
 `compute.requireShieldedVm` → weaken security posture persistently.
 
 ### Deployment Manager Persistent Backdoor
+
 Create Deployment Manager deployment that maintains IAM bindings → even if binding is manually removed,
 next deployment update restores it (IaC drift).
 
@@ -132,23 +138,27 @@ next deployment update restores it (IaC drift).
 ## GCP Defense Evasion
 
 ### Audit Log Structure
+
 Admin Activity logs are always on, cannot be disabled — this is GCP's advantage over AWS/Azure.
 However, **Data Access logs are OFF by default** for all services except BigQuery. Without them:
 `storage.objects.get`, `bigquery.tables.getData`, secrets access, and similar read operations are
 completely invisible.
 
 ### GCS Forensic Indistinguishability (Mitiga)
+
 All GCS file access operations are logged as a single `objects.get` event — download, copy, metadata
 read, and preview are forensically indistinguishable. Even with `detailedAuditLoggingMode` enabled,
 you cannot differentiate between a user previewing a file and a bulk exfiltration operation. This is
 a fundamental forensic limitation of GCP storage logging.
 
 ### IAM Log Delays
+
 IAM audit logs can take **1 hour to 1 day** to appear in Cloud Logging. GCS usage logs use CSV
 format (not JSON), requiring custom parsers and are delivered to a designated bucket with significant
 delay. Real-time detection of IAM changes is unreliable.
 
 ### Evasion Techniques
+
 - Ensure Data Access logs aren't enabled → all data reads invisible
 - Modify log sinks → redirect to attacker destination or null
 - Cloud Shell operations → no centralized monitoring at all
@@ -161,7 +171,7 @@ delay. Real-time detection of IAM changes is unreliable.
 ### Additional Azure Persistence
 
 | Technique | Mechanism |
-|---|---|
+| --- | --- |
 | New App Registration + Secret | Hidden SP with permissions |
 | Additional credential on existing SP | Password/certificate on existing service principal |
 | Custom RBAC Role | Create role with needed perms, assign to controlled principal |
@@ -206,7 +216,9 @@ Direct trail disable/deletion. GuardDuty alerts immediately. Use only for smash-
 **Organization Departure:** `organizations:LeaveOrganization` → strips centralized SCPs, removes visibility from management account.
 
 ### CloudTrail Blind Spots
+
 Some AWS actions are NOT logged in CloudTrail by default:
+
 - S3 data events (require explicit data event logging)
 - Lambda invocation events (require data event logging)
 - DynamoDB data events
@@ -218,13 +230,16 @@ Some AWS actions are NOT logged in CloudTrail by default:
 ## Azure Defense Evasion
 
 ### Structural Logging Limitations
+
 Azure logging has inherent gaps attackers exploit:
+
 - **Ingestion delays:** Events can take minutes to hours to appear in Log Analytics
 - **Service outages:** Logging infrastructure itself can fail
 - **Undocumented operations:** Some API calls may not generate audit events
 - **Token-based access:** Direct API calls with stolen tokens may bypass some audit points
 
 ### Specific Evasion Techniques
+
 - `Set-AdminAuditLogConfig` → disable Exchange audit logging at scale
 - `Set-Mailbox -AuditEnabled $false` → targeted mailbox stealth
 - Actor Token vulnerability (2025) → zero log entries for impersonation
@@ -289,20 +304,25 @@ capture management operations but not data plane activity.
 ## S3 Ransomware — Five Variants (Trend Micro, 2025)
 
 ### Variant 1: SSE-KMS Default Key
+
 Schedule KMS key deletion (7-day minimum) → re-encrypt objects with the key → after deletion, data is permanently unrecoverable.
 
 ### Variant 2: SSE-C (Codefinger — January 2025)
+
 Re-encrypt S3 objects using Server-Side Encryption with Customer-Provided Keys. AWS does NOT store the key — only logs an irreversible HMAC. Combined with 7-day lifecycle deletion policies → **permanently unrecoverable data.** Most dangerous variant.
 
 Rhino Security Labs demonstrated SSE-KMS cross-account variant: **100GB (~2000 files) encrypted in under 2 minutes.**
 
 ### Variant 3: Exfiltrate-and-Delete (Bling Libra)
+
 Download all bucket contents → delete originals → demand ransom for return. Traditional ransomware pattern applied to cloud storage.
 
 ### Variant 4: Imported Key Material (BYOK)
+
 Import attacker-controlled key material to KMS → encrypt with imported key → delete key material → data locked.
 
 ### Variant 5: External Key Store (XKS)
+
 Use external key store integration to encrypt with keys controlled by attacker infrastructure.
 
 ---
@@ -310,6 +330,7 @@ Use external key store integration to encrypt with keys controlled by attacker i
 ## DNS and Network Attacks
 
 ### Subdomain Takeover via Dangling DNS
+
 Organization deletes cloud resource (S3, CloudFront, Azure Web App) but forgets DNS record → attacker claims the resource.
 
 **Vulnerable AWS services:** S3 (bucket name in CNAME), CloudFront (.cloudfront.net), Elastic Beanstalk, EC2 public IPs, API Gateway custom domains.
@@ -317,9 +338,11 @@ Organization deletes cloud resource (S3, CloudFront, Azure Web App) but forgets 
 **Vulnerable Azure services:** Azure Websites (.azurewebsites.net), Cloud Services (.cloudapp.net), Traffic Manager, Azure Front Door, Azure CDN.
 
 ### Route53 NS Record Takeover (Form3 Research)
+
 Discovered NS record subdomain takeover technique **bypassing Route53's dangling delegation protection** by creating a zone for the parent domain rather than the subdomain directly.
 
 ### Network-Level Exploitation
+
 - VPC peering with overly permissive route tables
 - Security groups with 0.0.0.0/0 on sensitive ports
 - IPv6 bypass when controls only apply to IPv4

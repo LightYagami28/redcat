@@ -46,7 +46,7 @@ Extended attribute `com.apple.rootless` also SIP-protects individual files.
 ### SIP-related entitlements (bypass research)
 
 | Entitlement | Capability |
-|---|---|
+| --- | --- |
 | `com.apple.rootless.install[.heritable]` | Filesystem install / child inherits |
 | `com.apple.rootless.kext-management` | kext_request |
 | `com.apple.rootless.restricted-nvram-variables` | NVRAM |
@@ -85,7 +85,7 @@ ps -ef | grep tccd
 ### Databases
 
 | DB | Path | Notes |
-|---|---|---|
+| --- | --- | --- |
 | System | `/Library/Application Support/com.apple.TCC/TCC.db` | SIP-protected writes |
 | User | `~/Library/Application Support/com.apple.TCC/TCC.db` | Needs FDA (or equiv) to read/write |
 | Location | `/var/db/locationd/clients.plist` | Location clients |
@@ -110,7 +110,7 @@ tccutil reset All com.vendor.app    # user-facing reset (not a bypass)
 ### High-value TCC services
 
 | Service constant | Meaning |
-|---|---|
+| --- | --- |
 | `kTCCServiceSystemPolicyAllFiles` | Full Disk Access |
 | `kTCCServiceAccessibility` | Accessibility (input injection) |
 | `kTCCServiceScreenCapture` | Screen Recording |
@@ -193,7 +193,7 @@ Root + SIP bypass
 ## Detection / Defender View
 
 | Control | Notes |
-|---|---|
+| --- | --- |
 | TCC prompts / denies | Unified logs under `tccd` |
 | FDA grants | Audit enterprise config profiles |
 | SIP status | Alert on Recovery boots / csrutil changes |

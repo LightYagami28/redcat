@@ -17,11 +17,13 @@ req.host.eq:"TARGET" AND resp.raw.cont:"Access-Control-Allow-Credentials: true"
 For each path with CORS headers, compare `Access-Control-Allow-Origin` (ACAO) values across requests:
 
 **Safe patterns:**
+
 - All responses: `ACAO: *` (but check `Allow-Credentials: true` — invalid with `*`)
 - All responses: same fixed origin `ACAO: https://app.target.com`
 - No ACAO header at all
 
 **Anomalous patterns (flag):**
+
 - ACAO changes between requests → origin reflection
 - ACAO includes `null` → null origin attack possible
 - ACAO matches request `Origin` exactly → reflection without validation
@@ -36,6 +38,7 @@ Request 31: Origin: null → ACAO: null
 ```
 
 If ACAO reflects Origin, check:
+
 1. Is `Access-Control-Allow-Credentials: true` present?
 2. Does server validate origin? (Try `Origin: https://target.com.evil.com`)
 3. Does `null` origin work? (Triggered via sandboxed iframes)
@@ -43,7 +46,7 @@ If ACAO reflects Origin, check:
 ### Partial Validation Patterns
 
 | Server Check | Bypass Origin | Why It Works |
-|-------------|--------------|--------------|
+| ------------- | -------------- | -------------- |
 | Prefix match: starts with `https://target.com` | `https://target.com.evil.com` | Attacker-controlled subdomain |
 | Suffix match: ends with `target.com` | `https://eviltarget.com` | Different domain, same suffix |
 | Contains: includes `target.com` | `https://evil.com/?target.com` | Origin contains string |
@@ -52,7 +55,7 @@ If ACAO reflects Origin, check:
 ### Impact Assessment
 
 | CORS Configuration | Allow-Credentials | Impact | Priority |
-|-------------------|------------------|--------|----------|
+| ------------------- | ------------------ | -------- | ---------- |
 | Reflected origin | true | Full cross-origin data theft | P2 |
 | Reflected origin | false | Limited (no cookies sent) | P4 |
 | `null` accepted | true | iframe-based data theft | P2 |

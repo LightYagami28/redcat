@@ -20,11 +20,13 @@ Email verification bypass allows registering accounts, confirming email addresse
 Server validates token server-side but delegates authorization decision to client-readable JSON field. `"status":"failure"` response replaced w/ forged `"status":"success"` using Caido → app advances registration state + issues session cookie.
 
 **Normal response:**
+
 ```json
 {"response":{"status":"success","externalID":null,"errors":[]}}
 ```
 
 **Invalid token response:**
+
 ```json
 {"response":{"status":"failure","externalID":"xxxx...","errors":[{"code":"1211","message":"User not associated with this external id"}]},"userStatus":null}
 ```
@@ -85,6 +87,7 @@ Social sign-up flow prompts for email when OAuth provider supplies none. Endpoin
 App allows registration with any email + immediately grants dashboard access without confirmation. "Switch Accounts" feature lists all teams/workspaces associated with registered email, regardless of who originally created them.
 
 **Step 1: Register with victim's email:**
+
 ```http
 POST /register HTTP/1.1
 Host: target.example.com
@@ -117,6 +120,7 @@ Platform w/ multiple identity layers (per-store accounts + centralized identity 
 **Step 1: Mark attacker email as verified** — use legitimate feature (e.g., creating development store via partner dashboard) to flag attacker's email as "verified."
 
 **Step 2: Swap email to victim's address via unverified endpoint:**
+
 ```
 POST /graphql-proxy/admin
 
@@ -135,6 +139,7 @@ POST /graphql-proxy/admin
   }"
 }
 ```
+
 No confirmation email is sent.
 
 **Step 3:** Initiate centralized identity creation — system detects email "already verified" (from Step 1) + skips confirmation entirely.

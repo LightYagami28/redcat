@@ -321,7 +321,7 @@ EOF
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **Beaconing** | Periodic check-in communication from malware to C2 server at regular intervals, often with jitter to avoid pattern detection |
 | **Jitter** | Randomization applied to beacon interval (e.g., 60s +/- 15%) to make the timing pattern less predictable and harder to detect |
 | **Malleable C2** | Cobalt Strike feature allowing operators to customize all aspects of C2 traffic (URIs, headers, encoding) to mimic legitimate services |
@@ -345,6 +345,7 @@ EOF
 **Context**: A malware sample communicates with its C2 server using an unknown binary protocol over TCP port 8443. The protocol needs to be decoded to understand the command set and build detection signatures.
 
 **Approach**:
+
 1. Filter PCAP for TCP port 8443 conversations and extract the TCP streams
 2. Analyze the first few exchanges to identify the handshake/authentication mechanism
 3. Map the message structure (length prefix, type field, payload encoding)
@@ -354,6 +355,7 @@ EOF
 7. Create Suricata rules matching the protocol handshake or static header bytes
 
 **Pitfalls**:
+
 - Assuming the protocol is static; some C2 frameworks negotiate encryption during the handshake
 - Not capturing enough traffic to see all command types (some commands are rare)
 - Missing fallback C2 channels (DNS, ICMP) that activate when the primary channel fails

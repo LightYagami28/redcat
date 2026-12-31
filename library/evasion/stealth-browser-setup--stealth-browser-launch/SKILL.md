@@ -194,7 +194,7 @@ browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/wi
 ## Fingerprint Flag Reference
 
 | Flag | Default | What it controls |
-|---|---|---|
+| --- | --- | --- |
 | `--fingerprint=SEED` | Random 5-digit | Master seed for canvas/WebGL/audio/fonts |
 | `--fingerprint-platform` | `windows`/`macos` | `navigator.platform`, UA OS, GPU pool |
 | `--fingerprint-gpu-vendor` | Auto | WebGL UNMASKED_VENDOR_WEBGL |

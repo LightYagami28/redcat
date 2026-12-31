@@ -48,7 +48,7 @@ LEAD
 ## Severity Calibration
 
 | Severity | Smart Contract | Web/API |
-| ----------|---------------|---------|
+| ---------- | --------------- | --------- |
 | Critical | Direct fund drain, >$1M at risk, protocol shutdown | RCE, full account takeover, mass data breach |
 | High | Fund drain with preconditions, governance takeover, major invariant break | Auth bypass, IDOR on sensitive data, persistent XSS on admin |
 | Medium | Partial fund loss, temporary DoS, privilege escalation | IDOR on non-sensitive data, SSRF to internal, self-XSS with escalation |

@@ -34,7 +34,7 @@ zap.sh -daemon -port 8080 -host 127.0.0.1 -config api.key=MYKEY
 ## Scan Scripts
 
 | Script | Mode | Use |
-| --------|------|-----|
+| -------- | ------ | ----- |
 | `zap-baseline.py` | Passive only | Safe for prod — CI/CD gate |
 | `zap-full-scan.py` | Active (attacks) | Comprehensive pentest |
 | `zap-api-scan.py` | Active — API focused | OpenAPI / SOAP / GraphQL |
@@ -42,7 +42,7 @@ zap.sh -daemon -port 8080 -host 127.0.0.1 -config api.key=MYKEY
 ### zap-baseline.py Flags
 
 | Flag | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `-t <url>` | Target URL |
 | `-r <file>` | HTML report output |
 | `-J <file>` | JSON report output |
@@ -57,7 +57,7 @@ zap.sh -daemon -port 8080 -host 127.0.0.1 -config api.key=MYKEY
 ### zap-full-scan.py Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-t <url>` | Target URL |
 | `-r <file>` | HTML report output |
 | `-m <min>` | Spider duration (minutes) |
@@ -70,7 +70,7 @@ zap.sh -daemon -port 8080 -host 127.0.0.1 -config api.key=MYKEY
 ### zap-api-scan.py Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-t <file/url>` | OpenAPI/SOAP/GraphQL spec (local or URL) |
 | `-f <format>` | Format: `openapi` / `soap` / `graphql` |
 | `-r <file>` | HTML report |
@@ -240,7 +240,7 @@ jobs:
 ## ZAP vs Burp Suite Pro
 
 | | ZAP | Burp Suite Pro |
-|-|-----|----------------|
+| - | ----- | ---------------- |
 | Cost | Free | ~$400/yr |
 | CI/CD integration | Excellent | Good |
 | Manual testing | Good | Excellent |

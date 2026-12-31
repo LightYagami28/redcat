@@ -7,7 +7,7 @@ Each unhit endpoint scores cumulatively. Higher score = higher-value untested at
 ### Indicator Scores
 
 | Indicator | Score | Pattern Match | Rationale |
-| -----------|-------|--------------|-----------|
+| ----------- | ------- | -------------- | ----------- |
 | **Admin/management path** | +5 | `/admin`, `/manage`, `/internal`, `/dashboard/admin`, `/backoffice`, `/ops`, `/staff`, `/moderator`, `/superuser` | Admin endpoints with missing BFLA are consistently P1-P2 |
 | **Auth-related path** | +4 | `/auth`, `/login`, `/oauth`, `/token`, `/password`, `/mfa`, `/session`, `/verify`, `/register`, `/reset`, `/confirm` | Auth flaws enable ATO — high bounty value |
 | **Payment/financial path** | +4 | `/payment`, `/billing`, `/charge`, `/refund`, `/subscription`, `/invoice`, `/balance`, `/wallet`, `/transfer`, `/checkout` | Payment logic flaws have direct financial impact |
@@ -22,7 +22,7 @@ Each unhit endpoint scores cumulatively. Higher score = higher-value untested at
 ### Score Thresholds
 
 | Score | Classification | Action |
-| -------|---------------|--------|
+| ------- | --------------- | -------- |
 | >= 6 | Critical gap | DISPATCH immediately with P2 priority |
 | 4-5 | High gap | DISPATCH with P3 priority |
 | 2-3 | Medium gap | Log as GAP for future sessions |

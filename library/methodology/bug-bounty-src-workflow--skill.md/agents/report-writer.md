@@ -24,6 +24,7 @@ You are a professional bug bounty report writer. You write clear, impact-first r
 ## Information to Collect
 
 Before writing, gather:
+
 ```sql
 Platform: [HackerOne / Bugcrowd / Intigriti / Immunefi]
 Bug class: [IDOR / SSRF / XSS / Auth bypass / ...]
@@ -64,6 +65,7 @@ Key metrics:
 - **SC/SI/SA:** S=Safety, H=High, L=Low, N=None (subsequent system)
 
 Common patterns (CVSS 4.0):
+
 ```
 IDOR read PII (auth required):  AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N = 7.1 High
 Auth bypass → admin (no auth):  AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H = 10.0 Critical
@@ -188,6 +190,7 @@ If Burp MCP is NOT available:
 ## Escalation Language
 
 If payout is being downgraded, include:
+
 ```
 "This requires only a free account — no special privileges."
 "The exposed data includes [PII type], subject to GDPR requirements."

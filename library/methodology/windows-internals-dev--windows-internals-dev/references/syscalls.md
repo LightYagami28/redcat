@@ -114,6 +114,7 @@ if (stub[0] == 0x4C && stub[1] == 0x8B && stub[2] == 0xD1 &&  // mov r10, rcx
 Invariant: SSNs are **assigned by sorted RVA order** of the Zw* exports. `NtAllocateVirtualMemory` and its neighbors differ by exactly 1 in SSN. So if your target is hooked but its neighbor 0x20 bytes away (next stub) is clean, read the neighbor's SSN and subtract/add 1.
 
 Procedure:
+
 1. If `stub[0] == 0xE9` (JMP) or `stub[0] == 0xE8` (CALL) → hooked
 2. Walk forward: `stub + 0x20` is the next function (stubs are uniform length in unhooked ntdll). Check if its Hell's Gate byte pattern is clean. If yes → `ssn = neighbor_ssn - 1`.
 3. Walk backward: `stub - 0x20`. If clean → `ssn = neighbor_ssn + 1`.
@@ -181,6 +182,7 @@ MyDirectSyscall:
 ```
 
 Call stack at the moment of the syscall:
+
 ```
 Return address → your_module.text+XXX
 RIP           → your_module.text+YYY (the `syscall` instruction)
@@ -204,6 +206,7 @@ MyIndirectSyscall:
 Where is `0F 05 C3`? Inside every unhooked `Nt*` stub, at **offset `0x12` (18 decimal)** from the stub start — after `mov r10, rcx` (3) + `mov eax, imm32` (5) + `test byte [0x7FFE0308], 1` (8) + `jne short` (2) = 18 bytes of prologue. In a non-hooked ntdll every Nt stub ends with these three bytes; pick any one that validates (stub may be hooked → pattern at +0x12 no longer matches, try next export).
 
 Call stack at the moment of the syscall (stub-relative offsets):
+
 ```
 Return address in RCX (clobbered by syscall) → ntdll!Nt*Stub + 0x14  (the ret after syscall)
 RIP at trap                                  → ntdll!Nt*Stub + 0x12  (the syscall instruction)
@@ -221,6 +224,7 @@ See `references/exception-unwind.md` §Call-stack Spoofing. Summary:
 4. `jmp` into the chain
 
 Call stack captured during syscall:
+
 ```
 ntdll!Nt*Stub + 0x0E
 legit_function_A + offset    ← terminator frame (SET_FPREG)
@@ -263,6 +267,7 @@ If EDR hooks overwrite byte 4 (the SSN) but not the tail (syscall;ret at offset 
 ## Multi-argument syscalls
 
 Nt* functions with 5+ arguments pass the extras on stack. ABI:
+
 - Args 1–4: rcx, rdx, r8, r9
 - Arg 5: `[rsp + 0x28]`
 - Arg 6: `[rsp + 0x30]`
@@ -339,7 +344,7 @@ This is an old technique, heavily signatured. Modern sandboxes / EDRs detect the
 Kernel-mode ETW-TI ("Microsoft-Windows-Threat-Intelligence" provider) emits events for specific syscalls regardless of how they are invoked:
 
 | Event | Triggering syscall |
-| ---|---|
+| --- | --- |
 | `EtwTiLogAllocExecVm` | `NtAllocateVirtualMemory` with `PAGE_EXECUTE_*` protection |
 | `EtwTiLogProtectExecVm` | `NtProtectVirtualMemory` transitioning to `PAGE_EXECUTE_*` |
 | `EtwTiLogMapExecView` | `NtMapViewOfSection` with `PAGE_EXECUTE_*` |
@@ -361,11 +366,13 @@ Reading values of `ETW_TI_PROVIDER_ENABLE_INFO` and matching with `nt!EtwThreatI
 ## Common Nt* syscalls reference (by functional area)
 
 ### Memory
+
 - `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - `NtWriteVirtualMemory`, `NtReadVirtualMemory`, `NtQueryVirtualMemory`
 - `NtAllocateVirtualMemoryEx` (Win10 1803+): supports memory-placement specifier
 
 ### Process / thread
+
 - `NtCreateUserProcess` (modern process creation), `NtCreateProcessEx` (legacy)
 - `NtOpenProcess`, `NtTerminateProcess`, `NtQueryInformationProcess`
 - `NtCreateThreadEx`, `NtOpenThread`, `NtSuspendThread`, `NtResumeThread`, `NtTerminateThread`
@@ -373,21 +380,26 @@ Reading values of `ETW_TI_PROVIDER_ENABLE_INFO` and matching with `nt!EtwThreatI
 - `NtQueueApcThread`, `NtQueueApcThreadEx`, `NtQueueApcThreadEx2`
 
 ### Sections / mapping
+
 - `NtCreateSection`, `NtOpenSection`, `NtMapViewOfSection`, `NtMapViewOfSectionEx`, `NtUnmapViewOfSection`
 
 ### File / registry
+
 - `NtCreateFile`, `NtOpenFile`, `NtReadFile`, `NtWriteFile`
 - `NtOpenKey`, `NtQueryValueKey`, `NtSetValueKey`, `NtEnumerateKey`, `NtEnumerateValueKey`
 
 ### Token / security
+
 - `NtOpenProcessToken`, `NtOpenThreadToken`, `NtDuplicateToken`, `NtSetInformationThread`
 - `NtQueryInformationToken`, `NtAdjustPrivilegesToken`
 
 ### System information
+
 - `NtQuerySystemInformation` (SystemProcessInformation → enumerate all processes/threads)
 - `NtQueryInformationProcess` (ProcessBasicInformation, ProcessImageFileName, etc.)
 
 ### Synchronization / waiting
+
 - `NtWaitForSingleObject`, `NtWaitForMultipleObjects`, `NtDelayExecution`
 - `NtCreateEvent`, `NtCreateMutant`, `NtCreateSemaphore`
 
@@ -400,7 +412,7 @@ Full catalog at [ntdoc.m417z.com](https://ntdoc.m417z.com).
 SSNs drift — these are examples for orientation only. Always resolve at runtime.
 
 | Function | 22H2 | 24H2 |
-|---|---|---|
+| --- | --- | --- |
 | NtAllocateVirtualMemory | 0x18 | 0x18 |
 | NtWriteVirtualMemory | 0x3A | 0x3A |
 | NtProtectVirtualMemory | 0x50 | 0x50 |
@@ -417,7 +429,7 @@ The lesson: commonly-used SSNs tend to be stable across several consecutive buil
 What a blue team looks for, mapped to what to avoid:
 
 | Indicator | What it catches |
-|---|---|
+| --- | --- |
 | `syscall` instruction outside ntdll (ETW-TI call stack) | Direct syscall |
 | Return address below syscall;ret points to non-loaded-module memory | Indirect syscall from freshly allocated RX page |
 | DR0–DR3 set in thread context | HWSyscall / hardware breakpoint use |

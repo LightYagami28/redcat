@@ -27,6 +27,7 @@ license: Apache-2.0
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
 ## When to Use
+
 - When operating on a Windows target during a Red Team engagement where PowerShell or .NET memory execution is required, but an EDR/AV is actively inspecting script contents via AMSI.
 - To execute tools like Mimikatz, Rubeus, SharpHound, or BloodHound directly in memory without dropping detectable binaries to disk.
 - When standard obfuscation fails because AMSI inspects content AFTER deobfuscation at the interpreter level.
@@ -35,6 +36,7 @@ license: Apache-2.0
 **When NOT to use**: If you need to bypass on-disk AV signature detection, use `av-edr-evasion-techniques`. For process injection after bypass, use `process-hollowing`.
 
 ## Prerequisites
+
 - Administrative or user-level access on a Windows target (AMSI bypass doesn't always require admin)
 - PowerShell 5.1+ or PowerShell Core on the target
 - Understanding of x86/x64 calling conventions for patching techniques
@@ -235,6 +237,7 @@ Invoke-BloodHound -CollectionMethod All
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Gain Execution on Windows Target] --> B{Is PowerShell Constrained Language Mode?}
@@ -258,6 +261,7 @@ flowchart TD
 ## 🔵 Blue Team Detection & Defense
 
 ### Detection Methods
+
 - **ETW (Event Tracing for Windows)**: Even if AMSI is bypassed, ETW providers can still capture PowerShell activity. Monitor `Microsoft-Windows-PowerShell/Operational` and `Microsoft-Antimalware-Scan-Interface` ETW providers.
 - **Sysmon Event ID 7 (Image Loaded)**: Monitor for `amsi.dll` being loaded into unexpected processes. Alert on processes loading amsi.dll followed by immediate suspicious API calls.
 - **Sysmon Event ID 10 (Process Access)**: Monitor for processes accessing `amsi.dll` memory regions with `PAGE_EXECUTE_READWRITE` permissions.
@@ -272,8 +276,9 @@ flowchart TD
 - **AppLocker/WDAC Policies**: Restrict PowerShell to ConstrainedLanguage mode for non-admin users.
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | AMSI | Antimalware Scan Interface — Windows API allowing apps to submit content for AV scanning before execution. Hooks into PowerShell, VBScript, JScript, .NET, and WMI |
 | AmsiScanBuffer | The core amsi.dll function that accepts byte buffers for scanning. Primary target for memory patching bypasses |
 | Reflection | .NET feature allowing runtime inspection and modification of types, fields, and methods. Used to access internal PowerShell state like `amsiInitFailed` |
@@ -282,6 +287,7 @@ flowchart TD
 | CLM | Constrained Language Mode — PowerShell security feature that restricts .NET access, blocking most AMSI bypass techniques |
 
 ## Output Format
+
 ```
 Amsi Bypass — Assessment Report
 ============================================================
@@ -314,7 +320,9 @@ Recommendations:
 ```
 
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class

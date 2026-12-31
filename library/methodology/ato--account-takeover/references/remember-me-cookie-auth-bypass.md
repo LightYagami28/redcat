@@ -26,9 +26,11 @@ Dangerous: handler runs on every request → any URL valid attack vector.
 
 1. Obtain valid user identifier — via unauthenticated API, directory listing, error disclosure, or IDOR.
 2. Craft bypass:
+
    ```
    Cookie: userid=<target-user-id>; rememberme=
    ```
+
 3. Send to any URL — if handler runs globally, all URLs valid. Observe authenticated response.
 4. Target administrator user ID for privileged access.
 

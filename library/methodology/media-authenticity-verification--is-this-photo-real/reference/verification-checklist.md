@@ -134,7 +134,7 @@ Know these exist so you can say what you could not do, rather than implying it w
 ## Video additions, inserted at the matching tier
 
 | Tier | Check |
-| ---|---|
+| --- | --- |
 | 1 | Extract keyframes and scene-change frames; reverse search several, not one. |
 | 2 | Container and encoder inspection; frame-type listing; duplicated-frame detection; rotation matrix. |
 | 2 | Audio: spectrogram for splices, room-tone changes, band-limiting discontinuities, noise-floor jumps at cuts. |

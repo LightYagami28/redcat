@@ -140,8 +140,6 @@ Default assignment heuristics:
 Modes are not pre-built answers; they tell you which phases tighten and which
 relax. The *Mode Playbooks* section at the bottom spells out each route.
 
-
-
 ## Reasoning Budget and Tool Router
 
 Use the smallest reasoning stack that can safely answer the problem. More
@@ -150,7 +148,7 @@ problem is ambiguous, irreversible, high-stakes, data-dependent, or explicitly
 brainstorming-oriented.
 
 | Signal | Add this tool |
-| --------|---------------|
+| -------- | --------------- |
 | Hidden assumptions likely | Assumption Ledger with fragility, failure mode, and fastest test |
 | Mechanism or causality matters | Causal / mechanism map: variables, links, confounders, feedback loops |
 | Many moving parts | Least-to-most decomposition into smallest solvable subproblems |
@@ -271,6 +269,7 @@ these, drop into assumption-probing mode:
 - "The client / PM said so" (without tracing the underlying need)
 
 **Cadence:**
+
 - Quick: ask 2-3 questions in one message; move on when answered.
 - Standard: 1-2 questions per turn; adapt follow-ups to the answers.
 - Deep: 1 question per turn; follow threads wherever the reasoning leads.
@@ -370,7 +369,7 @@ being used without verification.
 For each assumption, capture:
 
 | Field | Required content |
-|-------|------------------|
+| ------- | ------------------ |
 | Evidence | What supports it now, if anything |
 | Confidence | low / medium / high |
 | Fragility | what would make it break |
@@ -631,6 +630,7 @@ commands on the user's behalf without explicit in-chat confirmation for each
 line; no silent writes, ever.
 
 ---
+
 ## Mode Playbooks
 
 Every mode runs the same seven phases. The playbooks say which phases to
@@ -783,34 +783,40 @@ emphasize. Use them after Phase 1 has fixed the mode.
 Watch for these patterns; they indicate reasoning by analogy has crept back in.
 
 ### The Analogy Trap
+
 "Company X does it this way, so we should too."
 **Check:** Are your constraints identical to theirs in *every relevant dimension*?
 What did they have that you don't? What do you have that they didn't?
 
 ### The Complexity Trap
+
 The proposed solution is more elaborate than the problem warrants.
 **Check:** Remove one component at a time. If the core outcome still holds
 without it, that component was not essential. Repeat until removal breaks
 the outcome. What's left is the minimum viable design.
 
 ### The Legacy Trap
+
 Maintaining compatibility with decisions that no longer serve the system.
 **Check:** What was the original reason for this decision? Do those
 conditions still exist? What's the true cost of changing vs. the ongoing
 cost of maintaining the legacy?
 
 ### The Tool Trap
+
 "We have X, so every problem looks like an X problem."
 **Check:** Would you pick this tool starting fresh today with no sunk cost?
 Is the tool driving the design, or is the problem driving the tool choice?
 
 ### The Authority Trap
+
 "The senior engineer / PM / client said so."
 **Check:** Trace the instruction back to the underlying need. The person
 giving the instruction may be right, but the reasoning must still be
 reproducible from truths, not from their authority alone.
 
 ### The Purity Trap
+
 First-principles reasoning used as an excuse to re-derive everything.
 **Check:** If the conventional solution is within 2x of optimal and the
 team already knows it, use it. First principles pays off most on decisions
@@ -839,6 +845,7 @@ where conventional wisdom is 10x wrong, not 10% suboptimal.
 ## Boundaries
 
 **This skill will:**
+
 - Challenge assumptions systematically and visibly
 - Identify and tag ground truths, assumptions, and unknowns distinctly
 - Build reasoning chains traceable to fundamentals
@@ -848,6 +855,7 @@ where conventional wisdom is 10x wrong, not 10% suboptimal.
 - Use external evidence, calculations, solvers, or files when claims depend on them and tools are available
 
 **This skill will not:**
+
 - Dismiss conventional solutions reflexively (sometimes convention is right)
 - Expand a trivial decision into a philosophical exercise
 - Override domain expertise with naive re-derivation

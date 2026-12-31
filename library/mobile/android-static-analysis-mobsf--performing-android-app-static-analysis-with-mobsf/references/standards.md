@@ -3,7 +3,7 @@
 ## OWASP Mobile Top 10 2024 Mapping
 
 | OWASP ID | Risk | MobSF Coverage |
-| ----------|------|----------------|
+| ---------- | ------ | ---------------- |
 | M1 | Improper Credential Usage | Detects hardcoded API keys, passwords, tokens in source code and resources |
 | M2 | Inadequate Supply Chain Security | Identifies third-party library versions with known CVEs |
 | M5 | Insecure Communication | Flags missing certificate pinning, cleartext traffic, weak TLS |
@@ -15,7 +15,7 @@
 ## OWASP MASVS v2.0 Control Mapping
 
 | MASVS Category | Controls | MobSF Static Checks |
-|----------------|----------|---------------------|
+| ---------------- | ---------- | --------------------- |
 | MASVS-STORAGE | Sensitive data storage | SharedPreferences analysis, file permission checks, database encryption |
 | MASVS-CRYPTO | Cryptographic implementations | Algorithm strength, key management, IV randomness |
 | MASVS-AUTH | Authentication mechanisms | Credential storage, biometric implementation review |
@@ -33,7 +33,7 @@
 ## CWE Mappings for Common MobSF Findings
 
 | CWE ID | Title | MobSF Finding Category |
-| --------|-------|----------------------|
+| -------- | ------- | ---------------------- |
 | CWE-312 | Cleartext Storage of Sensitive Information | Hardcoded credentials in source |
 | CWE-319 | Cleartext Transmission of Sensitive Information | Missing HTTPS enforcement |
 | CWE-327 | Use of Broken Cryptographic Algorithm | Weak crypto detection |

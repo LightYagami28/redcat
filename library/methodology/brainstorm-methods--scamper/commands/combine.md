@@ -16,14 +16,12 @@ Look for opportunities to combine features, functions, ideas, or components. Con
 
 ### Combine Features/Functions
 
-
 | Feature A | Feature B | Combined Possibility |
 |-----------|-----------|---------------------|
 | [feature] | [feature] | [new capability] |
 | [feature] | [feature] | [new capability] |
 
 ### Combine with Other Products/Services
-
 
 | Our Thing | Their Thing | Hybrid Result |
 |-----------|-------------|---------------|
@@ -32,20 +30,17 @@ Look for opportunities to combine features, functions, ideas, or components. Con
 
 ### Combine Purposes/Objectives
 
-
 | Purpose A | Purpose B | Dual-Purpose Possibility |
 |-----------|-----------|-------------------------|
 | [purpose] | [purpose] | [combined goal] |
 
 ### Combine Audiences/Markets
 
-
 | Audience A | Audience B | Combined Market |
 |------------|------------|-----------------|
 | [segment] | [segment] | [new opportunity] |
 
 ### Combine Processes/Steps
-
 
 | Step A | Step B | Merged Process |
 |--------|--------|----------------|

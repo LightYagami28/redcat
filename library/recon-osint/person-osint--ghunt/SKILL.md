@@ -50,7 +50,7 @@ ghunt login
 ## Commands
 
 | Command | Target | Output |
-| ---------|--------|--------|
+| --------- | -------- | -------- |
 | `ghunt email <email>` | Gmail address | Profile, Gaia ID, services |
 | `ghunt gaia <id>` | Google Gaia ID | Same as email |
 | `ghunt drive <url>` | Google Drive link | File metadata, owner |
@@ -88,12 +88,14 @@ Whether the account has active:
 ## Common Workflows
 
 **Full email investigation:**
+
 ```bash
 ghunt email target@gmail.com
 # Outputs: name, Gaia ID, profile photo URL, active services
 ```
 
 **Reverse image search profile photo:**
+
 ```bash
 # Get photo URL from ghunt output, then:
 # yandex.com/images → search by image URL
@@ -102,6 +104,7 @@ ghunt email target@gmail.com
 ```
 
 **Drive file owner identification:**
+
 ```bash
 # From a shared Google Drive link (e.g., from LinkedIn/email)
 ghunt drive "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/view"
@@ -109,11 +112,13 @@ ghunt drive "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74
 ```
 
 **Calendar public event scraping:**
+
 ```bash
 ghunt calendar target_calendar_id@group.calendar.google.com
 ```
 
 **JSON output for automation:**
+
 ```bash
 ghunt email target@gmail.com --json > ghunt_results.json
 ```

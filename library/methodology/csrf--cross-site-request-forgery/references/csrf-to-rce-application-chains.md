@@ -162,7 +162,7 @@ header("Location: {$url}admin.php?widgets/save&definition_id=html&widget_key=RCE
 ## General CSRF-to-RCE Testing Methodology
 
 | Step | What to look for |
-| ---|---|
+| --- | --- |
 | Identify CSRF surface | File upload, admin actions, widget/theme save, comment submission — missing tokens |
 | Identify execution primitive | PHP upload, ZIP extract → PHP, template injection, comment injection |
 | Bridge gap | SVG XSS for token theft, BB Code `[img]` for stored GET CSRF, CORS-exploitable same-site endpoints |

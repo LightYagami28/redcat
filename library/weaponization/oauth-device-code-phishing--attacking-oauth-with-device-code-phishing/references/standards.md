@@ -8,9 +8,8 @@
 
 ### Related techniques chained in this workflow
 
-
 | ID | Name | Rationale |
-| ----|------|-----------|
+| ---- | ------ | ----------- |
 | T1566 | Phishing | Delivery vector for the device-code message or consent URL. |
 | T1550.001 | Use Alternate Authentication Material: Application Access Token | Replaying the stolen OAuth tokens against M365 resources. |
 | T1098.003 | Account Manipulation: Additional Cloud Roles | Illicit-consent grants persist as a service-principal OAuth grant surviving password resets. |
@@ -24,6 +23,6 @@
 ## References
 
 - RFC 8628 — OAuth 2.0 Device Authorization Grant: <https://datatracker.ietf.org/doc/html/rfc8628>
-- MITRE ATT&CK T1528: https://attack.mitre.org/techniques/T1528/
+- MITRE ATT&CK T1528: <https://attack.mitre.org/techniques/T1528/>
 - NIST CSF 2.0: <https://www.nist.gov/cyberframework>
-- Mandiant M-Trends: https://cloud.google.com/security/resources/m-trends
+- Mandiant M-Trends: <https://cloud.google.com/security/resources/m-trends>

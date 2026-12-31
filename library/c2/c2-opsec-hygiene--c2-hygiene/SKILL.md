@@ -106,7 +106,7 @@ A bumper rail at every step in the C2 operation. The checklist mixes lagging and
 Every C2 choice leaves a signal behind. Document per layer what the blue team could have seen.
 
 | C2 choice | Detection opportunity |
-|---|---|
+| --- | --- |
 | Front domain with low age | DNS newly-registered-domain detection (Cisco Umbrella, DomainTools) |
 | Default tooling strings | YARA rules from EDR vendors |
 | TLS JA3 fingerprint mismatch | Network monitoring with a JA3 allowlist |

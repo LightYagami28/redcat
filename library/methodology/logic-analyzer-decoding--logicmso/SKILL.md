@@ -12,9 +12,11 @@ This skill enables analysis of captured signals from Saleae Logic MSO devices us
 ## Prerequisites
 
 - `saleae-mso-api` Python package — **Do NOT blindly pip install.** First check if it's already installed:
+
   ```bash
   python3 -c "from saleae.mso_api.binary_files import read_file; print('saleae-mso-api is available')"
   ```
+
   Only if that fails, install it: `pip install saleae-mso-api`
 - Binary export files from Saleae Logic software (`.bin` format)
 
@@ -96,6 +98,7 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 ## Common Protocol Patterns
 
 ### UART (Asynchronous Serial)
+
 - **Idle state**: HIGH
 - **Start bit**: LOW (1 bit period)
 - **Data bits**: 8 bits, LSB first
@@ -105,6 +108,7 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 - **Identifying features**: Consistent bit periods, durations are multiples of base period
 
 ### SPI (Serial Peripheral Interface)
+
 - **4 signals**: SCLK (clock), MOSI (master out), MISO (master in), CS (chip select)
 - **Clock polarity (CPOL)**: Idle clock state (0=LOW, 1=HIGH)
 - **Clock phase (CPHA)**: Sample edge (0=leading, 1=trailing)
@@ -122,6 +126,7 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 - **Identifying features**: START/STOP conditions, 9 clock pulses per byte (8 data + ACK)
 
 ### 1-Wire
+
 - **Single signal**: DQ (data/power)
 - **Idle state**: HIGH (pulled up)
 - **Reset pulse**: Master pulls LOW for 480us minimum
@@ -133,6 +138,7 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 ## Analysis Workflow
 
 ### Step 1: Initial Exploration
+
 ```python
 from saleae.mso_api.binary_files import read_file
 import numpy as np
@@ -147,6 +153,7 @@ print(f"Transitions: {len(chunk.transition_times)}")
 ```
 
 ### Step 2: Analyze Timing Patterns
+
 ```python
 times = np.array(chunk.transition_times)
 durations_us = np.diff(times) * 1e6  # microseconds
@@ -167,12 +174,15 @@ print(f"LOW clusters: {unique_low}")
 ```
 
 ### Step 3: Identify Protocol
+
 Based on timing patterns:
+
 - **UART**: Consistent bit periods, durations are multiples of base period, idles HIGH
 - **SPI/I2C**: us-scale timing, needs clock signal analysis, look for regular patterns
 - **1-Wire**: Reset pulses ~480us, data pulses 1-120us
 
 ### Step 4: Decode
+
 Once protocol is identified, decode based on protocol rules. For unknown/custom protocols, analyze the timing clusters and bit patterns to determine encoding scheme.
 
 ## UART Decoding Example
@@ -231,23 +241,30 @@ print("Decoded:", bytes(decoded_bytes))
 ## Troubleshooting
 
 ### "No module named 'saleae.mso_api'"
+
 First verify it's truly missing:
+
 ```bash
 python3 -c "from saleae.mso_api.binary_files import read_file"
 ```
+
 Only if the import fails, install it:
+
 ```bash
 pip install saleae-mso-api
 ```
 
 ### Empty or corrupt file
+
 Check file size and try re-exporting from Saleae Logic software.
 
 ### No transitions detected
+
 - Signal may be constant (stuck high/low)
 - Check if correct channel was exported
 - Verify trigger settings in original capture
 
 ### Timing seems wrong
+
 - Check sample rate matches original capture settings
 - Verify time units (seconds vs milliseconds vs microseconds)

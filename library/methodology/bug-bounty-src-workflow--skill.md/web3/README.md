@@ -9,7 +9,7 @@ Built from 2,749 Immunefi reports, 681 DeFiHack reproductions, Trail of Bits, Sl
 ## Files
 
 | File | Contents |
-| ------|----------|
+| ------ | ---------- |
 | [`00-START-HERE.md`](./00-START-HERE.md) | Index — read this first |
 | [`01-foundation.md`](./01-foundation.md) | Hunter mindset, target scoring, recon setup |
 | [`02-bug-classes.md`](./02-bug-classes.md) | All 10 bug classes with patterns and real Immunefi examples |

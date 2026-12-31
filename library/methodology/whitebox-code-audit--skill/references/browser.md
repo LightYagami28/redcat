@@ -2,7 +2,6 @@
 
 > Methodology for auditing browsers, renderers, sandboxed environments, and IPC frameworks.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -29,6 +28,7 @@
 - Broker process vulnerabilities (mediates privileged operations)
 
 **Audit pattern:**
+
 ```text
 Renderer (compromised) → IPC message → Browser process handler
 Check: Does handler validate ALL fields? Assume renderer is hostile.
@@ -69,7 +69,6 @@ Check: Does handler validate ALL fields? Assume renderer is hostile.
 
 ### Mojo IPC
 
-
 - Every Mojo interface is a trust boundary
 - Renderer-to-browser messages: assume renderer is compromised
 - Check: Are all parameters validated? Are there TOCTOU issues?
@@ -77,14 +76,12 @@ Check: Does handler validate ALL fields? Assume renderer is hostile.
 
 ### V8 Engine
 
-
 - JIT optimization bugs: incorrect type assumptions, bounds check removal
 - Turbofan/Maglev compiler: incorrect reduction, missing checks
 - GC interaction: object moved/freed during operation
 - ArrayBuffer/TypedArray: detachment during use
 
 ### Blink Renderer
-
 
 - DOM lifecycle: element destruction while in use
 - Layout/style recalculation triggers during callbacks

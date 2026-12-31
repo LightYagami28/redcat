@@ -8,7 +8,6 @@ tags: [methodology, intelligence, research]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > "A single blog post doesn't cover the RFC edge cases, vendor-specific behaviors, published exploit chains, or prior H1 disclosures that inform where the real attack surface is. Hunting against unfamiliar technology without deep context leads to surface-level testing."
 
 Spawns 3-5 parallel researcher agents, each targeting different intelligence source type. Return independently. Synthesis pass produces structured technical briefing transforming unknown tech stack into actionable attack surface map.
@@ -54,7 +53,7 @@ Deploy deep-research when ANY of these conditions met:
 Each researcher agent targets different intelligence source type. Run in parallel, return independently.
 
 | # | Lane | Agent Focus | What It Finds |
-|---|------|-----------|--------------|
+| --- | ------ | ----------- | -------------- |
 | 1 | **Exploit Intelligence** | Known CVEs, published exploits, PoC code, exploit-db entries, nuclei templates | What vulnerabilities have been found before in this exact technology and version |
 | 2 | **RFC & Specification** | Protocol RFCs, OAuth/OIDC specs, API specifications, standard edge cases | What the spec says MUST happen vs what implementations commonly get wrong |
 | 3 | **Vendor Documentation** | Official docs, architecture guides, configuration references, security hardening guides, changelogs | How the technology is designed to work, default configurations, known security features and their bypass potential |
@@ -90,6 +89,7 @@ Each researcher returns structured report:
 After all researchers return (or after 3-minute timeout), Deep Research Scientist synthesizes results into single technical briefing. Scientist does NOT average or blend — produces structured attack surface map.
 
 **Synthesis rules:**
+
 - Findings confirmed by 2+ lanes are HIGH confidence
 - Findings from single lane with credible source (CVE, RFC, official docs) are MEDIUM confidence
 - Findings from single lane with only blog/writeup sources are LOW confidence — flag for verification
@@ -215,7 +215,7 @@ Technical briefing enriches specialist briefs via two paths:
 ## RELATED SKILLS AND AGENTS
 
 | Skill / Agent | Path | Relationship |
-|---------------|------|-------------|
+| --------------- | ------ | ------------- |
 | **tech-fingerprint** (agent) | `~/.claude/agents/tech-fingerprint/tech-fingerprint.md` | Identifies technologies and versions. Its output triggers deep-research deployment. Deep-research provides the architectural context that tech-fingerprint's CPE/CVE inventory lacks. |
 | **intelligence-analyst** (agent) | `~/.claude/agents/intelligence-analyst/intelligence-analyst.md` | Can invoke deep-research during Pass 4 for unfamiliar technology observed in traffic. Deep-research output feeds into the analyst's Application Model. |
 | **critical-thinking** | `${CLAUDE_PLUGIN_ROOT}/skills/critical-thinking/SKILL.md` | Application Model framework. Deep-research briefings are structured to feed directly into Tier 1 (Target Purpose) and Tier 3 (Deviation Hypotheses) of the Application Model. |

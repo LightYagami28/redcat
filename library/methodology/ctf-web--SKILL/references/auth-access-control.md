@@ -3,6 +3,7 @@
 Use this reference for authentication flaws, access-control bypasses, token abuse, and identity-flow attacks.
 
 ## Table of Contents
+
 - [Fast triage](#fast-triage)
 - [Sessions and cookies](#sessions-and-cookies)
 - [Access-control failures](#access-control-failures)
@@ -17,6 +18,7 @@ Use this reference for authentication flaws, access-control bypasses, token abus
 ## Fast triage
 
 Check auth in this order:
+
 1. session source: cookie, bearer token, magic link, API key, signed URL, OAuth callback
 2. trust boundary: browser-only gate, backend gate, proxy gate, IdP gate, admin API
 3. identity material: usernames, emails, user IDs, tenant IDs, roles, KIDs, redirect URIs
@@ -26,6 +28,7 @@ Check auth in this order:
 ## Sessions and cookies
 
 High-yield checks:
+
 - role or admin flags stored directly in cookies
 - public endpoints that seed privileged cookies
 - host-header dependent session routing
@@ -41,6 +44,7 @@ curl -H "Cookie: role=admin" http://target/
 ```
 
 Common web CTF failures:
+
 - static admin session values
 - cookie integrity based on weak or truncated checks
 - custom MACs that are forgeable or only partially validated
@@ -51,6 +55,7 @@ Common web CTF failures:
 Focus on mismatches between identity check and object/action execution.
 
 Patterns:
+
 - unauthenticated WIP or debug endpoints
 - IDOR/BOLA on numeric IDs, UUIDs, slugs, exports, or job-result paths
 - route mismatches in Express / proxy / middleware normalization
@@ -59,6 +64,7 @@ Patterns:
 - AI/chatbot or workflow endpoints with policy enforced only in UI copy
 
 Quick matrix:
+
 - Subject × Object × Action
 - anonymous vs low-priv vs target-user vs admin
 - REST vs GraphQL vs WebSocket vs background job finalizer
@@ -68,6 +74,7 @@ Quick matrix:
 Test token handling before touching claims.
 
 JWT checklist:
+
 - `alg: none`
 - RS256 -> HS256 confusion
 - weak HMAC secret brute-force
@@ -78,6 +85,7 @@ JWT checklist:
 - replay of stale privilege-bearing claims
 
 JWE checklist:
+
 - public key exposed via JWKS or app endpoint
 - server trusts any token it can decrypt
 - no secondary signature or server-side claim binding
@@ -92,6 +100,7 @@ hashcat -m 16500 jwt.txt wordlist.txt
 ## OAuth, OIDC, and SAML
 
 Fast route:
+
 1. capture full authorize request
 2. inspect `redirect_uri`, `state`, `nonce`, `aud`, `azp`, and callback validation
 3. test open-redirect and path-normalization bypasses on callback domain
@@ -99,6 +108,7 @@ Fast route:
 5. for SAML, preserve `RelayState` and inspect signature coverage and digest validation
 
 High-yield patterns:
+
 - redirect URI confusion
 - missing or weak `state`
 - unsigned or weakly validated ID tokens
@@ -113,6 +123,7 @@ High-yield patterns:
 If you land project-admin or CI/CD access, auth often collapses through adjacent systems.
 
 Targets:
+
 - Git history for deleted secrets
 - CI/CD variables and deployment secrets
 - identity-provider admin APIs
@@ -121,11 +132,13 @@ Targets:
 - build systems such as TeamCity for code exec under privileged agents
 
 Operator rule:
+
 - once an admin API token exists, switch from login bypass mindset to identity takeover mindset
 
 ## Exotic auth edge cases
 
 Rare but real CTF patterns worth remembering:
+
 - `std::unordered_set` bucket-collision auth bypass
 - Unicode homograph username collisions after normalization
 - SRP with `A = 0` or `A = N`

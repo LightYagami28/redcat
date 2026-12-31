@@ -99,7 +99,7 @@ CURLcode res = curl_easy_perform(handle);
 ## Validation
 
 | Tech | Confirm | Exploit | PoC |
-|------|---------|---------|-----|
+| ------ | --------- | --------- | ----- |
 | Parser | 800K payload → ~30s delay + 502 | 3–5 parallel requests → all workers busy | `curl -w "%{time_total}"` — baseline <1s vs payload ~30s |
 | Pagination | `setPerPage=100000000000000000` → 504/500 | 1 req/5s → sustained DB I/O | `time curl "…?setPerPage=25"` vs extreme value |
 | MQTT | C PoC against test broker → CURLE_OUT_OF_MEMORY | Any service using libcurl MQTT with externally influenced post-field size | ASan stack trace showing `mqtt_publish → malloc` failure |

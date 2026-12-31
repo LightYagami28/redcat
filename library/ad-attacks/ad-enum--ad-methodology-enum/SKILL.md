@@ -20,9 +20,11 @@ review_status: peer_reviewed
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## Philosophy
+
 Active Directory work is an evidence-routing problem. Your first job is not to "get DA"; it is to identify the domain, validate protocol posture, map objects and privilege relationships, then route into the right specialist workflow.
 
 Default posture:
+
 1. **Authorized internal assessments only.** Confirm RoE, testing window, source IP/VPN, and credential handling.
 2. **Enumerate before exploiting.** DNS, Kerberos, LDAP, SMB, GPO, trusts, and groups usually reveal the shortest path.
 3. **Non-destructive by default.** Read-only LDAP/SYSVOL/SMB enumeration first. No spraying, poisoning, relay, ticket extraction, DCSync, or persistence here.
@@ -33,6 +35,7 @@ This skill owns domain entry, safe enumeration, and routing. Deep exploitation l
 ---
 
 ## Phase 0 — Scope, Workspace, and Evidence Model
+
 ```bash
 mkdir -p ad-enum/{nmap,ldap,smb,dns,kerberos,gpo,bloodhound,evidence}
 cat > ad-enum/evidence/scope.txt <<'EOF'
@@ -45,6 +48,7 @@ EOF
 ```
 
 Evidence rules:
+
 - Save raw output, then derive notes/CSVs; never overwrite originals.
 - Redact passwords, hashes, tickets, private keys, LAPS values, and recovery keys.
 - Mark findings as **unauthenticated**, **low-priv authenticated**, or **privileged**.
@@ -55,6 +59,7 @@ Evidence rules:
 ## Phase 1 — Find DCs and Naming Context
 
 DC signals: DNS(53), Kerberos(88/464), RPC(135), LDAP(389/636), SMB(445), GC(3268/3269), WinRM(5985/5986), ADWS(9389).
+
 ```bash
 nmap -sV -sC -n -Pn -p53,88,135,139,389,445,464,593,636,3268,3269,5985,5986,9389 \
   -oA ad-enum/nmap/dc_services <DC_OR_CIDR>
@@ -68,6 +73,7 @@ ldapsearch -x -H ldap://<DC_IP>:389 -s base -b '' \
   defaultNamingContext dnsHostName rootDomainNamingContext supportedLDAPVersion \
   | tee ad-enum/ldap/rootdse.txt
 ```
+
 Capture: domain FQDN, NetBIOS name, forest root, DC hostnames/IPs, sites, and base DN (`DC=corp,DC=local`).
 
 ---
@@ -75,6 +81,7 @@ Capture: domain FQDN, NetBIOS name, forest root, DC hostnames/IPs, sites, and ba
 ## Phase 2 — DNS and Kerberos Hygiene
 
 Kerberos needs correct names and time. Use FQDNs; IP literals commonly fall back to NTLM.
+
 ```bash
 cat /etc/resolv.conf
 ntpdate -q <DC_IP> || chronyc sources -v
@@ -89,6 +96,7 @@ for ns in $(dig @<DNS_SERVER> <domain.local> NS +short); do
   dig @$ns <domain.local> AXFR | tee ad-enum/dns/axfr_$ns.txt
 done
 ```
+
 Red flags: AXFR allowed, stale host records, exposed AD-integrated DNS write paths, and inconsistent DC/DNS naming.
 
 ---
@@ -98,6 +106,7 @@ Red flags: AXFR allowed, stale host records, exposed AD-integrated DNS write pat
 Keep unauthenticated checks read-only and rate-limited.
 
 ### LDAP anonymous/null bind
+
 ```bash
 ldapsearch -x -H ldap://<DC_FQDN> -s base -b '' '*' '+' | tee ad-enum/ldap/anon_rootdse.txt
 ldapsearch -x -H ldap://<DC_FQDN> -D '' -w '' -b '<BASE_DN>' '(objectClass=*)' \
@@ -105,13 +114,16 @@ ldapsearch -x -H ldap://<DC_FQDN> -D '' -w '' -b '<BASE_DN>' '(objectClass=*)' \
 netexec ldap <DC_FQDN> -u '' -p '' --query '(sAMAccountName=*)' '' \
   | tee ad-enum/ldap/nxc_null_users.txt
 ```
+
 ### SMB null/guest
+
 ```bash
 smbclient -L //<DC_FQDN>/ -U '%' -m SMB3 | tee ad-enum/smb/null_smbclient.txt
 smbmap -H <DC_FQDN> -u '' -p '' -P 445 | tee ad-enum/smb/null_smbmap.txt
 netexec smb <DC_FQDN> -u '' -p '' --shares | tee ad-enum/smb/null_shares.txt
 netexec smb <DC_FQDN> -u 'guest' -p '' --shares | tee ad-enum/smb/guest_shares.txt
 ```
+
 If user validation is explicitly in scope, use low-rate Kerberos validation only (`kerbrute userenum` or Nmap `krb5-enum-users`) against a client-approved list. Stop if anonymous LDAP/SMB returns users, groups, shares, or policy; preserve it and write it up. Do not pivot into spraying or relay here.
 
 ---
@@ -119,6 +131,7 @@ If user validation is explicitly in scope, use low-rate Kerberos validation only
 ## Phase 4 — Protocol Security Posture Checks
 
 These checks decide whether later relay/coercion paths are viable; they are not exploitation.
+
 ```bash
 # SMB signing posture; signing:False on members is relay-relevant
 netexec smb <CIDR> | tee ad-enum/smb/signing_posture.txt
@@ -131,7 +144,9 @@ openssl s_client -connect <DC_FQDN>:636 -showcerts </dev/null 2>/dev/null \
   | openssl x509 -noout -subject -issuer -dates -ext subjectAltName \
   | tee ad-enum/ldap/ldaps_cert.txt
 ```
+
 Routing signals:
+
 - SMB signing disabled or LDAP signing/channel binding weak → `ad-ntlm-relay-coercion`.
 - SPN-bearing user accounts / legacy RC4 → `ad-kerberoasting`.
 - Enterprise CA or certificate templates → `adcs-abuse`.
@@ -141,6 +156,7 @@ Routing signals:
 ## Phase 5 — Authenticated LDAP Baseline
 
 With approved low-privileged credentials, enumerate read-only. Prefer LDAPS or Kerberos/GSSAPI where available.
+
 ```bash
 ldapdomaindump <DC_FQDN> -u '<DOMAIN>\\<user>' -p '<password>' \
   --no-json --no-grep -o ad-enum/ldap/ldapdomaindump
@@ -154,7 +170,9 @@ ldapsearch -x -H ldap://<DC_FQDN> -D '<DOMAIN>\\<user>' -w '<password>' \
   sAMAccountName userPrincipalName memberOf adminCount userAccountControl pwdLastSet lastLogonTimestamp servicePrincipalName description \
   | tee ad-enum/ldap/users.ldif
 ```
+
 Windows-native / PowerView equivalents:
+
 ```powershell
 whoami /all; nltest /dsgetdc:<domain.local>; net user /domain
 Import-Module .\PowerView.ps1
@@ -164,6 +182,7 @@ Get-DomainUser -Properties samaccountname,memberof,admincount,useraccountcontrol
 Get-DomainGroup -Properties samaccountname,member,admincount
 Get-DomainComputer -Properties dnshostname,operatingsystem,lastlogontimestamp,useraccountcontrol,serviceprincipalname
 ```
+
 Capture: password/lockout policy, machine-account quota, functional level, DC OS versions, stale accounts, sensitive descriptions/comments, high-value groups, and service accounts.
 
 ---
@@ -171,6 +190,7 @@ Capture: password/lockout policy, machine-account quota, functional level, DC OS
 ## Phase 6 — Users, Groups, Computers, and SPNs
 
 Turn raw LDAP into targetable lists without taking secrets.
+
 ```bash
 awk '/sAMAccountName: /{print $2}' ad-enum/ldap/users.ldif | sort -u > ad-enum/ldap/users.txt
 awk '/servicePrincipalName: /{print}' ad-enum/ldap/users.ldif | sort -u > ad-enum/ldap/spns.txt
@@ -181,6 +201,7 @@ GetADUsers.py -all -dc-ip <DC_IP> <domain.local>/<user>:'<password>' \
 GetUserSPNs.py -dc-ip <DC_IP> <domain.local>/<user>:'<password>' \
   | tee ad-enum/kerberos/spn_discovery.txt
 ```
+
 ```powershell
 Get-DomainUser -AdminCount 1 -Properties samaccountname,memberof,pwdlastset,lastlogontimestamp
 "Domain Admins","Enterprise Admins","Administrators" | % { Get-DomainGroupMember $_ -Recurse }
@@ -188,7 +209,9 @@ Get-DomainUser -SPN -Properties samaccountname,serviceprincipalname,msds-support
 Get-DomainComputer -TrustedToAuth -Properties dnshostname,msds-allowedtodelegateto
 Get-DomainComputer -Unconstrained -Properties dnshostname,useraccountcontrol
 ```
+
 Interpretation:
+
 - `adminCount=1` means protected admin lineage; verify current membership before claiming privilege.
 - SPN-bearing users are roast candidates, but this skill stops at discovery.
 - Stale enabled users/computers may be hygiene findings or path inputs, not automatic compromise.
@@ -198,6 +221,7 @@ Interpretation:
 ## Phase 7 — Shares, SYSVOL, GPOs, LAPS, and Trusts
 
 Enumerate read permissions; do not plant files, coerce auth, modify LDAP, or edit GPOs.
+
 ```bash
 netexec smb <CIDR_OR_HOSTS_FILE> -u '<user>' -p '<password>' --shares \
   | tee ad-enum/smb/auth_shares.txt
@@ -206,6 +230,7 @@ smbmap -H <FILE_SERVER_OR_DC> -d <DOMAIN> -u '<user>' -p '<password>' -R \
 smbclient //<DC_FQDN>/SYSVOL -U '<DOMAIN>\\<user>%<password>' -c 'recurse;ls' \
   | tee ad-enum/gpo/sysvol_listing.txt
 ```
+
 ```powershell
 Get-DomainGPO | select DisplayName,Name,GPCFileSysPath
 Get-DomainOU -Properties distinguishedname,gplink
@@ -216,6 +241,7 @@ Get-DomainTrust; Get-ForestTrust; Get-DomainForeignUser; Get-DomainForeignGroupM
 "Schema Admins","Account Operators","Backup Operators","Server Operators","DnsAdmins" |
   % { Get-DomainGroupMember $_ -Recurse }
 ```
+
 If you can read LAPS password attributes, treat the value as a secret. Evidence can be delegated read rights plus one redacted proof value.
 
 ---
@@ -223,16 +249,19 @@ If you can read LAPS password attributes, treat the value as a secret. Evidence 
 ## Phase 8 — Graph Collection and Routing
 
 Use graph collection when broader relationship mapping is allowed. Keep initial collection low-noise; validate paths manually.
+
 ```powershell
 SharpHound.exe --CollectionMethods Group,LocalAdmin,Session,Trusts,ACL --LDAP
 SharpHound.exe --Stealth --LDAP
 ```
+
 ```bash
 rusthound-ce -d <domain.local> -u <user> -p '<password>' -c Group,Trusts,ACL,LocalAdmin -z \
   -o ad-enum/bloodhound/
 ```
+
 | Signal observed | Load this skill |
-|---|---|
+| --- | --- |
 | BloodHound/SharpHound/RustHound collection or path validation | `ad-bloodhound-attack-paths` |
 | SPNs, RC4/AES roasting decisions | `ad-kerberoasting` |
 | `DONT_REQ_PREAUTH` users | `ad-asreproasting` |
@@ -249,7 +278,7 @@ rusthound-ce -d <domain.local> -u <user> -p '<password>' -c Group,Trusts,ACL,Loc
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-|-----------|-----------|
+| ----------- | ----------- |
 | Account Discovery: Domain Account | T1087.002 |
 | Domain Trust Discovery | T1482 |
 | Permission Groups Discovery: Domain Groups | T1069.002 |

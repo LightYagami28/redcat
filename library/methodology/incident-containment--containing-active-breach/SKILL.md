@@ -83,12 +83,14 @@ Data at Risk:          Finance share (\\SRV-FILE01\finance$) accessed
 Implement immediate actions to stop adversary operations without destroying evidence:
 
 **Network Containment:**
+
 - Isolate confirmed compromised endpoints via EDR network containment (maintains agent communication)
 - Block C2 IP addresses and domains at perimeter firewall and internal DNS
 - Implement microsegmentation rules to prevent communication between compromised hosts
 - Sinkhole C2 domains at internal DNS to capture connection attempts from undiscovered implants
 
 **Identity Containment:**
+
 - Disable compromised user accounts in Active Directory (do not delete; preserve audit trail)
 - Reset passwords for all compromised accounts
 - Revoke active sessions and tokens (Azure AD: `Revoke-AzureADUserAllRefreshToken`)
@@ -96,6 +98,7 @@ Implement immediate actions to stop adversary operations without destroying evid
 - If Domain Admin is compromised: double-reset the KRBTGT password (reset twice, 12 hours apart)
 
 **Endpoint Containment:**
+
 - Use EDR to terminate malicious processes on contained hosts
 - Block known malicious hashes in EDR prevention policy
 - Quarantine identified malware samples
@@ -154,7 +157,7 @@ Provide structured status updates to incident commander and stakeholders:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **Short-Term Containment** | Immediate actions to stop active adversary operations; typically network isolation and credential disablement |
 | **Long-Term Containment** | Sustainable measures allowing continued investigation while preventing adversary re-access |
 | **KRBTGT Double Reset** | Resetting the KRBTGT password twice to invalidate all existing Kerberos tickets including golden tickets |
@@ -178,6 +181,7 @@ Provide structured status updates to incident commander and stakeholders:
 **Context**: EDR alerts on three file servers showing rapid file encryption. The ransomware is spreading via SMB using a compromised domain service account.
 
 **Approach**:
+
 1. Immediately isolate all three file servers via EDR network containment
 2. Disable the compromised service account in Active Directory
 3. Block SMB (TCP 445) between all server VLANs at the network switch layer
@@ -186,6 +190,7 @@ Provide structured status updates to incident commander and stakeholders:
 6. Search for the ransomware binary hash across all endpoints using EDR threat hunting
 
 **Pitfalls**:
+
 - Shutting down servers immediately, destroying volatile memory evidence
 - Only disabling the known compromised account without checking for other persistence mechanisms
 - Restoring from backup before confirming the adversary's access has been fully revoked

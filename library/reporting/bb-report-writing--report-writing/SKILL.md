@@ -33,6 +33,7 @@ GOOD: "An attacker can access any user's order history by changing the user_id
 ```
 
 **Good titles (specific, impact-first):**
+
 ```
 IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice data
 Missing auth on POST /api/admin/users allows unauthenticated attacker to create admin accounts
@@ -42,6 +43,7 @@ Race condition in coupon redemption allows same code to be used unlimited times
 ```
 
 **Bad titles (vague, useless to triager):**
+
 ```
 IDOR vulnerability found
 Broken access control
@@ -86,9 +88,11 @@ account are required."
 2. Send the following request:
 
 ```
+
 GET /api/users/456/orders HTTP/1.1
 Host: target.com
 Authorization: Bearer ATTACKER_TOKEN_HERE
+
 ```
 
 3. Observe response:
@@ -115,6 +119,7 @@ with a simple loop.
 ## Recommended Fix
 
 Add server-side ownership verification:
+
 ```python
 if order.user_id != current_user.id:
     raise Forbidden()
@@ -124,6 +129,7 @@ if order.user_id != current_user.id:
 
 [Screenshot showing attacker's session returning victim's order data]
 [Video walkthrough if available]
+
 ```
 
 ---
@@ -269,6 +275,7 @@ Requires $Z gas. Attack is repeatable."]
 ## Recommended Fix
 
 [Specific code change with before/after]
+
 ```
 
 ---
@@ -277,7 +284,9 @@ Requires $Z gas. Attack is repeatable."]
 
 ### Formula
 ```
+
 CVSS = f(AV, AC, PR, UI, S, C, I, A)
+
 ```
 
 ### Metric Quick Picks
@@ -376,6 +385,7 @@ Each YES raises severity:
 ## THE 60-SECOND PRE-SUBMIT CHECKLIST
 
 ```
+
 [ ] Title follows formula: [Class] in [endpoint] allows [actor] to [impact]
 [ ] First sentence states exact impact in plain English
 [ ] Steps to Reproduce has exact HTTP request (copy-paste ready)
@@ -388,6 +398,7 @@ Each YES raises severity:
 [ ] Severity claimed matches impact described — don't overclaim
 [ ] Never used "could potentially" or "may allow"
 [ ] PoC is reproducible by triager from a fresh state
+
 ```
 
 ---
@@ -419,12 +430,14 @@ CVSS 4.0 replaced CVSS 3.1 in November 2023. Some newer programs require it.
 
 ### Quick CVSS 4.0 Calculator
 ```
+
 Use: <https://www.first.org/cvss/calculator/4.0>
 Key fields:
   VC/VI/VA = Vulnerable System Confidentiality/Integrity/Availability
   SC/SI/SA = Subsequent System (downstream impact)
   AT = None (no special condition) | Present (race/specific config needed)
   UI = None | Passive (victim visits URL) | Active (victim takes explicit action)
+
 ```
 
 **Practical rule**: If program uses CVSS 4.0 and you don't know the vector, use the calculator and include the full string starting with `CVSS:4.0/AV:...`. Programs cannot dispute a valid vector string.
@@ -441,11 +454,13 @@ Key fields:
 
 **Escalation language (when payout is being downgraded):**
 ```
+
 "This vulnerability does not require any special privileges — only a free account."
 "The exposed data includes [PII type], which is subject to GDPR requirements."
 "An attacker can automate this with a simple loop — all [N] records in minutes."
 "This is exploitable externally without network access to any internal system."
 "The impact is equivalent to a full data breach of [feature/data type]."
+
 ```
 
 **Avoid:**
@@ -551,7 +566,7 @@ Cross-link `evidence-hygiene` for the full capture-and-redact protocol.
 ### Templates by platform — when they differ
 
 | Platform | Tone | Required Structure | Severity Mechanism |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | HackerOne | Narrative | Summary -> Steps -> Impact -> Suggested fix | Triager-set, contestable |
 | Bugcrowd | Structured | Severity request -> VRT category -> Title -> Body -> Remediation | VRT-default + manual override paragraph |
 | Intigriti | Between | Summary -> PoC -> Impact -> Recommendation | Researcher-proposed, triager-confirmed |
@@ -569,4 +584,5 @@ Two valid paths:
 2. **Downgrade the severity claim to match what you actually demonstrated.** "IDOR on /api/users/{uid} reading email + role" is real and reportable; "IDOR chained to potential admin takeover" is not until you demonstrate the takeover.
 
 Pick one. Never split the difference with "could potentially" or "may allow" — those phrases are the triager's signal that the report is theoretical, and theoretical reports get N/A.
+
 - **`bb-methodology`** — When Phase 5's report-writing step starts. Workflow primitive: Phase 5 calls `/report` which loads this skill for the platform-specific template (H1 / Bugcrowd / Intigriti / Immunefi).

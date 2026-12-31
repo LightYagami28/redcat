@@ -37,7 +37,7 @@ python agent.py --interface eth0 --duration 3600 \
 ## Arguments
 
 | Argument | Required | Description |
-|----------|----------|-------------|
+| ---------- | ---------- | ------------- |
 | `--pcap` | No* | Path to pcap file containing Modbus TCP traffic |
 | `--interface` | No* | Network interface for live packet capture |
 | `--duration` | No | Live capture duration in seconds (default: 0 = indefinite) |
@@ -74,16 +74,20 @@ python agent.py --interface eth0 --duration 3600 \
 ## Key Classes
 
 ### `ModbusAnomalyDetector`
+
 Main detection engine that processes packets and generates alerts.
 
 **Methods:**
+
 - `analyze_packet(src_ip, dst_ip, dst_port, raw_payload, timestamp)` - Analyze a single Modbus TCP packet for anomalies. Returns list of alert dictionaries.
 - `generate_report()` - Generate JSON anomaly report sorted by severity.
 
 ### `ModbusBaseline`
+
 Maintains statistical profiles of normal Modbus communication patterns.
 
 **Methods:**
+
 - `record(src_ip, dst_ip, function_code, timestamp, registers, values)` - Record a packet observation into the baseline.
 - `get_fc_distribution(src_ip, dst_ip)` - Get function code frequency distribution for a master-slave pair.
 - `get_timing_stats(src_ip, dst_ip)` - Get mean and standard deviation of inter-packet intervals.
@@ -93,21 +97,25 @@ Maintains statistical profiles of normal Modbus communication patterns.
 ## Key Functions
 
 ### `parse_mbap_header(data)`
+
 Parses the 7-byte Modbus Application Protocol header (transaction ID, protocol ID, length, unit ID). Returns None for invalid headers (protocol ID != 0 or insufficient data).
 
 ### `parse_modbus_pdu(data)`
+
 Extracts function code, register addresses, values, and exception status from the Modbus PDU. Supports FC 01-06, 15, 16 request parsing.
 
 ### `analyze_pcap(pcap_file, detector)`
+
 Loads a pcap file with Scapy, filters for port 502 TCP traffic, and passes each Modbus packet to the detector.
 
 ### `live_capture(interface, detector, duration)`
+
 Starts real-time Scapy sniffing on the specified interface with a BPF filter for TCP port 502.
 
 ## Alert Types
 
 | Alert | Severity | Trigger |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | `ROGUE_MODBUS_MASTER` | CRITICAL | Connection from IP not in authorized masters list |
 | `UNAUTHORIZED_MODBUS_WRITE` | CRITICAL | Write function code from IP not in authorized writers list |
 | `REGISTER_VALUE_OUT_OF_RANGE` | CRITICAL | Register value outside defined safe operating range |

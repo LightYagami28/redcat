@@ -1,7 +1,7 @@
 # AD 攻击路径速查
 
 | 路径 | 前提 | 工具线索 |
-|------|------|----------|
+| ------ | ------ | ---------- |
 | Kerberoast | SPN 账户 | GetUserSPNs / Rubeus |
 | AS-REP Roast | 不要求预认证 | GetNPUsers |
 | ESC1 | 可注册模板 + 可伪造SAN | Certipy |

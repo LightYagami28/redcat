@@ -9,7 +9,6 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ### Attack Surface
 
-
 | Alias | Name |
 |-------|------|
 | `cookie-surface-tossing` | Cookie: Domain-Scoped Cookie Tossing Surface |
@@ -17,7 +16,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ### Vulnerability Indicator
 
 | Alias | Name |
-| -------|------|
+| ------- | ------ |
 | `cookie-detect-no-httponly` | Cookie: Missing HttpOnly on Session Cookies |
 | `cookie-detect-no-secure` | Cookie: Missing Secure Flag on HTTPS Sessions |
 | `cookie-detect-samesite-none` | Cookie: SameSite=None |

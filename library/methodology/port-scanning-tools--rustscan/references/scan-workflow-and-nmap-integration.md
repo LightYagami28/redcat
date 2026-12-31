@@ -163,7 +163,7 @@ rustscan -a TARGET -p 80 -- --mtu 24
 ## Port State Interpretation
 
 | State | Meaning |
-| -------|---------|
+| ------- | --------- |
 | `open` | Port accepting connections |
 | `closed` | Port reachable but no listener (RST response) |
 | `filtered` | No response or ICMP unreachable (firewall present) |
@@ -193,7 +193,7 @@ nmap -sF TARGET  # FIN
 After rustscan + nmap -sV identifies services, pivot to targeted tools:
 
 | Port/Service | Next tool | Key command |
-| ------------|-----------|-------------|
+| ------------ | ----------- | ------------- |
 | 21 FTP | ftp, hydra | `ftp TARGET` (anon login); `hydra -L users -P pass ftp://TARGET` |
 | 22 SSH | ssh, hydra | `ssh-keyscan TARGET`; `hydra -l user -P pass ssh://TARGET` |
 | 25 SMTP | swaks, nmap | `nmap --script smtp-enum-users,smtp-open-relay TARGET` |
@@ -239,7 +239,7 @@ rustscan -a $(cat live_hosts.txt | tr '\n' ',') --range 1-65535
 ## Performance Benchmarks and Tuning
 
 | Batch size | Timeout | Network | Recommended for |
-| -----------|---------|---------|----------------|
+| ----------- | --------- | --------- | ---------------- |
 | 500 | 1500ms | LAN | Internal networks, lab |
 | 2000 | 1500ms | LAN | Fast internal scans |
 | 5000 | 1500ms | LAN | Very fast when ports mostly closed |

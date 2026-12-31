@@ -60,6 +60,7 @@ description: 安全自动化的专业技能和方法论
 ### 漏洞扫描自动化
 
 **使用Nessus API：**
+
 ```python
 import requests
 
@@ -86,6 +87,7 @@ def launch_scan(scan_id):
 ```
 
 **使用OpenVAS API：**
+
 ```python
 from gvm.connections import UnixSocketConnection
 from gvm.protocols.gmp import Gmp
@@ -114,6 +116,7 @@ gmp.start_task(task['id'])
 ### CI/CD集成
 
 **Jenkins Pipeline：**
+
 ```groovy
 pipeline {
     agent any
@@ -144,6 +147,7 @@ pipeline {
 ```
 
 **GitHub Actions：**
+
 ```yaml
 name: Security Scan
 
@@ -167,6 +171,7 @@ jobs:
 ### 安全测试自动化
 
 **使用OWASP ZAP：**
+
 ```python
 from zapv2 import ZAPv2
 
@@ -189,6 +194,7 @@ alerts = zap.core.alerts()
 ```
 
 **使用Burp Suite：**
+
 ```python
 from burp import IBurpExtender, IScannerCheck
 
@@ -211,6 +217,7 @@ class BurpExtender(IBurpExtender, IScannerCheck):
 ### 事件响应自动化
 
 **使用Splunk：**
+
 ```python
 import splunklib.client as client
 
@@ -236,6 +243,7 @@ for result in search:
 ```
 
 **使用ELK Stack：**
+
 ```python
 from elasticsearch import Elasticsearch
 
@@ -400,4 +408,3 @@ if __name__ == '__main__':
 - Use `record_vulnerability` when running inside the penkit51 platform
 - Chain low-severity findings into higher-impact attack paths
 - Never report without evidence — distinguish hypothesis from confirmed vuln
-

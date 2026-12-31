@@ -24,18 +24,14 @@ license: Apache-2.0
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
-
 
 - When initiating a web application pentest or bug bounty. You must find the APIs powering the frontend React/Vue apps.
 - When searching for "Shadow APIs" (old `v1/` endpoints developers forgot to turn off).
 - When seeking undocumented parameters (e.g., hidden `?admin=true` queries) on known endpoints.
 - When trying to locate API documentation exposed accidentally (Swagger/OpenAPI).
 
-
 ## Prerequisites
-
 
 - Authorized scope and target URLs from bug bounty program
 - Burp Suite Professional (or Community) configured with browser proxy
@@ -128,9 +124,7 @@ flowchart TD
     E -->|No| H[Analyze frontend JS bundles for hardcoded routes]
 ```
 
-
 ## 🔵 Blue Team Detection & Defense
-
 
 - **API Gateways**: Route all API traffic through centralized API Gateways (e.g., AWS API Gateway, Kong) enforcing strict rate limiting (defending against Kiterunner/FFUF brute-forcing).
 - **Disable Swagger in Production**: Explicitly configure CI/CD pipelines to strip `/docs` and `swagger.json` generation endpoints from production environment builds.
@@ -138,9 +132,8 @@ flowchart TD
 
 ## Key Concepts
 
-
 | Concept | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | Shadow API | An older, abandoned, or undocumented API endpoint that remains active on the server, often lacking modern security patches |
 | Fuzzing | Automating the injection of massive amounts of invalid or unexpected data into an application to discover mapping or provoke a crash |
 | Swagger/OpenAPI | A standard format (JSON or YAML) describing a REST API, mapping out all available endpoints, acceptable parameters, and expected responses |
@@ -167,11 +160,10 @@ Impact:
 While not a direct exploit, this represents critical Information Disclosure that drastically accelerates an attacker's ability to discover High and Critical severity logical flaws such as Mass Assignment or BOLA.
 ```
 
-
 ## 💰 Industry Bounty Payout Statistics (2024-2025)
 
 | Company/Platform | Total Paid | Highest Single | Year |
-| -----------------|------------|---------------|------|
+| ----------------- | ------------ | --------------- | ------ |
 | **Google VRP** | $17.1M | $250,000 (CVE-2025-4609 Chrome sandbox escape) | 2025 |
 | **Microsoft** | $16.6M | (Not disclosed) | 2024 |
 | **Google VRP** | $11.8M | $100,115 (Chrome MiraclePtr Bypass) | 2024 |
@@ -184,8 +176,8 @@ While not a direct exploit, this represents critical Information Disclosure that
 **Key Takeaway**: Google alone paid $17.1M in 2025 — a 40% increase YoY. Microsoft paid $16.6M.
 The industry is paying more, not less. Average critical bounty on HackerOne: $3,700 (2023).
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -193,7 +185,6 @@ The industry is paying more, not less. Average critical bounty on HackerOne: $3,
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - OWASP: [API Security Top 10 - API9: Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0x11-i9-improper-inventory-management/)
 - Kiterunner: [Contextual API Discovery](https://github.com/assetnote/kiterunner)

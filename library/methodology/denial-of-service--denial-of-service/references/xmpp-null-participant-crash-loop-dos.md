@@ -67,12 +67,14 @@ Exception fires in render thread. Malformed message persisted to local storage b
 ## Validation and Impact Demonstration
 
 **CONFIRM** — Send malformed stanza from attacker account. Confirm:
+
 - Server returns delivery acknowledgement (no rejection)
 - Stanza appears in traffic without error IQ stanza
 
 If server rejects with `<error type="modify"><bad-request/></error>` → server validates, attack surface absent.
 
 **EXPLOIT** — Reproduce on controlled test device:
+
 1. Set up two-member test group (attacker + controlled victim)
 2. Inject malformed stanza
 3. Confirm victim crashes on receipt
@@ -82,7 +84,7 @@ If server rejects with `<error type="modify"><bad-request/></error>` → server 
 **POC**
 
 | Property | Evidence |
-|---|---|
+| --- | --- |
 | Group-wide impact | All members crash from single injected message |
 | Persistent crash loop | Each app reopen reproduces crash without further attacker action |
 | Data loss | Group history unrecoverable without reinstall or group deletion |

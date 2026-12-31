@@ -175,6 +175,7 @@ Burp: POST / HTTP/1.1
 ```
 
 Then immediately send:
+
 ```
 GET /anything HTTP/1.1
 Host: {target}
@@ -224,7 +225,7 @@ r2 = s.recv(4096)
 ## 5. Priority Targets
 
 | Target | Smuggling Likelihood | Why |
-| --------|---------------------|-----|
+| -------- | --------------------- | ----- |
 | Cloudflare → origin | High | CF uses different HTTP parser than Apache/Nginx |
 | AWS ALB → backend | High | ALB + varied backends = parsing gaps |
 | Nginx → uWSGI/gunicorn | Medium | Different chunked encoding handling |

@@ -1,6 +1,6 @@
 # RFC 9112 — HTTP/1.1 (Security-Focused Extract)
 
-> Full specification: RFC 9112 (https://www.rfc-editor.org/rfc/rfc9112)
+> Full specification: RFC 9112 (<https://www.rfc-editor.org/rfc/rfc9112>)
 > Sections included: 2 (Message Format, Parsing, Version), 3 (Request Line, Request Target, Reconstructing Target URI), 4 (Status Line), 5 (Field Syntax, Obsolete Line Folding), 6 (Message Body, Transfer-Encoding, Content-Length, Message Body Length), 7 (Transfer Codings, Chunked), 8 (Incomplete Messages), 9 (Connection Management), 11 (Security Considerations)
 > Sections omitted: 1 (Introduction), 10 (Enclosing Messages as Data), 12 (IANA Considerations), 13 (References), Appendices (Collected ABNF, MIME Differences, Changes), Acknowledgements, Index
 
@@ -246,6 +246,7 @@ Request smuggling is technique that exploits differences in message parsing betw
 **Root cause:** Because HTTP/1.1 provides two different mechanisms for determining length of message body (Transfer-Encoding and Content-Length), attacker can craft message that is interpreted differently by front-end proxy and back-end server.
 
 **Mitigations:**
+
 - If message is received with both Transfer-Encoding and Content-Length, Transfer-Encoding overrides Content-Length
 - Intermediaries that choose to forward such messages MUST first remove Content-Length field
 - Servers MUST respond with 400 to requests where Transfer-Encoding and Content-Length conflict

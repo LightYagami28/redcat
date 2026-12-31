@@ -82,7 +82,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: Install and Register Password Filter DLL
 
 Uses PowerShell to install and register a password filter DLL. Requires a reboot and administrative privileges.
-The binary in bin is https://www.virustotal.com/gui/file/95140c1ad39fd632d1c1300b246293297aa272ce6035eecc3da56e337200221d/detection
+The binary in bin is <https://www.virustotal.com/gui/file/95140c1ad39fd632d1c1300b246293297aa272ce6035eecc3da56e337200221d/detection>
 Source is in src folder.
 This does require a reboot to see the filter loaded into lsass.exe.
 It does require Administrative privileges to import the clean registry values back into LSA, it is possible you may have to manually do this after for cleanup.
@@ -107,7 +107,7 @@ Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\" "Notification Pac
 
 lsass.exe loads all DLLs specified by the Authentication Packages REG_MULTI_SZ value.
 Uses PowerShell to install and register a password filter DLL. Requires a reboot and administrative privileges.
-The binary in bin is https://www.virustotal.com/gui/file/95140c1ad39fd632d1c1300b246293297aa272ce6035eecc3da56e337200221d/detection
+The binary in bin is <https://www.virustotal.com/gui/file/95140c1ad39fd632d1c1300b246293297aa272ce6035eecc3da56e337200221d/detection>
 Source is in src folder.
 This does require a reboot to see the filter loaded into lsass.exe.
 It does require Administrative privileges to import the clean registry values back into LSA, it is possible you may have to manually do this after for cleanup.

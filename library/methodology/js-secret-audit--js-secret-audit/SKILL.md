@@ -279,7 +279,7 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 命中硬编码密码时，额外记录：
 
 | 字段 | 说明 |
-|------|------|
+| ------ | ------ |
 | chunk 来源 | runtime_loaded / runtime_referenced / server_present_unloaded / sourcemap_referenced / orphan/stale |
 | 当前浏览器是否加载 | 是/否/不确定 |
 | 是否可直接访问 | 是/否/未验证 |

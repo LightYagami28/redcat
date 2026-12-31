@@ -19,6 +19,7 @@ ECC breaks reduce to:
 ### 1.1 Pohlig-Hellman Attack (Smooth Curve Order)
 
 **Preconditions:**
+
 - Curve order `n` is smooth (factors into small primes).
 - Example: `n = 2^30 * 3^20 * 5^15 * 7^10 * ...`
 
@@ -62,6 +63,7 @@ assert x * G == Q
 ```
 
 **When to suspect:**
+
 - Problem gives curve order `n` and it's clearly smooth (many small factors).
 - Curve is non-standard or custom-defined.
 
@@ -72,6 +74,7 @@ assert x * G == Q
 ### 1.2 Small Subgroup Attack
 
 **Preconditions:**
+
 - Curve has a cofactor `h > 1` (order of curve is `h * n` where `n` is prime).
 - You can control point multiplication or repeated encryption.
 - Example: Curve25519 has cofactor 8.
@@ -104,6 +107,7 @@ for divisor in divisors(cofactor):
 ```
 
 **When to suspect:**
+
 - Curve has cofactor > 1 (check curve specs).
 - Protocol allows you to choose or influence public key choices.
 
@@ -114,6 +118,7 @@ for divisor in divisors(cofactor):
 ### 1.3 Singular Curves and Additive Reduction
 
 **Preconditions:**
+
 - Curve is singular: discriminant `4*a^3 + 27*b^2 ≡ 0 (mod p)`.
 - Example: `y^2 = x^3` (cusp) or `y^2 = x^2*(x+1)` (node).
 
@@ -121,6 +126,7 @@ for divisor in divisors(cofactor):
 A cusp maps to the additive group Z/pZ (trivially solved DLP). A node maps to the multiplicative group GF(p)* (solved by standard DLP). Both are drastically weaker than ECDLP on non-singular curves.
 
 **Detection:**
+
 ```python
 a, b = <curve_params>
 disc = (4 * a**3 + 27 * b**2) % p
@@ -129,6 +135,7 @@ if disc == 0:
 ```
 
 **Cusp reduction (y^2 = x^3): map to additive group Z/pZ:**
+
 ```python
 def singular_cusp_to_additive(x, y, p):
     """Map a point (x, y) on y^2=x^3 to an element of Z/pZ."""
@@ -144,6 +151,7 @@ x = (Q_mapped * pow(G_mapped, -1, p)) % p
 ```
 
 **Node reduction (y^2 = x^3 + x^2): map to multiplicative group GF(p)*:**
+
 ```python
 from sage.all import GF, Mod, discrete_log
 
@@ -160,6 +168,7 @@ x = discrete_log(Mod(Q_t, p), Mod(G_t, p))
 ```
 
 **When to suspect:**
+
 - Curve is custom or unusual (not secp256k1, P-256, Curve25519, etc.).
 - Discriminant computes as zero or nearly zero.
 
@@ -170,6 +179,7 @@ x = discrete_log(Mod(Q_t, p), Mod(G_t, p))
 ### 1.4 Anomalous Curves (Order = p) — Smart's Attack
 
 **Preconditions:**
+
 - Curve order equals field size `p` (anomalous).
 - `#E(GF(p)) = p`.
 
@@ -179,6 +189,7 @@ Smart's attack lifts points to the p-adics and computes a "p-adic logarithm" tha
 Sage's generic `discrete_log` on an EC point uses BSGS / Pollard rho at `O(sqrt(order))` and does **not** implement Smart's attack. For an anomalous curve of prime order `p` (large), the generic method is infeasible — use the manual p-adic lift below.
 
 **Manual p-adic lift (Smart's attack):**
+
 ```python
 from sage.all import *
 
@@ -209,6 +220,7 @@ secret = smart_attack(p, a, b, Gx, Gy, Qx, Qy)
 ```
 
 **When to suspect:**
+
 - `E.order() == p` — always check this first.
 - A custom curve is generated; verify `order` immediately.
 
@@ -221,12 +233,14 @@ secret = smart_attack(p, a, b, Gx, Gy, Qx, Qy)
 ### 2.1 ECDSA Nonce Reuse
 
 **Preconditions:**
+
 - Same nonce `k` used for two different messages.
 - You have signatures `(r1, s1, m1)` and `(r2, s2, m2)`.
 - `r1 == r2` (same nonce → same `r` value).
 
 **Why it works:**
 In ECDSA: `s = k^-1 (H(m) + x*r) mod n`. If `k` reused with different messages:
+
 ```
 s1 = k^-1 (H(m1) + x*r) mod n
 s2 = k^-1 (H(m2) + x*r) mod n
@@ -267,6 +281,7 @@ assert x * G == Q
 ```
 
 **When to suspect:**
+
 - Multiple ECDSA signatures available.
 - Check if `r` values repeat (nonce reuse).
 
@@ -277,6 +292,7 @@ assert x * G == Q
 ### 2.2 Limited Nonce Brute Force
 
 **Preconditions:**
+
 - Nonce `k` drawn from small space (e.g., 1000 values).
 - You have signature `(r, s, m)` and partial information about `k`.
 
@@ -302,6 +318,7 @@ for k_candidate in range(start, end):
 ```
 
 **When to suspect:**
+
 - PRNG is weak or biased (uses `random.randint()` instead of `secrets`).
 - Multiple signatures hint at clustering in nonce values.
 
@@ -312,6 +329,7 @@ for k_candidate in range(start, end):
 ### 2.3 DSA with Biased Nonce (Lattice Attack)
 
 **Preconditions:**
+
 - Multiple DSA/ECDSA signatures available.
 - Nonce `k` is biased (e.g., high bits are zero or known).
 
@@ -335,6 +353,7 @@ Each signature gives a linear constraint on the private key and nonce. Lattice r
 ```
 
 **When to suspect:**
+
 - Problem says "nonce bits are known" or "nonce has low entropy."
 - Many signatures available (> 10).
 
@@ -345,6 +364,7 @@ Each signature gives a linear constraint on the private key and nonce. Lattice r
 ### 2.4 DSA Nonce Reuse (Classic DSA)
 
 **Preconditions:**
+
 - Classic DSA (not ECDSA) using the same prime-field group.
 - Same nonce `k` reused across two signatures `(r, s1, m1)` and `(r, s2, m2)`.
 
@@ -369,6 +389,7 @@ print(f"DSA private key: {x}")
 ```
 
 **When to suspect:**
+
 - Two DSA signatures share the same `r` value.
 - PRNG for nonce generation is deterministic or seeded from a known value.
 
@@ -377,6 +398,7 @@ print(f"DSA private key: {x}")
 ### 2.5 Ed25519 Same-Nonce Key Recovery
 
 **Preconditions:**
+
 - Ed25519 signing oracle that signs with the same deterministic nonce twice — or a system where the nonce derivation is broken (e.g., constant nonce or externally controlled).
 - Two messages with signatures that share the same `R` component.
 
@@ -413,6 +435,7 @@ print(f"Ed25519 private scalar: {x}")
 ```
 
 **When to suspect:**
+
 - Two Ed25519 signatures share the same `R` point (check the first 32 bytes of each signature).
 - Custom Ed25519 implementation that does not follow RFC 8032 nonce derivation.
 
@@ -423,6 +446,7 @@ print(f"Ed25519 private scalar: {x}")
 ### 3.1 Invalid Curve Point Attack
 
 **Preconditions:**
+
 - Attacker can send points not on the curve.
 - Curve validation is missing or weak in the implementation.
 - Example: server accepts `(x, y)` without checking `y^2 ≡ x^3 + ax + b (mod p)`.
@@ -492,6 +516,7 @@ print(f"Group order: {order} = {factor(order)}")
 ```
 
 **Kewiri-style server protocol (factored DLP request):**
+
 ```python
 from sage.all import *
 
@@ -509,6 +534,7 @@ x = discrete_log(A_elem, g_elem)
 ```
 
 **When to suspect:**
+
 - Problem description involves `GF(p^k)` or "extension field" explicitly.
 - Server's math request returns a non-prime modulus whose factors are small primes raised to powers.
 - Group order prints as a highly composite number.
@@ -525,6 +551,7 @@ When an elliptic curve is used as the state update function for a PRNG (EC-LCG),
 An EC-based LCG generates a sequence of points `P_0, P_1, ...` where `P_{i+1} = k * P_i` for a fixed secret scalar `k`. Given several consecutive output points, recover `k`.
 
 **Preconditions:**
+
 - You observe a sequence of EC points `P_0, P_1, P_2, ...` (at least 3).
 - Points are generated by `P_{i+1} = k * P_i` mod curve.
 - Scalar `k` is the same across rounds.
@@ -572,6 +599,7 @@ print(f"Predicted next point: {P3_predicted}")
 ```
 
 **Linearization via Sequence (Blessed pattern for algebraic state):**
+
 ```python
 from sage.all import *
 
@@ -600,6 +628,7 @@ for v in ker.basis():
 ```
 
 **When to suspect:**
+
 - Protocol uses the same scalar `k` to generate each step.
 - Output is a sequence of points and you have at least 3 consecutive ones.
 - Problem text mentions "PRNG seeded with EC scalar" or shows a loop generating EC points.
@@ -619,6 +648,7 @@ DH-style key exchange uses the unit circle group `{(x,y) : x²+y²=1 mod p}` wit
 `p+1` is often smooth (attack if it is), whereas `p-1` is the target for standard DH. The isomorphism to `GF(p²)*` elements of norm 1 means Pohlig-Hellman applies when `p+1` factors into small primes.
 
 **Group operations:**
+
 ```python
 def clock_mul(P, Q, p):
     """Multiply two points in the clock group mod p."""
@@ -639,6 +669,7 @@ def clock_pow(P, n, p):
 ```
 
 **Attack workflow:**
+
 ```python
 from math import gcd
 from functools import reduce
@@ -690,6 +721,7 @@ assert clock_pow(G, secret, p) == Q
 ```
 
 **When to suspect:**
+
 - Protocol description uses "circle group", "unit circle", or points satisfy `x²+y²=1 mod p`.
 - Server reveals points and performs power-style operations — check if `p+1` is smooth.
 - Implementation names a "clock" or "circular" group.
@@ -750,4 +782,3 @@ Q10: No direct weaknesses found
 
 - Recovered private key `x` should satisfy `x * G == Q`.
 - For signatures, validate all available signatures with recovered key.
-

@@ -8,7 +8,7 @@ Reference: `caido/community-workflows/` for community-maintained workflows.
 ## Workflows (97 total)
 
 | ID | Name | Category | Colour | Dedup | Community Overlap |
-| ----|------|----------|--------|-------|-------------------|
+| ---- | ------ | ---------- | -------- | ------- | ------------------- |
 | hunt-admin-interface-detector | Admin Interface Detector | Access Control | ⬤ `#f97316` | per-host-path | gap-sus-params (complements — this focuses on admin paths and privilege fields rather than generic suspicious parameters) |
 | hunt-business-logic-surface | Business Logic Surface | Access Control | ⬤ `#f59e0b` | per-host-method-path | none |
 | hunt-idor-surface-mapper | IDOR Surface Mapper | Access Control | ⬤ `#3b82f6` | per-host-pattern | gap-sus-params (complements — this maps resource identifier patterns and normalizes paths for IDOR-specific dedup rather than flagging generic suspicious parameters) |

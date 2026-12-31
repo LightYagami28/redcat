@@ -9,7 +9,6 @@ when-to-use: "Use when: obfuscated/minified JS bundles, eval packers, WASM modul
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## 1. JavaScript Deobfuscation
 
 Obfuscated/minified JS (webpack bundles, eval-based packers, string-array ciphers, control-flow flattening).
@@ -29,9 +28,8 @@ Obfuscated/minified JS (webpack bundles, eval-based packers, string-array cipher
 
 ### Tools
 
-
 | Task | Tool |
-| ------|------|
+| ------ | ------ |
 | Parse/transform AST | Babel (`@babel/parser`, `@babel/traverse`) |
 | One-shot deobfuscate | webcrack, deobfuscator.io, jsnice |
 | Beautify | prettier, js-beautify |
@@ -63,6 +61,7 @@ traverse(ast, {
 });
 fs.writeFileSync("clean.js", generate(ast).code);
 ```
+
 Real string-array decoders need an interpreter (run decoder with captured args in a sandbox) — skeleton shows the AST shape to look for.
 
 ### Control-flow flattening
@@ -74,6 +73,7 @@ Big `switch(dispatcher)` returning next block id. Strategy: recover real edges b
 WASM (`.wasm`) from web games / obfuscated logic. Binary format → readable text via WABT.
 
 ### Workflow
+
 ```
 wasm2wat target.wasm -o target.wat        # binary → text (WABT)
 wasm-decompile target.wasm -o target.dcmp  # pseudo-C (WABT)
@@ -107,7 +107,6 @@ async def eval_js(cdp_url, expr):
 Useful: `Runtime.evaluate` (read globals), `Debugger.setBreakpointByUrl` (pause on obfuscated code), `Network.getResponseBody` (capture payloads), `Page.addScriptToEvaluateOnNewDocument` (pre-inject hooks). Playwright/Puppeteer make this ergonomic — use them when available.
 
 ### Anti-pattern (client-side)
-
 
 - `eval`-packer: paste into `node -e` unmodified → crashes on DOM refs; stub `document`/`window` first
 - Assume beautified = readable → still need string-array decode

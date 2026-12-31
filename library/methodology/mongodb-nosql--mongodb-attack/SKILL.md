@@ -14,7 +14,6 @@ MongoDB 默认监听 27017 端口且早期版本无需认证，暴露在网络�
 
 ## ⛔ 深入参考（必读）
 
-
 - 完整利用命令和 payload → 读 [references/attack-techniques.md](references/attack-techniques.md)
 
 ---
@@ -242,7 +241,7 @@ db.grantRolesToUser("attacker", [{role: "root", db: "admin"}])
 ## 工具速查
 
 | 工具 | 用途 |
-| ------|------|
+| ------ | ------ |
 | mongosh / mongo | MongoDB 客户端（mongosh 为新版，mongo 为旧版） |
 | mongodump | 数据库全量导出（BSON 格式） |
 | mongoexport | 集合 JSON/CSV 导出 |

@@ -9,7 +9,7 @@ python3 ./tools/env-reader.py HTB_USER HTB_PASS HTB_TOKEN ANTHROPIC_API_KEY SLAC
 ```
 
 | Variable | Purpose |
-|----------|---------|
+| ---------- | --------- |
 | `HTB_USER` | Platform account email — Playwright login at `app.hackthebox.com/login` |
 | `HTB_PASS` | Platform account password (Turnstile-aware login) |
 | `HTB_TOKEN` | Platform API Bearer token — all `labs.hackthebox.com/api/v4/` calls |
@@ -108,11 +108,13 @@ The Guided-Mode endpoints aren't documented; they're discoverable from the SPA's
 - **Default curl UA only** — Cloudflare in front of `labs.hackthebox.com/api/v4` rejects custom `User-Agent` strings (`-A 'foo'`) with a bot challenge that returns 200 HTML or HTTP 000. Omit `-A`/`--user-agent` for API calls. This ALSO bans Python's `urllib`/`requests` default UA (`Python-urllib/x` → 403 `error 1010 browser_signature_banned`): shell out to `curl` from Python instead of using `urllib.request`. To keep the bearer token off argv/process-list, pass it via `curl --config -` on stdin (`header = "Authorization: Bearer …"`), and send JSON bodies with `data = "@/tmp/body.json"` (curl config treats single-quoted inline data literally → malformed body / 422).
 - **HTTP/1.1 fallback** — Occasionally returns HTTP/2 302→/login or 419 even with default UA. Add `--http1.1` to bypass; the bot challenge is selectively triggered for HTTP/2.
 - **"Incorrect Flag" is ambiguous** — The `/machine/own` endpoint returns the same error for both a wrong flag AND a resubmission of an already-owned flag. Verify ownership before debugging:
+
   ```bash
   curl -s -H "Authorization: Bearer $HTB_TOKEN" \
     "https://labs.hackthebox.com/api/v4/machine/profile/$MACHINE_ID" \
     | python3 -c "import json,sys;d=json.load(sys.stdin)['info'];print('user_owned:',d.get('authUserInUserOwns'),'root_owned:',d.get('authUserInRootOwns'))"
   ```
+
 - **Initial creds in `info.info_status`** — Retired AD machines sometimes ship a starter credential pair via the profile endpoint. Read it before assuming unauthenticated exploitation: `curl ... | jq .info.info_status`.
 - **Resubmission protocol when "submission blocked"** — Verify ownership via profile; if unsubmitted, resubmit from the orchestrator with `--http1.1` and default UA. Don't mark the engagement as failed when only the submit transport failed.
 - **Coordinator blocked by usage policy** — When a spawned coordinator hits an "API Error: blocked under Anthropic's Usage Policy" mid-run, the orchestrator continues inline using whatever recon files the coordinator wrote, and tags `stats.json` with `"agent_blocked_by_policy": true`. Don't re-spawn the same coordinator with the same prompt.

@@ -38,7 +38,7 @@ Establish these in this order, each isolated from you and from every other
 persona.
 
 | Identifier | Guidance |
-|---|---|
+| --- | --- |
 | Environment | Build the persona from the same environment and egress it will always be used from. Creation-time IP and fingerprint are recorded and later compared. |
 | Email | Provider that does not demand a phone number to register. One address per persona. Never a recovery address for another persona. |
 | Phone | The hardest problem. Free online SMS-receive numbers are shared, are already registered on major platforms, and are widely blocklisted. VoIP numbers are frequently rejected. A dedicated prepaid SIM in a device that has never held your real SIM or contacts is the reliable option — and never your real number, not once, not "just to get through verification". |
@@ -102,7 +102,7 @@ work. This is a standing cost, not per-case work.
 ## 6. Failure modes
 
 | Symptom | Meaning | Response |
-|---|---|---|
+| --- | --- | --- |
 | Verification challenge (phone, ID, selfie) | The account is flagged | Do not feed it real identifiers. Assume the account is finished. |
 | Sudden CAPTCHA on every action | Egress reputation or behaviour flagged | Stop for the session. Do not switch IPs mid-session to escape it — that confirms the pattern. |
 | Shadow restrictions (content not visible to others) | Partially actioned | Fine for observation; note that the account's own visibility is unreliable. |

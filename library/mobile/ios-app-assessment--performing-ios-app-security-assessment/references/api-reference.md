@@ -7,7 +7,7 @@ Automates iOS application security testing using Frida dynamic instrumentation, 
 ## Dependencies
 
 | Package | Version | Purpose |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | frida | >=16.0 | Dynamic instrumentation framework for iOS process injection |
 | frida-tools | >=12.0 | CLI utilities (frida-ps, frida-trace) for device interaction |
 | objection | >=1.11 | High-level Frida-powered mobile security exploration toolkit |
@@ -30,7 +30,7 @@ python agent.py --bundle-id com.target.app --ipa target.ipa \
 ## Arguments
 
 | Argument | Required | Description |
-| ----------|----------|-------------|
+| ---------- | ---------- | ------------- |
 | `--bundle-id` | Conditional | Target app bundle identifier for dynamic testing |
 | `--ipa` | Conditional | Path to IPA file for static analysis |
 | `--device` | No | Frida device type: `usb`, `remote`, `local` (default: `usb`) |
@@ -68,7 +68,7 @@ Aggregates all findings into a JSON report with severity breakdown (critical/hig
 ## Frida Script Payloads
 
 | Script | Target APIs | Purpose |
-| --------|-------------|---------|
+| -------- | ------------- | --------- |
 | `SSL_PINNING_BYPASS_SCRIPT` | SecTrustEvaluate, SecTrustEvaluateWithError, AFSecurityPolicy, TSKPinningValidator | Bypasses certificate pinning across system and third-party frameworks |
 | `KEYCHAIN_DUMP_SCRIPT` | SecItemCopyMatching | Enumerates keychain item classes and counts accessible items |
 | `JAILBREAK_DETECTION_BYPASS_SCRIPT` | NSFileManager, UIApplication canOpenURL, fork() | Hides jailbreak indicators from filesystem, URL scheme, and process checks |
@@ -76,7 +76,7 @@ Aggregates all findings into a JSON report with severity breakdown (critical/hig
 ## OWASP MASVS Coverage
 
 | MASVS Category | Tests | Functions |
-| ----------------|-------|-----------|
+| ---------------- | ------- | ----------- |
 | MASVS-STORAGE | MASTG-TEST-0055, 0058 | `assess_keychain_security`, `analyze_ipa_static` |
 | MASVS-NETWORK | MASTG-TEST-0066, 0068 | SSL pinning bypass, ATS configuration check |
 | MASVS-RESILIENCE | MASTG-TEST-0079, 0083 | Jailbreak bypass, debug entitlement check |

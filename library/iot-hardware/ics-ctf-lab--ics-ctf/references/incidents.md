@@ -247,8 +247,6 @@ Per-incident "fingerprint → CTF pivot" cards. Each card lists the **protocol/t
 - Signature TTP: `chmod 755` of a small JA3-fingerprint-matched payload; relay traffic from real victim hops; no implants left on the target enterprise (LOTL only).
 - CTF pivot: triage shows outbound to a residential US IP that itself fronts EoL Cisco firmware → VOLTZITE / KV-Botnet hop chain.
 
-
-
 - **Unitronics Vision/Samba PLCs** — default 1111 on TCP/20256 (CISA AA23-335A). Reference CTF for Path-1 direct-exposure scenarios.
 - **Sierra Wireless AirLink RV50/RV55** — web UI compromise, used by VOLTZITE on midstream pipelines.
 - **Ivanti Connect Secure / EPM** — SYLVANITE's preferred initial-access surface.

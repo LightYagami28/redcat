@@ -52,7 +52,7 @@ Apps exposing write endpoints without rate limits and read endpoints without pag
 
  Doubled `gzip` outside RFC 7231 grammar; some middleware falls back to code path without pagination/size guard.
 
-5. **Add concurrency.**
+1. **Add concurrency.**
 
    ```bash
    for i in $(seq 1 10); do
@@ -87,7 +87,7 @@ Apps exposing write endpoints without rate limits and read endpoints without pag
 
  If 200/201 → validation absent.
 
-3. **Flood with RFC 5322-invalid addresses.** AWS SES receives hard bounce for each, incrementing bounce counter:
+1. **Flood with RFC 5322-invalid addresses.** AWS SES receives hard bounce for each, incrementing bounce counter:
 
    ```bash
    for i in $(seq 1 200); do
@@ -100,7 +100,7 @@ Apps exposing write endpoints without rate limits and read endpoints without pag
    wait
    ```
 
-4. **Expected outcome.** Cumulative bounces push SES bounce rate above 10% → AWS suspends SES sending identity → all transactional email stops (password resets, alert notifications, security emails) until account owner contacts AWS support.
+2. **Expected outcome.** Cumulative bounces push SES bounce rate above 10% → AWS suspends SES sending identity → all transactional email stops (password resets, alert notifications, security emails) until account owner contacts AWS support.
 
 ## Example Requests and Responses
 

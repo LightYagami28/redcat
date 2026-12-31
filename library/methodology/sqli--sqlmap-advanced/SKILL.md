@@ -83,7 +83,7 @@ timeout 480 sqlmap -r /tmp/request.txt \
 ## Phase 2: --technique 精确控制
 
 | 字母 | 技术 | 适用场景 |
-| ------|------|----------|
+| ------ | ------ | ---------- |
 | B | Boolean-based blind | 有布尔差异（页面内容变化） |
 | E | Error-based | 有报错回显 |
 | U | UNION query | 有数据回显 |
@@ -134,7 +134,7 @@ sqlmap -u 'URL' --search -C password --batch
 ## 实战速查
 
 | 场景 | 命令关键参数 |
-| ------|-------------|
+| ------ | ------------- |
 | 快速检测 | `--technique EU --level 1 --risk 1` |
 | 深度检测 | `--level 5 --risk 3` |
 | POST 表单 | `--data 'param1=val1&param2=val2'` |

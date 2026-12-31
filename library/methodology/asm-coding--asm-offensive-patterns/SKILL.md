@@ -62,6 +62,7 @@ pSyscallGadget: dq 0
 ```
 
 **Gadget search** — scan ntdll export table for byte pattern `[0x0F, 0x05, 0xC3]`:
+
 ```text
 for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr + SSN
 ```
@@ -69,7 +70,7 @@ for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr +
 ### 1.3 SSN Resolution — Full Technique Family
 
 | Technique | Year | Hook resistance | Core algorithm |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Hell's Gate | 2020 | None — breaks on any hook | Read `4C 8B D1 B8 [SSN]` from stub start |
 | Halo's Gate | 2021 | Medium — single hook | Detect `E9` JMP; scan neighboring stubs ±N |
 | Tartarus' Gate | 2021 | High — sparse multi-hooks | Detect E9/FF25/EB/CC hooks; walk ±16 neighbors |
@@ -80,6 +81,7 @@ for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr +
 | FromDisk | — | Maximum | Map clean ntdll from `\KnownDlls\ntdll.dll`; parse on-disk |
 
 **DWhisper (ADE RecycleGate) — implementation notes:**
+
 ```
 1. ntdll base from GS:[0x60] PEB walk — zero Win32 API calls
 2. Collect all Zw* exports; apply seeded hash to name at rest (no plaintext strings)
@@ -95,7 +97,7 @@ See [references/syscall-internals.md](references/syscall-internals.md) for full 
 ### 1.3.1 Invocation Modes (orthogonal to SSN resolution)
 
 | Mode | SYSCALL RIP | ASM needed | Detection surface |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Direct | malware `.text` | Required | `SYSCALL` outside ntdll address range |
 | Indirect | ntdll stub +0x12 | JMP only | non-ntdll return address below `SYSCALL` |
 | Vectored (VEH+HWBP) | ntdll stub (via Dr0) | None | `AddVectoredExceptionHandler`; debug registers |
@@ -118,6 +120,7 @@ vdsoSyscall:
 ```
 
 **Finding vDSO gadget at runtime**:
+
 ```
 1. getauxval(AT_SYSINFO_EHDR) or parse /proc/self/maps for "vdso"
 2. Parse ELF header at that address
@@ -182,6 +185,7 @@ DesyncContext (+offset):
 ### 2.3 LayeredSyscall — VEH + HWBP Live Frame Capture
 
 No pre-built fake frames; captures real call context live:
+
 ```
 1. Set hardware breakpoint (Dr0) on target NtXxx entry point
 2. Register VEH
@@ -244,6 +248,7 @@ Limitation: blocked by CFG if enforced; requires WoW64 process; not universal on
 ```
 
 **Export table resolution** after finding module base:
+
 ```
 dos = (IMAGE_DOS_HEADER*)base
 nt  = base + dos->e_lfanew
@@ -266,7 +271,7 @@ for i in 0..NumberOfNames:
 ## 5. Metamorphic Encoders & Instruction Obfuscation
 
 | Encoder | Approach | Key property |
-| ---|---|---|
+| --- | --- | --- |
 | **ADFL** | Additive feedback loop (Shikata Ga Nai-style) | Self-modifying RIP-relative decoder; seed evolves per byte |
 | **XorMeta** | Rolling-XOR with random register allocation | Equivalence substitution per build (DEC↔SUB, INC↔ADD, etc.) |
 | **Morph** | RX-compatible metamorphic rewriter | No self-modification; safe for RW→RX. Transforms: IMM decompose, direction-bit swap, zeroing equivalence, NOP expansion, junk insertion, jump widening |
@@ -363,7 +368,7 @@ Register VEH: on EXCEPTION_SINGLE_STEP at Dr0:
 Goal: encrypt/NX payload in memory during idle so in-memory scanners find nothing.
 
 | Technique | Year | Mechanism |
-|---|---|---|
+| --- | --- | --- |
 | **Gargoyle** | 2016 | Mark NX during sleep; re-arm via `SetWaitableTimer` APC + ROP → `VirtualProtect(RX)` |
 | **Ekko** | 2022 | Chain 6 `NtContinue` CONTEXTs: VirtualProtect(RW) → RC4 encrypt → sleep → decrypt → VirtualProtect(RX) |
 
@@ -418,7 +423,7 @@ svc  #0
 ## 10. Code Injection Techniques
 
 | Technique | Mechanism | Avoids |
-|---|---|---|
+| --- | --- | --- |
 | **Fiber-based** | `ConvertThreadToFiber` + `CreateFiber` + `SwitchToFiber` | Thread creation hooks |
 | **Threadless callback** | Overwrite function pointer in target; next natural call executes shellcode | Thread creation, APC, `SetThreadContext` |
 | **Module stomping** | Load signed DLL, overwrite `.text` with shellcode | Unbacked RWX memory |
@@ -433,7 +438,7 @@ See [references/injection-techniques.md](references/injection-techniques.md) for
 ## 11. Anti-Detection Checklist
 
 | Concern | Technique |
-|---|---|
+| --- | --- |
 | Syscall RIP outside ntdll | Indirect syscall (§1.2) or vDSO dispatch (§1.4) |
 | Stack trace exposes RX region | Draugr / SilentMoonwalk (§2) or call-gadget insertion (§2.4) |
 | EDR call-stack signature match | Call-gadget insertion breaks pattern (§2.4) |
@@ -458,7 +463,7 @@ See [references/injection-techniques.md](references/injection-techniques.md) for
 Bugs that silently break shellcode or trigger EDR:
 
 | Pitfall | Impact | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Null bytes in opcodes | String-based injection truncated | `XOR reg,reg` not `MOV reg,0`; verify with `objdump -d \| grep ' 00 '` |
 | Missing `MOV R10, RCX` | Arg1 lost — SYSCALL clobbers RCX | Always move before every NT syscall on Windows |
 | RSP misalignment | SIGSEGV on CALL to Win64 API | `AND RSP, -16; SUB RSP, 0x20` (AlignRSP stub §6.4) |
@@ -477,7 +482,7 @@ Bugs that silently break shellcode or trigger EDR:
 ## Resources
 
 | File | When to load |
-|---|---|
+| --- | --- |
 | [references/syscall-internals.md](references/syscall-internals.md) | NT syscall ABI, SSN tables, Windows calling convention, gadget patterns |
 | [references/stack-spoofing.md](references/stack-spoofing.md) | Draugr / SilentMoonwalk DESYNC / Eclipse / LayeredSyscall full detail |
 | [references/encoders.md](references/encoders.md) | ADFL / XorMeta / Morph / MBA-XOR implementation and stub bytes |

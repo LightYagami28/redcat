@@ -25,11 +25,12 @@ license: Apache-2.0
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## When to Use
+
 - When testing applications hosted on AWS that utilize Amazon Cognito for user authentication (User Pools) and authorization (Identity Pools).
 - To demonstrate how improper attribute mapping or overly permissive unauthenticated roles in Cognito can lead to full AWS account compromise.
 
-
 ## Prerequisites
+
 - Authorized scope and rules of engagement for the target environment
 - Appropriate tools installed on the attack/analysis platform
 - Understanding of the target technology stack and architecture
@@ -88,6 +89,7 @@ flowchart TD
 |---------|-------------|
 
 ## Output Format
+
 ```
 Aws Cognito Abuse — Assessment Report
 ============================================================
@@ -119,13 +121,15 @@ Recommendations:
   3. [Monitoring/detection improvement]
 ```
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Notion Security: [Cognito Security Misconfigurations](https://notion.so/security)
 - AWS Docs: [Amazon Cognito Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html)

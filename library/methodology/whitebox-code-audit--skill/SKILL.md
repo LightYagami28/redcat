@@ -75,7 +75,7 @@ Identify:
 Based on fingerprinting, classify into one or more categories:
 
 | Category | Load Reference |
-|---|---|
+| --- | --- |
 | Systems / Kernel | `references/kernel.md` |
 | Browser / Sandbox | `references/browser.md` |
 | Native Memory-Safety | `references/native-memory.md` |
@@ -273,14 +273,14 @@ Before reporting any finding, apply these brutal filters. Your goal is to find 1
 
 **Tier 2 — Standard Filters:**
 
-5. **Reachability**: Can an external attacker actually reach this code path in a default or standard deployment through a network request, user upload, public API, or other externally accessible vector?
-6. **Controllability**: Does the attacker control the relevant input through a genuinely untrusted channel without needing prior local access or system-level control?
-7. **Bypass feasibility**: Can existing mitigations be bypassed?
-8. **Realistic attacker model**: Is the required access level realistic for an external attacker? Discard if it requires local system access, admin privileges, or an already-compromised adjacent component.
-9. **No Assumed Conditions**: Discard findings that require the victim to manually configure a vulnerable state, disable security features, or do something irrational.
-10. **Impact materiality**: Does successful exploitation cause real damage?
-11. **Content control**: Does the attacker control enough of the payload content to achieve meaningful exploitation? A file write where the content is heavily constrained (sanitized, encoded, or limited to a narrow character set) and cannot form valid executable code, configuration, or commands is not a useful primitive.
-12. **Anti-AI-Slop Check**: Would a typical automated scanner flag this? Is it a theoretical missing check, a DoS variant, or a low-impact ReDoS? If yes, discard immediately.
+1. **Reachability**: Can an external attacker actually reach this code path in a default or standard deployment through a network request, user upload, public API, or other externally accessible vector?
+2. **Controllability**: Does the attacker control the relevant input through a genuinely untrusted channel without needing prior local access or system-level control?
+3. **Bypass feasibility**: Can existing mitigations be bypassed?
+4. **Realistic attacker model**: Is the required access level realistic for an external attacker? Discard if it requires local system access, admin privileges, or an already-compromised adjacent component.
+5. **No Assumed Conditions**: Discard findings that require the victim to manually configure a vulnerable state, disable security features, or do something irrational.
+6. **Impact materiality**: Does successful exploitation cause real damage?
+7. **Content control**: Does the attacker control enough of the payload content to achieve meaningful exploitation? A file write where the content is heavily constrained (sanitized, encoded, or limited to a narrow character set) and cannot form valid executable code, configuration, or commands is not a useful primitive.
+8. **Anti-AI-Slop Check**: Would a typical automated scanner flag this? Is it a theoretical missing check, a DoS variant, or a low-impact ReDoS? If yes, discard immediately.
 
 **Mandatory questions (answer ALL three before reporting):**
 
@@ -304,7 +304,7 @@ The report must cover: summary, root cause analysis, exploit path with file/line
 
 ## Quality Gates
 
-### A finding is VALID if:
+### A finding is VALID if
 
 - [ ] Attacker input comes from a genuinely untrusted, externally accessible source (network, user upload, public API)
 - [ ] Traced from that untrusted input to exploitable behavior with no gaps
@@ -314,7 +314,7 @@ The report must cover: summary, root cause analysis, exploit path with file/line
 - [ ] Impact is high/critical (not informational noise)
 - [ ] Attacker model is realistic: remote or low-privileged attacker, no prior system access required
 
-### A finding is INVALID if:
+### A finding is INVALID if
 
 - Unreachable code path from any external input
 - Requires the attacker to already have local system access, admin privileges, or control over deployment configuration

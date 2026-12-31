@@ -40,7 +40,7 @@ export SNYK_TOKEN=<API_TOKEN>
 ### Test Result Fields
 
 | Field | Type | Description |
-| -------|------|-------------|
+| ------- | ------ | ------------- |
 | `vulnerabilities` | array | List of vulnerability objects |
 | `ok` | boolean | True if no vulns found |
 | `dependencyCount` | int | Total dependencies scanned |
@@ -50,7 +50,7 @@ export SNYK_TOKEN=<API_TOKEN>
 ### Vulnerability Object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `id` | string | Snyk vulnerability ID (e.g., `SNYK-JS-LODASH-590103`) |
 | `title` | string | Human-readable title |
 | `severity` | string | critical, high, medium, low |
@@ -71,7 +71,7 @@ Snyk results can be converted to SARIF 2.1.0 for GitHub Code Scanning. The SARIF
 ## Severity Mapping
 
 | Snyk Severity | CVSS Range | SARIF Level |
-| ---------------|-----------|-------------|
+| --------------- | ----------- | ------------- |
 | critical | 9.0 - 10.0 | error |
 | high | 7.0 - 8.9 | error |
 | medium | 4.0 - 6.9 | warning |

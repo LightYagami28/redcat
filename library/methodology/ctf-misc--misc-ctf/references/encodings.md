@@ -5,6 +5,7 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 # CTF Misc - Encodings & Media
 
 ## Table of Contents
+
 - [Common Encodings](#common-encodings)
   - [Base64](#base64)
   - [Base32](#base32)
@@ -37,18 +38,21 @@ See also: [encodings-advanced.md](encodings-advanced.md) - Verilog/HDL, Gray cod
 ## Common Encodings
 
 ### Base64
+
 ```bash
 echo "encoded" | base64 -d
 # Charset: A-Za-z0-9+/=
 ```
 
 ### Base32
+
 ```bash
 echo "OBUWG32DKRDHWMLUL53TI43OG5PWQNDSMRPXK3TSGR3DG3BRNY4V65DIGNPW2MDCGFWDGX3DGBSDG7I=" | base32 -d
 # Charset: A-Z2-7= (no lowercase, no 0,1,8,9)
 ```
 
 ### Hex
+
 ```bash
 echo "68656c6c6f" | xxd -r -p
 ```
@@ -78,6 +82,7 @@ for v in values:
 **Pattern:** Text "turned to Japanese" - mojibake from UTF-16 endianness mismatch.
 
 **Fix:** Reverse the encoding/decoding order:
+
 ```python
 # If encoded as UTF-16-LE but decoded as UTF-16-BE:
 fixed = mojibake.encode('utf-16-be').decode('utf-16-le')
@@ -126,12 +131,14 @@ def auto_decode(data):
 **Ignore troll flags** — check for "keep decoding" or "REAL_DATA_FOLLOWS:" markers.
 
 ### URL Encoding
+
 ```python
 import urllib.parse
 urllib.parse.unquote('hello%20world')
 ```
 
 ### ROT13 / Caesar
+
 ```bash
 echo "uryyb" | tr 'a-zA-Z' 'n-za-mN-ZA-M'
 ```
@@ -139,6 +146,7 @@ echo "uryyb" | tr 'a-zA-Z' 'n-za-mN-ZA-M'
 **ROT13 patterns:** `gur` = "the", `synt` = "flag"
 
 ### Caesar Brute Force
+
 ```python
 text = "Khoor Zruog"
 for shift in range(26):
@@ -154,6 +162,7 @@ for shift in range(26):
 ## QR Codes
 
 ### Basic Commands
+
 ```bash
 zbarimg qrcode.png           # Decode
 zbarimg -S*.enable qr.png    # All barcode types
@@ -191,6 +200,7 @@ print("Top-left:", qr[0:7, 0:7].sum())  # Should be ~25
 ```
 
 ### Finder Pattern Template
+
 ```python
 finder_pattern = [
     [1,1,1,1,1,1,1],
@@ -208,6 +218,7 @@ finder_pattern = [
 **Pattern:** QR code split into grid of chunks (e.g., 5x5 of 9x9 pixels), shuffled.
 
 **Solving approach:**
+
 1. **Fix known chunks:** Use structural patterns - finder patterns (3 corners), timing patterns, alignment patterns - to place ~50% of chunks
 2. **Extract codeword constraints:** For each candidate payload length, use QR spec to identify which pixels are invariant across encodings
 3. **Backtracking search:** Assign remaining chunks under pixel constraints until QR decodes successfully
@@ -219,6 +230,7 @@ finder_pattern = [
 **Pattern:** QR code split into numbered chunks stored in separate directories. Directory names encode the chunk index as base64 (e.g., `MDAx` → `001` → index 1).
 
 **Solving approach:**
+
 1. Decode each directory name from base64 to get the numeric index
 2. Sort chunks by decoded index
 3. Arrange in a grid (e.g., 100 chunks → 10x10) and stitch into a single image
@@ -259,11 +271,13 @@ canvas.save('reconstructed_qr.png')
 **Pattern:** Flag is hidden behind a chain of URLs, each encoded differently. Follow the breadcrumbs across external resources (GitHub Gists, Pastebin, etc.), decoding at each hop.
 
 **Common encoding layers per hop:**
+
 1. **Base64** → URL to next resource
 2. **Hex** → URL to next resource (e.g., `68747470733a2f2f...` = `https://...`)
 3. **ROT13** → final flag
 
 **Decoding workflow:**
+
 ```python
 import base64, codecs
 
@@ -289,7 +303,7 @@ flag = codecs.decode(hop3, 'rot_13')
 ## Esoteric Languages
 
 | Language | Pattern |
-|-|-|
+| - | - |
 | Brainfuck | `++++++++++[>+++++++>` |
 | Whitespace | Only spaces, tabs, newlines (or S/T/L substitution) |
 | Ook! | `Ook. Ook? Ook!` |
@@ -301,8 +315,9 @@ flag = codecs.decode(hop3, 'rot_13')
 **Pattern:** File contains only S (space), T (tab), L (linefeed) characters — or visible substitutes. Stack-based virtual machine (VM) with PUSH, OUTPUT, and EXIT instructions.
 
 **Instruction set (IMP = Instruction Modification Parameter):**
+
 | Instruction | Encoding | Action |
-|-|-|-|
+| - | - | - |
 | PUSH | `S S` + sign + binary + `L` | Push number to stack (S=0, T=1, L=terminator) |
 | OUTPUT CHAR | `T L S S` | Pop stack, print as ASCII character |
 | EXIT | `L L L` | Halt program |
@@ -350,6 +365,7 @@ def solve_whitespace(content):
 **Pattern:** File contains repetitive themed words (e.g., "arch", "linux", "btw") used as substitutes for Brainfuck operations. Common in Easy/Misc challenges.
 
 **Identification:**
+
 - File is ASCII text with very long lines of repeated words
 - Small vocabulary (5-8 unique words)
 - One word appears as a line terminator (maps to `.` output)
@@ -357,8 +373,9 @@ def solve_whitespace(content):
 - Words often relate to a meme or theme (e.g., "I use Arch Linux BTW")
 
 **Standard Brainfuck operations to map:**
+
 | Op | Meaning | Typical pattern |
-|-|-|-|
+| - | - | - |
 | `+` | Increment cell | Most repeated word (defines values) |
 | `-` | Decrement cell | Second most repeated word |
 | `>` | Move pointer right | Short word, appears alone or with `.` |
@@ -368,6 +385,7 @@ def solve_whitespace(content):
 | `.` | Output char | Line terminator word |
 
 **Solving approach:**
+
 ```python
 from collections import Counter
 words = content.split()
@@ -392,12 +410,14 @@ bf = ''.join(mapping.get(w, '') for w in words)
 Challenges may stack multiple esoteric languages requiring sequential interpretation:
 
 1. **Piet:** Visual programming language using colored pixel blocks. Execute PNG images as code:
+
 ```bash
 npiet challenge.png         # npiet interpreter
 # Or: java -jar PietDev.jar challenge.png
 ```
 
-2. **Malbolge:** Extremely difficult esoteric language. Decode output from previous layer:
+1. **Malbolge:** Extremely difficult esoteric language. Decode output from previous layer:
+
 ```bash
 # Piet output → base64 decode → Malbolge source
 echo "piet_output" | base64 -d > program.mal

@@ -31,11 +31,13 @@ Query the Wayback Machine to discover historical technology usage and detect tec
 Get historical snapshots from the Wayback Machine CDX API.
 
 **Endpoint:**
+
 ```http
 GET http://web.archive.org/cdx/search/cdx
 ```
 
 **Parameters:**
+
 ```
 url: {domain}
 output: json
@@ -47,11 +49,13 @@ to: {end_year}
 ```
 
 **Example Request:**
+
 ```bash
 curl "http://web.archive.org/cdx/search/cdx?url=example.com&output=json&filter=statuscode:200&collapse=timestamp:6&limit=100"
 ```
 
 **Response Format:**
+
 ```json
 [
   ["urlkey", "timestamp", "original", "mimetype", "statuscode", "digest", "length"],
@@ -64,6 +68,7 @@ curl "http://web.archive.org/cdx/search/cdx?url=example.com&output=json&filter=s
 Choose representative snapshots for analysis.
 
 **Selection Strategy:**
+
 ```python
 def select_snapshots(all_snapshots):
     # Get snapshots at regular intervals
@@ -97,16 +102,19 @@ def select_snapshots(all_snapshots):
 Retrieve archived pages for analysis.
 
 **Wayback URL Format:**
+
 ```
 https://web.archive.org/web/{timestamp}/{original_url}
 ```
 
 **Example:**
+
 ```
 https://web.archive.org/web/20230115120000/https://example.com/
 ```
 
 **Headers to Request:**
+
 ```
 Accept: text/html
 User-Agent: TechStackAgent/1.0 (OSINT research)
@@ -117,6 +125,7 @@ User-Agent: TechStackAgent/1.0 (OSINT research)
 Detect technology changes between snapshots.
 
 **Comparison Points:**
+
 ```json
 {
   "headers_to_compare": [
@@ -139,6 +148,7 @@ Detect technology changes between snapshots.
 ```
 
 **Change Detection:**
+
 ```python
 def detect_changes(old_snapshot, new_snapshot):
     changes = []
@@ -172,6 +182,7 @@ def detect_changes(old_snapshot, new_snapshot):
 Identify framework/platform migrations.
 
 **Common Migration Patterns:**
+
 ```json
 {
   "WordPress → Custom/React": {

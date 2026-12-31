@@ -9,7 +9,6 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ### Attack Surface
 
-
 | Alias | Name |
 |-------|------|
 | `gap-surface-api` | Gap Analysis — API Traffic |

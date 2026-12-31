@@ -1,6 +1,6 @@
 # Ax Utility Scripts — Full Reference
 
-Source: https://ax.attacksurge.com/fundamentals/ax-utility-scripts
+Source: <https://ax.attacksurge.com/fundamentals/ax-utility-scripts>
 
 Both command forms coexist and map 1:1. `ax <subcommand>` is the modern wrapper;
 the underlying scripts use the legacy `axiom-` prefix. Use whichever is installed —
@@ -10,7 +10,7 @@ the underlying scripts use the legacy `axiom-` prefix. Use whichever is installe
 > them. The table below is the documented surface, not a guarantee for every fork.
 
 | Script | Purpose | Example | Key flags / subcommands |
-|--------|---------|---------|-------------------------|
+| -------- | --------- | --------- | ------------------------- |
 | `ax` | Wrapper for scripts in `~/.axiom/interact` | `ax configure --setup --shell zsh --unattended` | — |
 | `ax configure` | Setup/validate controller + cloud account | `ax configure --setup` | `--setup --config --unattended --shell --debug --help` |
 | `ax account` | Manage cloud accounts | `ax account do` | provider name |

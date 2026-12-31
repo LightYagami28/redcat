@@ -1,6 +1,6 @@
 # RFC 7515 — JSON Web Signature (JWS) (Security-Focused Extract)
 
-> Full specification: RFC 7515 (https://www.rfc-editor.org/rfc/rfc7515)
+> Full specification: RFC 7515 (<https://www.rfc-editor.org/rfc/rfc7515>)
 > Sections included: 2, 3, 4, 5, 6, 7, 8, 9 (registry list only), 10
 > Sections omitted: 1 (Introduction), Appendix A-F (examples), 11 (References), Acknowledgements, Authors' Addresses
 
@@ -190,7 +190,7 @@ Implementations supporting "jku" and/or "x5u" Header Parameters MUST support TLS
 ### 9.1. Registered Header Parameters (JWS usage)
 
 | Header Parameter Name | Description |
-|---|---|
+| --- | --- |
 | `alg` | Algorithm |
 | `jku` | JWK Set URL |
 | `jwk` | JSON Web Key |

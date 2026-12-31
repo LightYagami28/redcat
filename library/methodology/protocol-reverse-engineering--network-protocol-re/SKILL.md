@@ -11,9 +11,8 @@ when-to-use: "Use when: traffic capture, TLS decryption, custom binary protocols
 
 ## 1. Capture — tool selection
 
-
 | Situation | Tool |
-| -----------|------|
+| ----------- | ------ |
 | Interactive GUI | Wireshark |
 | CLI / scripting | tshark |
 | Linux server | tcpdump |
@@ -45,7 +44,7 @@ Clients that ignore keylog (games, custom TLS apps) → Frida-hook `SSL_set_keys
 **Step 2 — framing:**
 
 | Type | Sign |
-| ------|------|
+| ------ | ------ |
 | Length-prefix | first 2/4 bytes = length of the rest |
 | Delimiter | ends with `\n`/`\r\n`/`\0` |
 | Fixed-size | all packets same length |
@@ -54,12 +53,14 @@ Clients that ignore keylog (games, custom TLS apps) → Frida-hook `SSL_set_keys
 **Step 3 — endianness:** `00 1C` = 28 (BE) or `1C 00` (LE)? Cross-check against the real payload length.
 
 **Step 4 — probing parser:**
+
 ```python
 import struct
 def parse(data: bytes):
     magic, ver, mtype, length = struct.unpack(">2sBBH", data[:6])   # adjust endian/format
     return data[6:6+length]
 ```
+
 **Step 5 — "random-looking" payload:** try zlib decompress / known-plaintext XOR before concluding encryption; find keys by hooking the encrypt/decrypt point (F1).
 
 ## 5. Replay & fuzz
@@ -72,9 +73,11 @@ p[IP].dst = "10.0.0.5"
 del p[IP].chksum; del p[TCP].chksum
 send(p)
 ```
+
 TCP replay needs correct seq/ack → recreate with a custom client using the parsed protocol, or use `tcpreplay`.
 
 **Custom-protocol fuzzing — boofuzz:**
+
 ```python
 import boofuzz as fuzz
 sess = fuzz.Session(target=fuzz.Target(connection=fuzz.SocketConnection("10.0.0.5", 8443)))
@@ -84,6 +87,7 @@ fuzz.s_size("payload", length=2, endian="big")
 fuzz.s_string("A"*10, name="payload")
 sess.connect(...); sess.fuzz()
 ```
+
 Watch for server crash/hang → parser bug (overflow/null-deref); combine with G (dynamic-debug) attached to the server.
 
 ## 6. MITM — HTTP(S) & cert pinning
@@ -92,11 +96,13 @@ Watch for server crash/hang → parser bug (overflow/null-deref); combine with G
 mitmproxy -p 8080
 mitmdump -w flow.mitm -s addon.py
 ```
+
 ```python
 def response(flow):
     if "license" in flow.request.pretty_url:
         flow.response.text = '{"valid": true}'
 ```
+
 Install mitmproxy's CA on the machine/client. **Cert pinning** → bypass with objection / Frida ssl-pinning-bypass (`TrustManager.checkServerTrusted`, `SSL_CTX_set_verify`, OkHttp `CertificatePinner`), or patch the binary (I), or hook the verify to return true (F1).
 
 ## 7. Network toolchain

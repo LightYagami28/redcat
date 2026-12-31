@@ -13,9 +13,8 @@ Clobbered: RCX, R11
 
 ### Common shellcode syscalls
 
-
 | Nr | Name | Typical use |
-| ---|---|---|
+| --- | --- | --- |
 | 0 | read | stdin/socket |
 | 1 | write | output |
 | 2 | open | file open |
@@ -87,7 +86,7 @@ eBPF-based EDR (e.g., Falco, Tetragon) hooks syscalls via tracepoints at the ker
 Bypasses are limited since hooks run in kernel space, not userland:
 
 | Technique | Evades eBPF? | Notes |
-|---|---|---|
+| --- | --- | --- |
 | vDSO indirect | No | RIP in vDSO, but syscall still traced at kernel boundary |
 | Direct syscall | No | Same kernel boundary |
 | PTRACE self-ptrace | Partial | Single-step may confuse some tools |
@@ -116,9 +115,8 @@ svc #0x80
 
 ### BSD syscall numbers (common)
 
-
 | x16 low | Name |
-| ---|---|
+| --- | --- |
 | 0x3B | execve |
 | 0x04 | write |
 | 0x05 | open |

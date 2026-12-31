@@ -20,6 +20,7 @@ Ask IN ORDER. One wrong answer = STOP immediately.
 ### Q1: Can an attacker use this RIGHT NOW, step by step?
 
 Complete this template:
+
 ```sql
 1. Setup:   I need [own account / another user's ID / no account]
 2. Request: [exact HTTP method, URL, headers, body — copy-paste ready]
@@ -216,7 +217,7 @@ Pre-account takeover (usually — very specific conditions required)
 These pass basic gut-check but consistently come back N/A. Each row has a **specific signal** that tells you to kill it *before* writing the report.
 
 | Finding | Why it N/As | Kill signal — if you see this, stop |
-| ---|---|---|
+| --- | --- | --- |
 | Reflected XSS | CSP blocks execution; sandbox context; no session access | Dalfox found `alert(1)` but no cookie in response; `Content-Security-Policy` header present |
 | SSRF — DNS callback only | No internal data reached; programs require HTTP response with data | Interactsh/Collaborator got DNS ping but no HTTP reply with internal content |
 | IDOR — own data only | Attacker == victim; no cross-account access proven | User ID in response matches your own test account |
@@ -239,7 +240,7 @@ These pass basic gut-check but consistently come back N/A. Each row has a **spec
 Build the chain first, prove it works end to end, THEN report.
 
 | Standalone Finding | Chain Required | Valid Result |
-|---|---|---|
+| --- | --- | --- |
 | Open redirect | + OAuth redirect_uri → auth code theft | ATO (Critical) |
 | Clickjacking | + sensitive action + working PoC | Medium |
 | CORS wildcard | + credentialed request exfils user PII | High |
@@ -260,7 +261,7 @@ Build the chain first, prove it works end to end, THEN report.
 ### Common Score Examples
 
 | Finding | Score | Severity | Vector |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | IDOR read PII, any user, auth required | 6.5 | Medium | AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N |
 | IDOR write/delete, any user | 7.5 | High | AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N |
 | Auth bypass → admin panel | 9.8 | Critical | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
@@ -274,7 +275,7 @@ Build the chain first, prove it works end to end, THEN report.
 ### Metric Quick Guide
 
 | What you have | Metric | Value |
-|---|---|---|
+| --- | --- | --- |
 | Exploitable over internet | AV | Network (N) |
 | No special timing or race | AC | Low (L) |
 | Free account needed | PR | Low (L) |

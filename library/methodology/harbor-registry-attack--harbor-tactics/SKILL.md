@@ -25,7 +25,7 @@ Harbor 是企业级私有容器镜像仓库——提供镜像托管、漏洞扫�
 Harbor 的默认端口和指纹：
 
 | 组件 | 默认端口 | 识别特征 |
-|---|---|---|
+| --- | --- | --- |
 | Web UI / API | 80 / 443 | `/api/v2.0/systeminfo` 返回版本、`/harbor/sign-in` 登录页 |
 | Docker Registry API | 443 / 5000 | `/v2/` 返回 `{}` 或 401、`Docker-Distribution-API-Version` 响应头 |
 | Notary（镜像签名） | 4443 | TLS，Notary Server API |
@@ -50,7 +50,7 @@ curl -sk -o /dev/null -w "%{http_code}" https://TARGET/harbor/sign-in
 版本信息决定可用的攻击面：
 
 | 版本范围 | 关键特性 | 安全影响 |
-|---|---|---|
+| --- | --- | --- |
 | v1.x | 旧版 API (`/api/`)、ChartMuseum | 部分 API 无需认证 |
 | v2.0-v2.4 | 新 API (`/api/v2.0/`)、Robot Account v1 | Robot Account 权限粗粒度 |
 | v2.5+ | Robot Account v2、Cosign 签名 | 细粒度权限但配置复杂 |
@@ -207,7 +207,7 @@ mkdir image-layers && tar xf image.tar -C image-layers/
 高价值搜索目标：
 
 | 文件/路径 | 可能包含的凭据 |
-|---|---|
+| --- | --- |
 | `/app/.env` / `/.env` | 数据库密码、API Key、Secret |
 | `/app/config.*` / `/etc/app/` | 应用配置（连接字符串） |
 | `~/.ssh/id_rsa` | SSH 私钥 |
@@ -288,6 +288,7 @@ curl -sk -X POST -u admin:Harbor12345 \
 ```
 
 Webhook 通知中包含项目名、仓库名、镜像标签、操作者用户名——可用于：
+
 - 监控哪些镜像被频繁拉取（识别生产镜像）
 - 监控新推送的镜像（窃取最新构建产物）
 - 收集操作者用户名（用于后续凭据攻击）
@@ -391,6 +392,7 @@ curl -sk -u admin:Harbor12345 \
 ```
 
 漏洞报告价值：
+
 - 识别运行中镜像的已知 CVE → 直接利用
 - 了解目标补丁策略（多久未修复 → 安全管理成熟度）
 - 定位含有特定漏洞的基础镜像（如 Log4j → 所有使用该基础镜像的服务受影响）
@@ -398,7 +400,7 @@ curl -sk -u admin:Harbor12345 \
 ## 工具速查
 
 | 工具 | 用途 | 关键命令 |
-|---|---|---|
+| --- | --- | --- |
 | `curl` + Harbor API | REST API 调用 | `/api/v2.0/projects`、`/api/v2.0/robots` |
 | `docker` CLI | 镜像拉取/推送/分析 | `docker pull/push/history/save` |
 | `skopeo` | 无 daemon 镜像操作 | `skopeo copy/inspect/list-tags` |

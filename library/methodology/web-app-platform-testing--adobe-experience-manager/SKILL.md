@@ -47,7 +47,7 @@ Sling script resolution runs **internally** and does NOT require ACL read on `/a
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | `cq:Page` request; sanitized field still sanitized normally | `rawcontent` selector strips HTML serializer sanitization → stored XSS (write access) | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
 | Default AEM 404 reflects requested path | `<payload>.rawcontent.html` → reflected XSS (CVE-2022-30677) | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
 | Custom 404 in place; 400 page still default | Chain `.savedsearch.rawcontent.html` → 400-page reflected XSS | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
@@ -83,7 +83,6 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 
 ### Fundamentals
 
-
 | Reference | Covers |
 |-----------|--------|
 | [aem-architecture-overview.md](references/aem-architecture-overview.md) | Author/publish/dispatcher, AMS vs CS, JCR + Jackrabbit, Sling resolution + precedence, node types, folder map (`/libs` `/apps` `/etc` `/content`), anonymous/everyone permission model |
@@ -92,7 +91,7 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 ### Selector & Dispatcher Attacks
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [sling-selector-attacks.md](references/sling-selector-attacks.md) | rawcontent XSS (CVE-2022-30677), savedsearch chaining, listParagraphs internal-resource invocation (CVE-2022-42351), queries-by-result reflected XSS (CVE-2022-42348), servlet definitions, fix details |
 | [dispatcher-bypass.md](references/dispatcher-bypass.md) | form selector suffix-as-path forwarding (CVE-2024-26029), selector/path/matrix-param bypasses, extension confusion, selector chaining to re-trigger blocked bugs |
 | [content-enumeration.md](references/content-enumeration.md) | `/bin/querybuilder.json` JCR search, querybuilder XML variant, DefaultGETServlet `.infinity.json`/`.N.json`/`.xml`, `/etc/packages` source+credential leak, 10k-node cap, traversal strategy |
@@ -115,7 +114,7 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 ## CVE Quick Reference
 
 | CVE | Selector | Impact | AMS fix | CS fix | Bulletin |
-|-----|----------|--------|---------|--------|----------|
+| ----- | ---------- | -------- | --------- | -------- | ---------- |
 | CVE-2022-30677 | `rawcontent` | Reflected + stored XSS (sanitization stripped) | 6.5.18 | 2022.4.0 | APSB22-40 |
 | CVE-2022-42351 | `listParagraphs` | Internal-resource invocation → SSRF / info disclosure | 6.5.15 | 2022.10.0 | APSB22-59 |
 | CVE-2022-42348 | `listParagraphs` | Reflected XSS via `path` to queries-by-result JSP | 6.5.15 | 2022.10.0 | APSB22-59 |

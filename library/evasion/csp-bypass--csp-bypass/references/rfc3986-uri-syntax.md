@@ -1,6 +1,6 @@
 # RFC 3986 — URI Generic Syntax (Security-Focused Extract)
 
-> Full spec: https://www.rfc-editor.org/rfc/rfc3986
+> Full spec: <https://www.rfc-editor.org/rfc/rfc3986>
 
 ## 2. Characters
 
@@ -33,7 +33,7 @@ Must not pct-encode/decode same string twice.
  URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
 
  Foo://example.com:8042/over/there?name=ferret#nose
- \_/ \______________/\_________/ \_________/ \__/
+ \_/ \______________/\_********/ \_********/ \__/
   |        |              |           |        |
  scheme authority         path       query   fragment
 
@@ -132,6 +132,7 @@ Split URI into components before decoding. Security checks after decoding. `%00`
 ### 7.4. Rare IP Address Formats
 
 Platform routines accept:
+
 - Dotted three numbers (last = 16-bit)
 - Dotted two numbers (last = 24-bit)
 - Single number (32-bit)
@@ -158,15 +159,15 @@ User assumes host is `cnn.example.com`; actual host is `10.0.0.1`.
  Userinfo = *( unreserved / pct-encoded / sub-delims / ":" )
  Host = IP-literal / IPv4address / reg-name
  Pchar = unreserved / pct-encoded / sub-delims / ":" / "@"
- Query = *( pchar / "/" / "?" )
- Fragment = *( pchar / "/" / "?" )
+ Query =*( pchar / "/" / "?" )
+ Fragment = _( pchar / "/" / "?" )
  Pct-encoded = "%" HEXDIG HEXDIG
  Unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
  Gen-delims = ":" / "/" / "?" / "#" / "[" / "]" / "@"
- Sub-delims = "!" / "$" / "&" / "'" / "(" / ")" / "*" / "+" / "," / ";" / "="
+ Sub-delims = "!" / "$" / "&" / "'" / "(" / ")" / "_" / "+" / "," / ";" / "="
 
 ## Appendix B. Parsing URI Reference with Regular Expression
 
- ^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?
+ ^(([^:/?#]+):)?(//([^/?#]_))?([^?#]_)(\?([^#]_))?(#(._))?
 
  $2 = scheme, $4 = authority, $5 = path, $7 = query, $9 = fragment

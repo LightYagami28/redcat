@@ -54,6 +54,7 @@ secretsdump.py -k -no-pass -dc-ip $DC_IP "$DC_FQDN"
 ```
 
 注意事项:
+
 - 清除 SPN 必须在改名之前，否则 LDAP 会拒绝重名 SPN
 - 用户账户变体: 如果用户无 SPN，也可直接改名用户账户 (无需创建机器账户)
 - 改名后应尽快改回，避免 DC 间复制异常
@@ -362,6 +363,7 @@ Rubeus.exe asktgt /getcredentials /user:"$USER" /certificate:$CERT_B64 \
 ```
 
 典型使用场景:
+
 - ADCS ESC1-ESC8 获取证书后提取 NT hash
 - Shadow Credentials 攻击写入 msDS-KeyCredentialLink 后
 - 证书认证环境中的凭据持久化
@@ -389,7 +391,7 @@ ticketer.py -request \
 ### 票据类型对比
 
 | 特征 | Golden Ticket | Diamond Ticket | Sapphire Ticket |
-|------|:------------:|:--------------:|:--------------:|
+| ------ | :------------: | :--------------: | :--------------: |
 | PAC 来源 | 完全伪造 | 修改真实 PAC | 真实 PAC (S4U) |
 | 需要 krbtgt | AES/NT | AES/NT | AES/NT |
 | 检测难度 | 低 | 中 | 高 |
@@ -398,6 +400,7 @@ ticketer.py -request \
 ### KB5008380 补丁影响
 
 补丁后 KDC 验证:
+
 - PAC_REQUESTOR: 票据请求者 SID 必须与 PAC logon info 中的 SID 匹配
 - PAC_ATTRIBUTES_INFO: 标记 PAC 是否为完整 PAC
 - 缺少这些结构会导致 KDC_ERR_TGT_REVOKED

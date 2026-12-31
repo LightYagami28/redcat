@@ -8,7 +8,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -19,6 +18,7 @@ Before going deep, consider loading:
 ### Advanced Reference
 
 Also load [DYLIB_XPC_TECHNIQUES.md](./DYLIB_XPC_TECHNIQUES.md) when you need:
+
 - Step-by-step dylib hijacking methodology with tooling commands
 - XPC exploitation walkthrough with code examples
 - Mach port technique details and task_for_pid patterns
@@ -32,7 +32,7 @@ The most straightforward injection: set an environment variable that forces the 
 ### 1.1 Requirements and Restrictions
 
 | Condition | Can Inject? | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Normal (non-hardened) binary | Yes | No restrictions |
 | Hardened Runtime enabled | No | DYLD strips env vars |
 | Hardened Runtime + `com.apple.security.cs.allow-dyld-environment-variables` | Yes | Entitlement explicitly allows it |
@@ -171,7 +171,7 @@ grep -r "MachServices" /System/Library/LaunchDaemons/*.plist 2>/dev/null
 XPC connections validated by PID are vulnerable to race conditions: attacker spawns process, PID is checked and passes, attacker's process exits, OS reuses PID for malicious process.
 
 | Validation Method | Vulnerable? | Notes |
-|---|---|---|
+| --- | --- | --- |
 | PID-based check | Yes | PID recycled after process exit |
 | Audit token | No | Unique per process lifecycle, not recycled |
 | Code signature check | No | Validates signing identity |
@@ -190,7 +190,7 @@ Timeline of PID reuse attack:
 ### 3.3 XPC Client Validation Weaknesses
 
 | Weakness | Description | Exploitation |
-|---|---|---|
+| --- | --- | --- |
 | No client validation | Service accepts any connection | Connect directly, send commands |
 | PID-only validation | Race condition exploitable | PID reuse attack (§3.2) |
 | Bundle ID check only | Bundle IDs can be spoofed | Create app with matching bundle ID |
@@ -216,7 +216,7 @@ if (kr == KERN_SUCCESS) {
 ```
 
 | Access Method | Requirement | Post-Exploit Capability |
-|---|---|---|
+| --- | --- | --- |
 | `task_for_pid()` | Root + not SIP-protected target | Full memory R/W, thread injection |
 | `processor_set_tasks()` | Root + `com.apple.system-task-ports` | Enumerate all task ports |
 | Exception ports | Set via `task_set_exception_ports` | Catch target crashes, redirect execution |
@@ -225,7 +225,7 @@ if (kr == KERN_SUCCESS) {
 ### 4.2 Port Namespace Manipulation
 
 | Technique | Description |
-|---|---|
+| --- | --- |
 | Port name guessing | Mach port names are sequential integers — brute-forceable in some contexts |
 | `mach_port_insert_right` | Insert send right into target's namespace (requires task port) |
 | Bootstrap server abuse | Register service name before legitimate service → intercept connections |
@@ -250,7 +250,7 @@ otool -tV /path/to/binary | grep -A 5 "server_routine"
 ### 5.2 Common MIG Vulnerabilities
 
 | Vulnerability | Description |
-|---|---|
+| --- | --- |
 | Missing audit token validation | MIG handler doesn't verify sender identity |
 | Type confusion | MIG deserialization trusts client-provided type descriptors |
 | Port lifecycle issues | Use-after-deallocate on Mach ports between MIG calls |
@@ -297,7 +297,7 @@ NODE_OPTIONS="--require /tmp/preload.js" "/Applications/Target.app/Contents/MacO
 Modern Electron apps use "fuses" to disable dangerous features. Check fuse state:
 
 | Fuse | When Enabled (secure) | When Disabled (exploitable) |
-|---|---|---|
+| --- | --- | --- |
 | `RunAsNode` | ELECTRON_RUN_AS_NODE stripped | Can use app as Node.js |
 | `EnableNodeCliInspectArguments` | --inspect flags stripped | Can attach debugger |
 | `EnableNodeOptionsEnvironmentVariable` | NODE_OPTIONS stripped | Can inject preload |
@@ -376,7 +376,7 @@ Need to inject code into macOS process
 ## 9. DETECTION & FORENSICS
 
 | Artifact | Where to Look |
-|---|---|
+| --- | --- |
 | DYLD_INSERT_LIBRARIES use | Process environment (`/proc/PID/environ`, `ps eww`) |
 | Unexpected dylibs loaded | `vmmap PID` or `DYLD_PRINT_LIBRARIES=1` output |
 | XPC connection anomalies | Endpoint Security `es_event_type_t` XPC events |

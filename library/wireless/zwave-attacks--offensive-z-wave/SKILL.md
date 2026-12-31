@@ -7,7 +7,6 @@ description: "Z-Wave attack methodology — sniffing with Z-Force / EZ-Wave / RT
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Z-Wave runs in the 800/900 MHz ISM band (US: 908 MHz, EU: 868 MHz). Older networks used the S0 security scheme with a fixed-derivation network key — long-known to be flawed. S2 (mandatory for Z-Wave Plus v2 since 2017) uses ECDH commissioning and is significantly stronger.
 
 ## Quick Workflow
@@ -22,7 +21,7 @@ Z-Wave runs in the 800/900 MHz ISM band (US: 908 MHz, EU: 868 MHz). Older networ
 ## Hardware
 
 | Adapter | Use |
-| ---|---|
+| --- | --- |
 | Z-Force (legacy, hard to find) | Original research tool |
 | EZ-Wave (custom HackRF firmware) | Modern, full transceiver |
 | Aeotec Z-Stick | Commercial controller, useful as legitimate node |

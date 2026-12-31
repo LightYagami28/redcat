@@ -51,7 +51,7 @@ Password change form requires `email` field as apparent anti-CSRF measure. Serve
 ### Five Ordered Email Probe Variants
 
 | # | Value | Expected server behaviour |
-| ---|-------|--------------------------|
+| --- | ------- | -------------------------- |
 | 1 | Attacker's own registered email | Fails — email belongs to existing account |
 | 2 | Field removed entirely | Fails — field is required |
 | 3 | Empty value (`email=`) | Fails — format validation |
@@ -128,7 +128,7 @@ Deliver as `<img src>` → victim's browser sends GET request with session cooki
 ### CSRF Token Bypass Techniques Reference
 
 | Bypass | Description |
-| --------|-------------|
+| -------- | ------------- |
 | Remove token entirely | Server only checks format when present |
 | Send empty token (`anti_csrf=`) | Some servers accept empty string |
 | Reuse previously issued token | Tokens not one-time use |
@@ -161,11 +161,13 @@ Request succeeds without CSRF tokens because `attacker@test.com` was previously 
 ### Step 3 — Modify redirect_url
 
 Attacker receives confirmation link:
+
 ```
 https://target.example.com/account/addEmail?email_ref=A3Ig_xxx&st=2E67C2F5B0AF&redirect_url=email_settings
 ```
 
 Change `redirect_url` to suppress notification:
+
 ```
 https://target.example.com/account/addEmail?email_ref=A3Ig_xxx&st=2E67C2F5B0AF&redirect_url=home
 ```
@@ -179,7 +181,7 @@ When victim clicks modified link while logged in, attacker's email is silently a
 ### Confirming ATO Post-Exploit
 
 | Variant | Confirmation step |
-| ---------|------------------|
+| --------- | ------------------ |
 | 1 (email change) | Use "Forgot Password" for attacker-controlled email; receive and use reset link |
 | 2 (password change, email bypass) | Log in directly with new password set in PoC |
 | 3 (security Q&A) | Use "Forgot Password" → answer attacker-controlled security question → reset password |

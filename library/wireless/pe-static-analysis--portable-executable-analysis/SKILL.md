@@ -25,18 +25,14 @@ license: Apache-2.0
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
-
 
 - You receive a suspicious attachment (.exe, .dll, .scr) and need to verify if it is malicious without infecting a sandbox.
 - When conducting static malware triage to determine the file's capabilities (e.g., does it have networking functions? Keylogging functions?).
 - When trying to identify if a binary is "packed" (obfuscated/compressed) to evade antivirus signatures.
 - To extract hardcoded Configuration Data, C2 (Command and Control) IP addresses, or Bitcoin wallets from ransomware or trojans.
 
-
 ## Prerequisites
-
 
 - Isolated analysis environment (VM with snapshot capability)
 - Sample file safely obtained and handled with appropriate precautions
@@ -119,6 +115,7 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
     for imp in entry.imports:
         print('\t', hex(imp.address), imp.name.decode('utf-8') if imp.name else '<ordinal>')
 ```
+
 ```bash
 
 # Analyze capabilities based on imports:
@@ -143,16 +140,14 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 
 ## 🔵 Blue Team Detection & Defense
 
-
 - **Yara Rules**: Use Yara to scan endpoints for specific PE byte sequences, imported API clusters, or hardcoded strings identified during static analysis.
 - **Import Hashing (ImpHash)**: Calculate the MD5 hash of the malware's Import Address Table. Even if attackers change the code to alter the file's primary SHA256 hash, their ImpHash often remains identical, allowing immediate clustering of malware families.
 - **Endpoint Detection**: EDR solutions hook into the precise Windows APIs (e.g., `CreateRemoteThread`) identified during IAT analysis to block process injection dynamically.
 
 ## Key Concepts
 
-
 | Concept | Description |
-| ---------|-------------|
+| --------- | ------------- |
 | PE File | Portable Executable; the standard file format for executables, object code, and DLLs in Windows |
 | IAT | Import Address Table; maps function calls to their physical addresses in standard Windows DLLs |
 | Packer | Software that compresses or encrypts a binary to avoid static detection, requiring it to unpack itself in memory |
@@ -182,12 +177,11 @@ Summary Assessment: HIGHLY MALICIOUS. Dropper/Downloader masking as a document. 
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns

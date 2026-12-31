@@ -28,7 +28,7 @@ day building infrastructure — or before you decide you need none.
    physical risk to you or a source.
 
 | Situation | Proportionate posture |
-|---|---|
+| --- | --- |
 | Registries, archives, CT logs, court records | Normal browser, no persona. You are one of thousands. |
 | Viewing a target's public website | Clean browser profile, commercial VPN, no logged-in sessions. |
 | Any logged-in platform view of a target | Persona account, dedicated profile, and check the platform's viewer-notification behaviour first. |
@@ -46,7 +46,7 @@ to view something safely, check whether an archive already holds it
 What a site or platform can learn from a visit:
 
 | Surface | What it gives away |
-|---|---|
+| --- | --- |
 | IP and **ASN** | The network, not the address, is the tell: a datacentre ASN says "VPN or scraper", a corporate ASN says your employer's name — the worst outcome, and common, because people forget the office network is an identifier |
 | Browser fingerprint | User-agent, window geometry, fonts, canvas and WebGL rendering, hardware concurrency, timezone — often unique and, crucially, stable across sessions and IPs, so it links your visits to each other when nothing else does |
 | TLS fingerprint | The client hello (cipher suites, extensions, ordering) identifies your client independently of anything the browser exposes; it is why a tool behind a proxy is trivially separable from a real browser — the headers say Chrome and the handshake does not |
@@ -114,7 +114,7 @@ closed systems or groups on a false pretext you have no authorization to make.
 ## Network egress
 
 | Option | Good for | Bad for |
-|---|---|---|
+| --- | --- | --- |
 | Commercial VPN | Hiding your ASN and rough location from ordinary sites; the common default | Anything that blocks datacentre ranges; anything where "obvious VPN" is itself a signal; trusting the provider |
 | Residential / mobile proxy | Appearing as an ordinary consumer connection; reaching services that block datacentres | Cost, variable reliability, and a serious sourcing problem — see below |
 | Tor | Strong anonymity against network observers; accessing onion services | Persona accounts (exit nodes are a published list, so expect blocks, CAPTCHAs, and account security challenges); anything needing session stability or geographic plausibility |

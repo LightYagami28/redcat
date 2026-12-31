@@ -1,7 +1,7 @@
 # FFUF Troubleshooting
 
 | Symptom | Causes / Fixes |
-| ---|---|
+| --- | --- |
 | Too many false positives | Add `-ac` if missing. Filter by size with `-fs <baseline>`. Use `-fr` regex against typical error body. |
 | Scan too slow | Increase threads (`-t 100`). Reduce wordlist. Use `-ignore-body` if response content is irrelevant. |
 | Getting blocked / rate-limited | Lower `-rate 2`, add delay `-p 0.5-1.5`, fewer threads `-t 10`, rotate User-Agent / IP, use proxy chain. |

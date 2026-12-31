@@ -25,7 +25,6 @@
 5. Verify execution in the browser console and report the specific CSP weakness.
 6. At impossible/secure levels, show that missing unsafe directives and strict allowlists block execution.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -62,7 +61,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub csp-bypass 6](./images/github-06.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa71.png
-
 
 ## Source-Specific Files
 

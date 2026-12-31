@@ -7,6 +7,7 @@
 ## 1. 服务发现与信息收集
 
 ### 利用条件
+
 - 目标开放 9200（HTTP）或 9300（Transport）端口
 - 网络可达，无防火墙拦截
 
@@ -72,6 +73,7 @@ curl http://TARGET:9200/_cat/thread_pool?v
 ## 2. 认证与访问控制
 
 ### 利用条件
+
 - 目标可能配置了 X-Pack Security 或 Search Guard
 - 需要判断认证状态并尝试绕过
 
@@ -149,6 +151,7 @@ curl -u USER:PASS http://TARGET:9200/_security/api_key?pretty
 ## 3. 索引数据枚举与窃取
 
 ### 利用条件
+
 - 已获得 ES 访问权限（未授权或已知凭证）
 - 目标 ES 中存储有业务数据
 
@@ -322,6 +325,7 @@ elasticdump --input=http://USER:PASS@TARGET:9200/INDEX_NAME --output=/tmp/data.j
 ## 4. MVEL/Groovy 脚本 RCE
 
 ### 利用条件
+
 - **MVEL RCE (CVE-2014-3120)**: Elasticsearch < 1.2，且至少存在一条已索引的文档
 - **Groovy 沙箱逃逸 (CVE-2015-1427)**: Elasticsearch 1.3.x - 1.4.x（< 1.4.3）
 - 动态脚本功能已启用（旧版本默认启用）
@@ -449,6 +453,7 @@ curl -X POST http://TARGET:9200/_search?pretty \
 ## 5. Painless 脚本执行
 
 ### 利用条件
+
 - Elasticsearch >= 5.0（Painless 是默认脚本引擎）
 - 脚本功能已启用（默认启用 inline scripts）
 - Painless 本身是沙箱化的，通常无法直接 RCE，但可用于数据操作
@@ -519,6 +524,7 @@ curl http://TARGET:9200/_cluster/state/metadata?pretty
 ## 6. 快照仓库滥用
 
 ### 利用条件
+
 - 有 `_snapshot` API 的写权限
 - ES 节点本地有可写目录（用于 fs 类型仓库）
 - 或有可访问的远程存储（S3、HDFS 等）
@@ -593,6 +599,7 @@ curl -X POST http://TARGET:9200/_snapshot/exfil_repo/full_snapshot/_restore \
 ## 7. Ingest Pipeline 注入
 
 ### 利用条件
+
 - 有 `_ingest/pipeline` API 的写权限
 - 目标有活跃的数据索引流程（Pipeline 会在文档索引时自动执行）
 
@@ -695,6 +702,7 @@ curl -X PUT http://TARGET:9200/INDEX_NAME/_settings \
 ## 8. 集群配置篡改
 
 ### 利用条件
+
 - 有集群管理 API 的写权限
 - 目标环境允许动态修改集群设置
 
@@ -789,6 +797,7 @@ curl -X PUT http://TARGET:9200/INDEX_NAME/_mapping \
 ## 9. Kibana 利用
 
 ### 利用条件
+
 - Kibana 服务暴露（默认端口 5601）
 - Kibana 无认证或使用与 ES 相同的弱凭证
 
@@ -860,6 +869,7 @@ curl -X POST http://TARGET:5601/api/saved_objects/_export \
 ## 10. 路径穿越漏洞
 
 ### 利用条件
+
 - Elasticsearch < 1.4.3
 - 安装了 site plugin（如 head, kopf, bigdesk 等）
 

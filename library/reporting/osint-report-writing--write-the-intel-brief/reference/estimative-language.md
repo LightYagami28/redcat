@@ -14,7 +14,7 @@ Whatever numbers you use, the ordering, the mutual exclusivity of the bands, and
 the fact that you published the table are what matter.
 
 | Term | Range | Use it when |
-| ---|---|---|
+| --- | --- | --- |
 | Almost certain / almost certainly | 95%+ | Contradicting it requires assuming your primary evidence is fabricated. |
 | Highly likely | 80–95% | Strong, corroborated, with an alternative that is alive but weak. |
 | Likely / probably | 55–80% | Better supported than the alternatives, which remain plausible. |
@@ -29,7 +29,7 @@ number and ignore the word, which defeats the point of banding.
 ## Terms to strike
 
 | Banned | Why | Replace with |
-|---|---|---|
+| --- | --- | --- |
 | Possible, possibly | Everything not excluded is possible; it conveys no estimate. | A ladder term, or delete the sentence. |
 | Cannot be ruled out | Same problem, with added false gravity. | "Remote" or "highly unlikely", if you actually mean that. |
 | May / might / could | Modal verbs with no probability content, and they read as warnings. | A ladder term. |
@@ -52,7 +52,7 @@ Two independent axes, both stated.
 All four corners are legitimate:
 
 | | High confidence | Low confidence |
-|---|---|---|
+| --- | --- | --- |
 | **Highly likely** | Multiple primary records agree. Act on it. | One unverifiable but internally coherent source points strongly one way. Say both. |
 | **Roughly even chance** | Good evidence exists on both sides. | You have almost nothing; the estimate is close to a prior. |
 
@@ -63,7 +63,7 @@ self-declared and unaudited."
 ## Rewrites
 
 | Weak | Better |
-| ---|---|
+| --- | --- |
 | The domain may be linked to the same operator. | We assess it is **likely** (moderate confidence) that both domains were registered by one party: they share a registrant email observed on 2024-03-11. |
 | It is possible the subject travelled to Cyprus. | Travel to Cyprus in that period is **roughly an even chance** (low confidence): two geolocated photographs are consistent with Limassol, but the posting date is not the capture date. |
 | Sources suggest significant undisclosed ownership. | One filing (grade B2) names a nominee shareholder. We assess undisclosed beneficial ownership is **likely** (low confidence); the UBO register in this jurisdiction is not public. |

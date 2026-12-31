@@ -46,7 +46,7 @@ MEMORY CONTEXT:
 ## Data Sources
 
 | Source | What | Auth required? |
-| ---|---|---|
+| --- | --- | --- |
 | `learn.py` — NVD | CVEs matching tech stack | No |
 | `learn.py` — GitHub Advisory | Security advisories | No |
 | `learn.py` — HackerOne Hacktivity | Disclosed reports | No |

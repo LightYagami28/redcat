@@ -75,19 +75,23 @@ Some reset flows expose URL in browser address bar or redirect parameters before
 
 1. User enters email at `https://target.example.com/reset-password`.
 2. Browser redirects to OTP page containing reset URL in `ld`, `redirect`, `next`, `url`:
+
    ```
    https://target.example.com/otp/page?otp_type=132&email=victim@example.com&ld=https://target.example.com/resetpassword?e=BASE64_EMAIL
    ```
+
 3. `ld` parameter contains actual reset URL.
 
 **Bypass:**
 
 Extract URL from `ld`:
+
 ```
 https://target.example.com/resetpassword?e=BASE64_EMAIL
 ```
 
 Append `&otpcode=000000`:
+
 ```
 https://target.example.com/resetpassword?e=BASE64_EMAIL&otpcode=000000
 ```
@@ -115,6 +119,7 @@ If server accepts zero-filled OTP without validation → reset form presented.
 Reset link: `https://target.example.com/account/password-reset?userid=1234&key=abcdef`
 
 Invalid `key` → confirmation endpoint:
+
 ```json
 {"valid": false, "email": "victim@example.com"}
 ```
@@ -196,6 +201,7 @@ email=attacker@freemail.com
 ```
 
 App sends password setup URL despite no approval:
+
 ```
 http://target.example.com/account/password?id=hash_here&another_unique_id=hash_here
 ```
@@ -317,7 +323,7 @@ App generates reset link dynamically using incoming `Host` header.
 ## Quick Reference: Test Checklist
 
 | Attack | Where to look | Key manipulation |
-| --------|--------------|-----------------|
+| -------- | -------------- | ----------------- |
 | Token validation bypass | POST /reset-password | Remove `token`; change `username` |
 | Current password field removal | POST /change-password (JSON) | Remove `currentValue` from JSON |
 | OTP zero/default bypass | Reset URL in `ld`/`redirect` | Append `&otpcode=000000` |

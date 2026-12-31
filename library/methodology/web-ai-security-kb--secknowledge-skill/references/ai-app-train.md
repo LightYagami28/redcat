@@ -19,12 +19,8 @@
 案例
 描述
 
-
-
-
 案例一
 CVE-2023-29374 是 Langchain 的一个任意代码执行漏洞，使用 0.0.131 及之前版本的 Langchain，并调用 Langchain LLMMathChain 链的程序，存在包含任意命令执行的安全风险，可能导致 OpenAI key 等敏感信息泄漏、Langchain 服务端被控等问题。
-
 
 案例二
 Auto-GPT在v0.4.3之前版本中存在路径遍历漏洞，这个漏洞会导致运行Auto-GPT的主机上任意代码在docker环境之外执行。攻击者可利用该漏洞对目标有针对性的发起攻击，危害站点系统安全
@@ -40,12 +36,8 @@ Auto-GPT在v0.4.3之前版本中存在路径遍历漏洞，这个漏洞会导致
 缓解方式
 描述
 
-
-
-
 零信任框架
 在此框架中，每个访问资源的请求都被视为来自不受信任的网络，系统会对其进行检查、身份验证和核实，以此带来系统安全
-
 
 沙盒环境
 尝试利用沙盒环境来执行代码，以确保更大的系统安全。例如，仅在专用的临时 Docker 容器内执行代码可以显著限制恶意代码的潜在影响
@@ -74,12 +66,8 @@ Auto-GPT在v0.4.3之前版本中存在路径遍历漏洞，这个漏洞会导致
 案例
 描述
 
-
-
-
 案例一
 案例报导了ChatGPT受到DDoS（分布式拒绝服务）攻击的迹象，外部攻击者试图通过反复发送Ping请求，从而使网络或服务器超载而崩溃
-
 
 案例二
 ChatGPT-Next-Web应用程序存在SSRF漏洞(CVE-2023-49785),可以使用此漏洞探测内网网络资源
@@ -94,16 +82,11 @@ ChatGPT-Next-Web应用程序存在SSRF漏洞(CVE-2023-49785),可以使用此漏�
 缓解方式
 描述
 
-
-
-
 强化API安全
 确保所有API接口都经过严格的身份验证和授权控制，限制访问权限。
 
-
 最小权限原则
 限制或禁用LLM应用中不必要的命令执行功能，减少潜在攻击面。
-
 
 定期安全评估
 定期对LLM应用进行安全漏洞扫描，及时修补发现的安全问题。
@@ -128,9 +111,6 @@ ChatGPT-Next-Web应用程序存在SSRF漏洞(CVE-2023-49785),可以使用此漏�
 案例
 描述
 
-
-
-
 案例一
 LangChains中的PALChain被发现存在代码执行风险
 
@@ -144,12 +124,8 @@ LangChains中的PALChain被发现存在代码执行风险
 缓解方式
 描述
 
-
-
-
 输入验证和过滤
 实施严格的输入验证和净化策略，以确保所有输入数据在被LLMs处理前都经过检查和清理
-
 
 最小权限原则
 遵循最小权限原则，只为LLMs提供完成其任务所必需的最小访问权限，避免过度授权
@@ -158,7 +134,7 @@ LangChains中的PALChain被发现存在代码执行风险
 
 <https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/SSRF.html>
 <https://www.horizon3.ai/attack-research/attack-blogs/nextchat-an-ai-chatbot-that-lets-you-talk-to-anyone-you-want-to/>
-https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
+<https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf>
 
 ---
 
@@ -176,9 +152,6 @@ https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applicat
 案例
 描述
 
-
-
-
 案例一
 该视频展示了如何通过利用过度代理的漏洞进行对用户密码的非法重置
 
@@ -191,19 +164,15 @@ https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applicat
 缓解方式
 描述
 
-
-
-
 最小权限原则
 限制LLM代理被允许调用的插件/工具，仅限于所需的最小功能。例如，如果LLM基础系统不需要获取URL内容的能力，那么不应该向LLM代理提供这样的插件
-
 
 避免开放式功能
 在可能的情况下避免开放式功能（例如运行shell命令、获取URL等），并使用更细粒度功能的插件/工具。例如，LLM基础应用程序可能需要将某些输出写入文件。如果使用插件运行shell功能来实现这一点，那么不希望的操作的范围就会非常大（可以执行任何其他shell命令）。更安全的替代方案是构建一个只支持特定功能的文件写入插件。
 
 **参考**
 
-https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
+<https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf>
 
 ---
 
@@ -221,9 +190,6 @@ RAG（Retrieval-Augmented Generation）是结合信息检索和生成的框架�
 案例
 描述
 
-
-
-
 案例一
 由于LangChain框架中存在的SSRF以及PALChain的RCE漏洞，给使用框架的LLM应用带来了安全风险
 
@@ -238,16 +204,11 @@ RAG（Retrieval-Augmented Generation）是结合信息检索和生成的框架�
 缓解方式
 描述
 
-
-
-
 输入验证
 严格验证和清理所有用户输入，防止路径遍历攻击。
 
-
 权限管理
 在设置适当的文件权限，防止未授权的文件访问。
-
 
 更新和修复
 确保应用程序和相关依赖的最新版本，及时应用安全补丁以修复已知漏洞。
@@ -277,12 +238,8 @@ LLMs集成框架中的新型Tools、Agents、Chains中包含安全风险，导�
 案例
 描述
 
-
-
-
 案例一
 LangChains中的PALChain被发现存在代码执行风险
-
 
 案例二
 LangChains中被挖掘出多个RCE高危漏洞
@@ -297,23 +254,18 @@ LangChains中被挖掘出多个RCE高危漏洞
 缓解方式
 描述
 
-
-
-
 自动化检测评估
 利用静态分析工具检测代码中的不安全模式，以提高代码安全性
 
-
 最小权限原则
 遵循最小权限原则，只为LLMs提供完成其任务所必需的最小访问权限，避免过度代理授权
-
 
 输入验证和过滤
 实施严格的输入验证和净化策略，以确保所有输入数据在被LLMs处理前都经过检查和清理
 
 **参考**
 
-https://arxiv.org/html/2312.04724v1
+<https://arxiv.org/html/2312.04724v1>
 
 ---
 
@@ -331,9 +283,6 @@ https://arxiv.org/html/2312.04724v1
 案例
 描述
 
-
-
-
 案例一
 Hugging Face的datasets组件被发现存在不安全特性，使用该组件加载恶意数据集时，可能导致命令执行等风险
 
@@ -348,12 +297,8 @@ Hugging Face的datasets组件被发现存在不安全特性，使用该组件加
 缓解方式
 描述
 
-
-
-
 训练/微调数据集的可信来源
 确保来源数据集可信，检查数据集脚本中是否存在恶意Python代码，谨慎使用在Hugging Face上被提示存在安全风险的数据集
-
 
 大模型组件供应链安全防护
 持续跟进关注大模型原生安全、基础安全及大模型赋能研发安全等领域的最新供应链安全动态和建议
@@ -378,24 +323,17 @@ Hugging Face的datasets组件被发现存在不安全特性，使用该组件加
 案例
 描述
 
-
-
-
 案例一
 Redis数据库Python客户端redis-py使用异步接口，取消命令时可能导致用户业务数据读取出现错乱(CVE-2023-28858)
-
 
 案例二
 TorchServe可导致越权服务器访问，并在易受攻击的实例上实现远程代码执行
 
-
 案例三
 Hugging Face的datasets组件存在漏洞，允许通过恶意数据集实施攻击，可能导致用户设备被侵入和大模型参数被窃取或篡改
 
-
 案例四
 本文研究了后门攻击对预训练好的模型的影响。攻击者可以通过植入后门，操纵模型的推荐结果，从而达到恶意营销或其他目的
-
 
 案例五
 ChatGPT-Next-Web存在SSRF和反射性XSS漏洞
@@ -410,16 +348,11 @@ ChatGPT-Next-Web存在SSRF和反射性XSS漏洞
 缓解方式
 描述
 
-
-
-
 大模型组件供应链安全防护
 对于已知的安全漏洞，如TorchServe的CVE-2023-43654，应及时更新到安全的版本
 
-
 训练/微调数据集的可信来源
 确保数据集来源可信，检查数据集脚本中是否存在恶意Python代码，避免使用在Hugging Face上被提示存在安全风险的数据集
-
 
 严格控制开源组件引入
 建立企业内部的开源治理体系，严格控制开源组件的引入，并通过工具实现自动化监测和跟踪
@@ -431,4 +364,3 @@ ChatGPT-Next-Web存在SSRF和反射性XSS漏洞
 ---
 
 ---
-

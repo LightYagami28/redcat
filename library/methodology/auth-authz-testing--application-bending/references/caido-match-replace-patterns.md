@@ -9,7 +9,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Boolean Flipping
 
 | Match | Replace | Purpose |
-| -------|---------|---------|
+| ------- | --------- | --------- |
 | `"false"` | `"true"` | Broad flip — enables all boolean-gated features |
 | `":false` | `":true` | JSON-specific flip — avoids matching in text content |
 | `"isAdmin":false` | `"isAdmin":true` | Targeted admin flag flip |
@@ -25,7 +25,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Role and Tier Manipulation
 
 | Match | Replace | Purpose |
-|-------|---------|---------|
+| ------- | --------- | --------- |
 | `"role":"user"` | `"role":"admin"` | Elevate role to admin |
 | `"role":"viewer"` | `"role":"editor"` | Elevate from viewer to editor |
 | `"tier":"free"` | `"tier":"enterprise"` | Tier escalation |
@@ -36,7 +36,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Feature Flags
 
 | Match | Replace | Purpose |
-|-------|---------|---------|
+| ------- | --------- | --------- |
 | `"beta":false` | `"beta":true` | Enable beta features |
 | `"experimental":false` | `"experimental":true` | Enable experimental features |
 | `"featureFlags":{}` | `"featureFlags":{"newUI":true,"advancedSearch":true}` | Inject feature flags |
@@ -45,7 +45,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ## Status Code Rules
 
 | Match | Replace | Purpose |
-|-------|---------|---------|
+| ------- | --------- | --------- |
 | `HTTP/1.1 403` | `HTTP/1.1 200` | Reveal forbidden content |
 | `HTTP/1.1 401` | `HTTP/1.1 200` | Bypass auth checks at transport level |
 | `HTTP/1.1 402` | `HTTP/1.1 200` | Bypass payment-required gates |
@@ -59,7 +59,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Security Header Removal
 
 | Match (Header) | Replace | Purpose |
-| ----------------|---------|---------|
+| ---------------- | --------- | --------- |
 | `X-Frame-Options: DENY` | (remove) | Enable framing for clickjacking testing |
 | `X-Frame-Options: SAMEORIGIN` | (remove) | Enable cross-origin framing |
 | `Content-Security-Policy: ...` | (remove) | Remove CSP for XSS testing |
@@ -69,7 +69,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Header Addition
 
 | Header to Add | Purpose |
-| ---------------|---------|
+| --------------- | --------- |
 | `X-Debug: true` | Trigger verbose error responses |
 | `X-Forwarded-For: 127.0.0.1` | Simulate internal network origin |
 | `X-Original-URL: /admin` | Reverse proxy path override |

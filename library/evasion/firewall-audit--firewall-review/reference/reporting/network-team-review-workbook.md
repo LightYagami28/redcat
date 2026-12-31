@@ -48,7 +48,7 @@ The grouped view is presentational only. Counts, exports, and reconciliations mu
 ### Required analysis and rule fields
 
 | Column | Requirement |
-|---|---|
+| --- | --- |
 | `Observation ID` | Stable unique identifier |
 | `Vulnerability / Observation` | Client-readable category, such as “Filter Rules Allow To Any Destination Address” |
 | `Severity` | Approved risk rating |

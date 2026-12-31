@@ -15,6 +15,7 @@ defaults:
 5. `chrome-devtools close_page 1`
 
 **Output requirements:**
+
 - Title of the page
 - Main content summary (3-5 bullet points)
 - Key links or calls to action found

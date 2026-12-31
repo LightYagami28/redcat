@@ -116,4 +116,3 @@ Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-2021121515441
 ![CNBlogs brute-force 12](./images/cnblogs-12.png)
 
 Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154453004-75802179.png>
-

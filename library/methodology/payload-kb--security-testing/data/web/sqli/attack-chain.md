@@ -92,7 +92,7 @@
 ## 攻击链速查表
 
 | 阶段 | MySQL | MSSQL | PostgreSQL | Oracle |
-| ------|-------|-------|------------|--------|
+| ------ | ------- | ------- | ------------ | -------- |
 | 探测 | `' OR '1'='1` | `' OR 1=1--` | `' OR 1=1--` | `' OR 1=1--` |
 | 列数 | ORDER BY N | ORDER BY N | ORDER BY N | UNION NULL |
 | 信息 | database() | @@version | version() | v$version |

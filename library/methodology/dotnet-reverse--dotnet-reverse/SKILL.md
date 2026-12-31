@@ -12,7 +12,6 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-
 ## ACTION REQUIRED（读完立刻执行）
 
 1. `NOW`: 用 DIE/`file`/CLR 头确认目标是 .NET 托管（否则 SWITCH 到 `ida-reverse/` / `reverse-engineering/`）
@@ -45,7 +44,7 @@ metadata:
 ## 工具链映射
 
 | 能力 | 首选 | 备注 |
-|------|------|------|
+| ------ | ------ | ------ |
 | 反编译 + 调试 + patch | **dnSpyEx** | 王牌，唯一带 IL 编辑器的 GUI；老 dnSpy 已停更，用 Ex 分支 |
 | 轻量 CLI / headless 反编译 | **ILSpy** (`ilspycmd`) | 适合批量、脚本化、Linux/macOS |
 | 脱混淆 | **de4dot** | ConfuserEx 全家桶、SmartAssembly 等主流壳的默认解 |
@@ -74,6 +73,7 @@ strings target.exe | grep -iE "mscoree|_CorExeMain|mscorlib|System\\."
 ```
 
 **.NET 识别标志：**
+
 - PE 头 `Data Directory[14]` (CLR Runtime Header) 非零
 - `mscoree.dll` 导入 / `_CorExeMain` 入口
 - `#~`、`#Strings`、`#US`、`#GUID`、`#Blob` metadata 流
@@ -92,7 +92,7 @@ diec target.exe                        # Detect It Easy CLI
 常见混淆器 → 脱壳策略（详见 `references/obfuscators.md`）：
 
 | 混淆器 | 特征 | de4dot 处理 |
-|--------|------|------------|
+| -------- | ------ | ------------ |
 | ConfuserEx (1.0.0 / 2.x) | `<module>` anti-tamper、控制流变形、字符串加密 | `de4dot target.exe` 通常自动识别 |
 | SmartAssembly | `circular`/`string encoding`、资源压缩 | `de4dot target.exe` |
 | Babel.NET | 方法体加密、控制流 | `de4dot target.exe` |
@@ -132,6 +132,7 @@ dnSpyEx 加载脱壳后样本：
 ### 5. Dynamic（动态调试）
 
 dnSpyEx 调试器：附加进程 / 启动调试，在关键方法下断点，观察运行时：
+
 - 解密后的明文字符串（很多混淆器的字符串在运行时才解密）
 - C2 地址、配置解密结果
 - 异常驱动的控制流（anti-debug 常用 `try/catch` 隐藏真实路径）
@@ -153,6 +154,7 @@ File → Save Module → 替换原文件
 ## 触发场景路由
 
 用户说这些时进入本 skill：
+
 - ".NET / C# 二进制逆向" / "C# 程序反编译"
 - "dnSpy 分析" / "dnSpyEx patch"
 - "ConfuserEx / SmartAssembly / Babel 脱混淆 / 脱壳"
@@ -172,11 +174,13 @@ File → Save Module → 替换原文件
 
 **上游入口**: `skills/SKILL.md`（总控）、`routing.md`
 **下游出口**:
+
 - IL2CPP / NativeAOT（native）→ `reverse-engineering/`
 - 深度 native .so/.dll 段分析 → `ida-reverse/` / `radare2/`
 - 需要 AI 直接操作 dnSpy → 注册并联动 dnSpy MCP（见 `references/sharp-tools.md`）
 
 **同级关联模块**:
+
 - `reverse-engineering/languages-compiled.md`（.NET 简介指向本模块）
 - `apk-reverse/`（Xamarin/MAUI Android 逆向可切回本模块看 C# 层）
 

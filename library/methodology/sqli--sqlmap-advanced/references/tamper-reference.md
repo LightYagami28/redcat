@@ -1,10 +1,9 @@
 # tamper 脚本速查表
 
-
 ## tamper 选择速查
 
 | 目标数据库 | 推荐 tamper 组合 |
-| -----------|------------------|
+| ----------- | ------------------ |
 | MySQL (通用) | `space2comment,between,randomcase` |
 | MySQL (强 WAF) | `space2comment,equaltolike,greatest,halfversionedmorekeywords` |
 | MSSQL | `space2comment,between,charencode` |
@@ -29,7 +28,7 @@ timeout 480 sqlmap -u 'URL' \
 ## 常用 tamper 脚本说明
 
 | tamper | 作用 |
-| --------|------|
+| -------- | ------ |
 | `space2comment` | 空格 → `/**/` |
 | `between` | `>` → `BETWEEN` |
 | `randomcase` | 关键字随机大小写 |

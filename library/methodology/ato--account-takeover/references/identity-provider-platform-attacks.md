@@ -150,7 +150,7 @@ Response when user authenticates (plaintext credentials):
 ### Credential Harvest Scenarios
 
 | Feature enabled | What rogue agent receives |
-| ---|---|
+| --- | --- |
 | Delegated authentication | Plaintext username + password for every login attempt |
 | Password sync | Plaintext username + new password for every password change |
 | JIT provisioning + delegated auth | Auth requests for all users including Okta-only users (super admin) |

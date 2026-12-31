@@ -31,7 +31,6 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 
 ### 1. Payout History (weight: ×2)
 
-
 - Look at the **last 50 disclosed reports** on the program page
 - Median bounty for the severity you're confident in
 - Programs paying **only minimums** are red flag — they downgrade aggressively
@@ -41,7 +40,6 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 
 ### 2. Response Time
 
-
 - HackerOne shows **avg time to first response** and **avg time to triage**
 - Bugcrowd shows similar in program stats
 - **5/5**: first response < 24h, triage < 3 days
@@ -49,7 +47,6 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 - **1/5**: response > 1 week — your dupe risk skyrockets
 
 ### 3. Scope Size
-
 
 - Count **in-scope assets** (domains, mobile apps, APIs, smart contracts)
 - Bigger scope = more attack surface, but more competition
@@ -70,7 +67,6 @@ Read the OOS list carefully. Red flags:
 
 ### 5. Competition Level
 
-
 - Public programs: high competition, dupes likely
 - Private invitation: lower competition, higher payout typical
 - **Signal of saturation:** if disclosed reports show heavy clustering on the same paths, the program is "hunted dry" for the easy stuff
@@ -80,7 +76,6 @@ Read the OOS list carefully. Red flags:
 
 ### 6. Tech Stack Match
 
-
 - Are you strong in the tech they use?
 - E.g., if you're a GraphQL/JS specialist and the target is a Java/Spring monolith, that's a mismatch
 - **5/5**: stack matches your top 2 skills
@@ -88,7 +83,6 @@ Read the OOS list carefully. Red flags:
 - **1/5**: tech you've never touched
 
 ### 7. Program Hygiene
-
 
 - Has the program **closed reports as N/A or Informative > 30%**?
 - Have they downgraded severities controversially? (check disclosed activity)
@@ -101,6 +95,7 @@ Read the OOS list carefully. Red flags:
 ### 1. Pull program metadata
 
 For HackerOne:
+
 ```bash
 # View program page (manually copy URL into Claude / browser)
 # Key fields to extract:
@@ -115,6 +110,7 @@ For HackerOne:
 ```
 
 For Bugcrowd:
+
 ```bash
 # Navigate to program → Activity tab → "Recent Validations"
 # Key fields:
@@ -136,6 +132,7 @@ Open `templates/program-score-card.md` and fill in.
 ### 4. Tech stack fingerprint
 
 Quick passive recon (no scanning yet):
+
 ```bash
 # DNS lookup
 dig +short target.com
@@ -150,7 +147,7 @@ echo "target.com" | httpx -tech-detect -title -status-code -json
 ### 5. Decision
 
 | Total Score (out of 35) | Decision |
-| ---|---|
+| --- | --- |
 | 30-35 | **Hunt immediately** — high ROI expected |
 | 25-29 | **Hunt with focus** — pick 1-2 strong vuln classes |
 | 20-24 | **Time-box 1 week** — pull out if nothing found |

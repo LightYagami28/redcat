@@ -77,11 +77,13 @@ Symptom: `/recon` finishes, `recon/<target>/` is populated, but `/hunt target.co
 Cause: The model is reading the methodology prose below and trying to re-implement it step-by-step instead of running the production script.
 
 Fix (run this directly in a shell — no prompt needed):
+
 ```bash
 python3 tools/hunt.py --target target.com --scan-only
 ```
 
 If `tools/vuln_scanner.sh` reports missing tools, install them first:
+
 ```bash
 bash tools/install_tools.sh
 ```
@@ -101,12 +103,15 @@ claude  →  /hunt targetB.com   # Terminal 2 (separate process)
 ## Multi-Target
 
 Create a `targets.txt` with one domain per line:
+
 ```
 api.target.com
 app.target.com
 admin.target.com
 ```
+
 Then loop the script:
+
 ```bash
 while read -r t; do
   python3 tools/hunt.py --target "$t" --quick
@@ -143,7 +148,6 @@ Everything below is reference material for the manual flow. **Do not execute the
 ## Phase 1: Read Before Touching (15 min)
 
 ### Read Program Scope
-
 
 1. Go to program page (HackerOne/Bugcrowd/Intigriti)
 2. Note ALL in-scope domains — only test these
@@ -282,7 +286,7 @@ curl -s -X POST "https://target.com/graphql" -H "Content-Type: application/json"
 When you confirm bug A, immediately check for B and C:
 
 | Found A | Check B | Check C |
-| ---|---|---|
+| --- | --- | --- |
 | IDOR on GET | IDOR on PUT/DELETE same path | IDOR on sibling endpoints |
 | Auth bypass on endpoint | Every sibling in same controller | Old API version |
 | Stored XSS | Does admin view it? (priv esc) | Email/export/PDF rendering |

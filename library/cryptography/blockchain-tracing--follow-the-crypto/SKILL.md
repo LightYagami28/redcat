@@ -22,7 +22,7 @@ cannot audit. Trace confidently; attribute carefully.
 ## Triage: what are you holding?
 
 | You have | Start with | Why |
-|---|---|---|
+| --- | --- | --- |
 | An address string | Identify the chain from its shape, then a block explorer | Format alone usually determines chain and script type — see the [address-format table](reference/address-formats.md) |
 | A transaction hash | Explorer's transaction view | Gives you both sides, the fee, the block time, and any contract calls |
 | An ENS or naming-service name | Resolve to an address, then check the *reverse* record | Forward resolution is set by the name owner; reverse is set by the address owner and is the stronger claim |
@@ -196,7 +196,7 @@ victim's counsel.
 ## Pivots
 
 | You now have | Take it to |
-|---|---|
+| --- | --- |
 | ENS name, handle or nickname on-chain | `hunt-a-handle` |
 | Address published on a website | `recon-a-domain-passively`, `read-deleted-pages` |
 | Exchange, custodian or issuer entity | `x-ray-a-company`, `who-really-owns-it` |

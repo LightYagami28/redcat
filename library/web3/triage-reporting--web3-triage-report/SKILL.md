@@ -7,7 +7,6 @@ description: Bug triage validation system, Immunefi report format, and 20 real p
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ---
 
 ## PART 1: TRIAGE
@@ -22,6 +21,7 @@ ONE wrong answer = STOP and move on.
 #### Q1: Can an attacker use this RIGHT NOW, step by step?
 
 Complete this template:
+
 ```text
 1. Setup:   [what I need]
 2. Call:    [exact function, exact params]
@@ -116,7 +116,7 @@ If yes: **KILL IT.**
 Score = Impact × Likelihood × Exploitability (each 1–3)
 
 | | Impact=1 (info leak) | Impact=2 (partial) | Impact=3 (theft/freeze) |
-| --|--|--|--|
+| -- | -- | -- | -- |
 | L=1 E=1 | 1 (Info) | 2 (Low) | 3 (Low) |
 | L=2 E=2 | 4 (Medium) | 8 (High) | 12 (High) |
 | L=3 E=3 | 9 (High) | 18 (Critical) | 27 (Critical) |
@@ -167,7 +167,7 @@ If your report can't pass this checklist: revise before submitting.
 ### SEVERITY DOWNGRADE TRIGGERS
 
 | Condition | Severity drops |
-| -----------|---------------|
+| ----------- | --------------- |
 | Requires specific admin configuration | -1 level |
 | Impact limited to a small subset of users | -1 level |
 | Requires long time window (>24h) to exploit | -1 level |
@@ -181,7 +181,7 @@ If your report can't pass this checklist: revise before submitting.
 ### VALID vs INVALID COMPARISON TABLE
 
 | Bug | Valid? | Reason |
-| -----|--------|--------|
+| ----- | -------- | -------- |
 | DISTRIBUTOR_ROLE never granted → claimFor() permanently uncallable | **Valid (Medium)** | Deployment bug, not admin action, real impact on users |
 | `- 1` strands 1 wei per harvest | **Valid (Low/Info)** | Real, quantified, honest about minor impact |
 | Front-run harvest (acknowledged in prior audit) | **Invalid** | Known issue = instant rejection |
@@ -310,6 +310,7 @@ The `- 1` subtraction creates a permanent accounting gap. The 1 wei:
 [Must compile and pass cleanly]
 
 **Expected Output:**
+
 ```
 [PASS] testHarvestDoS()
 Logs:
@@ -324,6 +325,7 @@ Logs:
 ## Recommended Fix
 
 **Option 1 — Remove the unexplained `-1`:**
+
 ```solidity
 // Before:
 uint256 userRewards = rewardReceived - protocolFee - 1;
@@ -333,6 +335,7 @@ uint256 userRewards = rewardReceived - protocolFee;
 ```
 
 **Option 2 — Guard against zero rewardReceived:**
+
 ```solidity
 if (rewardReceived == 0) {
     lastHarvest = block.timestamp;
@@ -355,7 +358,9 @@ if (rewardReceived == 0) {
 ### TITLE FORMULA
 
 ```
+
 [ROOT CAUSE] in [function name] allows [WHO] to [IMPACT]
+
 ```
 
 Examples:
@@ -465,6 +470,7 @@ grep -rn "_disableInitializers()" contracts/
 **Key insight:** `_requireOwned` ≠ `_checkAuthorized`. Always verify what the access control function ACTUALLY validates, not just what its name implies.
 
 **Grep:**
+
 ```bash
 grep -rn "_requireOwned\|ownerOf\b" contracts/ -B5 -A5
 # Read the implementation: does it check msg.sender == owner? Or just: does owner exist?
@@ -483,6 +489,7 @@ grep -rn "_requireOwned\|ownerOf\b" contracts/ -B5 -A5
 **Key insight:** When you see a modifier on 2 out of 3 sibling functions, the 3rd is the bug. This is the "missing guard on sibling function" pattern — one of the most common Critical findings.
 
 **Grep:**
+
 ```bash
 grep -rn "function vote\|function poke\|function reset" contracts/ -A2
 # Compare: do all have the same set of modifiers?
@@ -501,6 +508,7 @@ grep -rn "function vote\|function poke\|function reset" contracts/ -A2
 **Key insight:** Always trace what `balanceOf(this) - totalSupply` equals in each state transition.
 
 **Grep:**
+
 ```bash
 grep -rn "balanceOf(address(this)).*-.*total\|total.*-.*balanceOf(address(this))" contracts/
 # Then: does totalSupply change without balanceOf changing?
@@ -519,6 +527,7 @@ grep -rn "balanceOf(address(this)).*-.*total\|total.*-.*balanceOf(address(this))
 **Key insight:** Check that array push operations have amount validation BEFORE the push — not after.
 
 **Grep:**
+
 ```bash
 grep -rn "\.push(" contracts/ -B5
 # Is there: require(amount > 0) or if (amount == 0) return; BEFORE the push?
@@ -537,6 +546,7 @@ grep -rn "\.push(" contracts/ -B5
 **Key insight:** At EVERY `>` comparison, ask "what when equal?" Boundary conditions are the most common source of off-by-one criticals.
 
 **Grep:**
+
 ```bash
 grep -rn "endPeriod\|exitPeriod\|lastPeriod" contracts/ | grep "[<>][^=]"
 # For every strict comparison on period/epoch boundaries: test the equal case
@@ -555,6 +565,7 @@ grep -rn "endPeriod\|exitPeriod\|lastPeriod" contracts/ | grep "[<>][^=]"
 **Key insight:** Run a tautology check on every codebase. Any variable compared against itself is a critical bypass.
 
 **Grep:**
+
 ```bash
 grep -rn "require\|assert" contracts/ | python3 -c "
 import sys, re
@@ -591,6 +602,7 @@ for l in sys.stdin:
 **Key insight:** Always test ecrecover with an invalid signature. The return value must be compared against `address(0)` and must revert.
 
 **Grep:**
+
 ```bash
 grep -rn "ecrecover\|ECDSA\.recover" contracts/ -A5
 # Is the return value compared against address(0)?
@@ -622,6 +634,7 @@ grep -rn "ecrecover\|ECDSA\.recover" contracts/ -A5
 **Key insight:** `safeApprove` is deprecated for a reason — it fails if there's a non-zero existing approval. Must call `safeApprove(spender, 0)` after every swap.
 
 **Grep:**
+
 ```bash
 grep -rn "safeApprove\b" contracts/ -A8
 # Is there: safeApprove(spender, 0) cleanup after the swap?
@@ -640,6 +653,7 @@ grep -rn "safeApprove\b" contracts/ -A8
 **Key insight:** On Solana, every `remaining_accounts[n]` must be validated with ownership check, discriminator check, or constraint attribute.
 
 **Grep (Solana):**
+
 ```bash
 grep -rn "remaining_accounts\[" src/ --include="*.rs" -A5
 # Is there: AccountInfo constraint, owner check, discriminator check?
@@ -658,6 +672,7 @@ grep -rn "remaining_accounts\[" src/ --include="*.rs" -A5
 **Key insight:** Any counter that increases per-signature must check for duplicate signers. `if (seen.has(signer)) continue; seen.add(signer)` is the fix pattern.
 
 **Grep:**
+
 ```bash
 grep -rn "validSignatures++\|signatureCount++" src/ -B5
 # Is there: if (seen.has(signer)) continue; seen.add(signer)?
@@ -676,6 +691,7 @@ grep -rn "validSignatures++\|signatureCount++" src/ -B5
 **Key insight:** For any non-standard decimal token (2, 4, 6 decimals), test edge cases near 0. Division truncates toward zero, which creates deposit-with-0-cost attacks.
 
 **Grep:**
+
 ```bash
 grep -rn "\.decimals()\|EURS\|2.*decimal\|decimals.*2\b" contracts/
 # For any non-standard decimal token: test edge cases near 0
@@ -694,6 +710,7 @@ grep -rn "\.decimals()\|EURS\|2.*decimal\|decimals.*2\b" contracts/
 **Key insight:** For every early `return` or fast path: which state updates happen in normal flow but NOT here? The delta is the bug. This is the most common Critical pattern across Immunefi competition reports.
 
 **Grep:**
+
 ```bash
 grep -rn "if.*sufficient\|fast.*path\|return\b" contracts/ -B3 -A10
 # For each early return: which state updates happen in normal flow but NOT here?
@@ -724,6 +741,7 @@ grep -rn "if.*sufficient\|fast.*path\|return\b" contracts/ -B3 -A10
 **Key insight:** No virtual offset in ERC4626 = first depositor inflation possible. Fix: OpenZeppelin's implementation adds `totalSupply() + 10**_decimalsOffset()` to numerator.
 
 **Grep:**
+
 ```bash
 grep -rn "convertToShares\|_convertToShares" contracts/ -A5
 # Is there: totalSupply() + 10**decimalsOffset() or totalAssets() + 1?
@@ -754,6 +772,7 @@ grep -rn "convertToShares\|_convertToShares" contracts/ -A5
 **Key insight:** Any downcast (uint256 → uint16, uint128 → uint64) without a range check is a critical candidate if the result is used for security validation.
 
 **Grep:**
+
 ```bash
 grep -rn "uint16(\|uint8(\|as u16\|as u8" contracts/ src/
 # Is there a range check before the downcast?
@@ -778,17 +797,20 @@ grep -rn "uint16(\|uint8(\|as u16\|as u8" contracts/ src/
 Almost every bug comes from one of three root causes:
 
 **Pattern A: "I assumed function B was called, but it wasn't"**
+
 - Fast path skip, early return, conditional execution
 - The fix: ensure ALL paths update ALL state variables
 - Examples: #15 (Alchemix V3 fast path), #4 (Yeet accounting desync)
 
 **Pattern B: "I assumed the check meant X, but it actually means Y"**
+
 - `_requireOwned` = existence not ownership
 - `>` = doesn't include boundary
 - Modifier = silent bypass when missing
 - Examples: #2 (ZeroLend), #6 (VeChain), #3 (Alchemix poke)
 
 **Pattern C: "I assumed this can't happen, but it can"**
+
 - "ecrecover can't return address(0)" → it can
 - "negative amounts can't be passed" → they can (felt252)
 - "this function won't be called twice" → it will (no onlyNewEpoch)

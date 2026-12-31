@@ -47,7 +47,7 @@ autopsy
 ## Ingest Modules — What to Enable
 
 | Module | What it finds | Enable for |
-| --------|--------------|-----------|
+| -------- | -------------- | ----------- |
 | **Recent Activity** | Browser history, downloads, searches, USB devices | Always |
 | **Hash Lookup** | Known-bad/known-good files via hash sets | Always |
 | **File Type Identification** | Magic byte file type detection | Always |
@@ -180,6 +180,7 @@ file /path/to/extracted/* | grep -v "matches"
 ### File carving (PhotoRec integration)
 
 Autopsy runs PhotoRec automatically when module enabled. Results appear under:
+
 ```
 Results → Extracted Content → Carved Files
 # or
@@ -205,6 +206,7 @@ Data Sources → vol1 → Windows/System32/config/
 ```
 
 Common registry paths to check:
+
 ```
 HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run    # startup
 HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run    # user startup
@@ -281,7 +283,7 @@ icat -o 2048 disk.img <inode> > extracted_file
 ## Integration
 
 | Tool | Use case |
-| ------|---------|
+| ------ | --------- |
 | `sleuth-kit` | CLI complement for scriptable extraction |
 | `binwalk` | Analyze extracted binaries/firmware |
 | `volatility3` | After extracting memory dump artifact |

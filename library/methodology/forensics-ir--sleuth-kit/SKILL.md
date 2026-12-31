@@ -32,7 +32,7 @@ mmls --version
 ## Core Commands Overview
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `mmls` | List partitions / volume layout |
 | `fsstat` | File system metadata and geometry |
 | `fls` | List files and directories (including deleted) |
@@ -106,6 +106,7 @@ fls -o 2048 disk.img 5   # inode 5 = root on NTFS
 ```
 
 **Output format:**
+
 ```
 r/r 12:  filename.txt       (r = regular file, allocated)
 r/r * 13: deleted.txt       (* = deleted, may be recoverable)
@@ -185,6 +186,7 @@ grep "2024-03-15" timeline.txt
 ```
 
 **Bodyfile format (mactime compatible):**
+
 ```
 MD5|name|inode|mode_as_string|UID|GID|size|atime|mtime|ctime|crtime
 ```
@@ -298,7 +300,7 @@ fls -r -o 1026048 disk.img
 ## Integration
 
 | Tool | Use case |
-|------|---------|
+| ------ | --------- |
 | `autopsy` | GUI front-end over TSK for visual investigation |
 | `volatility3` | Memory analysis after disk artifacts identified |
 | `file` / `xxd` | Identify and inspect extracted files |

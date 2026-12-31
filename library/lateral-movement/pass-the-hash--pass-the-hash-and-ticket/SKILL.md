@@ -23,13 +23,14 @@ license: Apache-2.0
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
 - After successfully dumping credentials (SAM, LSASS) on a breached Windows workstation.
 - When attempting to move laterally to a Domain Controller or high-value server without plaintext credentials.
 - During Red Team engagements utilizing compromised NTLM hashes or Kerberos TGT/TGS tickets.
 - When building automated lateral movement chains in tools like Cobalt Strike or Empire.
 
-
 ## Prerequisites
+
 - Authorized scope and rules of engagement for the target environment
 - Appropriate tools installed on the attack/analysis platform
 - Understanding of the target technology stack and architecture
@@ -127,14 +128,16 @@ impacket-wmiexec -k -no-pass dc01.corp.local
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
 - **KB2871997 / LSA Protection**: Enable LSA protection (RunAsPPL) to stop Mimikatz from dumping hashes and tickets from LSASS memory.
 - **Disable NTLM**: If the network supports it, disable NTLM entirely forcing the network to on Kerberos, mitigating classic Pass the Hash.
 - **Privileged Access Workstations (PAW)**: Domain Admins should only log in to highly secured PAWs. If an Admin logs into a standard compromised workstation, their Hashes/Tickets are left in memory for attackers to steal. Tiered Administration models prevent this.
 - **Event Logging**: Monitor Windows Event Alerts. PtH often triggers Event ID 4624 (Logon Type 9 - `NewCredentials`). PtT triggers anomalous Kerberos Ticket requests (Event ID 4769).
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | NT Hash | The cryptographic representation of a Windows password used in NTLM authentication |
 | Kerberos | The default Active Directory authentication protocol based on securely issued Tickets |
 | TGT | Ticket Granting Ticket; the primary Kerberos ticket proving identity. Can request any resource |
@@ -142,6 +145,7 @@ impacket-wmiexec -k -no-pass dc01.corp.local
 | Impersonation | Faking a digital identity without knowing their plaintext security password |
 
 ## Output Format
+
 ```
 Lateral Movement Execution Report
 =================================
@@ -162,17 +166,20 @@ OPSEC Status: Moderate. WMIexec creates Event ID 4624 Logon Type 3, but bypasses
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - MITRE ATT&CK: [Pass the Hash (T1550.002)](https://attack.mitre.org/techniques/T1550/002/)
 - MITRE ATT&CK: [Pass the Ticket (T1550.003)](https://attack.mitre.org/techniques/T1550/003/)
 - SpecterOps: [Rubeus Documentation](https://github.com/GhostPack/Rubeus)

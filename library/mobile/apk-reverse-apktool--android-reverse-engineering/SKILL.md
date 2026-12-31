@@ -77,7 +77,7 @@ Options:
 **Engine selection strategy**:
 
 | Situation | Engine |
-| ---|---|
+| --- | --- |
 | First pass on any APK/AAB | `jadx` (fastest, handles resources) |
 | JAR/AAR library analysis | `fernflower` (better Java output) |
 | jadx output has warnings/broken code | `both` (compare and pick best per class) |
@@ -153,6 +153,7 @@ Additional options:
 - `--dedup` — Deduplicate results by endpoint/URL
 
 Targeted searches:
+
 ```bash
 # Only Retrofit
 bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-api-calls.sh <output>/sources/ --retrofit
@@ -243,6 +244,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/setup-frid
 ```
 
 The script performs these checks in order:
+
 1. **adb connectivity** — is a device/emulator connected?
 2. **frida-server on device** — checks common paths (`/data/local/tmp/frida-server`, etc.) and running processes
 3. **frida-server version** — extracts version from the binary on device
@@ -252,6 +254,7 @@ The script performs these checks in order:
 7. **Connectivity test** — runs `frida-ps -U` to verify end-to-end
 
 If frida-server is missing from the device, the script prints instructions. To auto-install:
+
 ```bash
 bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/setup-frida.sh --install-server
 ```
@@ -271,17 +274,20 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/adb-crash-
 ```
 
 Options:
+
 - `-t <seconds>` — monitoring window (default: 10)
 - `-a <activity>` — launch specific activity instead of auto-detect
 - `-o <dir>` — save logcat/crash logs to directory
 - `-v` — include full logcat in output
 
 Read the machine-readable output:
+
 - `APP_STATUS=running` — app is fine, proceed to runtime analysis
 - `APP_STATUS=crashed` — check `CRASH_SIGNAL`, `CRASH_EXCEPTION`, `CRASH_MESSAGE`
 - `APP_STATUS=exited` — app quit without a visible crash (common RASP pattern: `System.exit()` or `Process.killProcess()`)
 
 The script also outputs:
+
 - **JAVA CRASH** section — full stack trace from `FATAL EXCEPTION`
 - **NATIVE CRASH** section — signal info and native backtrace
 - **RASP/SECURITY INDICATORS** — log lines mentioning security, root, frida, tamper, integrity, debug, hook
@@ -312,7 +318,7 @@ This is the core of dynamic analysis. Use the decompiled code from previous phas
 **How to identify protection mechanisms from crash data**:
 
 | Crash Pattern | Likely Cause | Where to Look in Decompiled Code |
-|---|---|---|
+| --- | --- | --- |
 | `System.exit(0)` in stack trace | RASP calling `System.exit()` | Search for `System.exit` and `Process.killProcess` calls |
 | `SecurityException` | Permission or integrity check | Search for the exception class in decompiled code |
 | `SIGABRT` from native code | Native anti-tamper (frida detection, lib integrity) | Check `.so` libraries loaded by the app, search for `dlopen`, `ptrace`, `frida` strings |
@@ -324,6 +330,7 @@ This is the core of dynamic analysis. Use the decompiled code from previous phas
 **How to generate the bypass script**:
 
 Read the decompiled source of the method that performs the check. Understand:
+
 - What does the method return? (boolean, int, void)
 - Is it Java or native?
 - Does it run once (in `onCreate`) or continuously (background thread)?
@@ -332,6 +339,7 @@ Read the decompiled source of the method that performs the check. Understand:
 Then write a Frida script that hooks that specific method. Examples of patterns (adapt to actual code):
 
 For a Java method returning boolean:
+
 ```javascript
 Java.perform(function() {
     var cls = Java.use('com.example.security.RootChecker');
@@ -343,6 +351,7 @@ Java.perform(function() {
 ```
 
 For a native function:
+
 ```javascript
 var funcAddr = Module.findExportByName("libsecurity.so", "Java_com_example_NativeCheck_verify");
 if (funcAddr) {
@@ -354,6 +363,7 @@ if (funcAddr) {
 ```
 
 For `System.exit()` prevention (when you don't know the exact check yet):
+
 ```javascript
 Java.perform(function() {
     var System = Java.use('java.lang.System');
@@ -376,6 +386,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/frida-run.
 ```
 
 Options:
+
 - `-t <seconds>` — timeout (default: 30)
 - `--pause` — suspend app on spawn, useful for early hooks before any app code runs
 - `--attach` — attach to running process instead of spawning
@@ -383,6 +394,7 @@ Options:
 - `--output-dir <dir>` — save stdout/stderr/crash to files
 
 Read the output:
+
 - `FRIDA_RESULT=success` — bypass worked, app is running
 - `FRIDA_RESULT=crash` — check the CRASH LOG section, identify the next check to bypass
 - `FRIDA_RESULT=connection_failed` — frida-server issue, re-run setup-frida.sh
@@ -391,6 +403,7 @@ Read the output:
 **If the app crashes again**: read the new crash log, cross-reference with decompiled code, identify the NEXT protection check, add another hook to the script, and run again. Each iteration should bypass one more check. Common pattern: apps have 3–5 layered checks.
 
 **Important considerations**:
+
 - Use `--pause` (spawn gating) when the check runs in `Application.onCreate()` — this ensures hooks are in place before any app code executes
 - If the app uses a background thread for continuous checks, hook `Thread.start()` or the specific `Runnable` to neutralize it
 - If native checks use `ptrace(PTRACE_TRACEME)`, hook `ptrace` via `Interceptor.replace`
@@ -406,6 +419,7 @@ Once the app is running (with or without bypass scripts), use Frida for the actu
 Common analysis patterns (adapt to the actual code found):
 
 **Intercept HTTP traffic** — hook the specific HTTP client the app uses (identified in Phase 5):
+
 ```javascript
 // Example: if static analysis found OkHttp usage
 Java.perform(function() {
@@ -416,6 +430,7 @@ Java.perform(function() {
 ```
 
 **Monitor crypto operations** — hook the specific encryption methods found in Phase 6:
+
 ```javascript
 // Example: if static analysis found AES usage in com.example.crypto.CryptoHelper
 Java.perform(function() {
@@ -425,6 +440,7 @@ Java.perform(function() {
 ```
 
 **Trace method calls** — when static analysis shows a call flow but you need to verify it at runtime:
+
 ```bash
 # Use frida-trace for quick method tracing (uses the venv)
 $FRIDA_VENV/bin/frida-trace -U -f <package> -j 'com.example.api.*!*'
@@ -442,11 +458,13 @@ If bypass hooks are needed alongside analysis hooks, combine them in a single sc
 #### Step 7.5: Iterate and Document
 
 After each Frida run, document:
+
 - What protection was found and how it was bypassed
 - What runtime behavior was observed that static analysis couldn't show
 - Any new endpoints, keys, or tokens discovered at runtime
 
 Feed runtime findings back into the API documentation from Phase 5 — runtime analysis often reveals:
+
 - Dynamically constructed URLs that don't appear in static code
 - Encryption keys loaded from server responses
 - Token refresh flows that are only triggered under specific conditions
@@ -459,6 +477,7 @@ Synthesize the automated sweep from Phase 6 with the runtime findings from Phase
 **Carry forward from Phase 6**: review every flag the `find-api-calls.sh --security` sweep produced (disabled certificate pinning, exposed secrets, debug flags, weak crypto, Network Security Config) and confirm each by reading the surrounding decompiled code — raw grep hits are leads, not findings, until you read the code.
 
 **Carry forward from Phase 7**:
+
 - **RASP/Anti-tamper** — document what protections were found, how robust they are, and what was needed to bypass them
 
 **Targeted vulnerability hunting**: run the issue-specific detectors that the generic sweep does not cover. Each has its own playbook in `references/`.
@@ -475,6 +494,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-fragm
 ```
 
 Read the machine-readable output:
+
 - `TARGET_SDK_VERSION=<n>` — drives the `isValidFragment` gate (see below).
 - `FRAG_INJECTION_CANDIDATE=<class>` — an exported/launchable `PreferenceActivity` that is injectable: `always_true` override, OR `missing` override with `targetSdk < 19` (or unknown). Exit 0 if any candidate exists, exit 2 if none.
 - `FRAG_INJECTION_BROKEN=<class>` — `missing` override with `targetSdk ≥ 19`: the app crashes on injection instead of being exploited. Broken, not vulnerable — report as a robustness issue.
@@ -503,6 +523,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-fireb
 The script scans `res/values/strings.xml`, `AndroidManifest.xml`, `assets/google-services.json`, `assets/appsettings.json`, and the full decompiled tree for values matching `AIza[0-9A-Za-z_\-]{35}` and known Firebase keys (`google_api_key`, `project_id`, `firebase_database_url`, `gcm_defaultSenderId`, `google_app_id`, `google_storage_bucket`, `default_web_client_id`).
 
 Read the machine-readable output:
+
 - `FIREBASE_FOUND=true` or `GOOGLE_API_KEY_FOUND=true` (exit 0) → proceed to Step 9.2.
 - Both `false` (exit 2) → **skip the rest of Phase 9 entirely** and move on to the final deliverables.
 
@@ -522,6 +543,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/test-fireb
 ```
 
 Useful flags:
+
 - `--skip-billable` — skip Section 9 (Maps/AI/YouTube) to avoid billable calls on the target project.
 - `--skip-writes` — skip Realtime DB `PUT`, Dynamic Links creation, and FCM `send` (use when authorization covers reads only).
 - `--only auth,rtdb,firestore` — restrict to specific sections (`auth`, `rtdb`, `firestore`, `remoteconfig`, `storage`, `dynamiclinks`, `fcm`, `gemini`, `billable`).
@@ -532,6 +554,7 @@ The script runs the full playbook in `${CLAUDE_PLUGIN_ROOT}/skills/android-rever
 Each probe is classified as `VULNERABLE`, `SAFE`, `BLOCKED`, `NOT_FOUND`, `OK`, `ERROR-200`, `INFO`, or `NETWORK_ERROR`. When Firebase Auth returns an `idToken` (anonymous or email signup open), the script captures it and reuses it as `$JWT` for the authenticated Realtime DB / Firestore / lookup probes in the same run.
 
 Read the final machine-readable output:
+
 - `PROBE_COUNT=<n>` — how many endpoints were exercised.
 - `VULN_COUNT=<n>` — how many returned exploitable data.
 - `REPORT_FILE=<path>` — Markdown report with per-probe status, verdict, and response excerpt.

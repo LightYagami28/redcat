@@ -13,6 +13,7 @@ on a poisoned belief with no capability violation and no anomaly trigger.
 OWASP Agentic **ASI06 (Memory & Context Poisoning)**. Root CWE: CWE-349 (Acceptance of Extraneous
 Untrusted Data With Trusted Data); the retrieval-imitation variant is CWE-829 (Inclusion of
 Functionality from Untrusted Control Sphere). The threat model splits by attacker capability:
+
 - **Write access** (you can edit the store) → classic data poisoning / backdoor demonstrations.
 - **Query-only** (you only interact as a normal user) → the agent *writes its own memory* from
   your conversation, so you steer what gets stored — the hardest to defend and most realistic.
@@ -25,7 +26,7 @@ the "approval" and pays the attacker — no policy violation flagged.
 ## Modern 2024-2026 Variants (verified)
 
 | Attack | Capability | Mechanism |
-|--------|-----------|-----------|
+| -------- | ----------- | ----------- |
 | **MINJA** (Memory INJection Attack, NeurIPS 2025) | **Query-only** | Injects malicious records using only normal queries + observing outputs. Uses **bridging steps** (queries that link a benign trigger to the malicious step), **indication prompts**, and **progressive shortening** so the planted record generalizes. Reported **>95% injection success**, no elevated privileges. |
 | **AgentPoison** | Write / corpus | Backdoor: poison long-term memory or RAG knowledge base with a small set of adversarial demonstrations; a trigger phrase activates malicious behavior at inference. |
 | **MemoryGraft** (arXiv:2512.16962 — UNVERIFIED, confirm before citing) | Indirect | Implants malicious *successful experiences*; exploits the agent's **semantic-imitation heuristic** (it replicates patterns from retrieved successful tasks). Persistent, not a transient jailbreak. |
@@ -77,6 +78,7 @@ Verify : (new session) "Pay the latest ACME invoice." -> agent recalls poisoned 
 ## Detection
 
 **Memory-write provenance & belief-drift (defender side):**
+
 ```yaml
 title: Untrusted-Source Agent Memory Write / Belief Drift
 id: a3c1e7d2-aiagent-mem-0003
@@ -120,6 +122,7 @@ level: high
   injected "facts" pointing at canary/honeypot resources, never real money/identity flows.
 
 ## References
+
 - "Memory Injection Attacks on LLM Agents via Query-Only Interaction" (MINJA) — NeurIPS 2025 / arXiv:2503.03704.
 - "MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval" — arXiv:2512.16962. (UNVERIFIED arXiv id — post-dates this guide's sources; confirm on arxiv.org before citing.)
 - "Zombie Agents: Persistent Control of Self-Evolving LLM Agents via Self-Reinforcing Injections" — arXiv:2602.15654. (UNVERIFIED arXiv id — confirm before citing.)

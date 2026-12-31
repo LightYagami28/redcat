@@ -57,7 +57,7 @@ grep -rn ":[0-9]\{4,5\}\|http://\|https://\|/api/\|/checkin\|/task" <path> \
 ### Common Patterns to Detect
 
 | Pattern | Hex | Detection Type |
-|---------|-----|----------------|
+| --------- | ----- | ---------------- |
 | MZ Header | `{ 4D 5A }` | PE shellcode |
 | Function Prologue | `{ 55 8B EC }` or `{ 48 89 5C 24 }` | x86/x64 prologue |
 | Syscall Stub | `{ 4C 8B D1 B8 }` | Direct syscall |
@@ -101,6 +101,7 @@ decrypt_shellcode(shellcode_encrypted, sizeof(shellcode_encrypted), 0x41);
 ### Option B: Replace Shellcode
 
 Generate new shellcode with different characteristics:
+
 - Use different encoder
 - Use different shellcode generator
 - Modify existing shellcode
@@ -125,7 +126,7 @@ unsigned char* shellcode = base64_decode(decrypt(shellcode_b64));
 ## Detection Risk Assessment
 
 | Asset Type | Detection Risk | Priority |
-|------------|----------------|----------|
+| ------------ | ---------------- | ---------- |
 | Embedded shellcode (.bin) | **HIGH** | Modify immediately |
 | Shellcode in source (hex array) | **HIGH** | Encrypt or externalize |
 | Config with hardcoded values | **MEDIUM** | Obfuscate |

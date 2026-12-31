@@ -19,11 +19,13 @@ SSO login page serves no `X-Frame-Options` or `Content-Security-Policy: frame-an
 **Flaw 2: MessagePort Acceptance Without Origin Validation**
 
 SSO iframe broadcasts readiness to parent with wildcard target origin:
+
 ```javascript
 window.parent.postMessage(readyMessage, "*")
 ```
 
 Port acceptance function checks `event.data`, never `event.origin`:
+
 ```javascript
 checkPassPort(e) {
     return e.data === this.portAuthMessage;
@@ -34,6 +36,7 @@ checkPassPort(e) {
 Passport string is static value baked into public JS bundle (e.g., `[SSOBridge]: auth$$port_handshake_ready$$`). No nonce, no session binding.
 
 Port stored first-come-first-served:
+
 ```javascript
 setPort(e) {
     this.channelPort || (this.channelPort = e)
@@ -44,6 +47,7 @@ setPort(e) {
 **Flaw 3: Attacker-Controlled PKCE Code Challenge**
 
 Attacker controls iframe URL → controls `codeChallenge` param:
+
 ```javascript
 const ATTACKER_VERIFIER = 'attacker_controlled_verifier_value_43chars';
 // ATTACKER_CHALLENGE injected into iframe URL
@@ -107,7 +111,7 @@ Cookie: sessionId=UUID
 ### Detection Signals
 
 | Signal | Indicator |
-| --------|-----------|
+| -------- | ----------- |
 | Missing framing headers | SSO login has no `X-Frame-Options` or `frame-ancestors` |
 | Wildcard postMessage broadcast | `postMessage(..., "*")` in SSO iframe init code |
 | Origin-blind port acceptance | Checks `e.data` but not `e.origin` |
@@ -134,6 +138,7 @@ Platform embeds third-party apps in iframes and brokers OAuth on their behalf. A
 ### Technique 1: Null Origin Bypass via Sandboxed Iframe
 
 **Root cause:**
+
 ```javascript
 // Vulnerable: checking untrusted.isSameOrigin(trusted) instead of trusted.isSameOrigin(untrusted)
 // "null" URI object has protocol/domain/port all undefined → all guards skipped → returns true
@@ -221,11 +226,13 @@ Auth endpoint redirects signed token+blob to `base_uri` domain. Allowlist restri
 **Post-exfiltration uses:**
 
 Account Linking:
+
 ```
 https://accountscenter.target.example.com/add/?auth_flow=frl_linking&background_page=%2F&blob=BLOB&token=TOKEN
 ```
 
 Re-auth Bypass:
+
 ```
 https://accountscenter.target.example.com/profiles/{VICTIM_PROFILE_ID}/name/?auth_flow=reauth&blob=BLOB&token=TOKEN
 ```

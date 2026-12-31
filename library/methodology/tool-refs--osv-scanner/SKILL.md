@@ -14,12 +14,10 @@ view: vulnerable libraries the app ships.
 
 ## When to reach for it
 
-
 - Whitebox SCA pass over the connected repo's dependency manifests/lockfiles.
 - To enumerate known-CVE deps and the version that fixes each.
 
 ## Key flags
-
 
 - `scan source -r <path>` recursively scan a project's lockfiles (newer CLI).
   Older/simple form: `osv-scanner -r <path>` or `--lockfile <file>`.
@@ -38,12 +36,10 @@ osv-scanner scan source -r /path/to/repo --format json --output osv.json
 
 ## Evidence to capture
 
-
 - Per-vuln: package, installed version, OSV/CVE id, severity, **fixed version**.
 - Fixed-version + manifest path makes a clean, actionable remediation prompt.
 
 ## Scope & rate caveats
-
 
 - Manifest/source only — no target rate or egress concern (OSV lookups may use a
   local DB or query osv.dev; honor any provider limits).

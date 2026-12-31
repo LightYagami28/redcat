@@ -156,7 +156,7 @@ caido/custom-workflows/
 Each workflow folder contains exactly 4 files:
 
 | File | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `definition.json` | Caido workflow graph: trigger node → in-scope filter → HTTPQL pre-filter → JavaScript node → end. Contains the JS code inline in the `code` input. |
 | `javascript.ts` | Standalone copy of the detection logic (same code as embedded in definition.json). This is the source of truth for editing. |
 | `manifest.json` | Workflow metadata: `id` (slug), `name`, `version`, `author`, `description`, `url`. |
@@ -226,7 +226,7 @@ export async function run({ request, response }, sdk) { ... }
 ### Request Object
 
 | Method | Returns | Notes |
-| --------|---------|-------|
+| -------- | --------- | ------- |
 | `request.getHost()` | `string` | Hostname without port |
 | `request.getPort()` | `number` | |
 | `request.getPath()` | `string` | URL path without query string |
@@ -244,7 +244,7 @@ export async function run({ request, response }, sdk) { ... }
 ### Response Object
 
 | Method | Returns | Notes |
-|--------|---------|-------|
+| -------- | --------- | ------- |
 | `response.getCode()` | `number` | HTTP status code |
 | `response.getHeaders()` | `Record<string, string[]>` | All headers, keys lowercased |
 | `response.getHeader(name)` | `string[]` | Single header values |
@@ -450,7 +450,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Workflow Categories
 
 | Category | Count | Colour | Description |
-| ----------|-------|--------|-------------|
+| ---------- | ------- | -------- | ------------- |
 | Access Control | 6 | `#f97316` / `#3b82f6` / `#f59e0b` | Admin interfaces, business logic, IDOR, mass assignment, race conditions, rate limiting |
 | Authentication | 9 | `#a855f7` | Account takeover, cryptographic exploitation, JWT, MFA/OTP, OAuth/OIDC, SAML, session cookies, type juggling, auth tokens in URLs |
 | Session Management | 1 | `#22c55e` | Auto auth token renewal |
@@ -469,7 +469,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Colour Semantics
 
 | Hex | Meaning | Usage |
-| -----|---------|-------|
+| ----- | --------- | ------- |
 | `#ef4444` | Red — Critical | High-confidence detections (API keys, SQL errors, path traversal, XSS) |
 | `#f97316` | Orange — Warning | Medium-confidence or surface mapping (CRLF, SSTI, command injection) |
 | `#f59e0b` | Amber — Surface | Attack surface identification (SSRF params, CSRF endpoints, cache poison) |
@@ -481,7 +481,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Dedup Strategy Reference
 
 | Strategy | Key Format | Used By |
-| ----------|-----------|---------|
+| ---------- | ----------- | --------- |
 | per-host-path | `detect:hunt-<id>:<host>:<path>` | Most workflows (default) |
 | per-host | `detect:hunt-<id>:<host>` | CORS, HSTS, subdomain takeover, tech fingerprint, HTTP/2, request smuggling |
 | per-host-path-slug | `detect:hunt-<id>:<host>:<path>:<slug>` | Multi-detection workflows (admin interface, JWT, security headers) |
@@ -579,6 +579,7 @@ Use this template — replace `<NAME>`, `<DESCRIPTION>`, `<UUID>`, and paste the
 ```
 
 For request-trigger workflows (like auto-auth-renewal), change:
+
 - Node 2: `definition_id: "caido/on-intercept-request"`, alias: `"on_intercept_request"`
 - Node 3 input ref: `"$on_intercept_request.request"`
 - Node 4 request input ref: `"$on_intercept_request.request"`
@@ -648,6 +649,7 @@ node caido/tests/static-validator.mjs
 ```
 
 The mock SDK (`caido/tests/mock-sdk.mjs`) provides:
+
 - `MockRequest` — builder pattern: `new MockRequest().host('example.com').path('/admin').build()`
 - `MockResponse` — builder pattern: `new MockResponse().status(200).header('content-type', 'text/html').body('<html>...').build()`
 - `MockSDK` — tracks `findings.created[]` and `findings.existsKeys` for assertions
@@ -656,7 +658,7 @@ The mock SDK (`caido/tests/mock-sdk.mjs`) provides:
 
 - **Folder name**: `hunt-<descriptive-slug>` (all lowercase, hyphens)
 - **Manifest ID**: matches folder name exactly
-- **Finding title prefix**: always `DETECT: ` followed by the detection name
+- **Finding title prefix**: always `DETECT:` followed by the detection name
 - **Dedup key prefix**: always `detect:hunt-<short-id>:` followed by scope components
 - **Reporter**: always `openhunt-detect`
 
@@ -665,7 +667,7 @@ The mock SDK (`caido/tests/mock-sdk.mjs`) provides:
 Plugins that consume findings from these workflows should:
 
 1. **Filter by reporter**: Query findings where `reporter === 'openhunt-detect'`
-2. **Parse finding titles**: All titles start with `DETECT: ` — the rest identifies the detection type
+2. **Parse finding titles**: All titles start with `DETECT:` — the rest identifies the detection type
 3. **Use dedup keys**: The `dedupeKey` field uniquely identifies each finding instance
 4. **Extract structured data from descriptions**: Findings follow the format `Host: ...\nPath: ...\nConfidence: ...\n<details>\nNext step: ...\nSkill: ...`
 5. **Reference the category table** in the README.md to understand workflow groupings and colour semantics

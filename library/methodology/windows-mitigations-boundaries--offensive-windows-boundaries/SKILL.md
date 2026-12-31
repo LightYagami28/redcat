@@ -3,20 +3,24 @@
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Metadata
+
 - **Skill Name**: windows-boundaries
 - **Folder**: offensive-windows-boundaries
-- **Source**: https://github.com/SnailSploit/offensive-checklist/blob/main/7-windows-boundaries.md
+- **Source**: <https://github.com/SnailSploit/offensive-checklist/blob/main/7-windows-boundaries.md>
 
 ## Description
+
 Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, or understanding Windows security architecture.
 
 ## Trigger Phrases
+
 Use this skill when the conversation involves any of:
 `Windows boundaries, security boundary, kernel user boundary, sandbox escape, AppContainer, LPAC, COM boundary, RPC boundary, hypervisor, Hyper-V, privilege escalation, trust level`
 
 ## Instructions for Claude
 
 When this skill is active:
+
 1. Load and apply the full methodology below as your operational checklist
 2. Follow steps in order unless the user specifies otherwise
 3. For each technique, consider applicability to the current target/context
@@ -4593,7 +4597,7 @@ int main(int argc, char* argv[]) {
     - [itm4n - Ghost in the PPL](https://itm4n.github.io/lsass-runasppl/) - Deep technical dive into PPL
     - [Bypassing Windows Administrator Protection](https://projectzero.google/2026/26/windows-administrator-protection.html)
   - _Online Resources_:
-    - [ PPLdump Is Dead. Long Live PPLdump](https://www.youtube.com/watch?v=5xteW8Tm410)
+    - [PPLdump Is Dead. Long Live PPLdump](https://www.youtube.com/watch?v=5xteW8Tm410)
     - [PPLdump Tool](https://github.com/itm4n/PPLdump) - Archived PPL bypass tool
     - [PPLKiller](https://github.com/RedCursorSecurityConsulting/PPLKiller) - Older Kernel-based bypass
   - _Tool Setup_:
@@ -12942,10 +12946,12 @@ sc.exe start RTCore64
 
 1. Build and run `.\bin\etw_patch.exe` as admin
 2. Verify test.etl shows 5 events before patch, 0 after patch:
+
    ```
    tracerpt test.etl -summary summary.txt
    type summary.txt
    ```
+
 3. Run the tool again - observe that child processes get fresh ntdll (unpatched)
 4. Compare: patched process vs unpatched process in Process Monitor
 
@@ -12981,9 +12987,11 @@ sc.exe start RTCore64
 
 1. Set up kernel debugging (VirtualKD-Redux or kdnet)
 2. Find `nt!EtwThreatIntProvRegHandle` in WinDbg:
+
    ```
    dq nt!EtwThreatIntProvRegHandle L1
    ```
+
 3. Walk the ETW registration structures to `_ETW_GUID_ENTRY`
 4. Examine the `EnableInfo` array - identify active consumers
 5. (Optional) Disable TI events by zeroing `IsEnabled` and observe Defender behavior
@@ -15150,4 +15158,3 @@ Week 10 covers operational evasion:
 - ETW blinding
 - Kernel callback manipulation
 - Complete EDR bypass chains
-

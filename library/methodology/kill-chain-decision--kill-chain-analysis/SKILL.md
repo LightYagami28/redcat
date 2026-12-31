@@ -29,7 +29,7 @@ When selecting the next action, evaluate in order:
 Read `recon/` outputs and categorize:
 
 | Finding Type | Indicates | Next Action |
-|-------------|-----------|-------------|
+| ------------- | ----------- | ------------- |
 | Web apps with known CVEs | Web exploitation path | `exploit` → web techniques |
 | AD services (88/389/636) | AD attack surface | `exploit` → AD techniques (after initial access) |
 | Exposed credentials (OSINT) | Credential-based access | `exploit` → credential stuffing/spray |
@@ -58,7 +58,7 @@ Always prefer: **credentials > misconfigurations > known CVEs > brute force**
 Once a foothold is established, analyze:
 
 | Context | Decision |
-|---------|----------|
+| --------- | ---------- |
 | Low-privilege user on workstation | Prioritize: privesc → cred dump → lateral to server |
 | Service account on server | Prioritize: cred dump (may have cached admin creds) → lateral |
 | Domain user credentials | Prioritize: AD enumeration → Kerberoasting → DCSync path |
@@ -97,7 +97,7 @@ Objective BLOCKED
 ### Common Pivots
 
 | Original Approach | Alternative When Blocked |
-|-------------------|-------------------------|
+| ------------------- | ------------------------- |
 | SQLi on web app | SSTI, deserialization, SSRF, or move to different web app |
 | Kerberoasting | AS-REP roasting, ADCS abuse, password spray |
 | LSASS dump blocked by EDR | nanodump, comsvcs.dll, MiniDumpWriteDump via syscall |
@@ -109,7 +109,7 @@ Objective BLOCKED
 Use this to map OPPLAN objective phases to ATT&CK tactics:
 
 | OPPLAN Phase | ATT&CK Tactic | Sub-Agent |
-|-------------|---------------|-----------|
+| ------------- | --------------- | ----------- |
 | Recon | TA0043 Reconnaissance | `recon` |
 | Initial Access | TA0001 Initial Access | `exploit` |
 | Execution | TA0002 Execution | `exploit` |

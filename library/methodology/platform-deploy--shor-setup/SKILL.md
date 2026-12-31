@@ -462,7 +462,7 @@ Show the numbers, then ask:
 Check and fix in order:
 
 | Tool | Check | Fix |
-| ---|---|---|
+| --- | --- | --- |
 | **gcloud** | `gcloud auth list` → active account | `gcloud auth login` |
 | **GCP project** | `gcloud config get-value project` | `gcloud config set project shor-x-sinas` |
 
@@ -520,7 +520,7 @@ gh repo clone <owner/repo> /tmp/shor-analysis/<repo-name>
 Run silently on each cloned repo. Report a concise summary to the user.
 
 | What to check | Command | Action on result |
-|---|---|---|
+| --- | --- | --- |
 | Backend language | `find . -name 'Program.cs' -o -name 'main.go' -o -name 'app.py' -o -name 'index.js'` | Identify stack |
 | Frontend / UI | `find . -name 'package.json' ! -path '*/node_modules/*'` | If missing → ask for UI repo |
 | Auth pattern | `grep -rl 'Authorization\|Bearer\|ApiKey\|OIDC\|OAuth' --include='*.cs' --include='*.py' --include='*.ts'` | Note → used in 4d |
@@ -544,7 +544,7 @@ After the analysis, count:
 Then give a specific recommendation:
 
 | Codebase size | Recommendation |
-| ---|---|
+| --- | --- |
 | < 10k LOC, 1–2 repos | Local is fine — 8 GB RAM sufficient |
 | 10k–50k LOC, 2–3 repos | Local works but cloud is faster |
 | > 50k LOC or 3+ repos | **Cloud strongly recommended** — static analysis + 10 parallel agents will OOM a laptop |
@@ -808,7 +808,7 @@ if __name__ == "__main__":
 Determine auth type from the grep output in 3b:
 
 | Pattern found in code | `login_type` | Credential to use |
-|---|---|---|
+| --- | --- | --- |
 | `ApiKey` / `X-API-Key` header | `api` | API key value as `password` |
 | Form POST to `/login` | `form` | Username + password |
 | OIDC / OAuth / SurfConext | `sso` | Mock OIDC token endpoint as `login_url` |
@@ -919,7 +919,7 @@ Tell the user:
 **Setup complete.**
 
 | | |
-|---|---|
+| --- | --- |
 | **Shor dashboard** | `<SHOR_URL>` |
 | **Project** | `<PROJECT_NAME>` · `<PROJECT_ID>` |
 | **Scan** | `<SCAN_ID>` · status: running |
@@ -951,7 +951,7 @@ gcloud compute firewall-rules delete <FIREWALL_RULE> --project=shor-x-sinas
 All calls: `Authorization: Bearer <shor-engine-trigger-token>`.
 
 | Method | Path | Body | Returns |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | `POST` | `/external/projects` | `{name, targetUrl, mode, repoRef?, authConfig?}` | `{projectId}` |
 | `POST` | `/external/scans` | `{projectId, provider?}` | `{scanId, status}` |
 | `GET` | `/external/scans/:id` | — | `{scanId, status, progress, findingCount, startedAt, finishedAt}` |
@@ -977,7 +977,7 @@ All calls: `Authorization: Bearer <shor-engine-trigger-token>`.
 ## Reference — Common failures
 
 | Symptom | Cause | Fix |
-|---|---|---|
+| --- | --- | --- |
 | API container exits immediately | Missing required env var | `docker compose logs api` → read the error, add the missing var |
 | `MongoDB TLS` / auth failed | `.NET` host ≠ `localhost` adds `?tls=true` | `/etc/hosts` patch entrypoint (see 4b) |
 | `sed -i` fails on `/etc/hosts` | Bind-mount EBUSY — can't rename | Use `cat /tmp/new > /etc/hosts` instead |

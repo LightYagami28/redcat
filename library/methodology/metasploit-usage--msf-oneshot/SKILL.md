@@ -13,7 +13,7 @@ metadata:
 MSF 有两种调用方式，分别适合不同场景：
 
 | 方式 | 适用场景 | 工具 |
-| ------|---------|------|
+| ------ | --------- | ------ |
 | **一行式** (`msfconsole -q -x`) | 单次 exploit、漏洞检测、msfvenom | 直接 bash 执行 |
 | **交互式** (`interactive_session`) | Handler 监听、Meterpreter 会话、后渗透 | `interactive_session` MCP 工具 |
 
@@ -310,7 +310,7 @@ msfvenom -p linux/x64/exec CMD="cat /flag > /tmp/result.txt" -f elf -o cmd.elf
 ## 常见问题排查
 
 | 症状 | 原因 | 解决 |
-|------|------|------|
+| ------ | ------ | ------ |
 | Exploit completed, but no session | Payload 被杀/端口被占 | 换端口、换 payload、检查防火墙 |
 | Connection refused | 目标端口未开放 | 先 nmap 确认端口开放 |
 | msfconsole 启动超时 | 数据库连接慢 | 加 `--no-database` 或等待 |

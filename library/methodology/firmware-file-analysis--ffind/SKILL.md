@@ -44,21 +44,25 @@ When the user asks to analyze files, find specific file types, or extract filesy
 ## Examples
 
 Analyze a firmware file to see file types:
+
 ```bash
 ffind /path/to/firmware.bin
 ```
 
 Extract all filesystems from a firmware image:
+
 ```bash
 sudo ffind /path/to/firmware.bin -e
 ```
 
 Analyze multiple files and show all types:
+
 ```bash
 ffind /path/to/file1.bin /path/to/file2.bin -a
 ```
 
 Extract to a custom directory:
+
 ```bash
 sudo ffind /path/to/firmware.bin -e -d /tmp/my-extraction
 ```

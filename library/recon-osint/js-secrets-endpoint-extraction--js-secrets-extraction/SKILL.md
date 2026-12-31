@@ -22,6 +22,7 @@ tags: [js, secrets, API-key, jwt, source-map, recon]
 ## Why Analyze JS Bundles
 
 Modern JavaScript bundles (Webpack, Vite, esbuild) often contain:
+
 - Hardcoded API keys and tokens
 - Internal API URLs
 - Firebase, Auth0, Supabase configurations
@@ -110,7 +111,6 @@ for name, pat in patterns.items():
         print(f"[{name}] {matches[:5]}")
 ```
 
-
 - Cloudinary upload endpoint
 
 ## Secret Regex Patterns Catalog
@@ -160,7 +160,7 @@ for js_url in js_urls:
 ## Pitfalls
 
 | Issue | Solution |
-|-------|----------|
+| ------- | ---------- |
 | Bundles too large | Use grep -Eo with specific patterns |
 | Minified code (1 char names) | Use source maps for reconstruction |
 | False positive matches | Validate keys by testing API endpoint |
@@ -187,7 +187,7 @@ grep -Eo '["\x60]/api/v1/[a-zA-Z0-9_\-/]+["\x60]' /tmp/*.js
 ### Real Field Patterns
 
 | Pattern | Platform | Example | Secret? |
-| ---------|----------|---------|---------|
+| --------- | ---------- | --------- | --------- |
 | `*.fly.dev` | Fly.io | `ht-prod-backend.fly.dev` | ✅ Backend URL |
 | `*.azurewebsites.net` | Azure | `consigpro-api-prod-...` | ✅ Backend URL |
 | `*.onrender.com` | Render | `clickcity-api.onrender.com` | ✅ Backend URL |

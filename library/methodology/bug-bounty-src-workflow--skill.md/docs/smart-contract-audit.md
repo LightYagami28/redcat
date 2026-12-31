@@ -9,7 +9,7 @@ For authorized bug bounty hunting on Immunefi, Code4rena, Sherlock, Cantina, and
 ## TARGET EVALUATION SCORECARD (Score ≥ 6/10 to Proceed)
 
 | Criterion | Points | How to Check |
-| -----------|--------|-------------|
+| ----------- | -------- | ------------- |
 | Max bounty ≥ $50K | +2 | Immunefi program page |
 | TVL > $1M | +2 | DeFiLlama |
 | Program launched < 30 days ago | +2 | Immunefi "new" filter |
@@ -102,7 +102,6 @@ ZK ROLLUP / CIRCUIT
 
 ### Step 1: Read Documentation
 
-
 - Whitepaper, README, NatSpec comments, design docs
 - Gap between intent and implementation = bugs
 
@@ -137,7 +136,6 @@ myth analyze src/Contract.sol --max-depth 6
 
 ### Step 5: Architecture Visualization
 
-
 - Map contract relationships, value flows, external integrations
 - Identify privileged roles (owner, multisig, governance)
 - Note oracle dependencies (Chainlink, Uniswap TWAP, spot price)
@@ -152,13 +150,11 @@ myth analyze src/Contract.sol --max-depth 6
 
 ### Step 7: Checklist Review
 
-
 - Search Solodit (solodit.cyfrin.io) for findings on similar protocol types
 - Use transmissions11/solcurity checklist
 - Use Cyfrin/audit-checklist
 
 ### Step 8: Line-by-Line Manual Review
-
 
 - First pass: read everything, DON'T investigate leads yet
 - Second pass: investigate suspicious areas
@@ -186,7 +182,6 @@ echidna test/EchidnaTest.sol --contract EchidnaTest
 
 ### SC01: Access Control ($953M lost in 2024 — #1 priority)
 
-
 - Every `external`/`public` function: who can call this? Is there a modifier?
 - `initialize()` on proxy implementations: is it protected?
 - `selfdestruct`, `delegatecall`, `upgrade`, `mint`, `withdraw`, `setOwner` without auth
@@ -194,10 +189,10 @@ echidna test/EchidnaTest.sol --contract EchidnaTest
 ```bash
 slither . --detect missing-protection,unprotected-upgrade
 ```
+
 **Real example:** Wormhole $10M — uninitialized UUPS proxy implementation
 
 ### SC02: Business Logic / Incorrect Calculations
-
 
 - Division before multiplication (precision loss)
 - Off-by-one in loops, boundary conditions
@@ -206,14 +201,12 @@ slither . --detect missing-protection,unprotected-upgrade
 
 ### SC03: Price Oracle Manipulation
 
-
 - `getReserves()`, `slot0()` — AMM spot price reads (manipulable via flash loan)
 - Chainlink without stale price check: `updatedAt + MAX_STALENESS`
 - TWAP window too short (<30 min)
 **Real example:** Mango Markets $117M — inflated own token price via oracle
 
 ### SC04: Flash Loan Attacks
-
 
 - Any function that reads price AND acts on it in same block
 - Governance without snapshot delay
@@ -224,7 +217,6 @@ slither . --detect missing-protection,unprotected-upgrade
 
 ### SC05: Lack of Input Validation
 
-
 - Zero-address checks missing
 - Array length mismatch (two arrays, no length check)
 - No `minAmountOut` on swaps (sandwich attack vector)
@@ -233,12 +225,10 @@ slither . --detect missing-protection,unprotected-upgrade
 
 ### SC06: Unchecked External Calls
 
-
 - `.call{value:}` without `require(success, ...)`
 - `ERC20.transfer()` on tokens that don't revert (old USDT) — need `safeTransfer`
 
 ### SC07: Arithmetic Errors
-
 
 - Solidity <0.8.0: every arithmetic suspect
 - Solidity 0.8.0+: `unchecked {}` blocks — manually verify safety
@@ -256,7 +246,6 @@ slither . --detect reentrancy-eth,reentrancy-no-eth
 ```
 
 ### SC10: Proxy & Upgradeability
-
 
 - Uninitialized implementation: call `initialize()` on impl directly
 - Storage collision: new impl adds variables before existing ones
@@ -276,6 +265,7 @@ slither . --detect uninitialized-local,unprotected-upgrade
 grep -rn "totalAssets\|convertToShares\|convertToAssets" src/
 grep -rn "deposit\|mint\|withdraw\|redeem" src/ | grep -v "virtual\|dead"
 ```
+
 **Checklist:**
 
 - [ ] Uses OpenZeppelin's `_decimalsOffset()` virtual shares defense?
@@ -309,6 +299,7 @@ grep -rn "return true" src/ | grep -i "verify\|proof"
 - [ ] Is there a code path where `verifyProof()` returns true without calling verifier?
 
 ### 5. Incorrect Access Control Modifier (if vs require)
+
 ```bash
 grep -A5 "modifier only" src/**/*.sol
 # Look for: `if (condition) { _; }` — missing else revert
@@ -316,12 +307,14 @@ grep -A5 "modifier only" src/**/*.sol
 ```
 
 ### 6. Donation Attack
+
 ```bash
 grep -rn "balanceOf(address(this))" src/
 grep -rn "totalAssets\|totalSupply" src/ | grep -v "virtual"
 ```
 
 ### 7. Deploy Script / Initializer Bugs
+
 ```bash
 grep -rn "initialize\|__init\|constructor" script/ deploy/
 grep -rn "reinitializer\|_disableInitializers" src/
@@ -385,38 +378,45 @@ grep -rn "as u64\|as u128\|as u32" src/ --include="*.rs"  # silent truncation
 ## AUDIT CHECKLIST
 
 ### Access Control
+
 - [ ] Every `external`/`public` function — who can call? Is there a modifier?
 - [ ] `initialize()` protected by `initializer` modifier?
 - [ ] Any `selfdestruct`, `upgrade`, `mint`, `withdraw`, `setOwner` without auth?
 - [ ] Modifier uses `require` not `if` (silent bypass bug)?
 
 ### Math & Logic
+
 - [ ] Division before multiplication?
 - [ ] `unchecked {}` blocks manually verified?
 - [ ] ERC4626 first depositor: virtual shares or dead shares defense?
 
 ### Reentrancy
+
 - [ ] State updated BEFORE external calls? (CEI pattern)
 - [ ] Missing `ReentrancyGuard`?
 - [ ] Read-only reentrancy (view function reads stale state during callback)?
 
 ### Oracle & Price
+
 - [ ] Single oracle dependency?
 - [ ] Missing staleness check?
 - [ ] Flash-loan manipulable spot price?
 - [ ] TWAP window <30 min?
 
 ### Token Handling
+
 - [ ] Fee-on-transfer tokens: balance before/after tracking?
 - [ ] Rebasing tokens (stETH): snapshot accounting broken?
 - [ ] `transfer()` return value checked?
 
 ### Proxy & Upgrades
+
 - [ ] Storage slot collisions between proxy and implementation?
 - [ ] Uninitialized implementation callable directly?
 - [ ] UUPS: `_authorizeUpgrade()` has access control?
 
 ### Governance
+
 - [ ] Flash-loan voting possible?
 - [ ] Missing timelock between proposal pass and execution?
 
@@ -425,6 +425,7 @@ grep -rn "as u64\|as u128\|as u32" src/ --include="*.rs"  # silent truncation
 ## FOUNDRY PoC WRITING
 
 ### Quick Start
+
 ```bash
 forge init --template immunefi-team/forge-poc-templates --branch flash-loan my-poc
 cd my-poc
@@ -432,6 +433,7 @@ echo "MAINNET_RPC_URL=https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY" > .env
 ```
 
 ### Standard PoC Structure
+
 ```solidity
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
@@ -465,6 +467,7 @@ contract ExploitTest is Test {
 ```
 
 ### Essential Cheatcodes
+
 ```solidity
 vm.prank(address who);              // Next call from `who`
 vm.deal(address who, uint256 eth);  // Give ETH
@@ -477,6 +480,7 @@ vm.createSelectFork(rpc, block);    // Fork mainnet at block
 ```
 
 ### Run
+
 ```bash
 forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 ```
@@ -486,6 +490,7 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 ## NON-EVM CHAINS
 
 ### Solana (Rust / Anchor) — Key Vuln Classes
+
 1. **Missing owner check** — verify `.owner == program_id`
 2. **Missing signer check** — use `Signer<'info>` not `AccountInfo`
 3. **Type cosplay** — pass account of wrong type if discriminator not checked
@@ -497,16 +502,19 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 **Tools:** sec3 X-Ray (static analysis), Trident (fuzzer)
 
 ### CosmWasm (Rust) — Key Vuln Classes
+
 1. **Unsaved storage** — `load()` without `save()` on every path
 2. **Missing access control** — `execute` handlers without `info.sender` check
 3. **Address validation** — must call `deps.api.addr_validate()` on user strings
 
 ### Move (Aptos / Sui) — Key Vuln Classes
+
 1. **Wrong ability assignment** — `copy` on tokens = infinite mint, `drop` on loans = skip repayment
 2. **Missing capability check** — `public` functions without capability resource gate
 3. **Bitshift overflow** — `<<`/`>>` don't revert, fill with zeros silently
 
 ### Cross-Chain Bridges ($2.8B+ stolen)
+
 1. Validator key management — multisig threshold too low?
 2. Signature verification bypass — can threshold be reduced to 0?
 3. Zero/default values as valid roots (Nomad $200M)
@@ -527,7 +535,7 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 ## IMMUNEFI SEVERITY (v2.3)
 
 | Severity | Impact | Payout |
-|----------|--------|--------|
+| ---------- | -------- | -------- |
 | **Critical** | Direct theft, permanent freeze, unauthorized mint | 10% of TVL; min $10K |
 | **High** | Temporary freezing >24h, theft of unclaimed yield | $5K–$100K |
 | **Medium** | Block stuffing, griefing | $1K–$5K |
@@ -556,6 +564,7 @@ Remediation:
 ```
 
 ## WHAT IMMUNEFI REJECTS (don't waste time)
+
 - Bugs requiring leaked private keys or admin compromise
 - Centralization risk ("owner could rug") — design choice, not a bug
 - DoS where attacker spends more gas than value extracted
@@ -568,7 +577,7 @@ Remediation:
 ## PAYOUT BENCHMARKS (2024-2025)
 
 | Bug Type | Typical Immunefi Range |
-|----------|----------------------|
+| ---------- | ---------------------- |
 | Access control — direct fund theft | $50K–$15M (Critical) |
 | Flash loan + oracle manipulation | $50K–$5M (Critical) |
 | Reentrancy — fund theft | $50K–$3M (Critical) |
@@ -584,7 +593,7 @@ Remediation:
 ## NOTABLE REAL EXPLOITS (Study These)
 
 | Protocol | Loss | Root Cause | Year |
-|----------|------|-----------|------|
+| ---------- | ------ | ----------- | ------ |
 | Wormhole | $320M | Fake sysvar bypassed signature check (Solana) | 2022 |
 | Ronin Bridge | $625M | 5/9 validator keys compromised | 2022 |
 | Nomad Bridge | $200M | Zero hash = trusted root | 2022 |
@@ -600,7 +609,7 @@ Remediation:
 ## REAL PAID BOUNTY WRITEUPS — TOP PAYOUTS
 
 | Protocol | Payout | Vulnerability | Key Insight |
-|----------|--------|--------------|-------------|
+| ---------- | -------- | -------------- | ------------- |
 | Wormhole | $10M | Uninitialized UUPS proxy | `initialize()` callable by anyone on impl |
 | Aurora | $6M | DelegateCall to precompile | Balance not decremented in delegatecall context |
 | Polygon MRC20 | $2.2M | Missing balance + signature check | `ecrecover` returned zero = unchecked |
@@ -615,29 +624,33 @@ Remediation:
 ## TOOLS REFERENCE
 
 ### Static Analysis
+
 | Tool | Install | Use |
-|------|---------|-----|
+| ------ | --------- | ----- |
 | **Slither** | `pip3 install slither-analyzer` | `slither .` — 93 detectors |
 | **Aderyn** | cyfrinup | `aderyn .` — Foundry-native |
 | **Mythril** | `pip3 install mythril` | `myth analyze src/X.sol` |
 
 ### Fuzzing
+
 | Tool | Install | Use |
-|------|---------|-----|
+| ------ | --------- | ----- |
 | **Foundry fuzz** | Built in | Test functions with parameters auto-fuzzed |
 | **Echidna** | `brew install echidna` | Stateful fuzzing |
 | **Medusa** | GitHub releases | Trail of Bits next-gen fuzzer |
 | **Halmos** | `pip install halmos` | Symbolic testing |
 
 ### On-Chain Investigation
+
 | Tool | URL | Use |
-|------|-----|-----|
+| ------ | ----- | ----- |
 | **Phalcon** | blocksec.com | Transaction trace debugger |
 | **Tenderly** | tenderly.co | Fork + simulate transactions |
 | **Dedaub** | dedaub.com | Decompile unverified bytecode |
 | **Solodit** | solodit.cyfrin.io | 50K+ searchable audit findings |
 
 ### DeFi Hack Reproduction
+
 ```bash
 git clone https://github.com/SunWeb3Sec/DeFiHackLabs
 cd DeFiHackLabs && git submodule update --init --recursive
@@ -660,7 +673,7 @@ forge test -vvv --contracts src/test/2025-01/SomeHack_exp.sol
 ## AUDIT CONTEST PLATFORMS
 
 | Platform | URL | Notes |
-|----------|-----|-------|
+| ---------- | ----- | ------- |
 | **Immunefi** | immunefi.com/bug-bounty/ | $100M+ paid, $190B+ protected |
 | **Code4rena** | code4rena.com | Competitive audits, largest findings corpus |
 | **Sherlock** | sherlock.xyz | Expert triage, $250 stake per submission |
@@ -669,7 +682,7 @@ forge test -vvv --contracts src/test/2025-01/SomeHack_exp.sol
 
 ## COMMUNITY & STAYING CURRENT
 
-- **Rekt News** — https://rekt.news — Post-mortems of major exploits
-- **DeFiLlama Hacks** — https://defillama.com/hacks — Real-time hack tracker
-- **Solodit** — https://solodit.cyfrin.io — 50K+ searchable audit findings
+- **Rekt News** — <https://rekt.news> — Post-mortems of major exploits
+- **DeFiLlama Hacks** — <https://defillama.com/hacks> — Real-time hack tracker
+- **Solodit** — <https://solodit.cyfrin.io> — 50K+ searchable audit findings
 - **Twitter/X**: @immunefi, @samczsun, @bytes032, @0xOwenThurm, @PatrickAlphaC

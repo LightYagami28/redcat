@@ -74,6 +74,7 @@ var fieldValue = '<REFLECTED_INPUT_HERE>';
 ```
 
 Payload:
+
 ```
 test';alert(document.domain);//
 ```
@@ -119,15 +120,19 @@ Script loaded from whitelisted subdomain executes under parent window's origin â
 
 1. Victim visits attacker page
 2. Attacker page embeds auth widget via `?allowFrom=` to permit framing from XSS subdomain:
+
    ```
    https://connect.secure.target.example.com/auth/login/widget?allowFrom=https://info.target.example.com
    ```
+
 3. Attacker page triggers XSS on `info.target.example.com` (CSRF if ViewState static, or direct iframe)
 4. XSS on `info.target.example.com` sends postMessage to auth iframe â€” origin check passes
 5. Handler writes attacker `titleText` to `innerHTML`:
+
    ```html
    <iframe srcdoc="<script src='//whitelisted-subdomain.target.example.com/angular-bootstrap.js'></script>"></iframe>
    ```
+
 6. Angular/Bootstrap/JSONP gadget evaluates arbitrary JS, bypassing CSP
 7. JS executes in context of `connect.secure.target.example.com`
 

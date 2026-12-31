@@ -28,7 +28,7 @@ nxc ldap dc -u user -p pass -M sccm
 ```
 
 | Asset | Why it matters |
-|-------|----------------|
+| ------- | ---------------- |
 | Network Access Account | Often domain join / share access — may be overprivileged |
 | Task sequence / PXE media | May embed domain creds |
 | Management Point | HTTP auth relay / policy request abuse classes |

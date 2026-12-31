@@ -5,6 +5,7 @@
 ### Identifying Auth Endpoints
 
 Auth-related paths to monitor:
+
 - `/auth/*`, `/login`, `/signin`, `/signup`, `/register`
 - `/oauth/*`, `/token`, `/authorize`, `/callback`
 - `/password/*`, `/reset`, `/forgot`, `/change-password`
@@ -38,6 +39,7 @@ Path: POST /api/auth/login
 ```
 
 **Anomaly indicators:**
+
 - Mixed 200/401/403 status codes on same path → credential-dependent response
 - Timing gap between success and failure → enumeration oracle (see timing-anomaly-analysis.md)
 - Different response sizes for failures → error message variance (valid vs invalid user)
@@ -46,6 +48,7 @@ Path: POST /api/auth/login
 ### Race Condition Detection
 
 Same credentials producing different results (200 then 401 then 200) may indicate:
+
 - Session state race: concurrent logins producing inconsistent state
 - Backend inconsistency: different servers with different auth databases
 - Token expiration mid-test
@@ -55,7 +58,7 @@ Same credentials producing different results (200 then 401 then 200) may indicat
 ### Enumeration via Response Differences
 
 | Property | Valid Username | Invalid Username | Exploitable? |
-|----------|--------------|-----------------|--------------|
+| ---------- | -------------- | ----------------- | -------------- |
 | Status code | 401 | 401 | No (same) |
 | Response time | 340ms | 45ms | Yes — timing oracle |
 | Response size | 0.3KB | 0.2KB | Yes — size oracle |

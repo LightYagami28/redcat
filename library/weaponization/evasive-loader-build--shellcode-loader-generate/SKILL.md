@@ -30,9 +30,8 @@ Loader = Storage × Allocator × Copier × Executor
 
 ### Allocator（内存分配）— 14 种
 
-
 | 方法 | 复杂度 | 代码模式 |
-| ------|--------|---------|
+| ------ | -------- | --------- |
 | VirtualAlloc | simple | `VirtualAlloc(NULL, size, MEM_COMMIT\|MEM_RESERVE, PAGE_RWX)` |
 | HeapCreate | medium | `HeapCreate(HEAP_CREATE_ENABLE_EXECUTE, 0, 0)` |
 | NtAllocateVirtualMemory | complex | 直接 NT syscall |
@@ -43,9 +42,8 @@ memcpy | RtlMoveMemory | 循环字节复制 | WriteProcessMemory | ...
 
 ### Executor（执行方式）— 47 种
 
-
 | 方法 | 复杂度 |
-| ------|--------|
+| ------ | -------- |
 | 函数指针 | simple |
 | CreateThread | simple |
 | EnumWindows 回调 | medium |
@@ -79,6 +77,5 @@ cargo build --release --target x86_64-pc-windows-gnu
 ```
 
 ## Rust Loader 注意事项
-
 
 - Rust 错误处理：使用 Result / Option 类型，避免 unwrap panic

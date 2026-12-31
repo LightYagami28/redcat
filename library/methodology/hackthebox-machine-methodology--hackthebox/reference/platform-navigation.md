@@ -37,7 +37,7 @@ await page.wait_for_url("**/dashboard**", timeout=30000)
 ## Dashboard Navigation
 
 | Section | Purpose |
-|---------|---------|
+| --------- | --------- |
 | Machines | Full OS-level targets (easy→insane) |
 | Challenges | Category-specific puzzles (web, crypto, pwn, etc.) |
 | Starting Point | Guided beginner machines |
@@ -101,6 +101,7 @@ Tab layout:
 **Always use Playwright MCP tools directly. Do NOT ask the user to click buttons.**
 
 To perform ANY machine state change:
+
 1. `browser_tabs` → identify Tab 0 (the challenge/machine page)
 2. If not already on Tab 0: `browser_navigate` to Tab 0's URL (or click its tab)
 3. `browser_snapshot` → read the accessibility tree to find the current state and action buttons
@@ -109,12 +110,14 @@ To perform ANY machine state change:
 #### Specific Operations
 
 **Check state:**
+
 ```
 browser_tabs                    # Find Tab 0
 browser_snapshot                # Look for: "Running", "Stopped", "Expired", timer text
 ```
 
 **Start / Spawn machine:**
+
 ```
 browser_snapshot                # Find "Spawn Machine" or "Start Instance" button ref
 browser_click ref="<ref>"       # Click it
@@ -123,6 +126,7 @@ browser_snapshot                # Confirm Running + capture IP address
 ```
 
 **Stop machine:**
+
 ```
 browser_snapshot                # Find "Stop" button ref
 browser_click ref="<ref>"       # Click it
@@ -130,6 +134,7 @@ browser_wait_for text="Stopped" # Confirm stopped
 ```
 
 **Reset machine (clean state):**
+
 ```
 browser_snapshot                # Find "Reset Machine" button ref
 browser_click ref="<ref>"       # Click it — may trigger confirmation dialog
@@ -139,6 +144,7 @@ browser_snapshot                # Confirm Running + same IP
 ```
 
 **Extend timer:**
+
 ```
 browser_snapshot                # Find "Extend" button ref (usually near timer)
 browser_click ref="<ref>"       # Click it
@@ -146,6 +152,7 @@ browser_snapshot                # Confirm timer reset
 ```
 
 **Submit flag:**
+
 ```
 browser_snapshot                # Find flag input field ref
 browser_fill_form ref="<ref>" value="<FLAG>"  # Fill the flag

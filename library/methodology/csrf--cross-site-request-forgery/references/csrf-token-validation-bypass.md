@@ -71,7 +71,7 @@ Six-step robustness ladder:
 6. POST→GET method change
 
 | Test | Vulnerable Result |
-| ---|---|
+| --- | --- |
 | Different account's token | Succeeds |
 | Set both header+cookie to `abc123` | **Succeeds — bypass confirmed** |
 
@@ -134,7 +134,7 @@ Server applies change before validation → email changed despite "Invalid CSRF 
 ## Systematic Endpoint Checklist
 
 | Probe | Vulnerable if... |
-|---|---|
+| --- | --- |
 | Remove token entirely | 200 / state change applied |
 | Empty token | 200 / state change applied |
 | Mutate one char | 200 / state change applied |

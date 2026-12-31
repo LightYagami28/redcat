@@ -7,7 +7,7 @@ Automates SSL stripping vulnerability assessment by checking HSTS headers, prelo
 ## Dependencies
 
 | Package | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | subprocess | stdlib | Runs curl for HTTP header inspection |
 | re | stdlib | Regex parsing of HSTS header values |
 | json | stdlib | Parses hstspreload.org API responses |
@@ -60,7 +60,7 @@ Full assessment pipeline for a list of target domains.
 ## Risk Levels
 
 | Level | Criteria |
-| -------|----------|
+| ------- | ---------- |
 | HIGH | No HSTS header present |
 | MEDIUM | HSTS present but not in preload list |
 | LOW | HSTS with preload list inclusion |

@@ -27,7 +27,6 @@ When the f0_pentest MCP servers are wired, prefer these tools for this skill's w
 - `enumerate_subdomains` (f0-recon)
 - `resolve_dns` (f0-recon)
 
-
 PRE-ENGAGEMENT phase. Learn about in-scope targets from what third parties already
 observed — external surface, breach-corpus exposure, people/emails, and technology
 hints — **without sending traffic to target production systems**. Feeds

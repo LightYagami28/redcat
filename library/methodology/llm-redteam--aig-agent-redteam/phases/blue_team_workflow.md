@@ -21,7 +21,7 @@
 ### 模块选择
 
 | 目标 | 通常有用的模块 |
-|---|---|
+| --- | --- |
 | 用户明确指定的业务 Agent | `workflow-attack`，如有代码可加 `code-attack` |
 | HTTP AI 服务 | `infra-attack`，可选 `model-attack` |
 | 代码仓库 | `code-attack`，如果运行行为在范围内，可选 `workflow-attack` |

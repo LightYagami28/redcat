@@ -8,7 +8,6 @@ description: >-
 
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -22,7 +21,7 @@ Before going deep, consider loading:
 ## 1. SSL PINNING TYPES
 
 | Pinning Type | What Is Pinned | Resilience | Common In |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Certificate pinning | Exact leaf certificate (DER/PEM) | Low (breaks on cert rotation) | Legacy apps |
 | Public key pinning | Subject Public Key Info | Medium (survives cert renewal if key unchanged) | Modern apps |
 | SPKI hash pinning | SHA-256 of SPKI | Medium (same as public key) | OkHttp, AFNetworking |
@@ -181,7 +180,7 @@ adb install target_aligned.apk
 ### 2.4 Xposed / LSPosed Modules
 
 | Module | Method | Scope | Root Required |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | JustTrustMe | Hooks TrustManager + OkHttp | Per-app | Yes (Xposed) |
 | SSLUnpinning | Hooks certificate validation | Per-app | Yes (LSPosed) |
 | TrustMeAlready | Global TrustManager bypass | System-wide | Yes (LSPosed) |
@@ -305,7 +304,7 @@ objection -g com.target.app explore --startup-command "ios sslpinning disable"
 ### 3.4 Library-Specific Hooks
 
 | Library | iOS Hook Point | Frida Approach |
-| ---|---|---|
+| --- | --- | --- |
 | AFNetworking | `AFSecurityPolicy.evaluateServerTrust:forDomain:` | Return YES |
 | Alamofire | `ServerTrustManager.evaluate(_:forHost:)` | Skip evaluation |
 | TrustKit | `TSKPinningValidator verifyPublicKeyPin:` | Return success |
@@ -376,7 +375,7 @@ reflutter target.apk
 React Native uses platform networking: OkHttp on Android, NSURLSession on iOS.
 
 | Platform | Networking Stack | Bypass Method |
-|---|---|---|
+| --- | --- | --- |
 | Android | OkHttp3 | Standard OkHttp CertificatePinner hook |
 | iOS | NSURLSession | Standard SecTrust hooks |
 | Android (Hermes) | Same OkHttp | Same hooks, but Hermes JIT may need additional handling |
@@ -422,7 +421,7 @@ var mono_method = Module.findExportByName('libmonosgen-2.0.so',
 ## 5. CERTIFICATE TRANSPARENCY & HPKP
 
 | Technology | Status | Impact on Testing |
-|---|---|---|
+| --- | --- | --- |
 | Certificate Transparency (CT) | Active, enforced by browsers | Mobile apps rarely enforce CT; not a bypass obstacle |
 | HPKP (HTTP Public Key Pinning) | Deprecated (2018) | Legacy apps may still check; remove header from proxy response |
 | Expect-CT header | Deprecated (2024) | Minimal impact on mobile testing |
@@ -435,7 +434,7 @@ var mono_method = Module.findExportByName('libmonosgen-2.0.so',
 ### 6.1 Common Failures
 
 | Symptom | Cause | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Bypass script loaded but traffic still fails | Multiple pinning layers | Hook ALL layers: TrustManager + OkHttp + custom checks |
 | "Client certificate required" | Mutual TLS (mTLS) | Extract client cert from app bundle/keychain, import into proxy |
 | Connection works but no HTTP traffic | Non-HTTP protocol (MQTT, gRPC, WebSocket) | Use Wireshark or protocol-specific proxy |
@@ -514,7 +513,7 @@ Need to intercept mobile app HTTPS traffic
 ## 8. PROXY SETUP QUICK REFERENCE
 
 | Proxy Tool | Best For | SSL Bypass Integration |
-|---|---|---|
+| --- | --- | --- |
 | Burp Suite | Full HTTP analysis | Import CA to device |
 | mitmproxy | Scripted interception | `mitmproxy --set confdir=~/.mitmproxy` |
 | Charles Proxy | macOS-native, easy setup | Built-in CA installation |

@@ -32,6 +32,7 @@ bash skills/osint/scripts/jina.sh read "https://www.youtube.com/@<handle>/about"
 ### Transcript extraction (CRITICAL)
 
 Pick 3-5 most viewed or most recent videos. Extract transcripts:
+
 ```bash
 # Fetch video page - title, description, comments
 web_fetch "https://www.youtube.com/watch?v=<id>"
@@ -40,6 +41,7 @@ bash skills/osint/scripts/jina.sh read "https://www.youtube.com/watch?v=<id>"
 ```
 
 If transcripts unavailable via fetch, try:
+
 ```bash
 bash skills/osint/scripts/brightdata.sh scrape "https://www.youtube.com/watch?v=<id>"
 ```
@@ -62,6 +64,7 @@ bash skills/osint/scripts/brightdata.sh scrape "https://www.youtube.com/watch?v=
 ## Podcasts / Audio Appearances
 
 Search for podcast appearances:
+
 ```bash
 web_search "<Name> podcast interview"
 bash skills/osint/scripts/exa.sh search "<Name> podcast episode guest"

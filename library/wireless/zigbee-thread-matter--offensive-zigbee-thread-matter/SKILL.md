@@ -7,7 +7,6 @@ description: "Zigbee, Thread, and Matter mesh-protocol attack methodology — IE
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 802.15.4-based mesh protocols underpin most "smart home" devices. Zigbee is widely deployed and has well-known crypto-key-reuse issues; Thread (modern, IPv6-based) ships with stronger defaults; Matter unifies their commissioning model with stronger crypto but still has implementation pitfalls.
 
 ## Quick Workflow
@@ -23,7 +22,7 @@ description: "Zigbee, Thread, and Matter mesh-protocol attack methodology — IE
 ## Hardware
 
 | Adapter | Use |
-| ---|---|
+| --- | --- |
 | TI CC2531 USB stick | Cheap, works with Zigbee2MQTT, KillerBee |
 | TI CC2540 / CC2652 | Zigbee + Thread + BLE |
 | Sonoff Zigbee Dongle E (CC2652P) | Modern, well-supported |

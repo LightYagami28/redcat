@@ -14,12 +14,12 @@ fscan 把内网渗透中最常用的几个动作——存活探测、端口扫�
 
 > **重要**：后渗透场景 fscan 应该尽量传到目标机器上执行，而不是在本地通过代理隧道跑——SOCKS5 不支持 ICMP，存活探测会失效；大量扫描流量走隧道又慢又不稳定。如何投递工具到目标 → 加载 `tool-delivery` 技能。
 
-项目地址：https://github.com/shadow1ng/fscan
+项目地址：<https://github.com/shadow1ng/fscan>
 
 ## 为什么内网扫描优先 fscan
 
 | 维度 | fscan | nmap |
-|------|-------|------|
+| ------ | ------- | ------ |
 | 部署 | 单二进制，scp 上去直接用 | 需安装，内网机器上通常没有 |
 | 速度 | 默认 600 线程并发，/24 秒级完成 | 默认单线程，慢 |
 | 弱口令 | 内置 SSH/SMB/RDP/MySQL/MSSQL/Redis/PostgreSQL/Oracle/FTP/MongoDB 爆破 | 不支持 |
@@ -102,7 +102,7 @@ fscan -h 10.0.0.0/24 -m smb -domain CORP
 支持的爆破协议：
 
 | 协议 | 默认端口 | 说明 |
-|------|----------|------|
+| ------ | ---------- | ------ |
 | SSH | 22 | Linux 远程访问 |
 | SMB | 445 | Windows 文件共享、Pass-the-Hash |
 | RDP | 3389 | Windows 远程桌面 |
@@ -200,7 +200,7 @@ fscan -h 192.0.0.0/8 -m icmp
 fscan 自动分类输出，关注这些关键标记：
 
 | 标记 | 含义 | 行动 |
-|------|------|------|
+| ------ | ------ | ------ |
 | `[+] MS17-010` | 永恒之蓝 | 🔴 立即用 msf 利用或 fscan `-sc add` |
 | `[+] DC` | 域控制器 | 🔴 最高价值目标，记录 IP |
 | `[+] Redis unauthorized` | Redis 无认证 | 🔴 `fscan -rf` 写公钥或 `-rs` 反弹 shell |
@@ -214,6 +214,7 @@ fscan 自动分类输出，关注这些关键标记：
 ## 实战场景速查
 
 ### 拿到内网立足点，快速摸底
+
 ```bash
 ip addr | grep inet          # 确认当前网段
 fscan -h 10.0.1.0/24 -o /tmp/result.txt  # 一把梭
@@ -221,17 +222,20 @@ cat /tmp/result.txt          # 查看所有发现
 ```
 
 ### 针对性弱口令（用已收集到的凭据）
+
 ```bash
 fscan -h 10.0.0.0/24 -p 22,3389,445 \
   -user admin,administrator,root -pwd 'P@ssw0rd,Admin@123'
 ```
 
 ### 域控识别
+
 ```bash
 fscan -h 10.0.0.0/24 -m netbios    # [+]DC 标记就是域控
 ```
 
 ### 跨网段扫描
+
 ```bash
 fscan -h 172.16.0.0/24 -socks5 127.0.0.1:1080
 ```

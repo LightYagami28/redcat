@@ -5,7 +5,7 @@
 Finding handoff bridges automated vulnerability discovery and human validation. When specialist subagent returns `POTENTIAL_FINDING`, `bug-triage` agent independently verifies. Only after `TRUE_POSITIVE` does `report-writer` invoke this skill to produce the handoff file.
 
 | Aspect | Finding Handoff | Bug Report |
-|--------|----------------|------------|
+| -------- | ---------------- | ------------ |
 | **Audience** | Internal pentester | External triager / program |
 | **Purpose** | Rapid validation | Platform submission |
 | **Length** | Minimal — only what proves bug | Calibrated to complexity |
@@ -57,12 +57,14 @@ Collections handled by **caido-replay** skill — single source of truth. Do NOT
 `[<status>] [<severity>] <Bug Class> — <host> <endpoint>`
 
 Status first (alphabetic grouping by lifecycle state):
+
 - `[IP]` — In Progress
 - `[FP]` — False Positive
 - `[PV]` — Pending Validation (default)
 - `[TP]` — True Positive
 
 Examples:
+
 - `[PV] [P2] IDOR — api.target.com /api/users/:id`
 - `[TP] [P1] Auth Bypass — target.com /admin/dashboard`
 

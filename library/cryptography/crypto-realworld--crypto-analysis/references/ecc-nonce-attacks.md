@@ -12,10 +12,12 @@ CWE-347 (Improper Verification of Cryptographic Signature).
 ## 1. Theory / mechanism
 
 ECDSA sign with private `d`, per-signature nonce `k`:
+
 ```
 r = (k·G).x  mod n
 s = k^-1 · (H(m) + r·d)  mod n
 ```
+
 Two facts make this fragile:
 
 1. **Nonce reuse → instant key recovery.** Same `k` on two messages gives equal `r`:
@@ -36,7 +38,7 @@ the private scalar.
 ## 2. Modern 2024-2026 variants (verified)
 
 | Name | ID | Detail |
-|------|-----|--------|
+| ------ | ----- | -------- |
 | **PuTTY P-521 bias** | **CVE-2024-31497** | PuTTY's deterministic ECDSA nonce for NIST **P-521** is biased in its top bits; **~58–60 signatures** recover the private key via LLL. Signatures are harvested from normal SSH auth and *public Git commit signing* — the attack is **retroactive** against historical signatures. Patched by replacing nonce generation. |
 | **Minerva** | (family) | Timing leak of the **bit-length of the nonce** during scalar multiplication in libgcrypt, wolfSSL, MatrixSSL, SunEC/OpenJDK, Crypto++, and an Atmel smartcard. Full P-256 key from ~500 (sim), ~1200 (library), ~2100 (smartcard) signatures; cut TPM-FAIL's requirement from ~40000 to ~900. |
 | **Psychic Signature** | CVE-2022-21449 | OpenJDK 15–18 accepted ECDSA `(r,s)=(0,0)` as valid for *every* key/message. Any `ES256/384/512` JWT forgeable with signature `MAYCAQACAQA`. Signature-verification flaw, same threat class as alg-confusion. |
@@ -87,6 +89,7 @@ def build_hnp_lattice(sigs, n, msb_known):
 large corpora it auto-detects `fpylll`/SageMath and switches to BKZ.
 
 ### Workflow
+
 ```bash
 # Detect reused nonces in a corpus, then recover
 python3 scripts/ecdsa_lattice.py scan sigs.json            # flags duplicate r
@@ -101,6 +104,7 @@ python3 scripts/ecdsa_lattice.py psychic --jwt eyJhbGciOi...
 ```
 
 ### Harvesting P-521 signatures for the PuTTY attack
+
 ```bash
 # SSH signing & Git: signatures are in commit objects / SSH auth logs.
 git log --show-signature --format='%H' | head        # SSH-signed commits expose (r,s)
@@ -121,6 +125,7 @@ detection:
   condition: dup_r or weak_lib
 level: critical
 ```
+
 - **Reuse:** any two signatures from one key with identical `r` — trivially detectable in
   TLS/SSH/Git/blockchain corpora; flag in the report immediately.
 - **Bias:** statistical — collect the signer's nonces' MSB distribution; deviation from
@@ -144,9 +149,10 @@ level: critical
 ---
 
 ## 6. References
+
 - PuTTY P-521 bias: CVE-2024-31497; PuTTY 0.81 release notes
-- Minerva: https://minerva.crocs.fi.muni.cz/ ; eprint.iacr.org/2020/728
+- Minerva: <https://minerva.crocs.fi.muni.cz/> ; eprint.iacr.org/2020/728
 - Psychic Signatures: CVE-2022-21449; Neil Madden, "CVE-2022-21449: Psychic Signatures in Java"
 - "Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies"
-- bitlogik/lattice-attack — https://github.com/bitlogik/lattice-attack
+- bitlogik/lattice-attack — <https://github.com/bitlogik/lattice-attack>
 - Hidden Number Problem: Boneh–Venkatesan; Nguyen–Shparlinski (2002)

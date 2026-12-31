@@ -8,7 +8,6 @@ tags: [worker]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Force authenticated users to execute unintended state-changing requests by abusing active session cookies. Covers token bypass, SameSite evasion, Content-Type manipulation, CSPT, CSRF-to-RCE chains.
 
 ## Reconnaissance & Detection
@@ -26,7 +25,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | No CSRF token present on state-changing endpoint | Baseline CSRF — auto-submit HTML form | [csrf-bypass-techniques.md](references/csrf-bypass-techniques.md) |
 | Token present but server accepts any/empty/null value | Token not validated — submit arbitrary token | [csrf-token-validation-bypass.md](references/csrf-token-validation-bypass.md) |
 | Token only checked when non-empty (omitting bypasses check) | Blacklist anti-pattern — omit token entirely | [csrf-token-validation-bypass.md](references/csrf-token-validation-bypass.md) |
@@ -83,7 +82,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Core References
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [csrf-overview.md](references/csrf-overview.md) | Attack surface map, baseline HTML/JSON payloads, detection methodology |
 | [csrf-bypass-techniques.md](references/csrf-bypass-techniques.md) | GET-based state changes, Referer confusion, token reuse — testing methodology |
 | [csrf-defense-bypass-reference.md](references/csrf-defense-bypass-reference.md) | Comprehensive defense-class bypass reference: all major CSRF defense failure modes |
@@ -91,7 +90,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Token Bypass Techniques
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [csrf-token-validation-bypass.md](references/csrf-token-validation-bypass.md) | No token, token not validated, blacklist anti-pattern, weak token, double-submit cookie, HPP on token, empty token + clickjacking |
 | [jsf-myfaces-csrf-viewstate-prediction-cve-2021-26296.md](references/jsf-myfaces-csrf-viewstate-prediction-cve-2021-26296.md) | LCG (java.util.Random) seed recovery from observed ViewState → predicting CSRF tokens (CVE-2021-26296) |
 | [csrf-captcha-next-parameter-bypass.md](references/csrf-captcha-next-parameter-bypass.md) | CSRF token misdirection: captcha `next=` parameter redirects token-bearing submission to attacker-chosen endpoint |
@@ -120,7 +119,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Account Takeover Chains
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [csrf-account-modification-ato.md](references/csrf-account-modification-ato.md) | Email change, password change, reCAPTCHA bypass, POST-to-GET downgrade, secondary email + open redirect |
 | [csrf-self-xss-escalation.md](references/csrf-self-xss-escalation.md) | Self-XSS escalation via CSRF on upload/profile, Login CSRF → self-XSS, iframe persistence + OAuth token theft |
 | [login-csrf-iframe-persistence-ato-chain.md](references/login-csrf-iframe-persistence-ato-chain.md) | Login/logout CSRF → session swap → victim's OAuth iframe persists → XSS exfiltrates token → ATO |
@@ -136,7 +135,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Framework-Specific Techniques
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [csurf-npm-csrf-bypass-techniques.md](references/csurf-npm-csrf-bypass-techniques.md) | csurf npm: cookie tossing + GET query param fallback bypass; broken HMAC empty-secret forged token |
 | [hotw-framework-csrf-token-exfiltration.md](references/hotw-framework-csrf-token-exfiltration.md) | Hotwire Turbo turbo-root poisoning, HTMX hx-headers cascade, method override via HOTW attributes |
 | [jquery-ujs-data-attribute-csrf-gadget.md](references/jquery-ujs-data-attribute-csrf-gadget.md) | jquery-ujs data-method/data-params as stored CSRF gadget — sanitized HTML injection triggers authenticated API calls |
@@ -146,7 +145,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Advanced / Specialized Techniques
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [client-side-path-traversal-csrf.md](references/client-side-path-traversal-csrf.md) | CSPT: ../ in URL params redirects API calls; GET-to-POST chaining via attacker JSON; route param injection into Graph API |
 | [jira-csrf-host-discovery-cve-2019-20099.md](references/jira-csrf-host-discovery-cve-2019-20099.md) | CSRF on admin test-connection endpoint → SSRF for internal network scanning (CVE-2019-20099) |
 | [service-worker-push-subscription-csrf.md](references/service-worker-push-subscription-csrf.md) | Service worker endpoints exempt from CSRF enforcement → push subscription hijack |

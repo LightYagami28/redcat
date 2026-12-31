@@ -25,6 +25,7 @@ defaults:
 11. Present both screenshots side by side for comparison
 
 **Output:**
+
 - Before screenshot path
 - After screenshot path
 - Summary of visible differences

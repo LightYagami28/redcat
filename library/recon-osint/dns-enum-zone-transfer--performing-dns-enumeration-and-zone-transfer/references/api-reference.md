@@ -3,7 +3,7 @@
 ## dnspython Library
 
 | Function/Class | Description |
-| ----------------|-------------|
+| ---------------- | ------------- |
 | `dns.resolver.resolve(domain, rdtype)` | Query DNS records by type |
 | `dns.zone.from_xfr(xfr_response)` | Parse zone transfer response |
 | `dns.query.xfr(nameserver, domain)` | Perform AXFR zone transfer |
@@ -13,7 +13,7 @@
 ## DNS Record Types
 
 | Type | Description |
-| ------|-------------|
+| ------ | ------------- |
 | A | IPv4 address record |
 | AAAA | IPv6 address record |
 | MX | Mail exchange server |
@@ -28,7 +28,7 @@
 ## Email Security Records
 
 | Record | Location | Description |
-| --------|----------|-------------|
+| -------- | ---------- | ------------- |
 | SPF | `domain TXT` | Authorized mail sender IPs |
 | DMARC | `_dmarc.domain TXT` | Email authentication policy |
 | DKIM | `selector._domainkey.domain TXT` | Email signing public key |
@@ -42,7 +42,7 @@
 ## Configuration
 
 | Variable | Description |
-| ----------|-------------|
+| ---------- | ------------- |
 | Target domain | Authorized target domain for enumeration |
 | Resolver timeout | DNS query timeout (default 3 seconds) |
 | Wordlist | Subdomain brute-force dictionary |
@@ -50,7 +50,7 @@
 ## Common Subdomain Wordlists
 
 | Source | Description |
-| --------|-------------|
+| -------- | ------------- |
 | SecLists DNS | `Discovery/DNS/subdomains-top1million-5000.txt` |
 | Assetnote | Best-DNS-Wordlist from Assetnote |
 | Custom | Industry-specific subdomain patterns |

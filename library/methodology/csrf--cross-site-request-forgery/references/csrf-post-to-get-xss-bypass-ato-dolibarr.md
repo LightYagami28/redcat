@@ -36,6 +36,7 @@ Two CSRF escalation techniques: converting POST-only CSRF to GET-based by switch
 ### Case 1: GET-Based CSRF via Method Switch
 
 **Original POST:**
+
 ```
 POST /transaction/report/delete HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
@@ -44,6 +45,7 @@ numberId=1001
 ```
 
 **PoC:**
+
 ```html
 <html>
 <body>

@@ -106,4 +106,3 @@ Original: D:\WorkSpace\??????5\1earn\assets\img\Security\RedTeam\Web???\???\dvwa
 ![GitHub WalkThrough brute-force 8](./images/github-08.png)
 
 Original: D:\WorkSpace\??????5\1earn\assets\img\Security\RedTeam\Web???\???\dvwa\dvwa12.png
-

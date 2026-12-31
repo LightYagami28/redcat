@@ -33,12 +33,10 @@ full repo into the sandbox for grep-level access.
 
 ### First engagement iteration
 
-
 - `ref_suggest(vuln_class="...", goal="recon")` to see which references
   matter for your current lane. Save the suggestions to the graph.
 
 ### When you need a payload RIGHT NOW
-
 
 - `payload_search(vuln_class="ssrf", keyword="imds")` — no network
   needed, bundled offline. Covers sqli, ssrf, xss, ssti, deser, rce,
@@ -47,7 +45,6 @@ full repo into the sandbox for grep-level access.
 
 ### When you need the FULL library
 
-
 - `ref_fetch("payloads-all-the-things")` — one-time clone into
   `/workspace/.references/payloads-all-the-things/` (~30s).
 - `ref_grep("payloads-all-the-things", "DNS rebinding")` to find
@@ -55,20 +52,17 @@ full repo into the sandbox for grep-level access.
 
 ### Report calibration
 
-
 - `ref_fetch("hackerone-reports")` then `ref_grep("hackerone-reports",
   "<your bug class>")` to find similar disclosed reports.
 - Copy the report structure that got paid — it's validated by triagers.
 
 ### CVE → PoC
 
-
 - After `cve_lookup` returns a CVE ID, check `ref_fetch("trickest-cve")`
   then `ref_grep("trickest-cve", "CVE-2024-1234")` for a working PoC.
 - Cross-reference with `penetration-testing-poc` for a second opinion.
 
 ### Tool discovery
-
 
 - `ref_grep("redteam-tools", "lateral movement")` to find the right
   tool for a phase you haven't touched yet.

@@ -33,6 +33,7 @@ The following patterns are distilled from industry-standard commercial firewall 
 This is the Nipper-class catalog. Our current pipeline ships 9 — below is the full set to implement:
 
 ### Authentication / access
+
 - User Authentication With No Password
 - Users With A Weak Authentication Password
 - User Account Names Contained "admin"
@@ -43,10 +44,12 @@ This is the Nipper-class catalog. Our current pipeline ships 9 — below is the 
 - Weak Password Expiry Warning Policy Setting
 
 ### Banners & legal
+
 - No Pre-Logon Banner Message
 - No Post Logon Banner Message
 
 ### Rule broadness (expand our any-any-broadness into discrete flags)
+
 - Filter Rules Allow From Any Source Address
 - Filter Rules Allow To Any Destination Address
 - Filter Rules Allow To Any Port
@@ -59,12 +62,14 @@ This is the Nipper-class catalog. Our current pipeline ships 9 — below is the 
 - Filter Rules Allow To Port Range
 
 ### Services
+
 - Rules Allow Access To Administrative Services
 - Rules Allow Access To Clear-Text Services
 - Rules Allow Access To Potentially Sensitive Services
 - Rules Allow Access To Potentially Unnecessary Services
 
 ### Structural / discipline
+
 - Filter Rule List Does Not End With Drop All And Log
 - Potentially Unused Network Interfaces
 - Filter Rules Overlap Other Rules (RULES-OVERLAP)
@@ -75,6 +80,7 @@ This is the Nipper-class catalog. Our current pipeline ships 9 — below is the 
 ## Filtering Complexity audit (separate pass — 9 issues)
 
 Independent of Best-Practice: the ruleset's maintainability hygiene.
+
 - UNDEFINED-OBJECTS — object group reference with no definition
 - UNUSED-OBJECTS — defined address/service objects never referenced
 - EMPTY-OBJECT-GROUPS — defined groups with zero members
@@ -88,6 +94,7 @@ Independent of Best-Practice: the ruleset's maintainability hygiene.
 ## PCI DSS 4.0 Testing-Procedure cross-reference
 
 Each finding should map to **specific testing procedures**, not just control families. Example IDs observed:
+
 - `2.2.4.b` `2.2.7.a` `2.2.7.c` `2.3.1.b` `2.2.5.b` `2.2.6.a` `2.2.6.b` `2.2.1.c` (Req 2 — secure configs)
 - `8.2.8` `8.3.2.a` `8.3.4.a` `8.3.4.b` `8.3.6` `8.3.9` `8.3.7` `8.2.1.b` (Req 8 — authentication)
 - `10.2.1` `10.2.1.3` `10.2.1.4` `10.2.1.5` `10.2.1.2` `10.2.2` `10.3.3` `10.6.1` `10.6.2` `10.6.3.a` (Req 10 — logging)
@@ -106,6 +113,7 @@ Parsers must extract and surface `OS / firmware version` (e.g. FortiOS 7.4.9, PA
 ## Visual palette
 
 Nipper uses a **PURPLE primary** (approx `#6B5B95`) for section headers, with severity pills:
+
 - Critical: `#E53935` (red)
 - High:     `#FB8C00` (orange)
 - Medium:   `#FDD835` (amber)

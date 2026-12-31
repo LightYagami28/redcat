@@ -11,6 +11,7 @@ and `least_privilege_suggestion` fields in findings.
 ## Principle 1: Replace Service Wildcards with Specific Actions
 
 ### BAD — Service wildcard
+
 ```json
 {
   "Effect": "Allow",
@@ -20,6 +21,7 @@ and `least_privilege_suggestion` fields in findings.
 ```
 
 ### GOOD — Specific actions scoped to resource
+
 ```json
 {
   "Effect": "Allow",
@@ -40,6 +42,7 @@ by the role over the last 90 days: `aws accessanalyzer get-generated-policy --jo
 ## Principle 2: Scope IAM PassRole to Specific Role ARNs
 
 ### BAD — PassRole with wildcard
+
 ```json
 {
   "Effect": "Allow",
@@ -49,6 +52,7 @@ by the role over the last 90 days: `aws accessanalyzer get-generated-policy --jo
 ```
 
 ### GOOD — PassRole scoped to specific role
+
 ```json
 {
   "Effect": "Allow",
@@ -92,6 +96,7 @@ be able to create roles with admin permissions.
 ## Principle 4: Remove iam:CreateAccessKey from Non-Admin Roles
 
 ### Pattern that enables credential harvesting
+
 ```json
 {
   "Action": ["iam:CreateAccessKey", "iam:ListUsers"],
@@ -100,6 +105,7 @@ be able to create roles with admin permissions.
 ```
 
 ### Corrected — Scope to self only
+
 ```json
 {
   "Effect": "Allow",
@@ -142,6 +148,7 @@ to enforce MFA across all accounts for sensitive actions.
 ## Principle 6: Restrict Cross-Account Access with Conditions
 
 ### BAD — Trust any AWS account
+
 ```json
 {
   "Principal": {"AWS": "*"},
@@ -150,6 +157,7 @@ to enforce MFA across all accounts for sensitive actions.
 ```
 
 ### GOOD — Restrict to org and require MFA/ExternalId
+
 ```json
 {
   "Principal": {"AWS": "arn:aws:iam::123456789012:root"},
@@ -172,6 +180,7 @@ to enforce MFA across all accounts for sensitive actions.
 Prevent bulk data exfiltration even if credentials are compromised.
 
 ### VPC Endpoint Policy (limits S3 access to within VPC)
+
 ```json
 {
   "Effect": "Deny",
@@ -187,6 +196,7 @@ Prevent bulk data exfiltration even if credentials are compromised.
 ```
 
 ### S3 Bucket Policy (block downloads over threshold)
+
 ```json
 {
   "Effect": "Deny",
@@ -242,7 +252,7 @@ Lifecycle:
 ## USAP Action → Policy Fix Mapping
 
 | USAP Recommended Action | Policy Fix | Time to Implement |
-|---|---|---|
+| --- | --- | --- |
 | `detach_overprivileged_policy` | Detach policy and replace with scoped version | Hours |
 | `apply_permission_boundary` | Attach permission boundary to restrict max permissions | Minutes |
 | `quarantine_role` | Attach explicit-deny policy to role | Minutes |

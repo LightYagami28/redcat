@@ -15,7 +15,7 @@ A JWT is `base64url(header).base64url(payload).base64url(signature)`. The header
 field tells the verifier *how* to check the signature — and that is the flaw surface:
 
 | Attack | Mechanism |
-|--------|-----------|
+| -------- | ----------- |
 | **alg=none** | Header `{"alg":"none"}` + empty signature; a verifier that honors `none` accepts any payload. |
 | **Algorithm confusion (RS256→HS256)** | Server expects asymmetric `RS256/ES256` (verify with public key) but also accepts `HS256`. Attacker signs with the **public key bytes as the HMAC secret** — verifier recomputes HMAC with the same public key → valid. |
 | **jwk header injection** | Embed an attacker-generated public key in the token's `jwk` header; a verifier that trusts `jwk` uses it to verify → any signature valid. |
@@ -93,6 +93,7 @@ def forge_jwk(claims: dict):
 ```
 
 ### Workflow
+
 ```bash
 # Recover RSA public key from two captured RS256 tokens (when the key isn't published)
 python3 scripts/jwt_forge.py recover-pub tok1.jwt tok2.jwt -o jwt_pub.pem
@@ -147,8 +148,9 @@ level: critical
 ---
 
 ## 6. References
+
 - PortSwigger Web Security Academy — JWT algorithm confusion
 - PentesterLab — "Another JWT Algorithm Confusion Vulnerability: CVE-2024-54150"
 - OWASP WSTG — Testing JSON Web Tokens
 - CVE-2024-54150, CVE-2025-61152, CVE-2025-7079, CVE-2025-6950, CVE-2022-29217 advisories
-- jwt_tool — https://github.com/ticarpi/jwt_tool (reference implementation of these attacks)
+- jwt_tool — <https://github.com/ticarpi/jwt_tool> (reference implementation of these attacks)

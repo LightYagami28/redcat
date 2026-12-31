@@ -29,16 +29,19 @@ Overwrite a function pointer in the target process (e.g. `NtWaitForSingleObject`
 ## Module Stomping / DLL Hollowing
 
 Load a legitimate signed DLL, overwrite its `.text` with shellcode:
+
 ```
 1. LoadLibraryEx("amsi.dll", DONT_RESOLVE_DLL_REFERENCES)
 2. VirtualProtect(entrypoint, RW) → memcpy(shellcode) → VirtualProtect(RX)
 3. CreateThread(entrypoint) → thread starts at "legitimate" DLL address
 ```
+
 Benefits: backed memory, signed module origin, no unbacked RWX regions.
 
 ## Phantom DLL Hollowing (TxF)
 
 Use NTFS Transacted File operations to create a section from a modified-in-transaction DLL:
+
 ```
 1. CreateFileTransacted("legitimate.dll")
 2. WriteFile(shellcode into .text section)   ← file modified only in transaction
@@ -46,6 +49,7 @@ Use NTFS Transacted File operations to create a section from a modified-in-trans
 4. NtRollbackTransaction()                   ← disk file unchanged
 5. NtMapViewOfSection() → view contains shellcode but backing file is clean
 ```
+
 File-backed mapping points to the original signed DLL. Signature checks pass.
 
 ## APC Early-Bird Injection

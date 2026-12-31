@@ -1,4 +1,5 @@
 # Linux 提权实战参考
+
 - 提权后凭据获取 → `post-credentials.md`
 - 域渗透横向移动 → `post-ad.md`
 
@@ -214,7 +215,7 @@ searchsploit linux kernel 4.15 --exclude="dos" | grep -v "windows"
 ### 5.2 经典内核提权 CVE
 
 | CVE | 影响 | 一句话 |
-|-----|------|--------|
+| ----- | ------ | -------- |
 | **CVE-2016-5195** (DirtyCow) | 2.6.22-4.8.3 | /etc/passwd 追加root用户 |
 | **CVE-2022-0847** (DirtyPipe) | 5.8-5.16.11 | 覆写任意只读文件 |
 | **CVE-2021-4034** (PwnKit) | pkexec < 0.105 | 默认安装，几乎必中 |
@@ -342,7 +343,9 @@ docker -H unix:///var/run/docker.sock run -v /:/host -it alpine chroot /host /bi
 ```
 
 ---
+
 ## 相关参考
+
 - 提权后凭据获取 → `post-credentials.md`
 - 域渗透横向移动 → `post-ad.md`
 

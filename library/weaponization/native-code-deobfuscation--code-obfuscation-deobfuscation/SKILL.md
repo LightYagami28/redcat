@@ -10,7 +10,6 @@ description: >-
 
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
-
 ## 0. RELATED ROUTING
 
 - [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when the obfuscated binary also has anti-debug layers
@@ -20,7 +19,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ### Quick identification picks
 
 | Symptom in IDA/Ghidra | Likely Obfuscation | Start With |
-| ---|---|---|
+| --- | --- | --- |
 | Flat CFG, single giant switch | Control flow flattening | Symbolic execution to recover CFG |
 | Only `mov` instructions | movfuscator | demovfuscation / trace-based lifting |
 | pushad/pushfd → VM entry | VM protector | Handler table extraction |
@@ -54,7 +53,7 @@ Dead code that never affects program output, added to increase analysis time.
 Conditional branches where the condition is always true or always false, but this is non-obvious.
 
 | Type | Example | Always Evaluates To |
-|---|---|---|
+| --- | --- | --- |
 | Arithmetic | `x² ≥ 0` | True |
 | Number theory | `x*(x+1) % 2 == 0` | True (product of consecutive ints) |
 | Pointer-based | `ptr == ptr` after aliasing | True |
@@ -144,7 +143,7 @@ Each block sets `state = next_state` before jumping back to the dispatcher.
 ### 3.2 Recovery Techniques
 
 | Technique | Tool | Effectiveness |
-|---|---|---|
+| --- | --- | --- |
 | Symbolic execution | angr, Triton, miasm | High — traces all state transitions |
 | Trace-based recovery | Pin/DynamoRIO trace → reconstruct CFG | Medium — covers executed paths only |
 | Pattern matching | Custom IDA/Ghidra script | Medium — works for known flatteners |
@@ -184,7 +183,7 @@ All computation reduced to `mov` instructions only (Turing-complete via memory-m
 ### 4.3 Demovfuscation
 
 | Approach | Description |
-| ---|---|
+| --- | --- |
 | demovfuscator (tool) | Static analysis, recovers original operations from mov patterns |
 | Trace + taint analysis | Run with Pin/DynamoRIO, taint inputs, observe computation |
 | Symbolic execution | Treat entire function as constraint system |
@@ -227,7 +226,7 @@ jmp vm_dispatcher         ; enter VM loop
 ### 5.4 Devirtualization Approaches
 
 | Method | Description | Tool |
-|---|---|---|
+| --- | --- | --- |
 | Manual handler mapping | Reverse each handler, build ISA spec | IDA + scripting |
 | Trace recording | Record all handler executions, reconstruct program | REVEN, Pin |
 | Symbolic lifting | Symbolically execute handlers, lift to IR | Triton, miasm |
@@ -247,7 +246,7 @@ jmp vm_dispatcher         ; enter VM loop
 ### 6.1 Common Patterns
 
 | Pattern | Example | Recovery |
-|---|---|---|
+| --- | --- | --- |
 | XOR loop | `for (i=0; i<len; i++) s[i] ^= key;` | Hook or emulate XOR function |
 | Stack strings | `mov [esp+0], 'H'; mov [esp+1], 'e'; ...` | IDA FLIRT / Ghidra script to reassemble |
 | RC4 encrypted | Encrypted blob + RC4 key in binary | Extract key, decrypt offline |
@@ -294,7 +293,7 @@ FARPROC resolve(DWORD hash) {
 ### 7.3 Common Hash Algorithms
 
 | Name | Algorithm | Used By |
-|---|---|---|
+| --- | --- | --- |
 | ROR13 | `hash = (hash >> 13 \| hash << 19) + char` | Metasploit shellcode |
 | djb2 | `hash = hash * 33 + char` | Various malware |
 | CRC32 | Standard CRC32 of function name | Sophisticated packers |
@@ -307,7 +306,7 @@ FARPROC resolve(DWORD hash) {
 ### 8.1 Techniques
 
 | Trick | Mechanism | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Overlapping instructions | `jmp $+2; db 0xE8` (fake call prefix) | Manual re-analysis from correct offset |
 | Misaligned jumps | Jump into middle of multi-byte instruction | Force IDA to re-analyze at target |
 | Conditional jump pair | `jz $+5; jnz $+3` (always jumps, confuses linear disasm) | Convert to unconditional jmp |
@@ -380,7 +379,7 @@ Obfuscated binary — how to approach?
 ## 10. TOOLBOX
 
 | Tool | Purpose | Best For |
-|---|---|---|
+| --- | --- | --- |
 | IDA Pro + Hex-Rays | Disassembly, decompilation, scripting | All-around analysis |
 | Ghidra | Free alternative with scripting (Java/Python) | Budget-friendly RE |
 | D-810 (IDA plugin) | Automated CFF deflattening | OLLVM-style obfuscation |

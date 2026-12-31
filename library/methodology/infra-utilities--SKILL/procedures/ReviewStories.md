@@ -28,6 +28,7 @@ Fan out YAML user stories to parallel UIReviewer agents and aggregate results.
 ## Input
 
 Either:
+
 - **Specific file:** `stories/HackerNews.yaml` (or full path)
 - **All stories:** "all" — globs `stories/*.yaml`
 
@@ -46,6 +47,7 @@ Glob: stories/*.yaml
 ### 2. Parse YAML
 
 For each `.yaml` file:
+
 - Extract `name`, `url`, and `stories[]` array
 - Each story in the array becomes one UIReviewer dispatch
 

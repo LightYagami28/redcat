@@ -123,7 +123,7 @@ if [ -x "$(command -v netstat)" ]; then $cmd | awk '{print $NF}' | grep -v '[[:l
 
 ### Atomic Test 4: System Network Configuration Discovery (TrickBot Style)
 
-Identify network configuration information as seen by Trickbot and described here https://www.sneakymonkey.net/2019/10/29/trickbot-analysis-part-ii/
+Identify network configuration information as seen by Trickbot and described here <https://www.sneakymonkey.net/2019/10/29/trickbot-analysis-part-ii/>
 
 Upon successful execution, cmd.exe will spawn `ipconfig /all`, `net config workstation`, `net view /all /domain`, `nltest /domain_trusts`. Output will be via stdout.
 
@@ -139,7 +139,7 @@ nltest /domain_trusts
 ### Atomic Test 5: List Open Egress Ports
 
 This is to test for what ports are open outbound. The technique used was taken from the following blog:
-https://www.blackhillsinfosec.com/poking-holes-in-the-firewall-egress-testing-with-allports-exposed/
+<https://www.blackhillsinfosec.com/poking-holes-in-the-firewall-egress-testing-with-allports-exposed/>
 
 Upon successful execution, powershell will read top-128.txt (ports) and contact each port to confirm if open or not. Output will be to Desktop\open-ports.txt.
 
@@ -210,7 +210,7 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Mandiant APT41 Global Intrusion ](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
+- [Mandiant APT41 Global Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
 - [Trellix Rnasomhouse 2024](https://www.trellix.com/en-au/blogs/research/ransomhouse-am-see/)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
 - [Atomic Red Team - T1016](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1016)

@@ -15,7 +15,7 @@ Manages test credentials for bug bounty engagements. Handles read/write/use of c
 ## Credential File Location
 
 | Environment | Path |
-| ---|---|
+| --- | --- |
 | Workspace (canonical) | `${user_config.workspace}/config/credentials.json` |
 | Local testing / validation | `./credentials.json` in current working directory |
 
@@ -51,7 +51,7 @@ If validation fails, report specific error and ask user to correct.
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ---|---|---|
+| --- | --- | --- |
 | No credential file found on VM | Prompt user for credentials and create file | [credential-format-spec.md](references/credential-format-spec.md) |
 | Credential file exists and valid | Read and select appropriate account for task | [credential-format-spec.md](references/credential-format-spec.md) |
 | Target login requires MFA/TOTP | `openhunt totp gen <label>` — code from account's `otp_secret`/`otp_uri` | [credential-format-spec.md](references/credential-format-spec.md) |
@@ -165,7 +165,7 @@ openhunt totp add <label> --secret "<base32>"          # default 6/30/SHA1
 Match account to test scenario:
 
 | Test Scenario | Account Selection |
-|---|---|
+| --- | --- |
 | General vulnerability testing | `primary-tester` or first account in list |
 | Admin panel / admin-only features | Account with `role: "admin"` |
 | Privilege escalation (vertical) | Compare `admin` vs `member` or `free` accounts |
@@ -193,7 +193,7 @@ Do NOT store session tokens in credential file. Sessions ephemeral, managed by C
 ## Tool Usage
 
 | Tool | When to Use |
-|---|---|
+| --- | --- |
 | `Read` | Read credential file contents |
 | `Write` | Create or fully replace credential file |
 | `Edit` | Update specific fields in existing credential file |

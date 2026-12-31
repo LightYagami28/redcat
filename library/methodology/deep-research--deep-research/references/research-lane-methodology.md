@@ -5,6 +5,7 @@
 ### Lane 1: Exploit Intelligence
 
 **Primary queries:**
+
 ```
 "[TECHNOLOGY] CVE exploit"
 "[TECHNOLOGY] security vulnerability"
@@ -12,6 +13,7 @@
 ```
 
 **Secondary queries:**
+
 ```
 site:exploit-db.com "[TECHNOLOGY]"
 site:github.com nuclei-templates "[TECHNOLOGY]"
@@ -20,6 +22,7 @@ site:github.com nuclei-templates "[TECHNOLOGY]"
 ```
 
 **What to extract:**
+
 - CVE ID, CVSS score, affected version range
 - PoC availability and location (GitHub, exploit-db)
 - Patch version (is target version still vulnerable?)
@@ -28,6 +31,7 @@ site:github.com nuclei-templates "[TECHNOLOGY]"
 ### Lane 2: RFC & Specification
 
 **Primary queries:**
+
 ```
 "[PROTOCOL] RFC edge cases security"
 "[TECHNOLOGY] [PROTOCOL] implementation pitfalls"
@@ -35,6 +39,7 @@ site:github.com nuclei-templates "[TECHNOLOGY]"
 ```
 
 **Secondary queries:**
+
 ```
 "[TECHNOLOGY] [PROTOCOL] non-compliant"
 RFC [NUMBER] security considerations
@@ -42,6 +47,7 @@ RFC [NUMBER] security considerations
 ```
 
 **What to extract:**
+
 - Specific RFC section numbers with MUST/SHOULD requirements
 - Common implementation shortcuts
 - Optional security features deployments commonly omit
@@ -50,6 +56,7 @@ RFC [NUMBER] security considerations
 ### Lane 3: Vendor Documentation
 
 **Primary queries:**
+
 ```
 "[TECHNOLOGY] documentation API reference"
 "[TECHNOLOGY] security hardening guide"
@@ -58,6 +65,7 @@ RFC [NUMBER] security considerations
 ```
 
 **Secondary queries:**
+
 ```
 site:[vendor-domain] "[TECHNOLOGY]" security
 "[TECHNOLOGY]" changelog security fix [YEAR]
@@ -66,6 +74,7 @@ site:[vendor-domain] "[TECHNOLOGY]" security
 ```
 
 **What to extract:**
+
 - Complete list of documented API endpoints (admin, config, health, debug)
 - Default values for security-relevant settings
 - Hardening guide recommendations (each = default-insecure behavior)
@@ -74,6 +83,7 @@ site:[vendor-domain] "[TECHNOLOGY]" security
 ### Lane 4: Prior Disclosures
 
 **Primary queries:**
+
 ```
 site:hackerone.com "[TECHNOLOGY]" disclosed
 "[TECHNOLOGY]" bug bounty writeup
@@ -82,6 +92,7 @@ site:hackerone.com "[TECHNOLOGY]" disclosed
 ```
 
 **Secondary queries:**
+
 ```
 "[TECHNOLOGY]" DEF CON OR "Black Hat" OR BSides
 "[TECHNOLOGY]" IDOR OR "access control" OR "auth bypass"
@@ -89,6 +100,7 @@ site:hackerone.com "[TECHNOLOGY]" disclosed
 ```
 
 **What to extract:**
+
 - Attack pattern used (not vulnerability class)
 - Specific endpoint/feature targeted
 - Bounty amount (indicates severity and program maturity)
@@ -98,6 +110,7 @@ site:hackerone.com "[TECHNOLOGY]" disclosed
 ### Lane 5: Architecture & Internals
 
 **Primary queries:**
+
 ```
 "[TECHNOLOGY]" architecture OR "system design" OR "data flow"
 site:github.com "[TECHNOLOGY]" source code
@@ -106,6 +119,7 @@ site:github.com "[TECHNOLOGY]" source code
 ```
 
 **Secondary queries:**
+
 ```
 "[TECHNOLOGY]" trust boundary OR "service mesh"
 "[TECHNOLOGY]" dependency OR "package.json" OR "pom.xml" OR "go.mod"
@@ -113,6 +127,7 @@ site:github.com "[TECHNOLOGY]" source code
 ```
 
 **What to extract:**
+
 - Component diagram (what talks to what)
 - Trust boundaries (where one component trusts another's output)
 - Extension points (plugin hooks, webhooks, custom script execution)
@@ -122,7 +137,7 @@ site:github.com "[TECHNOLOGY]" source code
 ## Handling Research Failures
 
 | Failure Mode | Response |
-|-------------|----------|
+| ------------- | ---------- |
 | Lane returns nothing | Note gap explicitly — "No CVEs found" is useful intelligence |
 | Lane returns only old results (>2 years) | Flag staleness risk |
 | Lane returns conflicting information | Include both with sources |
@@ -132,7 +147,7 @@ site:github.com "[TECHNOLOGY]" source code
 ## Source Credibility Ranking
 
 | Source | Credibility | Why |
-|--------|------------|-----|
+| -------- | ------------ | ----- |
 | CVE database (NVD, MITRE) | Highest | Verified, assigned, tracked |
 | Vendor security advisory | High | First-party acknowledgment |
 | RFC specification | High | Authoritative standard |

@@ -28,7 +28,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
    - **5 个 `__rap_*` 全局**: `__rap_hijack_installed__` / `__rap_app_id__` ("xhs-pc-web") / `__rap_report__` / `__rap_last_sign_cost__` (ms) / `__rap_last_transform_cost__`
 3. Phase 1 触发搜索 -> reqid=596 (2026-06-10) 抓到完整 request headers (4 个签名头 + 完整 cookie 链)
 4. Phase 2 _webmsxyw 实测调用 -> 返回 `{X-s: "XYW_eyJzaWduU3ZuIjoiNTYi...", X-t: <ts>}` (XYW_ 前缀, signSvn:56, signType:x2 完整结构)
-   - 对比生产抓包 XYS_-> _webmsxyw 是 decoy 路径 (但**单独调有完整 sign payload**, 可能 SDK/老接口兼容用, 后端是否接受待验证)
+   - 对比生产抓包 XYS_->_webmsxyw 是 decoy 路径 (但**单独调有完整 sign payload**, 可能 SDK/老接口兼容用, 后端是否接受待验证)
 5. Phase 2 探针精确化 (Rule 36):
    - `String(XHR.prototype.send)` = **137 字符全是 `_sabo_*`** trampoline
    - `String(window.fetch)` = 跟 send **完全一致** (同一 trampoline)
@@ -60,7 +60,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 ## 签名字段映射表 (v1.5 实测填充)
 
 | Header | 字段 | 来源 | 实测值 (sample-596) | 动态性 | 失效信号 |
-| ---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | x-t | (整体) | Date.now() 毫秒 | 1781053952245 | 动 | 时区/时钟漂移 |
 | x-s | 前缀 4B | hardcoded | `"XYS_"` | 静 | SDK 灰度切到 XYW_ |
 | x-s | 主体 ~280B base64 | Sanji 接管的 XHR.send (走 `_sabo_d156d` -> mns2) | `2UQhPsHC...` | 动 | 算法升级 |
@@ -76,7 +76,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 由 Phase 0 评估 + Phase 4 Step 1 部分逆推 (待 Step 1 完成后用 `property_access_hook` 全量 trace 才能 100% 确认):
 
 | 输入 | 来源 | 用于 | 备注 |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | a1 | cookie | x-s-common 主体 | 设备指纹种子 |
 | webId | cookie | x-s-common 主体 | 同上 |
 | xsecappid | cookie | header 直传 | `"xhs-pc-web"` 静态 |
@@ -114,7 +114,7 @@ python main.py 成都咖啡
 **Step 1 攻击顺序** (由易到难, 第一个跑通的就 STOP):
 
 | 顺序 | 目标 | 难度 | 估时 | 工具 | 出口 |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | mnsv2 (`_0x*` 静态混淆 261B) | ★ | < 2h | webcrack / de4js | 直接还原成可读 JS |
 | 2 | _webmsxyw (`_ace_*` trampoline 163B + closure) | ★★ | 3-5h | babel AST 抠整段 | 装到 sign-source.js, 测 XYW_ 路径 |
 | 3 | **测试 XYW_ 路径** | — | 30min | curl + 真 cookie | 若后端接受 → STOP |
@@ -125,7 +125,7 @@ python main.py 成都咖啡
 ## 抓包样本
 
 | reqid | 时间戳 | 关键词 | x-s head | 备注 |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 574 | 1781018840372 | 成都咖啡 | XYS_2UQ...PAZ... | Phase 1 基础对比 |
 | 637 | 1781018841197 | 成都咖啡 | XYS_2UQ...P/Z... | 825ms 后重发 |
 | 596 | 1781053952245 | 成都咖啡 | XYS_2UQ...JdPI... | Phase 4 dump session 抓的, headers 完整 + x-rap-param |

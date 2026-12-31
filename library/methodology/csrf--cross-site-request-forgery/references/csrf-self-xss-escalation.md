@@ -44,6 +44,7 @@ Four escalation variants:
 Edit-profile lacks CSRF. Self-XSS in display name (JS string context, single-quote breakout).
 
 **Payload:**
+
 ```
 Victim'-alert(document.cookie)-'
 ```
@@ -69,6 +70,7 @@ Victim'-alert(document.cookie)-'
 Upload endpoint reflects filename in response without HTML sanitization. CSRF missing → attacker forces victim's browser to upload malicious filename.
 
 **Payload filenames:**
+
 ```
 <img src=x onerror=alert(document.domain)>.csv
 "><script>alert(document.domain)</script>.png
@@ -186,7 +188,7 @@ Origin check only validates domain — XSS on trusted domain bypasses it.
 ## Severity Escalation Table
 
 | Bugs Found | Standalone | Combined |
-| ---|---|---|
+| --- | --- | --- |
 | Self-XSS only | Info | Info |
 | CSRF on login only | Low | Low |
 | CSRF on creation/upload only | Low | Low |
@@ -208,7 +210,7 @@ Origin check only validates domain — XSS on trusted domain bypasses it.
 ### Remediation
 
 | Issue | Fix |
-| ---|---|
+| --- | --- |
 | CSRF on login | Validate `Origin`/`Referer`; add CSRF token to login form |
 | CSRF on state-changing endpoints | Standard CSRF token required |
 | CSRF on file upload | CSRF token required; reject multipart without valid token |

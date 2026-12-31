@@ -76,11 +76,13 @@ Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`
 ### Browser-specific variants
 
 **Firefox only:**
+
 ```html
 <base href=a:abc><a id=x href="Firefox<>">
 ```
 
 **Chrome only:**
+
 ```html
 <base href="a://Clobbered<>"><a id=x name=x><a id=x name=xyz href=123>
 ```
@@ -97,7 +99,7 @@ Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`
 ## Tools
 
 | Tool | Description |
-|------|-------------|
+| ------ | ------------- |
 | [domclob.xyz](https://domclob.xyz/domc_markups/list) | Payload list (SoheilKhodayari/DOMClobbering) |
 | [Dom-Explorer](https://github.com/yeswehack/Dom-Explorer) | HTML parser/sanitizer testing for bypass payloads |
 | [DOM Invader (Caido)](https://portswigger.net/burp/documentation/desktop/tools/dom-invader/dom-clobbering) | Automated clobberable sink detection via canary injection |

@@ -31,7 +31,7 @@ brew install tcpdump
 ## Core Flags Reference
 
 | Flag | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `-i <iface>` | Interface to capture on |
 | `-r <file>` | Read from PCAP file (instead of live capture) |
 | `-w <file>` | Write captured packets to PCAP file |
@@ -317,7 +317,7 @@ grep -i "interesting_string" capture.txt
 ## Integration
 
 | Tool | Use case |
-|------|---------|
+| ------ | --------- |
 | `wireshark` / `tshark` | Deep protocol dissection, file extraction, stream following |
 | `zeek` | Convert PCAP to structured logs (dns.log, http.log, etc.) |
 | `strings` | Quick string extraction from raw PCAP |

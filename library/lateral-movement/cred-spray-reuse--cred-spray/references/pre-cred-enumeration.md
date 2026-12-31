@@ -64,7 +64,7 @@ rpcclient -U '' -N <DC_IP>
 ### Guest 账户 vs Null Session
 
 | 特性 | Null Session | Guest 账户 |
-|------|-------------|-----------|
+| ------ | ------------- | ----------- |
 | 身份 | 完全匿名 (ANONYMOUS LOGON) | Guest 用户 SID |
 | 认证方式 | 空用户名 + 空密码 | `Guest` + 空密码 |
 | 权限级别 | 最低，仅 SAMR 查询 | 稍高，可能访问共享 |
@@ -79,7 +79,7 @@ netexec smb <DC_IP> -u 'Guest' -p ''
 ### RestrictAnonymous 注册表影响
 
 | 值 | 效果 |
-| ----|------|
+| ---- | ------ |
 | 0 | 允许匿名枚举 SAM 账户和共享 |
 | 1 | 禁止匿名枚举 SAM 账户，但允许 SID 转换 |
 | 2 | 完全禁止匿名访问 (最严格) |
@@ -89,6 +89,7 @@ netexec smb <DC_IP> -u 'Guest' -p ''
 ### 检测事件
 
 Null Session 枚举产生:
+
 - **Event ID 4624**: 匿名登录成功 (Logon Type 3)
 - **Event ID 4672**: 特权分配 (若有)
 - 网络流量中可见 SAMR 请求
@@ -167,7 +168,7 @@ john --wordlist=/usr/share/wordlists/rockyou.txt asrep_hashes.txt
 ### 与 Kerberoasting 区别
 
 | 特性 | ASREPRoasting | Kerberoasting |
-|------|---------------|---------------|
+| ------ | --------------- | --------------- |
 | 目标 | 禁用预认证的用户 | 有 SPN 的服务账户 |
 | 请求类型 | AS-REQ (TGT) | TGS-REQ (ST) |
 | 需要认证 | 否 | 是 (需要有效 TGT) |
@@ -191,6 +192,7 @@ enum4linux -P <DC_IP>
 ```
 
 关键参数:
+
 ```
 Minimum password length: 7
 Account lockout threshold: 5       <-- 5 次失败后锁定
@@ -212,7 +214,7 @@ split -l 100 valid_users.txt batch_
 ### 候选密码模式
 
 | 类型 | 示例 |
-|------|------|
+| ------ | ------ |
 | 季节 + 年份 | `Summer2025!`, `Winter2025!`, `Spring2025!` |
 | 公司名 + 年份 | `<Company>2025!`, `<Company>@123` |
 | 通用弱密码 | `Welcome1`, `Password1`, `P@ssw0rd`, `Changeme1` |
@@ -237,7 +239,7 @@ kerbrute passwordspray --dc <DC_IP> -d <DOMAIN> valid_users.txt '<PASSWORD>' --d
 ## Kerbrute vs NetExec 对比
 
 | 特性 | Kerbrute | NetExec (SMB) |
-|------|----------|---------------|
+| ------ | ---------- | --------------- |
 | 协议 | Kerberos (88) | SMB (445) |
 | 失败日志 | Event 4768 (TGT 请求) | Event 4625 (登录失败) |
 | 锁定触发 | 不触发 | 触发 |
@@ -252,7 +254,7 @@ kerbrute passwordspray --dc <DC_IP> -d <DOMAIN> valid_users.txt '<PASSWORD>' --d
 ## 检测规避总结
 
 | 行为 | SMB 认证 | Kerberos 认证 |
-|------|----------|---------------|
+| ------ | ---------- | --------------- |
 | 登录失败 | Event 4625 | Event 4768 (正常流量) |
 | 锁定计数 | 累加 | 不累加 |
 | SIEM 告警 | 容易触发 (多个 4625) | 不易触发 |

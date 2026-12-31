@@ -64,6 +64,7 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 ## Reconnaissance
 
 **Enumerate Surfaces**
+
 ```
 /rest/v1/<table>
 /rest/v1/rpc/<fn>
@@ -94,6 +95,7 @@ Enable RLS on every non-public table; absence or "permit-all" policies → bulk 
 - Complex joins where policy is applied after filters, enabling inference via counts
 
 **Tests**
+
 ```bash
 # Compare row counts for two users
 GET /rest/v1/<table>?select=*&Prefer=count=exact
@@ -123,6 +125,7 @@ POST /rest/v1/<table> with foreign owner_id
 - `Accept-Profile`/`Content-Profile` — select schema
 
 **IDOR Patterns**
+
 ```
 /rest/v1/<table>?select=*&id=eq.<other_id>
 /rest/v1/<table>?select=*&slug=eq.<other_slug>
@@ -145,6 +148,7 @@ RPC endpoints map to SQL functions. `SECURITY DEFINER` bypasses RLS unless caref
 - Trusting client-supplied `user_id`/`tenant_id` rather than `auth.uid()`
 
 **Tests**
+
 ```bash
 # Call as different users with foreign IDs
 POST /rest/v1/rpc/<fn> {"user_id": "<foreign_id>"}
@@ -152,6 +156,7 @@ POST /rest/v1/rpc/<fn> {"user_id": "<foreign_id>"}
 # Remove JWT entirely
 Authorization: Bearer <anon_token>
 ```
+
 Verify functions perform explicit ownership/tenant checks inside SQL.
 
 ### Storage
@@ -161,6 +166,7 @@ Verify functions perform explicit ownership/tenant checks inside SQL.
 - Public vs private; objects in `storage.objects` with RLS-like policies
 
 **Misconfigurations**
+
 ```bash
 # Public bucket with sensitive data
 GET /storage/v1/object/public/<bucket>/<path>
@@ -200,11 +206,13 @@ GET /storage/v1/object/list/<bucket>?prefix=
 **Endpoint**: `/graphql/v1` using pg_graphql with RLS
 
 **Risks**
+
 - Introspection reveals schema relations
 - Overfetch via nested relations where resolvers skip per-row ownership checks
 - Global node IDs leaked and reusable via different viewers
 
 **Tests**
+
 - Compare REST vs GraphQL responses for same principal and query shape
 - Query deep nested fields; verify RLS holds at each edge
 
@@ -213,15 +221,18 @@ GET /storage/v1/object/list/<bucket>?prefix=
 GoTrue issues JWTs with claims (`sub=uid`, `role`, `aud=authenticated`).
 
 **Verification Requirements**
+
 - Issuer, audience, expiration, signature, tenant context
 
 **Pitfalls**
+
 - Storing tokens in localStorage → XSS exfiltration
 - Treating `apikey` as identity (it's project-scoped, not user identity)
 - Exposing `service_role` key in client bundle or Edge Function responses
 - Refresh token mismanagement leading to long-lived sessions beyond intended TTL
 
 **Tests**
+
 - Replay tokens across services; check audience/issuer pinning
 - Try downgraded tokens (expired/other audience) against custom endpoints
 
@@ -230,11 +241,13 @@ GoTrue issues JWTs with claims (`sub=uid`, `role`, `aud=authenticated`).
 Deno-based functions often initialize Supabase client with `service_role`.
 
 **Risks**
+
 - Trusting Authorization/apikey headers without verifying JWT against issuer/audience
 - CORS: wildcard origins with credentials; reflected Authorization in responses
 - SSRF via fetch; secrets exposed via error traces or logs
 
 **Tests**
+
 - Call functions with and without Authorization; compare behavior
 - Try foreign resource IDs in payloads; verify server re-derives user/tenant from JWT
 - Attempt to reach internal endpoints (metadata services) via function fetch
@@ -244,6 +257,7 @@ Deno-based functions often initialize Supabase client with `service_role`.
 Ensure every query joins or filters by `tenant_id`/`org_id` derived from JWT context, not client input.
 
 **Tests**
+
 - Change subdomain/header/path tenant selectors while keeping JWT tenant constant
 - Export/report endpoints: confirm queries execute under caller scope
 

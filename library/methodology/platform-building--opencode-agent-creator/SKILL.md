@@ -40,7 +40,7 @@ Internalize this first — it is why the architecture looks the way it does.
 Pick the topology by what the work needs (full catalog + native-support status: [references/multi-agent-topologies.md](references/multi-agent-topologies.md)):
 
 | Topology | Shape | OpenCode support |
-| ---|---|---|
+| --- | --- | --- |
 | **Subagent** | one specialist invoked by a primary or `@mention` | native (`mode: subagent`) |
 | **Supervisor / hierarchical** | one primary plans → dispatches specialists, synthesizes | **native, recommended** (`task` tool + `permission.task`) |
 | **Swarm / parallel** | primary fans out many `task` calls at once (dependency-batched) | native; synchronous unless background (experimental/plugin) |
@@ -79,7 +79,7 @@ Keep each subagent to **one bounded question with one deliverable**. If you cann
 ### 5. Assign models by tier (cost routing)
 
 | Tier | Agent(s) | Model class | Rationale |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | Brain | supervisor | strongest available, or leave `model` unset to inherit the user's `/models` pick | only agent worth premium tokens |
 | Specialist | domain subagents | capable mid model with strong tool-calling | real reasoning + tool use |
 | Utility | helper subagents | free/cheap models | bulk work at ~zero cost |
@@ -89,6 +89,7 @@ Model id is always `provider/model-id` (e.g. `github-copilot/gpt-5.4`, `opencode
 ### 6. Wire permissions and the no-cascade guard
 
 - **Supervisor** — whitelist only its roster so unrelated agents vanish from its Task tool (last matching rule wins; put `*` first):
+
   ```yaml
   permission:
     task:

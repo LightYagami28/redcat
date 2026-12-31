@@ -74,7 +74,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: ICMP C2
 
 This will attempt to start C2 Session Using ICMP. For information on how to set up the listener
-refer to the following blog: https://www.blackhillsinfosec.com/how-to-c2-over-icmp/
+refer to the following blog: <https://www.blackhillsinfosec.com/how-to-c2-over-icmp/>
 
 **Supported Platforms:** windows
 

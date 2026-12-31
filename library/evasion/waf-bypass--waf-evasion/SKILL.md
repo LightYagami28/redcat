@@ -15,7 +15,7 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 ### Identifying WAF Presence
 
 | Signal | WAF Vendor | Notes |
-|--------|-----------|-------|
+| -------- | ----------- | ------- |
 | `cf-ray` header, `__cfduid`/`__cf_bm` cookies, Cloudflare error page | Cloudflare | Most common; free/pro/business/enterprise tiers have different limits |
 | `x-amzn-RequestId`, AWS-formatted 403 page | AWS WAF | Default body inspection limit 8KB — body padding highly effective |
 | `AkamaiGHost` header, Akamai reference ID in error | Akamai | Chunked TE and Content-Type manipulation effective |
@@ -37,7 +37,7 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Path segment reflected into URL / file path (CSPT, traversal, LFI, SSRF) | **Try first**: `%2f%2e%09%2e%5c` — tab between dots fools WAF depth calc; parsers normalise to `../` | [waf-evasion-overview.md § Priority Payload](references/waf-evasion-overview.md) |
 | POST/PUT/PATCH blocked with 403 | Body padding (front-load garbage parameter to exceed inspection buffer) | [waf-evasion-overview.md § Tier 1](references/waf-evasion-overview.md) |
 | Specific keyword blocked (SELECT, UNION, script) | Case randomization + comment insertion to break keyword signatures | [waf-evasion-overview.md § Tier 3](references/waf-evasion-overview.md) |
@@ -57,7 +57,7 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 ### Advanced Bypass — Network / Stealth / GraphQL
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Same request via headless / curl / Python blocked; via real Chrome succeeds; identical headers | TLS JA3/JA4/JA4+ fingerprint mismatch — `ccurl-impersonate`, `noble-tls`, `hrequests` | [tls-ja3-ja4-fingerprint-evasion.md](references/tls-ja3-ja4-fingerprint-evasion.md) |
 | WAF rules per-SNI, backend routes per-Host (CDN + virtual hosts on shared cert) | SNI/Host split via `ccurl --connect-to <host>:<port>:<spoof_host>:<spoof_port>` | [sni-spoofing-host-bypass.md](references/sni-spoofing-host-bypass.md) |
 | Origin IP discoverable; Cloudflare in front | `ccurl --resolve target:443:<origin-ip>` direct to origin, bypass CDN entirely | [sni-spoofing-host-bypass.md](references/sni-spoofing-host-bypass.md) |
@@ -70,20 +70,22 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 1. **Detect WAF presence**: Compare responses for normal vs. payload-carrying requests. Identify vendor from response headers, cookies, error pages using Reconnaissance table above. Record WAF vendor and detection signal.
 2. **Map inspection scope**: Test which request components inspected (path, query, body, headers, cookies). Send known-bad payload in each location independently. Record which locations trigger blocks.
 3. **For path-based bugs (CSPT, traversal, LFI, SSRF) — try `%2f%2e%09%2e%5c` first**: Highest-yield single payload against WAFs. Tab byte between dots prevents WAF from recognising traversal sequence; normalising parsers collapse to `../`. Try before tier ladder. See [Priority Payload section](references/waf-evasion-overview.md).
-5. **Apply Tier 1 (Body Padding)**: For POST/PUT/PATCH, generate padding with `generate-padding.py` and prepend as first body parameter. Start at 256KB, escalate to 512KB → 1MB → 2MB. Bypasses most cloud WAFs and should ALWAYS be attempted first. See detailed instructions in [waf-evasion-overview.md § Tier 1](references/waf-evasion-overview.md).
+4. **Apply Tier 1 (Body Padding)**: For POST/PUT/PATCH, generate padding with `generate-padding.py` and prepend as first body parameter. Start at 256KB, escalate to 512KB → 1MB → 2MB. Bypasses most cloud WAFs and should ALWAYS be attempted first. See detailed instructions in [waf-evasion-overview.md § Tier 1](references/waf-evasion-overview.md).
 5. **Escalate through tiers as fits**: Default progression Tier 2 (encoding) → Tier 3 (case/comments) → Tier 4 (Content-Type) → Tier 5 (method override) → Tier 6 (chunked TE) → Tier 7 (HPP) → Tier 8 (headers) → Tier 9 (protocol). Each tier catches different WAF configurations. Order is sensible default — if you have evidence WAF is, e.g., header-based or Content-Type sensitive, jump straight to that tier. Tiers are coverage guide, not enforced sequence.
-7. **Apply vendor-specific bypass**: If WAF vendor identified in step 1, apply targeted bypass chain from [vendor-specific-bypasses.md](references/vendor-specific-bypasses.md) in parallel with generic tier progression.
-8. **Combine techniques**: If individual tiers produce partial bypass (response changes but still blocked), combine techniques. Common winning combinations:
+6. **Apply vendor-specific bypass**: If WAF vendor identified in step 1, apply targeted bypass chain from [vendor-specific-bypasses.md](references/vendor-specific-bypasses.md) in parallel with generic tier progression.
+7. **Combine techniques**: If individual tiers produce partial bypass (response changes but still blocked), combine techniques. Common winning combinations:
    - Body padding + double URL encoding
    - Chunked TE + case randomization
    - Content-Type swap + comment insertion
    - HPP + Unicode normalization
-9. **Document and report**: If bypass succeeds, document working technique and proceed with exploitation. If ALL tiers exhausted, issue `BLOCKED_BY_WAF` verdict (see Reporting section below) — do NOT issue "DENIED" or "not exploitable."
+8. **Document and report**: If bypass succeeds, document working technique and proceed with exploitation. If ALL tiers exhausted, issue `BLOCKED_BY_WAF` verdict (see Reporting section below) — do NOT issue "DENIED" or "not exploitable."
+
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. If you have target-specific knowledge — vendor identified, observed inspection scope, prior bypass that worked here, narrow ruleset — reorder, skip, or modify tiers accordingly. Hard rule is verdict (BLOCKED ≠ SECURE), not path you took to test it.
 
 ## Critical Constraint: BLOCKED ≠ SECURE
 
 **Verdicts you MUST NOT issue after WAF blocks:**
+
 - "DENIED — target is secure" (you tested WAF, not application)
 - "Not exploitable" (WAF prevented your test, not application)
 - "Confirmed not vulnerable" (WAF may mask vulnerable backend)
@@ -124,7 +126,7 @@ Inconsistencies: [Any responses suggesting backend IS vulnerable behind WAF]
 ### Advanced Bypass — Network / Stealth / GraphQL
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [tls-ja3-ja4-fingerprint-evasion.md](references/tls-ja3-ja4-fingerprint-evasion.md) | JA3/JA4/JA4+ fingerprinting, `ccurl-impersonate`, `noble-tls`, `hrequests`, JA4 vs JA3 in 2024–2026, HTTP/2 SETTINGS fingerprinting |
 | [sni-spoofing-host-bypass.md](references/sni-spoofing-host-bypass.md) | `ccurl --connect-to` SNI/Host split, per-SNI WAF + per-Host backend routing, origin IP bypass via `--resolve`, internal hostname reachability |
 | [captcha-cloudflare-turnstile-bypass.md](references/captcha-cloudflare-turnstile-bypass.md) | Turnstile / reCAPTCHA / hCaptcha — token replay, cf_clearance scrapers, sitekey-grafting, solver-service policy notes |

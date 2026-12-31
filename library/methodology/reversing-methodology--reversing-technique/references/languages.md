@@ -56,6 +56,7 @@ GoMap:      opaque pointer to runtime.hmap
 ```
 
 **In disassembly:**
+
 ```asm
 ; String comparison: RAX = ptr, RBX = len
 ; NOT null-terminated; compare (ptr, len) pairs
@@ -86,7 +87,7 @@ source /usr/local/go/src/runtime/runtime-gdb.py
 ### 1.5 Decompilation Patterns
 
 | Pattern | Go source | Disassembly signature |
-| ---|---|---|
+| --- | --- | --- |
 | `defer` | `defer f()` | `runtime.deferreturn` at function end |
 | Error return | `return value, err` | Two values in `rax`+`rbx` (or stack) at `ret` |
 | String concat | `s1 + s2` | `runtime.concatstring2` call |
@@ -120,6 +121,7 @@ nm binary | c++filt
 ```
 
 **Mangled example:**
+
 ```
 _ZN4core3fmt5Write9write_fmt17h1b3d8d8a2f3e4c5fE
 → core::fmt::Write::write_fmt
@@ -132,6 +134,7 @@ _ZN4core3fmt5Write9write_fmt17h1b3d8d8a2f3e4c5fE
 Rust malware carries its dependencies statically. Cargo registry paths in `.rodata` reveal capabilities before any code analysis.
 
 **Cargo path pattern (regex):**
+
 ```
 \.cargo[/\\]registry[/\\]src[/\\][^/]+[/\\]([\w-]+)-(\d+\.\d+\.\d+)
 ```
@@ -139,7 +142,7 @@ Rust malware carries its dependencies statically. Cargo registry paths in `.roda
 **Suspicious crate → capability table:**
 
 | Crate | Capability signal |
-| ---|---|
+| --- | --- |
 | `reqwest` / `hyper` | HTTP client / C2 communication |
 | `tokio` / `async-std` | Async runtime (concurrent exfil / C2 threads) |
 | `aes` / `chacha20` / `salsa20` | Symmetric encryption |
@@ -161,6 +164,7 @@ Rust malware carries its dependencies statically. Cargo registry paths in `.roda
 - **Buer Loader** — loader/dropper; embedded shellcode execution
 
 **Quick extraction (Python):**
+
 ```python
 import re, sys
 
@@ -185,6 +189,7 @@ Functions returning `Result` use a hidden discriminant; success is typically dis
 `None` represented as 0-filled fat pointer; `Some(x)` has the pointer set.
 
 **SIMD constant extraction (IDAPython):**
+
 ```python
 import idautils, idc
 
@@ -222,6 +227,7 @@ dis.dis(code)
 ```
 
 **Common validation pattern:**
+
 ```text
 LOAD_CONST    'expected_string'
 LOAD_GLOBAL   func
@@ -232,6 +238,7 @@ POP_JUMP_IF_FALSE fail
 ```
 
 **Even/odd index XOR pattern:**
+
 ```python
 # If disassembly shows:
 # candidate[i] ^ candidate[i+1] == expected[i//2]   for even i
@@ -248,6 +255,7 @@ for i in range(0, n-1, 2):
 **Pattern:** A modified Python interpreter remaps opcode values. `LOAD_CONST` may be 0x84 instead of the standard 0x64, making standard `dis` output nonsense.
 
 **Recovery:**
+
 ```python
 import dis
 
@@ -271,7 +279,7 @@ for i, b in enumerate(patched):
 **Tools by Python version:**
 
 | Python version | Decompiler |
-|---|---|
+| --- | --- |
 | 2.x – 3.8 | `uncompyle6` |
 | 3.9+ | `pycdc` (maintained fork) |
 | All (disassemble only) | `dis.dis` from matching Python |
@@ -291,6 +299,7 @@ Pyarmor 8/9 encrypts `.pyc` with a native extension (`pyarmor_runtime`). Static 
 ```
 
 **If tool fails:** Hook `marshal.loads` at runtime:
+
 ```bash
 python3 -c "
 import marshal, builtins
@@ -323,6 +332,7 @@ ls -la PYZ-00.pyz_extracted/   # All bundled modules
 ```
 
 After extraction, decompile with `pycdc` (Python 3.9+) or `uncompyle6` (2.x–3.8):
+
 ```bash
 pycdc entry_point.pyc          # C++ binary from https://github.com/zrax/pycdc
 pycdas entry_point.pyc         # disassembler variant when decompilation fails
@@ -371,6 +381,7 @@ Use `dotnet-rev.md` for the main `.NET` reversing workflow. This section keeps o
 - No `.NET` metadata in `GameAssembly.dll` without extraction
 
 **Extraction workflow:**
+
 ```bash
 # Il2CppDumper: extract class structure + method signatures
 ./Il2CppDumper GameAssembly.dll global-metadata.dat output/
@@ -384,6 +395,7 @@ Use `dotnet-rev.md` for the main `.NET` reversing workflow. This section keeps o
 ```
 
 **Encrypted metadata detection:**
+
 ```python
 with open('global-metadata.dat', 'rb') as f:
     magic = f.read(4)
@@ -392,6 +404,7 @@ if magic != b'\xAF\x1B\xB1\xFA':
 ```
 
 **Key derivation for some Unity DRM implementations:**
+
 ```python
 import hashlib
 company_name = "MyCompany"
@@ -432,6 +445,7 @@ java -jar abc-decompiler-<version>.jar app_extracted/modules.abc
 **Pattern:** Encryption is applied independently per byte (no diffusion across output bytes). Changing one input byte changes exactly one output byte.
 
 **Detection:**
+
 ```python
 import subprocess
 
@@ -453,6 +467,7 @@ print(f"Changing input[0] changes output bytes: {diffs}")
 ```
 
 **Recovery:**
+
 ```python
 recovered = bytearray(32)
 for pos in range(32):
@@ -495,6 +510,7 @@ decrypted.save('decrypted.png')
 ```
 
 **Extension to per-row key:**
+
 ```python
 keys = []
 for row in range(img.shape[0]):
@@ -662,10 +678,10 @@ strings binary | grep -iE "Execute\(|Eval\(|ExecuteGlobal"
 ### 7.2 Common obfuscation patterns
 
 | Pattern | VBScript | JScript |
-|---|---|---|
+| --- | --- | --- |
 | String concatenation split | `"htt" & "ps://"` | `"htt" + "ps://"` |
 | Chr() encoding | `Chr(104) & Chr(116) & Chr(116)` | `String.fromCharCode(104,116,116)` |
-| Reversed + reconstructed | `StrReverse("...") ` | `[...s].reverse().join('')` |
+| Reversed + reconstructed | `StrReverse("...")` | `[...s].reverse().join('')` |
 | Base64 | `certutil -decode` / `ADODB.Stream` | `atob(...)` |
 | eval/Execute packer | `Execute(decoded_string)` | `eval(decoded_string)` |
 
@@ -674,6 +690,7 @@ strings binary | grep -iE "Execute\(|Eval\(|ExecuteGlobal"
 **Option A — Replace Execute/Eval with a logger (safest)**
 
 For VBScript: replace `Execute(...)` with `MsgBox(...)` or `WScript.Echo(...)`:
+
 ```vbs
 ' Original (dangerous):
 Execute(Shell_Code_String)
@@ -687,6 +704,7 @@ Run under `cscript /nologo script.vbs` in a VM — output is the decoded next st
 **Option B — WScript.Echo instrumentation**
 
 Insert echo calls at each decode step:
+
 ```vbs
 Dim s : s = decode_function(encoded_blob)
 WScript.Echo "Decoded: " & s
@@ -717,11 +735,13 @@ synchrony clean.js       # writes clean.cleaned.js beside the input
 ### 7.4 Extracting embedded payloads
 
 VBScript/JScript droppers often decode a second-stage payload (shellcode, PE, PowerShell):
+
 - `ADODB.Stream` + `Chr()` decoding → binary file written to disk
 - `PowerShell.Run` / `shell.exec "powershell -enc ..."` → encoded PS command
 - `GetObject("script:http://...")` → remote script fetch (look for URL in strings)
 
 **Extract the PS command:**
+
 ```bash
 # Decode base64 PS payload
 echo "<base64>" | base64 -d | iconv -f utf-16le -t utf-8

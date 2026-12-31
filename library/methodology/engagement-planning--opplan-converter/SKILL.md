@@ -44,7 +44,7 @@ See `references/objective-templates.md` for recon-phase templates and `reference
 **Phase → Sub-Agent Routing:**
 
 | Phase | Sub-Agent | MITRE Tactics |
-|-------|-----------|---------------|
+| ------- | ----------- | --------------- |
 | recon | recon | TA0043 Reconnaissance |
 | initial-access | exploit | TA0001 Initial Access, TA0002 Execution |
 | post-exploit | postexploit | TA0003-TA0009 (Persistence thru Collection) |
@@ -64,6 +64,7 @@ Beyond these, add criteria specific to what the objective accomplishes. Every cr
 ### Step 4: Assign Metadata
 
 For each objective:
+
 - **priority** — Sequential, respects kill chain ordering and dependencies
 - **mitre** — List of MITRE ATT&CK technique IDs (e.g. ["T1190", "T1059.004"])
 - **opsec** — OPSEC level: loud, standard, careful, quiet, silent

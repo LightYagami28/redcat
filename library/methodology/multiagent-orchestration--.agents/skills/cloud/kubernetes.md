@@ -44,6 +44,7 @@ Kubernetes clusters expose a large attack surface through their API server, kube
 - Roles that grant `escalate`, `bind`, or `impersonate` verbs
 
 **Test:**
+
 ```
 kubectl auth can-i --list
 kubectl auth can-i create pods --as=system:serviceaccount:default:default
@@ -59,6 +60,7 @@ kubectl get clusterrolebindings -o json | jq '.items[] | select(.subjects[]?.nam
 - Metrics endpoints (`/metrics`, `/debug/pprof`) leaking internal state
 
 **Test:**
+
 ```
 curl -sk https://<api-server>:6443/api/v1/namespaces
 curl -s http://<node-ip>:10255/pods
@@ -75,6 +77,7 @@ curl -s http://<node-ip>:10255/metrics
 - Writable `hostPath` mounts to `/`, `/etc`, or `/var/run`
 
 **Test:**
+
 ```
 # Check if running privileged
 cat /proc/1/status | grep -i cap
@@ -99,6 +102,7 @@ sh -c 'echo $$ > /tmp/cgrp/x/cgroup.procs'
 - DNS (port 53 UDP/TCP) often exempted from egress rules, enabling DNS tunneling
 
 **Test:**
+
 ```
 kubectl get networkpolicies --all-namespaces
 # From inside a pod, test lateral reach
@@ -116,6 +120,7 @@ nslookup attacker.com
 - Helm release secrets containing full chart values with credentials
 
 **Test:**
+
 ```
 kubectl get secrets --all-namespaces -o json | jq '.items[].metadata.name'
 kubectl get secret <name> -o json | jq '.data | map_values(@base64d)'
@@ -132,6 +137,7 @@ cat /var/run/secrets/kubernetes.io/serviceaccount/token
 - Missing `seccompProfile` or AppArmor annotations
 
 **Test:**
+
 ```
 kubectl get pods -o json | jq '.items[].spec.containers[].securityContext'
 kubectl get pods -o json | jq '.items[] | select(.spec.containers[].securityContext.privileged == true) | .metadata.name'
@@ -146,6 +152,7 @@ kubectl get pods -o json | jq '.items[] | select(.spec.containers[].securityCont
 - CI/CD pipelines with broad cluster access and no image scanning
 
 **Test:**
+
 ```
 kubectl get pods -o json | jq '.items[].spec.containers[].image' | grep -v '@sha256'
 kubectl get pods -o json | jq '.items[].spec.containers[].image' | grep ':latest'

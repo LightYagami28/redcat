@@ -9,7 +9,7 @@ Live credential spray against an authentication endpoint. **The most dangerous t
 ## Modes
 
 | Mode | Use case | Engine |
-| ---|---|---|
+| --- | --- | --- |
 | `http-form` | Custom login page (POST username/password) | Built-in Python + urllib |
 | `oauth` | OAuth password grant (`grant_type=password`) | Built-in Python + urllib |
 | `o365` | Microsoft 365 / Azure AD | `trevorspray` |
@@ -65,7 +65,7 @@ If `--continue-on-hit` is NOT set, spray stops at the first valid credentials.
 ## Rate limiting
 
 | Flag | Default | Effect |
-|---|---|---|
+| --- | --- | --- |
 | `--delay <sec>` | 1800 (30 min) | Sleep between rounds |
 | `--jitter <sec>` | 60 | Random ±jitter added to each delay |
 | `--aggressive` | off | Sets delay=60, jitter=10 (fast spray — use only when you have explicit permission and rate-limit allowance) |

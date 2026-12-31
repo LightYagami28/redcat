@@ -33,6 +33,7 @@ Cobalt Strike（CS）是商业化红队 C2 框架，采用 C/S 架构实现多�
 ```
 
 **部署决策：**
+
 - 生产环境必须指定 Malleable C2 Profile，默认流量特征已被各大安全产品标记
 - 建议使用 c2lint 工具验证 Profile 有效性：`./c2lint <profile>`
 
@@ -105,7 +106,7 @@ Payload 类型选择：
 ### Payload 格式生成
 
 | 路径 | 生成物 | 用途 |
-|------|--------|------|
+| ------ | -------- | ------ |
 | Packages → HTML Application | .hta 文件 | 钓鱼落地执行 |
 | Packages → MS Office Macro | VBA 宏代码 | 嵌入 Office 文档 |
 | Packages → Payload Generator | 多语言 Payload | 自定义免杀加载器 |
@@ -230,6 +231,7 @@ net dclist                    # 域控列表
 ```
 
 **Mimikatz 执行模式：**
+
 - `mimikatz <command>` — 当前权限执行
 - `mimikatz !<command>` — 强制提升到 SYSTEM 执行
 - `mimikatz @<command>` — 使用当前 Beacon 令牌执行
@@ -320,6 +322,7 @@ http-post {
 ```
 
 **关键配置项：**
+
 - `sleeptime` + `jitter` — 控制通信频率和随机性
 - `spawnto` — 指定 spawn/inject 使用的进程（避免 rundll32.exe）
 - `set host_stage "false"` — 禁用 staging（防止 Stager 被扫描发现）
@@ -357,7 +360,7 @@ ppid <合法进程PID>
 ## 速查：最常用 Beacon 命令
 
 | 命令 | 说明 |
-|------|------|
+| ------ | ------ |
 | `sleep <秒> [抖动%]` | 设置回连间隔和抖动 |
 | `shell <命令>` | 通过 cmd.exe 执行命令 |
 | `powershell <命令>` | 通过 powershell.exe 执行 |

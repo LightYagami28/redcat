@@ -164,7 +164,6 @@ For staged browser work, continue into `references/browser-js-signing-workflow.m
 For Android external URL testing, continue into `references/android-external-url-runtime-first-workflow.md`.
 For Android blocker recovery or explicit sign and crypto reverse work, continue into `references/android-signing-and-crypto-workflow.md`.
 
-
 ---
 
 ## Source: mcp-first-methodology.md
@@ -206,7 +205,6 @@ This file is a navigation aid. The full methodology lives in `references/methodo
 - `chrome_devtools`
 - `js_reverse`
 - `burp`
-
 
 ---
 
@@ -262,7 +260,6 @@ For Android app pentests, first confirm the target app is installed on the conne
 For Android external URL testing, do not reverse first when screenshot, logs, and packet visibility can answer the question.
 Do not choose browser references by clue words before the current stage is known.
 
-
 ---
 
 ## Source: reporting-and-evidence.md
@@ -280,6 +277,3 @@ Minimum output:
 - recovered request recipe
 - Burp-ready baseline request
 - security finding and mitigation
-
-
-

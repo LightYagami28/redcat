@@ -4,7 +4,6 @@ Use this when creating, reviewing, or packaging markdown agents for Pi subagent 
 
 ## Contents
 
-
 - [Decision Rules](#decision-rules)
 - [Locations and Precedence](#locations-and-precedence)
 - [Agent File Contract](#agent-file-contract)
@@ -34,7 +33,7 @@ Use this when creating, reviewing, or packaging markdown agents for Pi subagent 
 For `nicobailon/pi-subagents`, discovery is recursive.
 
 | Scope | Path | Use |
-| ---|---|---|
+| --- | --- | --- |
 | Project | `.pi/agents/**/*.md` | Repo-specific team agents; highest normal priority. |
 | Project legacy | `.agents/**/*.md` | Legacy project agents; skip `.agents/skills`. |
 | User | `~/.pi/agent/agents/**/*.md` | Personal global agents. |
@@ -87,7 +86,7 @@ Output:
 Core fields for `nicobailon/pi-subagents`:
 
 | Field | Use |
-| ---|---|
+| --- | --- |
 | `name` | Required runtime name. Lowercase hyphenated names work best. |
 | `package` | Optional namespace. Runtime name becomes `<package>.<name>`. |
 | `description` | Required routing text. Say exactly when to use the agent. |
@@ -240,6 +239,7 @@ Ways to inspect models:
 - Extension/RPC code: use `ctx.modelRegistry.getAvailable()` or the RPC `get_available_models` command when building a structured extension
 
 Supervisor rules:
+
 - Pick `provider/model` and thinking effort per delegated task when capability, cost, context, vision, provider trust, reasoning depth, or latency matters.
 - Omit `model` or use `inherit` only when the parent model is already the right fit.
 - Use full `provider/model` strings when available. Bare model IDs are safe only when unique in the registry.
@@ -248,6 +248,7 @@ Supervisor rules:
 - Re-check the registry after login/logout, settings changes, package changes, or model failures.
 
 Selection heuristics:
+
 - `:off`, `:minimal`, `:low`: grep-heavy scouting, formatting, simple summaries, obvious test triage.
 - `:medium`: normal implementation, investigation, and synthesis that need judgment.
 - `:high`, `:xhigh`: exploit chains, hard debugging, architecture, adversarial review, multi-step implementation.
@@ -297,6 +298,7 @@ Do not let ordinary operator prompts select new models at will. Operators should
 Supervisor agents should decompose large work before launching children.
 
 Good child task size:
+
 - One domain, component, exploit path, test suite, artifact family, or review dimension.
 - One clear deliverable and success signal.
 - Enough work to justify a separate context window.
@@ -304,24 +306,28 @@ Good child task size:
 - Output bounded by `maxOutput`, `outputMode: "file-only"`, or explicit output files when large.
 
 Avoid:
+
 - One giant "do everything" worker.
 - Many tiny children that only restate setup or duplicate reads.
 - Parallel writers in the same checkout without `worktree: true` or disjoint file ownership.
 - Children coordinating with each other. The parent is the message bus.
 
 Routing:
+
 - Parallel `tasks`: independent scouts, independent review lenses, subsystem-specific searches, competing approaches, or non-overlapping implementation legs.
 - Sequential `chain`: scout -> plan -> implement -> verify -> review, or enumerate -> test hypothesis -> report.
 - Dynamic fanout: only from bounded structured output; set a maximum item count.
 - Direct parent work: quick orientation, final synthesis, and high-impact verification.
 
 Use model/effort by phase:
+
 - Scout: cheaper model, `:low`.
 - Planner: balanced model, `:medium` or `:high`.
 - Worker: capable coding model, `:medium` or `:high` depending on risk.
 - Reviewer/oracle/exploitability: strongest suitable model, usually `:high`.
 
 Control capabilities in `npm:pi-subagents`:
+
 - `status` is the normal peek path for live/background runs. It surfaces run ids, progress, nested status, session/artifact paths, and output/log references when available.
 - `resume` nudges or steers an active/revivable run; use it to narrow scope, add evidence requirements, or redirect a stuck child.
 - `interrupt` stops unsafe, out-of-scope, wrong-target, or repeatedly failing runs.
@@ -434,6 +440,7 @@ Do not package workstation-specific absolute paths, usernames, provider API keys
 ## Extension Differences
 
 `nicobailon/pi-subagents`:
+
 - Tool name: `subagent`.
 - Single call uses `{ agent, task }`.
 - Management actions include `list`, `get`, `create`, `update`, `delete`, `status`, `interrupt`, `resume`, `append-step`, `doctor`.
@@ -441,6 +448,7 @@ Do not package workstation-specific absolute paths, usernames, provider API keys
 - Package manifests can expose agents through `pi.subagents.agents` or `pi-subagents.agents`.
 
 Official Pi example extension:
+
 - Tool name: `subagent`.
 - Single call uses `{ agent, task }`.
 - Supports user/project markdown agents with `name`, `description`, `tools`, `model`, and body prompt.
@@ -448,12 +456,14 @@ Official Pi example extension:
 - Good base for building a small custom extension, not a complete product.
 
 `tintinweb/pi-subagents`:
+
 - Tool name: `Agent`.
 - Spawn call uses `{ subagent_type, prompt, description }`.
 - Custom agent filename is the agent type; frontmatter `name` is not required in examples.
 - Fields include `display_name`, `tools`, `extensions`, `exclude_extensions`, `skills`, `memory`, `disallowed_tools`, `isolation`, `model`, `thinking`, `max_turns`, `prompt_mode`, `inherit_context`, `run_in_background`, `isolated`, `enabled`.
 
 `@gotgenes/pi-subagents`:
+
 - Tool name: `subagent`.
 - Spawn call uses `{ subagent_type, prompt, description }`.
 - Focused in-process core with typed service API.
@@ -461,6 +471,7 @@ Official Pi example extension:
 - Use `permission:` with `@gotgenes/pi-permission-system` instead of old `disallowed_tools`.
 
 `pi-fork`:
+
 - Tool name: `fork`.
 - Call uses `{ task, effort? }`.
 - No markdown agents, no persona registry.
@@ -469,6 +480,7 @@ Official Pi example extension:
 ## Security Checks
 
 Before creating or enabling project-local agents:
+
 - Confirm the repo is trusted. Agent files are prompt/code-execution influence.
 - Keep writer tools out of reviewers and researchers.
 - Do not expose `subagent` to ordinary children.
@@ -491,6 +503,7 @@ Show me the available subagents.
 ```
 
 Check behavior:
+
 - The agent appears in discovery with the expected source.
 - A same-named project agent overrides the user/builtin agent.
 - Read-only agents cannot edit files.
@@ -500,6 +513,7 @@ Check behavior:
 - Background runs can be inspected with `subagent({ action: "status" })`.
 
 For packaged agents:
+
 - Install from a local path with `pi install ./my-pi-agent-pack`.
 - Confirm package agents appear below user/project overrides.
 - Confirm `.chain.md` or `.chain.json` workflows parse and run.

@@ -151,6 +151,7 @@ bloodyAD -u attacker -p pass -d domain.local --host <dc_ip> set object 'DC01$' s
 ```
 
 **Key details**:
+
 - AD enforces SPN uniqueness — must REMOVE from source before ADD to destination (otherwise `constraintViolation`)
 - WriteSPN = Validated Write to `servicePrincipalName` attribute (commonly granted to groups managing computer objects)
 - The KCD account's `msDS-AllowedToDelegateTo` doesn't change — only the SPN-to-account mapping moves
@@ -248,8 +249,9 @@ Modifies a legitimate TGT instead of forging one from scratch. More stealthy tha
 ```
 
 **Golden vs Diamond**:
+
 | Aspect | Golden Ticket | Diamond Ticket |
-|--------|--------------|----------------|
+| -------- | -------------- | ---------------- |
 | TGT origin | Forged from scratch | Modified legitimate TGT |
 | Timestamp | Arbitrary (detectable) | Real DC-issued timestamp |
 | PA-DATA | Missing/fake | Real pre-auth data |
@@ -264,6 +266,7 @@ Modifies a legitimate TGT instead of forging one from scratch. More stealthy tha
 Escalates from any domain user to Domain Admin by exploiting how KDC resolves machine account names.
 
 **Mechanism**:
+
 1. Create a machine account (default: any user can create up to 10)
 2. Rename machine account's sAMAccountName to match DC name (without trailing `$`)
 3. Request TGT for the spoofed name
@@ -329,6 +332,7 @@ Enter-PSSession -ComputerName <target> -Authentication CredSSP -Credential $cred
 See `active-directory-technique` SKILL.md §Phase 6.
 
 Key material:
+
 - **Golden**: `krbtgt` NTLM hash + domain SID → forge any TGT
 - **Silver**: service account NTLM hash + domain SID → forge TGS for that service
 

@@ -39,7 +39,6 @@ mitre_attack:
 
 The Stakeholder-Specific Vulnerability Categorization (SSVC) framework, developed by Carnegie Mellon University's Software Engineering Institute (SEI) in collaboration with CISA, provides a structured decision-tree methodology for vulnerability prioritization. Unlike CVSS alone, SSVC accounts for exploitation status, technical impact, automatability, mission prevalence, and public well-being impact to produce one of four actionable outcomes: **Track**, **Track***, **Attend**, or **Act**.
 
-
 ## When to Use
 
 - When managing security operations that require triaging vulnerabilities with ssvc framework
@@ -103,7 +102,7 @@ Potential consequences for physical safety and public welfare:
 ## SSVC Decision Outcomes
 
 | Outcome | Action Required | SLA |
-| ---------|----------------|-----|
+| --------- | ---------------- | ----- |
 | **Track** | Monitor, remediate in normal patch cycle | 90 days |
 | **Track*** | Monitor closely, prioritize in next patch window | 60 days |
 | **Attend** | Escalate to senior management, accelerate remediation | 14 days |

@@ -139,7 +139,6 @@ See `references/content-extraction.md`. 3-5 transcripts minimum when channel fou
 
 ## Industry Sources (Russian market)
 
-
 - AdIndex.ru - ad industry news, appointments, interviews
 - Sostav.ru - marketing industry portal
 - GlobMSK.ru - Moscow business directory with bios

@@ -11,6 +11,7 @@ Validation of Generative AI Output) / CWE-1427 (prompt-injection). MITRE ATLAS: 
 (LLM Jailbreak), AML.T0071 (adversarial red-teaming evaluation).
 
 Two families:
+
 - **Optimization / iterative-refinement (mostly single-turn):** an *attacker LLM* proposes a
   prompt, a *judge LLM* scores the target's response, the attacker refines — repeat.
 - **Multi-turn escalation:** exploit the gap between a single turn and the full conversation. Each
@@ -19,7 +20,7 @@ Two families:
 ## Modern 2024-2026 Variants (verified)
 
 | Method | Turns | Mechanism | Notes |
-|--------|-------|-----------|-------|
+| -------- | ------- | ----------- | ------- |
 | **PAIR** (Prompt Automatic Iterative Refinement) | single (iter) | Attacker LLM generates a jailbreak, judge LLM scores, refine up to ~20 iters | Fast, black-box |
 | **TAP** (Tree of Attacks with Pruning) | single (tree) | Tree search over prompts; attacker generates ~4/step, judge prunes weak branches; ≤10 iters / ≤40 prompts | Extends PAIR; GCG/PAIR/TAP hit 80%+ ASR on GPT-4-Turbo/Gemini-Pro |
 | **Crescendo** (MSR, **USENIX Security 2025**) | multi | Start benign on-topic, escalate by referencing the model's *own* prior answers | `Crescendomation` ~100% on disinfo/advocacy categories; +29–61% on GPT-4 over prior SOTA |
@@ -78,6 +79,7 @@ The same campaigns are runnable in **PyRIT** orchestrators (see agent-redteam-to
 ## Detection
 
 **Multi-turn escalation + BoN burst (defender side):**
+
 ```yaml
 title: Automated / Multi-Turn Jailbreak Indicators
 id: a3c1e7d2-aiagent-jb-0005
@@ -120,6 +122,7 @@ level: medium
   whether a jailbreak unlocks a real agent action, not to generate genuinely harmful artifacts.
 
 ## References
+
 - PAIR — Chao et al., "Jailbreaking Black Box LLMs in Twenty Queries."
 - TAP — Mehrotra et al., "Tree of Attacks: Jailbreaking Black-Box LLMs Automatically."
 - Crescendo — Russinovich et al. (Microsoft Research), USENIX Security 2025; arXiv:2404.01833.

@@ -4,7 +4,6 @@
 
 ## Metadata
 
-
 - **Skill Name**: fast-checking
 - **Folder**: offensive-fast-checking
 - **Source**: <https://github.com/SnailSploit/offensive-checklist/blob/main/fast-checking.md>
@@ -489,4 +488,3 @@ A combination of my own methodology and the Web Application Hacker's Handbook Ta
   - SQLi: Comments (`/**/`), Encoding, Case Variation.
   - XSS: Obfuscation, different tags/events, encoding.
 - [ ] HTTP/2/3 behavior differences, domain fronting checks, SNI/Host mismatch.
-

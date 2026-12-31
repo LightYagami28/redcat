@@ -64,7 +64,7 @@ mitre_attack:
 SOC 2 is built on five Trust Services Categories defined by AICPA. Security (Common Criteria CC1-CC9) is mandatory; the others are selected based on business relevance:
 
 | Category | Criteria | Focus |
-|----------|----------|-------|
+| ---------- | ---------- | ------- |
 | Security (mandatory) | CC1-CC9 | Control environment, risk, access, operations, change management |
 | Availability | A1 | System uptime and disaster recovery |
 | Processing Integrity | PI1 | Accurate and complete data processing |

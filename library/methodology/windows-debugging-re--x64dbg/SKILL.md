@@ -38,7 +38,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 ## Key Panels
 
 | Panel | Purpose |
-| -------|---------|
+| ------- | --------- |
 | CPU | Disassembly + registers + stack + hex dump |
 | Log | Debug events, API calls, plugin output |
 | Breakpoints | All breakpoints with conditions |
@@ -52,7 +52,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 ## Keyboard Shortcuts
 
 | Key | Action |
-| -----|--------|
+| ----- | -------- |
 | `F2` | Toggle breakpoint |
 | `F7` | Step into |
 | `F8` | Step over |
@@ -70,7 +70,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 ## Command Bar Commands
 
 | Command | Purpose |
-| ---------|---------|
+| --------- | --------- |
 | `bp VirtualAlloc` | Breakpoint on API |
 | `bp ADDR` | Breakpoint on address |
 | `bphws ADDR, "w", 4` | Hardware write breakpoint |
@@ -178,7 +178,7 @@ loop:
 ## Plugin Ecosystem
 
 | Plugin | Purpose |
-| --------|---------|
+| -------- | --------- |
 | ScyllaHide | Anti-anti-debug (kernel + user mode) |
 | Scylla | Import reconstruction for dumps |
 | xAnalyzer | Auto-annotate API calls with parameters |

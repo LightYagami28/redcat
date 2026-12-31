@@ -24,6 +24,7 @@ grep -r "addJavascriptInterface" --include="*.java" --include="*.kt" decompiled_
 ```
 
 Vulnerable code patterns:
+
 ```java
 // VULNERABLE: no scheme validation
 String url = getIntent().getStringExtra("CHECKOUTURL");

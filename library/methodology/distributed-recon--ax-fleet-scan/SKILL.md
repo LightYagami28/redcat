@@ -8,13 +8,12 @@ tags: [worker]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > **GATE — load only with a cloud account.** This skill applies ONLY when an ax cloud account
 > is configured (`ax account ls` returns a profile). **With no cloud account, recon runs
 > locally** (see recon-unauth **Phase 0** — bare bbot/httpx/ffuf on this
 > machine, identical ORDM output) — **do not load this skill** in that case.
 
-Ax (https://ax.attacksurge.com, the maintained `axiom-` fork) deploys **fleets of fresh,
+Ax (<https://ax.attacksurge.com>, the maintained `axiom-` fork) deploys **fleets of fresh,
 ephemeral cloud instances** baked with security tooling, then splits a scan across them so
 a big job finishes in a fraction of the wall-clock time. Lifecycle is four steps:
 **deploy → list → scan → teardown.**
@@ -32,11 +31,13 @@ Cloud instances bill **per hour while running**. A fleet is the easiest way to r
 surprise bill. These rules are mandatory, not advisory:
 
 1. **No deploy or scan without a preflight cost check.** Run the guard FIRST, every time:
+
    ```bash
    scripts/ax-budget-guard.sh -n <instances> -r <hourly_usd_per_instance> -t <max_hours>
    # or feed the $/M figure straight from `ax ls`:
    scripts/ax-budget-guard.sh -n <instances> -M <monthly_usd_per_instance> -t <max_hours>
    ```
+
    Exit 0 = proceed. Non-zero = **ABORT**; do not run `ax fleet` / `ax scan`. The guard
    enforces:
    - **Per-scan budget ceiling: $50** (`projected = instances × hourly_rate × max_hours`).
@@ -93,12 +94,14 @@ Two distinct surfaces — routing a fix to the wrong one wastes a rebake or has 
 ## 1. Deploy instances
 
 **Single box** (debug / interactive work):
+
 ```bash
 ax init testy01 --region nyc3 --size s-1vcpu-2gb
 ```
 
 **A fleet** (the unit of distributed scanning) — `<prefix>` names it; instances auto-number
 `prefix01, prefix02, …`. `-r` round-robins across regions:
+
 ```bash
 # PREFLIGHT FIRST — e.g. 10 boxes @ $0.018/hr, 6h max:
 scripts/ax-budget-guard.sh -n 10 -r 0.018 -t 6   # must exit 0
@@ -129,11 +132,13 @@ Use `ax ls` to (a) verify spend right after deploy, and (b) **confirm `$0` after
 
 Core syntax — `ax scan` splits the input across the fleet, runs the module on each shard in
 a detached tmux session, then merges output:
+
 ```bash
 ax scan <input-file> -m <module> -o <output> [extra tool args] [--spinup <n>] [--regions <csv>]
 ```
 
 Recon chain example:
+
 ```bash
 ax scan roots.txt     -m subfinder -o subfinder.txt
 ax scan subfinder.txt -m dnsx      -o dnsx.txt
@@ -142,12 +147,14 @@ ax scan httpx.txt     -m nuclei    -o nuclei.txt
 ax scan httpx.txt     -m ffuf      -o ffuf.txt
 ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fleet <prefix>
 ```
+
 > **nmap: pre-deploy the fleet and pass `--fleet <prefix>`; never `--spinup`** (see the nmap
 > 0-byte gotcha below). Cap `--top-ports` at **4000** — `≥~4500` segfaults nmap 7.94 on this
 > image (see the top-ports crash gotcha below). Every nmap scan then ends with the
 > **output-validation gate** (§3.5) before any teardown.
 
-> **ffuf & httpx gotchas (learned the hard way — both fail _silently_):**
+> **ffuf & httpx gotchas (learned the hard way — both fail *silently*):**
+>
 > - **ffuf input MUST be scheme-qualified URLs** (`http(s)://host`) — feed it the **httpx
 >   output** (`httpx.txt`), never a raw hostname list. The ffuf module builds `_target_/FUZZ`;
 >   a bare `host/FUZZ` has no scheme, so ffuf errors on **every** request (`Errors: N/N`,
@@ -160,6 +167,7 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 >   after the module: `ax scan httpx.txt -m httpx -sc -title -td -o httpx.txt`.
 
 > **nmap & `--spinup` gotcha (learned the hard way — silent 0-byte output):**
+>
 > - **Do NOT run the nmap module with `--spinup`.** Provisioning *and* scanning in one shot
 >   races the fresh instances — the remote `sudo nmap` fires before the box is scan-ready,
 >   exits instantly, and writes **0-byte** `.nmap`/`.gnmap`/`.xml` with **no error**. The files
@@ -170,6 +178,7 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 >   **kilobytes**, not 0 bytes. **A dir full of 0-byte `-oA` files = failed scan, NOT "0 open
 >   ports".** Verify byte size, not just file presence.
 > - **Correct pattern — pre-deploy, prove it scans, then scan `--fleet`, verify before teardown:**
+>
 >   ```bash
 >   ax fleet nmap5k -i 25 -r syd1                                    # 1. deploy FIRST (not --spinup)
 >   ax ls                                                            # 2. confirm all active
@@ -181,6 +190,7 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 
 > **nmap `--top-ports ≥ ~4500` segfaults nmap 7.94 (0-byte output — a SECOND, independent
 > failure mode from `--spinup`):**
+>
 > - On the Ax fleet image, `sudo nmap --top-ports 5000` (any value **≥ ~4500**) **crashes
 >   nmap 7.94 deterministically** — SIGSEGV, **exit 139**, identical fault instruction pointer
 >   every crash (`nmap[…]: segfault at 0 ip 0000000000506e06`), leaving **0-byte** `-oA` output.
@@ -214,7 +224,7 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 ### Horizontal vs vertical (which to pick)
 
 | Goal | Scaling | Pattern |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | Scan **many hosts** fast | Horizontal — split the *target list* | `ax scan roots.txt -m puredns-bruteforce -o out` |
 | Hammer **one host** with a huge wordlist | Vertical — split the *wordlist* | `ax scan bitquark-...txt -m puredns-single tesla.com -o out` |
 | Per-host CPU/RAM bound (e.g. heavy nuclei) | Vertical *size* — bigger box | `ax sizes select <bigger>` (watch `$/M`) |
@@ -258,12 +268,14 @@ then destroys the only chance to re-pull. So gate teardown on a real byte-check,
 
 **Only after the §3.5 output-validation gate passes.** Powering off may still cost disk;
 **delete to stop the meter.**
+
 ```bash
 ax rm 'testy*' -f            # remove the fleet by prefix glob (no prompt)
 ax ls                        # VERIFY: instances gone, $/M total back to $0
 ```
 
 Other forms:
+
 ```bash
 ax rm testy01 testy02 -f     # specific instances
 ax rm '*' --force --multi    # NUCLEAR: remove ALL instances — use with care
@@ -274,6 +286,7 @@ ax rm '*' --force --multi    # NUCLEAR: remove ALL instances — use with care
 > scanning in the same account, a blanket `ax rm '<prefix>*' -f` (or the NUCLEAR `'*'`) will
 > **delete their live fleet mid-scan**. Two sessions sharing a prefix like `ohscan*` race on
 > teardown (you'll see 404-on-delete when both try). Rules:
+>
 > - **Use a unique fleet prefix per run** (e.g. `scan-<short-rand>` / a session tag), never a
 >   shared default like `testy`/`ohscan`. Then your teardown glob only ever hits your boxes.
 > - **Tear down by your exact prefix only.** Never blanket-`rm '*'` in a shared account.
@@ -315,7 +328,7 @@ ax rm '*' --force --multi    # NUCLEAR: remove ALL instances — use with care
 ## Reference index
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [scripts/ax-budget-guard.sh](scripts/ax-budget-guard.sh) | MANDATORY preflight cost guard ($50 cap, 25-instance cap, $/M→hourly) |
 | [references/ax-utility-scripts.md](references/ax-utility-scripts.md) | Full `ax`/`axiom-` script table, flags, cost-relevant scripts |
 | [references/modules.md](references/modules.md) | Module system, `~/.axiom/modules`, placeholders, common tool modules, custom modules |

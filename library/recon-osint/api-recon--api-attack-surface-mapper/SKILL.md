@@ -17,7 +17,6 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 
 ## Required Inputs
 
-
 - `target_base_url`
 - `api_spec_source` (OpenAPI URL/file, Postman collection, or captured traffic)
 - `auth_context` (token types, role accounts, session rules)
@@ -31,7 +30,6 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 
 ## Preflight Checklist
 
-
 - [ ] Spec is reachable and parseable.
 - [ ] Base URL and version path are confirmed.
 - [ ] Auth mechanism is known per endpoint family.
@@ -40,19 +38,18 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 ## Execution Workflow
 
 ### Phase 1: Normalize Inputs
+
 1. Parse spec and resolve path templates, tags, and schema references.
 2. Deduplicate routes by method + canonical path.
 3. Flag undocumented endpoints observed in traffic.
 
 ### Phase 2: Build Trust-Boundary Map
 
-
 1. Label endpoints as `public`, `user`, `admin`, `internal`, or `unknown`.
 2. Map auth styles: cookie session, bearer token, API key, mTLS.
 3. Capture identity source and role enforcement points.
 
 ### Phase 3: Parameter Risk Profiling
-
 
 1. Classify parameters by risk type:
 
@@ -66,7 +63,6 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 
 ### Phase 4: Test Matrix Generation
 
-
 1. Generate baseline tests for each endpoint (auth, method, content type).
 2. Generate abuse tests by class:
 
@@ -76,26 +72,23 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 - SSRF-style URL handling
 - workflow/state abuse
 
-3. Prioritize by business impact and reachable privilege.
+1. Prioritize by business impact and reachable privilege.
 
 ### Phase 5: Low-Noise Validation
 
-
 1. Confirm route liveness and auth expectations.
 2. Record response fingerprint per endpoint:
-
 
 - status bands
 - auth error shape
 - validation error shape
 
-
-3. Mark unstable endpoints as low-confidence until retested.
+1. Mark unstable endpoints as low-confidence until retested.
 
 ## Coverage Matrix (Minimum)
 
 | Class | Minimum Check |
-| ---|---|
+| --- | --- |
 | BOLA/BFLA | Cross-account object access with role switch |
 | Auth/session | Missing token, expired token, token audience mismatch |
 | Mass assignment | Hidden fields on create/update |
@@ -107,7 +100,6 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 
 ## Evidence Requirements
 
-
 - Endpoint inventory with method/path/auth labels.
 - Request templates for each high-priority case.
 - Response fingerprints for baseline and negative controls.
@@ -116,6 +108,7 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 ## Output Contract
 
 Return JSON:
+
 ```json
 {
   "endpoint_inventory": [],
@@ -142,29 +135,34 @@ Return JSON:
 ## Detailed Operator Notes
 
 ### Endpoint Normalization Rules
+
 - Normalize path params to `{id}` style for deduping.
 - Split endpoints by functional domain before prioritization.
 - Keep undocumented and documented routes as separate sources.
 
 ### Prioritization Heuristics
+
 - Highest priority: object-level operations with write capability.
 - Next priority: admin-like routes exposed in user-auth context.
 - Next priority: import/export and callback endpoints.
 - Lower priority: purely informational static metadata routes.
 
 ### Common Blind Spots
+
 - Versioned paths that differ only by prefix behavior.
 - Bulk endpoints with relaxed validation compared to single-item routes.
 - Graph-like query parameters that reach data-layer operators.
 
 ### Reporting Rules
+
 - Include `discovery_source` per endpoint (`spec`, `traffic`, `frontend`).
 - Include `auth_assumption` and `auth_verified` flags separately.
 - Include `priority_reason` for every high-risk endpoint.
 
 ## Conditional Decision Matrix
+
 | Condition | Action | Evidence Requirement |
-|---|---|---|
+| --- | --- | --- |
 | Endpoint undocumented but reachable | Add to inventory and prioritize authz checks | request/response baseline + auth behavior |
 | Auth behavior inconsistent across methods | Split tests by method and content type | per-method status + body signatures |
 | Time-based anomaly only | run matched control timing series | repeated control/test timing traces |
@@ -172,6 +170,7 @@ Return JSON:
 | Validation differs by parser | run semantic-equivalent content-type tests | parser-path differential evidence |
 
 ## Advanced Coverage Extensions
+
 1. Add negative-object tests for soft-deleted or archived resources.
 2. Add replay-window tests for idempotency and duplicate processing.
 3. Add bulk endpoint abuse tests for partial authorization failures.

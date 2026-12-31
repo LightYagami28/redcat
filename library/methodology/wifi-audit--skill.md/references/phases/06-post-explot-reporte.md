@@ -47,7 +47,7 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/common-snmp-community-strings.
 ### CVEs Criticas de Controllers WiFi
 
 | CVE | Fabricante | Severidad | Descripcion |
-| -----|-----------|-----------|-------------|
+| ----- | ----------- | ----------- | ------------- |
 | CVE-2025-20188 | Cisco WLC | CRITICO | JWT hardcodeado → RCE como root sin autenticacion |
 | CVE-2022-20695 | Cisco WLC | 10.0 | Bypass de autenticacion → login remoto |
 | CVE-2024-42509 | Aruba | CRITICO | Command injection via PAPI (UDP 8211) sin autenticacion |
@@ -57,7 +57,7 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/common-snmp-community-strings.
 ### Credenciales por Defecto de APs/Controllers
 
 | Fabricante | Modelo/Tipo | Usuario | Password | IP/Puerto |
-| -----------|-------------|---------|----------|-----------|
+| ----------- | ------------- | --------- | ---------- | ----------- |
 | **Cisco** | AP standalone | Cisco | Cisco | - |
 | **Cisco** | WLC (configurado en wizard) | admin | admin | :443 |
 | **Aruba** | Controller (ArubaOS) | admin | admin | :4343 |

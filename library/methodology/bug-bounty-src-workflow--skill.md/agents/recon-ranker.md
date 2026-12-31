@@ -38,7 +38,7 @@ Also read from the codebase:
 Evaluate each endpoint/host against these signals:
 
 | Signal | Priority | Why |
-| ---|---|---|
+| --- | --- | --- |
 | Has ID parameters in URL | High | IDOR candidate |
 | API endpoint (not static) | High | Dynamic = testable |
 | Non-standard port (8080, 3000, 9200) | Med | Less-reviewed surface |

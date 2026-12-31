@@ -24,7 +24,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | URL/query parameter accepts filename or path (file=, path=, doc=) | Basic `../` traversal — try raw, then wordlists | [directory-traversal-overview.md](references/directory-traversal-overview.md) |
 | File-download endpoint backed by S3 / GCS / Azure Blob (presigned URL, `x-amz-*` headers, `<NoSuchKey>` errors) | Pre-flight backend fingerprint + resolver-location probe; `../` in object key = literal char, returns 404 unless server normalizes first | [object-store-backend-traversal-caveat.md](references/object-store-backend-traversal-caveat.md) |
 | Basic `../` is blocked; different status codes with encoded variants | URL-encoding bypass (`%2f`, `%252f`, `%c0%af`, `....//`) | [url-encoded-path-traversal.md](references/url-encoded-path-traversal.md) |
@@ -79,8 +79,9 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Technique Reference Index
 
 ### Core References
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [directory-traversal-overview.md](references/directory-traversal-overview.md) | Encoding table, bypass payloads, target file lists, tools |
 | [object-store-backend-traversal-caveat.md](references/object-store-backend-traversal-caveat.md) | S3 / GCS / Azure Blob flat namespace — `..` literal; pre-flight backend fingerprint + resolver-location probe |
 | [path-traversal-techniques-collection.md](references/path-traversal-techniques-collection.md) | Multi-stack technique survey: absolute path, double-encode, Spring Boot |
@@ -88,22 +89,25 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [write-path-traversal-to-rce-cheatsheet.md](references/write-path-traversal-to-rce-cheatsheet.md) | Framework-by-framework write-to-RCE decision tree (7 frameworks) |
 
 ### Encoding and Parameter Bypasses
+
 | Reference | Covers |
 |-----------|--------|
 | [path-traversal-json-encoded-param-crm.md](references/path-traversal-json-encoded-param-crm.md) | JSON body traversal; mixed-separator + null byte winning payload |
 | [base64-path-traversal-to-rce.md](references/base64-path-traversal-to-rce.md) | Base64-obfuscated path → confirm LFI → chain with upload for RCE |
 
 ### Proxy / ACL / Filter Bypasses
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [proxy-acl-path-normalization-bypass.md](references/proxy-acl-path-normalization-bypass.md) | `..;/` Nginx→Tomcat, Jira prefix bypass, GoAnywhere /a/../ bypass |
 | [alternative-separator-traversal-bypass.md](references/alternative-separator-traversal-bypass.md) | F5 BIG-IP ..;/, Nginx alias, Node UNC device-name, Jolokia !, Cisco ASA |
 | [iis-aspnet-traversal-filter-bypass.md](references/iis-aspnet-traversal-filter-bypass.md) | IIS .+. filter bypass → web.config → Azure Key Vault credential chain |
 | [waf-bypass-origin-ip-lucee-error-mapping-lfi.md](references/waf-bypass-origin-ip-lucee-error-mapping-lfi.md) | Censys origin IP discovery → Lucee admin LFI via error template field |
 
 ### Platform-Specific Read Techniques
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [aspnet-cookieless-session-source-disclosure.md](references/aspnet-cookieless-session-source-disclosure.md) | IIS 8.3 short filename + cookieless session → .aspx source/DLL read |
 | [java-webinf-protected-file-disclosure.md](references/java-webinf-protected-file-disclosure.md) | Payara ../WEB-INF/ bypass, triple-slash normalization, mobile file API RCE |
 | [dotnet-path-handling-traversal.md](references/dotnet-path-handling-traversal.md) | Path.Combine() absolute path injection; CSLA.NET null-byte DLL load |
@@ -115,8 +119,9 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [embedded-firmware-cgi-path-traversal.md](references/embedded-firmware-cgi-path-traversal.md) | Firmware CGI traversal: black-box fuzzing, ZIP symlink, Ghidra static analysis |
 
 ### File Write to RCE Chains
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [file-write-traversal-rce-autoload.md](references/file-write-traversal-rce-autoload.md) | OS auto-load RCE: crontab, udev, ld.so.preload, Python .pth, Windows LNK |
 | [archive-extraction-path-traversal.md](references/archive-extraction-path-traversal.md) | Zip Slip; Windows backslash bypass; PHP Path::clean() misconception |
 | [desktop-agent-file-write-traversal-rce.md](references/desktop-agent-file-write-traversal-rce.md) | Two-step upload-then-place → SYSTEM file write → DLL hijacking |
@@ -129,8 +134,9 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [php-pdf-viewer-traversal-to-db-takeover.md](references/php-pdf-viewer-traversal-to-db-takeover.md) | PHP readfile() traversal; error path disclosure + waymore → DB creds |
 
 ### Advanced Chains and Specialized Contexts
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [dual-parser-inconsistency-traversal.md](references/dual-parser-inconsistency-traversal.md) | YAML !binary tag differential (Ruby/Go); SVG XInclude URL parser mismatch |
 | [constrained-traversal-import-symlink-lfi-chain.md](references/constrained-traversal-import-symlink-lfi-chain.md) | Extension-constrained traversal + import symlink persistence two-bug chain |
 | [android-path-traversal.md](references/android-path-traversal.md) | Android attachment write traversal; Uri.getLastPathSegment() → Play Core RCE |

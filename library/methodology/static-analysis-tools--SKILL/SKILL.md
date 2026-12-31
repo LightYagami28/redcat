@@ -17,7 +17,6 @@ semgrep's generic rules.
 
 ## When to reach for it
 
-
 - SCA on a multi-stack repo — especially **.NET/NuGet**, where osv-scanner needs a
   `packages.lock.json` that ASP.NET projects often don't commit; trivy reads
   `*.csproj` / `packages.config` / `*.deps.json` as well.
@@ -25,7 +24,6 @@ semgrep's generic rules.
 - A second secret-scan opinion alongside gitleaks/trufflehog.
 
 ## Key flags
-
 
 - `trivy fs <path>` scan a filesystem/repo (the mode for source uploads).
 - `--scanners vuln,misconfig,secret` choose the views (default vuln+secret+misconfig
@@ -51,7 +49,6 @@ trivy fs /path/to/repo \
 
 ## Evidence to capture
 
-
 - SCA: package, installed version, CVE/GHSA id, severity, **fixed version**, manifest.
 - Misconfig: policy id (e.g. `AVD-DS-0002`), file, line, the insecure setting.
 - Secrets: rule id, file, line, **redacted** match.
@@ -59,7 +56,6 @@ trivy fs /path/to/repo \
   an in-scope entry point; cross-check secrets against gitleaks/trufflehog.
 
 ## Scope & rate caveats
-
 
 - Source/repo only — **no target traffic**. The only egress is the DB pull from
   ghcr.io (tool infra, not the target); honor it under the run's egress policy.

@@ -6,6 +6,7 @@ description: Exact Nuclei command structure, template selection, and bounded hig
 # Nuclei CLI Playbook
 
 Official docs:
+
 - <https://docs.projectdiscovery.io/opensource/nuclei/running>
 - <https://docs.projectdiscovery.io/opensource/nuclei/mass-scanning-cli>
 - <https://github.com/projectdiscovery/nuclei>

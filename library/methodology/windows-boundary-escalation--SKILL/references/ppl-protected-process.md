@@ -36,6 +36,7 @@ provider DLL, trigger the load, and unregister for cleanup. The CVE exploit itse
 from a payload DLL inside the resulting PPL context.
 
 ### 2. Live kernel dump via `NtSystemDebugControl` (Win11 23H2+) — slowerzs
+
 Win11 23H2 introduced `LivedumpProcessFiltering`: a user-mode caller with
 **`SeDebugPrivilege`** can call `NtSystemDebugControl` with `IncludeUserSpaceMemoryPages`
 to produce a kernel **live dump that contains the user-space pages of PPL processes** —

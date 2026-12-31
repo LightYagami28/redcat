@@ -46,6 +46,7 @@ Match the user's input against recipe filenames. If ambiguous, list available re
 ### 2. Load Recipe
 
 Read the matched recipe file:
+
 - Parse YAML frontmatter for `name`, `description`, `tool`, `defaults`
 - Read body for the template content
 
@@ -67,7 +68,7 @@ Unresolved parameters (no default, no user input) are left as `{param}` for the 
 From recipe frontmatter `tool` field:
 
 | Tool Value | Execution Method |
-|-----------|-----------------|
+| ----------- | ----------------- |
 | `chrome-devtools` | Execute steps as sequential `chrome-devtools` Bash commands |
 | `BrowserAgent` | Spawn `Task(subagent_type="BrowserAgent", prompt=resolved_template)` |
 | `UIReviewer` | Spawn `Task(subagent_type="UIReviewer", prompt=resolved_template)` |
@@ -84,6 +85,7 @@ Run the resolved template through the selected tool:
 ### 6. Return Results
 
 Report the execution results:
+
 - For `chrome-devtools`: command outputs, screenshot paths, any errors
 - For agents: the agent's full response including screenshots and reports
 

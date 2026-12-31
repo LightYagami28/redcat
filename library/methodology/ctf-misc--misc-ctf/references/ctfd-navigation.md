@@ -43,6 +43,7 @@ curl -s "$CTF_URL/login" | grep -oE 'name="nonce"'
 ```
 
 **Key indicators:**
+
 - `/api/v1/` returns Swagger/RESTX documentation
 - HTML contains `/themes/core/` asset paths
 - Login form includes a `nonce` hidden field
@@ -113,6 +114,7 @@ curl -s -H "Authorization: Token $CTF_TOKEN" "$CTF_URL/api/v1/challenges" | \
 ```
 
 **Response structure:**
+
 ```json
 {
   "success": true,
@@ -194,8 +196,9 @@ curl -s -X POST -H "Authorization: Token $CTF_TOKEN" \
 ```
 
 **Response statuses:**
+
 | Status | Meaning |
-|-|-|
+| - | - |
 | `correct` | Flag accepted |
 | `incorrect` | Wrong flag |
 | `already_solved` | Previously solved by you/team |
@@ -456,7 +459,7 @@ if __name__ == '__main__':
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
-|---------|-------|-----|
+| --------- | ------- | ----- |
 | 401 Unauthorized | Token expired or invalid | Re-generate token via web UI or session login |
 | 403 on file download | File token expired | Re-fetch challenge details to get fresh file URLs |
 | 403 on challenges | CTF not started or email unverified | Check `/api/v1/users/me` for `verified` field |

@@ -38,7 +38,7 @@ It does not produce remediation actions. Any control change recommendation (WAF 
 ## Identity
 
 | Intent | Classification |
-| ---|---|
+| --- | --- |
 | Triage a webapp finding | `analyze` |
 | Recommend the next USAP skill | `analyze` |
 | Propose a WAF or schema change | `advise` (with `human_approval_required: true`) |
@@ -66,7 +66,7 @@ A triage is only complete when every output field below is populated with corrob
 ## Routing Table
 
 | Trigger | `next_agents` |
-|---|---|
+| --- | --- |
 | Active exploit in production | `response/incident-classification` |
 | Build-time AppSec gap (missed in SAST/DAST) | `appsec-devsecops/sast-dast-coordinator` |
 | Design-stage finding (PRD, architecture diagram) | `risk-compliance/risk-threat-modeling` |

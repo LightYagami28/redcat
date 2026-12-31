@@ -209,7 +209,7 @@ cat all_subdomains.txt | httpx -screenshot -o screenshots/
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **Zone Transfer (AXFR)** | DNS mechanism that replicates the complete zone file from a primary to secondary server; unauthorized transfers expose all records in the zone |
 | **Subdomain Enumeration** | Process of discovering valid subdomains through brute force, certificate transparency logs, search engines, and passive DNS databases |
 | **DNSSEC** | DNS Security Extensions that add cryptographic signatures to DNS responses, preventing cache poisoning and spoofing attacks |

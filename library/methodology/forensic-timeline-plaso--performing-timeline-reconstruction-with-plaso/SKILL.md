@@ -36,6 +36,7 @@ mitre_attack:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
 - When building a comprehensive forensic timeline from multiple evidence sources
 - For correlating events across file system metadata, event logs, browser history, and registry
 - During complex investigations requiring chronological reconstruction of activities
@@ -43,6 +44,7 @@ mitre_attack:
 - For presenting investigation findings in a visual, chronological format
 
 ## Prerequisites
+
 - Plaso (log2timeline/psort) installed on forensic workstation
 - Forensic disk image(s) in raw (dd), E01, or VMDK format
 - Sufficient storage for Plaso output (can be 10x+ the image size)
@@ -258,7 +260,7 @@ PYEOF
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | Super-timeline | Unified chronological view combining all artifact timestamps from multiple sources |
 | MACB timestamps | Modified, Accessed, Changed (metadata), Born (created) - four key file timestamp types |
 | Plaso storage file | SQLite-based intermediate format storing parsed events before export |
@@ -271,7 +273,7 @@ PYEOF
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | log2timeline (Plaso) | Primary timeline generation engine parsing 100+ artifact types |
 | psort | Plaso output filtering, sorting, and export utility |
 | Timesketch | Web-based collaborative forensic timeline analysis platform |

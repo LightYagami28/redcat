@@ -15,7 +15,7 @@ hashcat 利用 GPU 加速哈希破解，速度远超 CPU。核心工作流：**�
 ## 哈希类型识别（-m 参数）
 
 | 哈希类型 | -m 值 | 来源 |
-| ----------|-------|------|
+| ---------- | ------- | ------ |
 | NTLM | 1000 | hashdump / secretsdump |
 | NetNTLMv1 | 5500 | Responder 抓包（旧系统/降级攻击） |
 | NetNTLMv2 | 5600 | Responder / ntlmrelayx 抓包 |

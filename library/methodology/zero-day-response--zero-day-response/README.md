@@ -33,7 +33,7 @@ If condition 2 is unconfirmed, route to vulnerability-management for standard SL
 ## Key outputs
 
 | Field | Type | Description |
-| ---|---|---|
+| --- | --- | --- |
 | `exposure_score` | int (0-9) | Per-asset score: `(internet_facing × 3) + (data_sensitivity × 2) + (patch_complexity × 1)` |
 | `compensating_controls` | array | Selected from: WAF rule, network block, feature disable, service isolation, detection sensitivity increase |
 | `vendor_patch_timeline` | object | 7-milestone tracker updated every 48 hours |
@@ -45,7 +45,7 @@ If condition 2 is unconfirmed, route to vulnerability-management for standard SL
 ## Compensating control options
 
 | Control | When to apply | Approval |
-|---|---|---|
+| --- | --- | --- |
 | WAF rule | Web-exploitable vulnerability | device_config_change |
 | Network block | Network-layer attack surface | device_config_change |
 | Feature disable | Specific feature is the attack vector | device_config_change |

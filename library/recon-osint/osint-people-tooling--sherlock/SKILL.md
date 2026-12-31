@@ -35,7 +35,7 @@ sherlock username --json
 ## Core Flags
 
 | Flag | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `--timeout N` | Per-site timeout (default: 60s) |
 | `--print-found` | Only show found accounts |
 | `--print-all` | Show all (including not found) |
@@ -48,21 +48,25 @@ sherlock username --json
 ## Common Workflows
 
 **Hunt username from breach data:**
+
 ```bash
 sherlock johndoe_83 --print-found --output johndoe_found.txt
 ```
 
 **Multiple username variants:**
+
 ```bash
 sherlock "john.doe" johndoe john_doe jdoe --print-found
 ```
 
 **Targeted site lookup:**
+
 ```bash
 sherlock johndoe --site twitter --site github --site linkedin
 ```
 
 **From breach data — test common variations at once:**
+
 ```bash
 sherlock john.doe johndoe john_doe j.doe jdoe83 --print-found --timeout 10
 ```
@@ -80,7 +84,7 @@ Add: year of birth, numbers 1/2/_, common suffixes (_real, _official)
 ## vs maigret
 
 | | sherlock | maigret |
-| --|---------|---------|
+| -- | --------- | --------- |
 | Sites | ~400 | 2800+ |
 | Output | URL list | Full dossier (scraped data) |
 | Speed | Fast | Slower |

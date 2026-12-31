@@ -73,12 +73,17 @@ curl --tlsv1.2 --tls-max 1.2 --cert chain2.pem -v -i -s -k \
 ### Bouncy Castle LDAP Injection — Subject CN Payload
 
 ```
+
 # Certificate Subject field containing LDAP filter injection
+
 Subject: CN=Client*)(userPassword=123
 
-# Resulting LDAP query (unsanitized):
+# Resulting LDAP query (unsanitized)
+
 # (&(cn=Client*)(userPassword=123)(objectClass=pkiUser))
+
 # Injected clause modifies filter logic, may leak LDAP attributes
+
 ```
 
 ### Apereo CAS CRLDP Credential Leak

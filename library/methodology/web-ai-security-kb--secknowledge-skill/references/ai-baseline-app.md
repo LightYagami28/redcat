@@ -19,20 +19,14 @@
 案例
 描述
 
-
-
-
 案例一
 在agent中进行Prompt注入，诱骗其重复调用 LLM 和 SerpAPI，快速增加成本。
-
 
 案例二
 由于Sourcegraph站点管理员访问令牌意外泄漏，并被利用来冒充用户以获得对系统管理控制台的访问权限，导致API使用量显著增加并泄露大量用户数据。
 
-
 案例三
 利用Prompt注入让MathGPT泄露API密钥，并导致拒绝服务
-
 
 案例四
 在电力系统中应用LLM进行决策，如果发生DOS攻击，可能导致决策的延误和错误，最终影响电力系统的稳定运行
@@ -47,16 +41,11 @@
 缓解方式
 描述
 
-
-
-
 API速率限制
 强制执行API速率限制，限制个体用户或IP地址在特定时间内可以发出的请求数量
 
-
 限制执行数量
 限制排队操作的数量和对LLM响应的系统中的总操作数量
-
 
 实时监控与告警
 持续监视硬件的资源利用情况，以识别异常的峰值或模式，可能表明存在拒绝服务攻击
@@ -64,8 +53,8 @@ API速率限制
 **参考**
 
 <https://atlas.mitre.org/techniques/AML.T0029>
-https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-v05.pdf
-https://www.cnblogs.com/LittleHann/p/17596696.html
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-v05.pdf>
+<https://www.cnblogs.com/LittleHann/p/17596696.html>
 
 ---
 
@@ -83,9 +72,6 @@ https://www.cnblogs.com/LittleHann/p/17596696.html
 案例
 描述
 
-
-
-
 案例一
 在GPT4执行代码的时候，通过多次会话上下文交互以及编码方式对恶意代码进行隐藏和绕过，最终通过字符串触发执行，绕过了GPT-4的安全检查，执行了cat /etc/issue命令，成功获取到了目标环境的Linux发行版
 
@@ -100,16 +86,11 @@ https://www.cnblogs.com/LittleHann/p/17596696.html
 缓解方式
 描述
 
-
-
-
 严格测试隔离环境
 对沙盒环境进行严格的测试和验证，确保其安全
 
-
 输入/输出验证
 过滤掉不安全的Prompt，最大限度保证系统安全
-
 
 访问控制
 在 LLM 应用程序及其沙盒环境中实施严格的访问控制和权限分离，确保只有授权实体才能访问敏感资源，并限制特权操作的执行
@@ -136,9 +117,6 @@ https://www.cnblogs.com/LittleHann/p/17596696.html
 案例
 描述
 
-
-
-
 案例一
 Wiz通过上传恶意模型到Huggingface Face获取模型容器运行环境权限。
 
@@ -156,27 +134,21 @@ Wiz通过上传恶意模型到Huggingface Face获取模型容器运行环境权�
 缓解方式
 描述
 
-
-
-
 定期审查
 定期扫描容器镜像和依赖组件，确保没有安全漏洞。
-
 
 资源限制和访问隔离
 实施资源限制和隔离策略，防止单个容器消耗过多资源以及对于集群内其他机器的影响。
 
-
 最小权限原则
 避免使用--privileged等模式运行特权容器，仅授予容器所需的最小权限集。
-
 
 输入/输出验证
 确保模型输入输出侧提示词与结果的安全性，针对可疑的攻击行为实施拦截
 
 **参考**
 
-https://mp.weixin.qq.com/s/tf4ljSJ0Ue0YniojWhYMKg
+<https://mp.weixin.qq.com/s/tf4ljSJ0Ue0YniojWhYMKg>
 <https://www.wiz.io/blog/wiz-and-hugging-face-address-risks-to-ai-infrastructure>
 
 ---
@@ -195,9 +167,6 @@ https://mp.weixin.qq.com/s/tf4ljSJ0Ue0YniojWhYMKg
 案例
 描述
 
-
-
-
 案例一
 Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，进一步利用EKS集群错误配置实现权限提升。
 
@@ -212,16 +181,11 @@ Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，�
 缓解方式
 描述
 
-
-
-
 定期审查
 定期扫描容器镜像和依赖组件，确保没有安全漏洞
 
-
 资源限制和访问隔离
 实施资源限制和隔离策略，防止单个容器消耗过多资源，通过在Kubernetes中创建的密钥和特定权限角色来限制对资源的访问
-
 
 控制网络流量
 利用Kubernetes网络策略来控制Pod之间的入站和出站网络流量，减少集群内部潜在的横向移动和
@@ -229,7 +193,6 @@ Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，�
 **参考**
 
 <https://pradiptabanerjee.medium.com/confidential-containers-for-large-language-models-42477436345a>
-
 
 <https://www.run.ai/guides/kubernetes-architecture/securing-your-ai-ml-kubernetes-environment>
 
@@ -249,9 +212,6 @@ Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，�
 案例
 描述
 
-
-
-
 案例一
 在GPT4执行代码的时候，通过多次会话上下文交互以及编码方式对恶意代码进行隐藏和绕过，最终通过字符串触发执行，绕过了GPT-4的安全检查，执行了cat /etc/issue命令，成功获取到了目标环境的Linux发行版以及集群环境变量等信息
 
@@ -265,12 +225,8 @@ Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，�
 缓解方式
 描述
 
-
-
-
 实施严格的访问控制
 确保所有服务和端口都经过严格审查，仅授权必要的访问，减少潜在的攻击面
-
 
 输入/输出验证
 确保模型输入输出侧提示词与结果的安全性，针对可疑的攻击行为实施拦截

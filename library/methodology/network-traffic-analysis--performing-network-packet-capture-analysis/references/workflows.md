@@ -1,7 +1,7 @@
 # Workflows - Packet Capture Analysis
 
-
 ## Workflow: PCAP Forensic Investigation
+
 ```
 Open PCAP in Wireshark
     |

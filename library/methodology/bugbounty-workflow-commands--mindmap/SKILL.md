@@ -9,7 +9,6 @@ Generate attack surface mindmap for: $ARGUMENTS
 
 ## Process
 
-
 1. Read brain data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief $ARGUMENTS`
 2. Read recon data from recon/ directory
 3. Read intel data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py suggest <tech-stack>`

@@ -56,7 +56,7 @@ CreateProcessW(L"target.exe", ..., &si, &pi);
 ## Injection Decision Matrix
 
 | Technique | New thread? | Pre-hook window? | EDR signal | Best use |
-|-----------|------------|-----------------|-----------|---------|
+| ----------- | ------------ | ----------------- | ----------- | --------- |
 | Classic CRT | Yes | No | HIGH (hooked) | Avoid |
 | Early Bird APC | APC (no new TID) | Yes | MEDIUM | Fresh-process inject |
 | Early Cryo Bird | APC via job freeze | Yes (no suspended flag) | LOW-MEDIUM | Stealthier fresh-process |

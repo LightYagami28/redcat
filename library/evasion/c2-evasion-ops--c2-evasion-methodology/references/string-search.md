@@ -11,7 +11,7 @@ Search for sensitive strings in source code that detection rules might target.
 ### HIGH Priority
 
 | Category | Patterns | Why High |
-|----------|----------|----------|
+| ---------- | ---------- | ---------- |
 | **C2 Names** | beacon, implant, agent, payload, shellcode, c2, command | Direct indicators |
 | **Function Names** | TaskProcess, jobRun, execBof, shellExec, killProcess | Suspicious activity |
 | **HTTP Headers** | X-Beacon-Id, X-C2-, Cookie: session=, Authorization: Bearer | Network detection |
@@ -20,7 +20,7 @@ Search for sensitive strings in source code that detection rules might target.
 ### MEDIUM Priority
 
 | Category | Patterns | Why Medium |
-|----------|----------|------------|
+| ---------- | ---------- | ------------ |
 | **API Names** | VirtualAlloc, CreateRemoteThread, NtWriteVirtualMemory | Common in malware |
 | **Config Strings** | SleepInterval, Jitter, KillDate, WorkingHours | C2 configuration |
 | **Process Names** | svchost.exe, explorer.exe, cmd.exe, powershell.exe | Masquerading targets |
@@ -89,7 +89,7 @@ grep -rn "http\|https\|reqwest\|hyper\|tokio\|net" <implant_path> --include="*.r
 ### Strings to Look For
 
 | Pattern Type | Example | Detection Risk |
-|--------------|---------|-----------------|
+| -------------- | --------- | ----------------- |
 | Plaintext URL | `"http://c2.example.com/api"` | HIGH |
 | Plaintext header | `"X-Beacon-Id: %s"` | HIGH |
 | Plaintext API | `"kernel32.dll"` | MEDIUM |
@@ -99,7 +99,7 @@ grep -rn "http\|https\|reqwest\|hyper\|tokio\|net" <implant_path> --include="*.r
 ### Obfuscation Methods
 
 | Method | Before | After |
-|--------|--------|-------|
+| -------- | -------- | ------- |
 | XOR | `"beacon"` | `char s[] = {0x07,0x06,0x0b,0x0c,0x0e,0x06}` |
 | Stack string | `"beacon"` | `char s[] = {'b','e','a','c','o','n',0}` |
 | XOR with key | `"beacon"` | `xor_string("beacon", 0x41)` |
@@ -118,6 +118,7 @@ grep -rn "func task\|func job\|func exec\|func shell" <path> --include="*.go"
 ```
 
 **Before:**
+
 ```go
 func taskProcess(cmd string) { }
 func jobRun(id int) { }
@@ -125,6 +126,7 @@ func execBof(data []byte) { }
 ```
 
 **After:**
+
 ```go
 func cmdProc(cmd string) { }
 func jobExec(id int) { }

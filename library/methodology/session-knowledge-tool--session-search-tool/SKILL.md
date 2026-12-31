@@ -25,14 +25,12 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## When to Use
 
-
 - When you remember finding something in a previous Claude session but cannot locate it.
 - When starting a new target and want to check if you have prior research on similar tech stacks.
 - When building a personal knowledge base from accumulated hunting sessions.
 - When searching for specific payloads, techniques, or findings from past work.
 
 ## Prerequisites
-
 
 - Claude Code CLI with session history stored locally
 - Node.js 18+ / TypeScript toolchain
@@ -60,7 +58,7 @@ This tool indexes all of that and makes it searchable.
 Claude Code CLI stores session data in platform-specific directories:
 
 | Platform | Session Directory |
-| ----------|------------------|
+| ---------- | ------------------ |
 | macOS | `~/.claude/sessions/` |
 | Linux | `~/.claude/sessions/` |
 | Windows | `%USERPROFILE%\.claude\sessions\` |
@@ -211,7 +209,7 @@ When the user says "search sessions for X" or "have I found X before":
 ## Use Cases
 
 | Scenario | Search Query | Value |
-| ----------|-------------|-------|
+| ---------- | ------------- | ------- |
 | Starting new React target | `"React" OR "Next.js"` | Reuse past enumeration patterns |
 | Found JWT auth | `"JWT" OR "alg:none"` | Check if you cracked similar JWT before |
 | API fuzzing results | `"403" AND "bypass"` | Find past 403 bypass techniques |
@@ -227,18 +225,16 @@ When the user says "search sessions for X" or "have I found X before":
 
 ## 🔵 Blue Team
 
-
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -246,7 +242,6 @@ When the user says "search sessions for X" or "have I found X before":
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [25:55]
 - ripgrep: [https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep)

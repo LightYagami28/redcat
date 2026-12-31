@@ -3,7 +3,7 @@
 The "what to reach for" operational arsenal for external red-team OSINT and bug-bounty reconnaissance.
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Name | `offensive-osint` |
 | Version | 2.1 |
 | Lines | ~3,800 |

@@ -76,7 +76,7 @@ beacon> clipboard           # 捕获剪贴板文本 (一次性)
 ### PowerView 命令速查
 
 | 命令 | 用途 |
-| ------|------|
+| ------ | ------ |
 | `Get-Domain` | 获取域对象 (域名、森林名、DC) |
 | `Get-DomainController` | 列出域控制器 |
 | `Get-ForestDomain` | 列出森林中所有域 |
@@ -269,7 +269,7 @@ NTSTATUS status = NtQuerySystemInformation(
 关键系统进程:
 
 | 进程 | 说明 |
-|------|------|
+| ------ | ------ |
 | System (PID 4) | 内核模式系统线程 |
 | smss.exe | Session Manager |
 | csrss.exe | Client/Server Runtime Subsystem |
@@ -362,6 +362,7 @@ ls -alh ~/.ssh/
 ### 数据库信息收集
 
 **MySQL**:
+
 ```sql
 -- 表结构
 SELECT CONCAT(table_schema, '.', table_name), column_name, column_type
@@ -375,6 +376,7 @@ WHERE (column_name LIKE '%pass%' OR column_name LIKE '%pwd%');
 ```
 
 **MSSQL**:
+
 ```sql
 -- 版本
 SELECT @@version;

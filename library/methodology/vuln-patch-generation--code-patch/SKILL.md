@@ -20,15 +20,15 @@ This methodology produces secure patches for vulnerable code found during white-
 
 ### SQL Injection
 
-
 | Pattern | Vulnerable | Fixed |
-| ---------|-----------|-------|
+| --------- | ----------- | ------- |
 | String concat | `"SELECT * FROM t WHERE id = " + uid` | Parameterized query with placeholder |
 | f-string | `f"SELECT * FROM t WHERE name = '{name}'"` | `cursor.execute("SELECT * FROM t WHERE name = %s", (name,))` |
 | ORM raw() | `User.objects.raw("SELECT * FROM t WHERE id = " + id)` | `User.objects.filter(id=id)` |
 | Stored procedure | `EXEC sp_getUser @id=' + id` | `EXEC sp_getUser @id = @id PARAMETER` |
 
 **Framework-specific:**
+
 ```python
 # Django ORM — use filter(), get(), exclude()
 User.objects.filter(username=user_input)  # SAFE — ORM parameterizes
@@ -43,14 +43,15 @@ cursor.execute("SELECT * FROM users WHERE id = %s", (uid,))
 ### Cross-Site Scripting (XSS)
 
 | Pattern | Vulnerable | Fixed |
-|---------|-----------|-------|
+| --------- | ----------- | ------- |
 | innerHTML | `element.innerHTML = userInput` | `element.textContent = userInput` |
 | dangerouslySetInnerHTML | `<div dangerouslySetInnerHTML={{__html: input}} />` | `<div>{input}</div>` + DOMPurify |
 | v-html | `<div v-html="userInput"></div>` | `<div>{{ userInput }}</div>` |
-| Template safe | `{{ value |safe }}` in Django template | `{{ value }}` (auto-escaped) |
+| Template safe | `{{ value | safe }}` in Django template | `{{ value }}` (auto-escaped) |
 | mark_safe() | `return mark_safe(user_input)` | `return escape(user_input)` |
 
 **Defense-in-depth:**
+
 ```python
 # Django — set CSP headers
 response['Content-Security-Policy'] = "default-src 'self'; script-src 'self'"
@@ -284,7 +285,7 @@ Low. Parameterized query is the standard ORM pattern; behavior identical for leg
 ## Language-Specific Quick Reference
 
 | Language | SQLi Fix | XSS Fix | CMDi Fix | SSRF Fix |
-| ----------|----------|---------|----------|----------|
+| ---------- | ---------- | --------- | ---------- | ---------- |
 | Python | `%s` params + `cursor.execute` | `bleach.clean()` or template auto-escape | `subprocess.run([list])` no `shell=True` | URL allowlist + `allow_redirects=False` |
 | JS/TS | `?` placeholder in `db.query()` | `textContent` or DOMPurify | `execFile()` not `exec()` | URL parser + hostname allowlist |
 | Java | `PreparedStatement` | `Encode.forHtml()` or JSP auto-escape | `ProcessBuilder` list form | InetAddress validator |

@@ -8,6 +8,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `beh-detect-anomalies` | Behavioural Analysis — Anomaly-Prone Traffic |

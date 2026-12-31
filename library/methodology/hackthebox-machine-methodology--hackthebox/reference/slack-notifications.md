@@ -7,6 +7,7 @@ Slack messages notify the team when a challenge starts or when it's solved. Both
 **When**: Immediately after machine/challenge is started on the platform.
 
 **Format**:
+
 ```bash
 printf ':crossed_swords: *Starting: %s*\n*Difficulty:* %s | *OS:* %s | *Target:* `%s`\n_Started at %s_' \
   "{name}" "{difficulty}" "{os}" "{ip}" "$(date -u '+%Y-%m-%d %H:%M UTC')" \
@@ -14,6 +15,7 @@ printf ':crossed_swords: *Starting: %s*\n*Difficulty:* %s | *OS:* %s | *Target:*
 ```
 
 **Example Output**:
+
 ```
 ⚔️ Starting: <ChallengeName>
 Difficulty: Insane | OS: Windows | Target: `<TARGET_IP>`
@@ -21,6 +23,7 @@ Started at 2026-04-02 14:30 UTC
 ```
 
 **Fields**:
+
 - `{name}` — Challenge/machine name (from platform metadata)
 - `{difficulty}` — Easy/Medium/Hard/Insane
 - `{os}` — Linux/Windows/FreeBSD
@@ -34,6 +37,7 @@ Started at 2026-04-02 14:30 UTC
 **When**: After skill-update and stats collection.
 
 **Format Structure**:
+
 ```
 :trophy: PWNED — {name}
 Difficulty/OS/Duration | Flag Status | Stats | How It Was Hacked | Key Techniques | Skills Updated
@@ -56,6 +60,7 @@ Difficulty/OS/Duration | Flag Status | Stats | How It Was Hacked | Key Technique
    - Which skills were modified and why
 
 **Example Output**:
+
 ```
 :trophy: PWNED — <ChallengeName>
 Difficulty: Insane | OS: Windows | Time: 4h 22m
@@ -82,6 +87,7 @@ Skills Updated:
 ## Implementation Guidelines
 
 ### Slack Message Sending
+
 ```bash
 # Send to Slack
 python3 tools/slack-send.py \
@@ -91,17 +97,21 @@ python3 tools/slack-send.py \
 ```
 
 ### Error Handling
+
 - If Slack send fails: **log error but continue** (do not block completion)
 - Check `SLACK_BOT_TOKEN` and `HTB_SLACK_CHANNEL_ID` from `.env` via `env-reader.py`
 - If either is `NOT_SET`, skip Slack notifications silently
 
 ### Completion Report Source
+
 The **coordinator** sends this notification as Phase 3 of its mission (see `skills/coordination/reference/spawning-recipes.md`), after running `/skill-update`.
+
 - Build notifications from `{OUTPUT_DIR}/reports/completion-report.md`
 - Extract stats from `{OUTPUT_DIR}/stats.json`
 - Include skill updates from the `/skill-update` output just completed
 
 ### Narrative Guidelines
+
 - Write as **connected story**, not disconnected steps
 - Emphasize **why** each technique worked in sequence
 - Include **discoveries** that led to next phase

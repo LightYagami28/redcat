@@ -5,7 +5,7 @@ Use this reference before reporting what NeuroMatrix can or cannot do for a targ
 ## Evidence ladder
 
 | Claim | Minimum evidence |
-|---|---|
+| --- | --- |
 | Artifact was accepted | `request_upload` hash/size match or `analyze_artifact` metadata |
 | Static classification | `analyze_artifact` / `inspect_binary` facts with format, arch, loader, signatures |
 | Raw CPU execution | register/PC change, breakpoint hit, trace, memory mutation |
@@ -57,4 +57,3 @@ When finishing a NeuroMatrix run, report:
 - hooks/stubs/patches/fakes used
 - limitations and next pivot
 - cleanup performed or intentionally left running
-

@@ -13,6 +13,7 @@ type: process-pattern
 Deterministic detectors are deterministic — but their rule boundaries (severity, framework mapping, RequiresManualReview thresholds) are human judgment calls frozen in code. A single pass through the pipeline can perpetuate a bad judgment call across 1001 auditors.
 
 An independent second pass — fresh context, fresh rule-comprehension — catches:
+
 - false positives the primary pipeline over-flagged (e.g. `-i lo` loopback rules as "public-source-allow")
 - false negatives the primary pipeline missed (e.g. unusual protocol combinations)
 - severity drift (primary flags Critical, secondary sees Medium)
@@ -58,6 +59,7 @@ The loop sits BETWEEN the senior-pentester semantic pass and the CTO/CISO/QA cha
 ## Second-pass agent brief
 
 The second-pass subagent MUST:
+
 - Receive `rules.jsonl` and the raw source configs
 - NOT receive `findings.verified.jsonl`, `findings.draft.jsonl`, or any detector output
 - Re-derive findings using the same detector taxonomy (names in memory) but without code-path context
@@ -69,7 +71,7 @@ The second-pass subagent MUST:
 `diff-findings.py` compares by `(affected_rule_id, detector_name, severity)`:
 
 | Case | Primary | Secondary | Action |
-|------|---------|-----------|--------|
+| ------ | --------- | ----------- | -------- |
 | Full match | Finding F | Finding F' matching (rule_id, detector, severity) | → `validated` |
 | Severity disagreement | Critical | High | → `held` with reason "severity_delta:C→H" |
 | Primary-only | Finding F | — | → `held` reason "primary_only_needs_confirmation" |
@@ -89,6 +91,7 @@ A feature flag `pipeline.require_independent_validation: true` must be ON for an
 ## Why not just CTO-reviewer
 
 CTO-reviewer sees the primary findings and decides yes/no/uncertain — it is a REVIEW step, not an INDEPENDENT PASS. Different cognition pattern. Both are required. Think of it as:
+
 - Independent pass: can I reach the same conclusions from scratch?
 - CTO review: given these claimed findings, do they survive scrutiny?
 

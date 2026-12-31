@@ -28,7 +28,6 @@ Before executing any public exploit script:
 
 ### 2. Modernization & Translation
 
-
 - **Python 2 → 3**: Fix `print` statements, replace `urllib2` with `requests`, handle bytes/strings encode/decode.
 - **LLM-assisted porting**: Using an LLM to translate or adapt PoC code is acceptable; review output for hallucinated API calls or function signatures that do not exist in the target library version.
 - **Shellcode**: Strip hardcoded shellcode; replace with parameterized payload injection (e.g., `msfvenom`-generated blob via `--payload` flag).

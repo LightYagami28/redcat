@@ -7,12 +7,15 @@ The classic JTBD example from Clayton Christensen.
 **Context**: A fast-food chain wanted to sell more milkshakes.
 
 ### Traditional Approach (Failed)
+
 - Surveyed customers about milkshake preferences
 - Made them thicker, sweeter, more flavors
 - Sales didn't budge
 
 ### JTBD Approach
+
 Observed *when* people bought milkshakes:
+
 - 40% sold before 8am
 - Buyers were alone, in cars, buying only a milkshake
 
@@ -22,17 +25,20 @@ Observed *when* people bought milkshakes:
 ### Job Dimensions
 
 **Functional**
+
 - Last the whole commute (20+ minutes)
 - One-handed consumption while driving
 - Filling enough to skip breakfast
 
 **Emotional**
+
 - Break up the boredom
 - Indulgent start to the day
 
 **Competitive Alternatives**
+
 | Alternative | Why It Gets Fired |
-|-------------|------------------|
+| ------------- | ------------------ |
 | Bagel | Crumbs everywhere, gone too fast |
 | Banana | Done in 30 seconds |
 | Donut | Messy, not filling |
@@ -40,6 +46,7 @@ Observed *when* people bought milkshakes:
 | Coffee | Too hot, needs attention |
 
 ### Insight
+
 The milkshake's competitors weren't other milkshakes—they were bagels and boredom.
 
 **Product implications**: Make it thicker (lasts longer), add fruit chunks (engagement), larger straw (interesting texture), faster purchase.
@@ -53,10 +60,12 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 ### The Context
 
 **When does the job arise?**
+
 - After a "wake-up call" (overdraft, credit card statement shock, life transition)
 - Beginning of month, year, or financial goal
 
 **Who has this job?**
+
 - People who feel out of control financially
 - Not the naturally frugal (they already have systems)
 
@@ -67,22 +76,25 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 ### Job Dimensions
 
 **Functional**
+
 | Job | Importance | Current Solution |
-|-----|------------|-----------------|
+| ----- | ------------ | ----------------- |
 | Track spending | High | Check bank app manually |
 | Categorize expenses | Medium | Mental math or nothing |
 | Set and track budgets | High | Spreadsheets, paper |
 
 **Emotional**
+
 | Want to Feel | Want to Avoid |
-|--------------|---------------|
+| -------------- | --------------- |
 | In control | Anxious about money |
 | Responsible | Guilty about spending |
 | Optimistic about future | Ashamed of past choices |
 
 **Social**
+
 | Perception | Audience |
-|------------|----------|
+| ------------ | ---------- |
 | Financially responsible | Partner, family |
 | Not struggling | Friends |
 | Adult with life together | Self |
@@ -90,7 +102,7 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 ### Why People "Fire" Budgeting Apps
 
 | Deal Breaker | Why |
-|--------------|-----|
+| -------------- | ----- |
 | Too much manual entry | Feels like work; already stressed |
 | Shows painful truths | Emotional avoidance |
 | No visible progress | Doesn't deliver the "in control" feeling |
@@ -99,11 +111,13 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 ### Forces Analysis
 
 **Pushing toward change**
+
 - Overdraft fee (immediate pain)
 - Partner's complaints about spending
 - Life goal requiring savings (wedding, house)
 
 **Resisting change**
+
 - "I know I should but..." (inertia)
 - Fear of what the data will show
 - Past failures with budgeting
@@ -129,7 +143,7 @@ Apps that just show data often fail because data → anxiety, not data → contr
 ### Functional Jobs
 
 | Job | Email | Slack |
-|-----|-------|-------|
+| ----- | ------- | ------- |
 | Quick questions | Slow, formal | Fast, casual |
 | Group decisions | Reply-all chaos | Channel threading |
 | Share files | Attachments | Inline preview |
@@ -138,7 +152,7 @@ Apps that just show data often fail because data → anxiety, not data → contr
 ### Emotional Jobs
 
 | Feeling | Email Delivers? | Slack Delivers? |
-|---------|-----------------|-----------------|
+| --------- | ----------------- | ----------------- |
 | Connected to team | No (isolated) | Yes (presence, reactions) |
 | Responsive | Stressful | Normal |
 | Part of conversation | No (broadcast) | Yes (threads) |
@@ -160,6 +174,7 @@ Apps that just show data often fail because data → anxiety, not data → contr
 ### Competitive Insight
 
 Slack's real competitor isn't email—it's:
+
 - Walking over to someone's desk
 - Text message to colleague
 - Waiting for the next meeting
@@ -187,20 +202,23 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ### Real Jobs
 
 **Functional**
+
 | Job | Importance |
-|-----|------------|
+| ----- | ------------ |
 | Actually stand and work | Low (rarely done) |
 | Ability to change positions | High |
 | Not feel trapped | High |
 
 **Emotional**
+
 | Want to Feel | Evidence |
-|--------------|----------|
+| -------------- | ---------- |
 | Healthy despite desk job | "At least I have the option" |
 | Like someone who cares about health | Social signaling |
 | Energy, not sluggish | Position changes help |
 
 **Social**
+
 | Perception | Audience |
 |------------|----------|
 | Health-conscious | Coworkers |
@@ -209,7 +227,7 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ### Compensating Behaviors Before Standing Desks
 
 | Workaround | What It Reveals |
-|------------|-----------------|
+| ------------ | ----------------- |
 | Taking walks | Need to move, not specifically stand |
 | Stretching at desk | Position variety is the need |
 | Feeling guilty | Emotional job is primary |
@@ -219,6 +237,7 @@ Most standing desk owners **don't stand that much**. They stand for short period
 **The job isn't "stand while working"—it's "feel less guilty about sitting and have the option to move."**
 
 **Product implications**:
+
 - Easy transitions matter more than standing time
 - Sell the feeling of health choice, not ergonomics
 - Movement > static standing
@@ -236,20 +255,23 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ### The Real Jobs
 
 **Functional**
+
 | Job | Home Coffee Fails | Starbucks Delivers |
-|-----|-------------------|-------------------|
+| ----- | ------------------- | ------------------- |
 | Get caffeine | ✓ | ✓ |
 | Brief escape | ✗ | ✓ |
 | Change of scenery | ✗ | ✓ |
 | Productive environment | Maybe | ✓ (for some) |
 
 **Emotional**
+
 - Small indulgence
 - Break from routine
 - Moment of calm in busy day
 - Treat that's not "bad" (vs. candy)
 
 **Social**
+
 - Fitting in (everyone has a cup)
 - Creative/professional signaling (laptop + latte)
 - Meeting spot that's not home or office
@@ -257,7 +279,7 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ### Competitive Alternatives
 
 | Alternative | When Hired | Weakness |
-|-------------|-----------|----------|
+| ------------- | ----------- | ---------- |
 | Making coffee at home | Morning routine | No escape |
 | Office coffee | In the flow | No break |
 | Taking a walk | Need movement | No "treat" |
@@ -266,6 +288,7 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ### Insight
 
 **People aren't buying coffee. They're buying:**
+
 - A socially acceptable break
 - A small luxury
 - A "third place"
@@ -277,16 +300,19 @@ Most standing desk owners **don't stand that much**. They stand for short period
 ## JTBD Interview Questions
 
 **Finding the job:**
+
 - "Tell me about the last time you bought/used X..."
 - "What was going on in your life when you decided to..."
 - "What were you trying to accomplish?"
 
 **Understanding switching:**
+
 - "What were you using before?"
 - "What pushed you to look for something new?"
 - "What almost stopped you from switching?"
 
 **Emotional and social dimensions:**
+
 - "How did you feel about your old solution?"
 - "What would your [colleague/friend/partner] think?"
 - "What would success look like?"

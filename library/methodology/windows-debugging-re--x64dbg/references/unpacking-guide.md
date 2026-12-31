@@ -38,6 +38,7 @@ F9 → lands at OEP
 ```
 
 **Command bar alternative:**
+
 ```
 # Script for VirtualAlloc → OEP
 bp VirtualAlloc
@@ -250,7 +251,7 @@ File → Open → dumped_SCY.exe
 ## Common Packers Reference
 
 | Packer | Detection | Method |
-|--------|-----------|--------|
+| -------- | ----------- | -------- |
 | UPX | `upx -t binary` | ESP trick or POPAD+JMP |
 | MPRESS | Section name `MPRESS1` | VirtualAlloc or VirtualProtect |
 | .NET Reactor | Native stub + managed | Run to Assembly.Load, dump |

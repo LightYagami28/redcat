@@ -75,6 +75,7 @@ async function probe(term) {
 **Match:** `window.length === 0` — Auditor suppressed page.
 
 **uid fallback:**
+
 ```http
 GET /search?uid=INVALID_GARBAGE_VALUE&q=test HTTP/1.1
 ```

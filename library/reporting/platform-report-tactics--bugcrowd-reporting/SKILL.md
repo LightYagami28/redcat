@@ -36,7 +36,7 @@ Never select a VRT that misrepresents the bug just to get a higher default sever
 ### 1.3 Common mappings worth knowing
 
 | Finding type | First-choice VRT | Fallback |
-| ---|---|---|
+| --- | --- | --- |
 | ATO via missing 2FA on password change | Broken Authentication & Session Management → Second Factor Authentication (2FA/MFA) → Bypass | Broken Auth → Authentication Bypass → Other |
 | Password oracle without rate limit | Broken Authentication & Session Management → Authentication Bypass → Other | Server Security Misconfiguration → No Rate Limiting on Form → Login |
 | GraphQL introspection / APQ allowlist bypass | Server Security Misconfiguration → Other (justify in body) | Broken Access Control → Other |
@@ -216,7 +216,7 @@ Programs that scope both production and QA assets (e.g., `app.target.com` vs. `a
 ### 6.1 Picking the right target dropdown entry
 
 | If you tested... | Pick this target | Why |
-|---|---|---|
+| --- | --- | --- |
 | Production app/API | The production target | Most accurate; signals the impact landed on real users |
 | QA app/API (per program rules for non-US researchers) | The QA target (e.g., `Sign In - (QA)`, `Enrollment - (QA)`) | Accurate per program rules; signals friendly tester |
 | QA but no specific QA target exists | Closest matching production target with a clear QA disclaimer in the body | Triager will reassign correctly if needed |
@@ -298,7 +298,7 @@ Maintain a simple text file with each submission's UUID, severity, and one-line 
 ## 9. Pairing with Other Skills
 
 | For this question / task | Use this skill |
-|---|---|
+| --- | --- |
 | "Should I report this finding at all?" | `triage-validation` (7-Question Gate) |
 | "What's the report body template for Bugcrowd?" | `report-writing` |
 | "What VRT do I pick?" | This skill (`bugcrowd-reporting`) §1 |

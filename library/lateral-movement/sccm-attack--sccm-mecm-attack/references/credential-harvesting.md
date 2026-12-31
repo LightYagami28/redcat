@@ -5,6 +5,7 @@
 ### 设备注册与策略分发
 
 SCCM 通过"秘密策略" (Secret Policy) 向已批准的客户端分发敏感信息，包括:
+
 - **Network Access Account (NAA)** — 域凭证，用于非域加入设备访问 DP
 - **任务序列密码** — OS 部署中的嵌入凭证
 - **Collection Variables** — 可能包含明文密码
@@ -94,6 +95,7 @@ python3 SCCMSecrets.py policies -mp "http://$MP_IP" \
 ```
 
 设备注册信息通常存储在:
+
 - `C:\Windows\SMSCFG.ini` — SCCM GUID
 - `HKLM\SOFTWARE\Microsoft\SystemCertificates\SMS\Certificates` — 注册证书
 
@@ -199,7 +201,7 @@ Invoke-CMLootDownload -InventoryFile packages.txt -OutFolder ./loot/
 ### 高价值文件类型
 
 | 扩展名 | 可能内容 |
-|--------|----------|
+| -------- | ---------- |
 | `.ps1`, `.bat`, `.cmd` | 部署脚本 (可能含硬编码密码) |
 | `.xml`, `.config` | 配置文件 (连接字符串、凭证) |
 | `.pfx`, `.cer` | 证书和私钥 |

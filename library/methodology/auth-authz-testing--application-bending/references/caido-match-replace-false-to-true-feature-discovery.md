@@ -23,7 +23,7 @@ Caido Proxy match & replace modifies server responses real-time, changing featur
 ### Step 1: Configure Caido match & replace
 
 | Type | Match | Replace |
-| ------|-------|---------|
+| ------ | ------- | --------- |
 | Response body | `"false"` | `"true"` |
 | Response body | `READONLY` | `ADMIN` |
 | Response body | `"BASIC"` | `"PROFESSIONAL"` |

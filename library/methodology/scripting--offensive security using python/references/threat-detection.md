@@ -14,7 +14,7 @@
 Three detection approaches serve different threat profiles:
 
 | Approach | Best for | Limitation |
-| ---|---|---|
+| --- | --- | --- |
 | Signature-based | Known malware, CVE exploitation, IOC matching | Misses zero-days; requires continuous signature updates |
 | Anomaly detection | Insider threats, novel attack patterns, behavioral drift | Higher false-positive rate; requires a calibrated baseline |
 | Behavioral analysis | Multi-stage attacks, lateral movement, abuse of legitimate tools | Complex to implement; requires correlated data sources |

@@ -227,7 +227,7 @@ ffuf -request /tmp/req.txt \
 Score before spending time. Skip if score < 4.
 
 | Criterion | Points |
-| ---|---|
+| --- | --- |
 | Max bounty >= $5K | +2 |
 | Large user base (>100K) or handles money | +2 |
 | Program launched < 60 days ago | +2 |
@@ -276,7 +276,7 @@ curl -sI https://target.com | grep -iE "server|x-powered-by|x-aspnet|x-runtime|x
 ### Stack → Primary Bug Class Map
 
 | Stack | Hunt First | Hunt Second |
-| ---|---|---|
+| --- | --- | --- |
 | Ruby on Rails | Mass assignment | IDOR (`:id` routes) |
 | Django | IDOR (ModelViewSet, no object perms) | SSTI (mark_safe) |
 | Flask | SSTI (render_template_string) | SSRF (requests lib) |

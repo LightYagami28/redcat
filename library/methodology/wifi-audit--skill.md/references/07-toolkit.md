@@ -35,7 +35,7 @@ cd /tmp/rtl8812au && make dkms_install
 ### Fase 1 — Reconocimiento
 
 | Herramienta | Uso | Referencia |
-| -------------|-----|-----------|
+| ------------- | ----- | ----------- |
 | `airmon-ng` | Activar modo monitor | tools/aircrack-ng.md |
 | `airodump-ng` | Escaneo pasivo | tools/airodump-ng.md |
 | `kismet` | Monitoreo profundo + logs | tools/kismet.md |
@@ -44,7 +44,7 @@ cd /tmp/rtl8812au && make dkms_install
 ### Fase 2 — Enumeracion
 
 | Herramienta | Uso | Referencia |
-|-------------|-----|-----------|
+| ------------- | ----- | ----------- |
 | `wash` | Detectar WPS activo | tools/wash.md |
 | `tshark` | Identificar metodos EAP | tools/tshark.md |
 | `macchanger` | MAC spoofing para pruebas | tools/macchanger.md |
@@ -53,7 +53,7 @@ cd /tmp/rtl8812au && make dkms_install
 ### Fase 4 — Explotacion
 
 | Herramienta | Uso | Referencia |
-|-------------|-----|-----------|
+| ------------- | ----- | ----------- |
 | `aireplay-ng` | Deauth, fake auth, inyeccion | tools/aireplay-ng.md |
 | `hcxdumptool` | Captura PMKID clientless | tools/hcxdumptool.md |
 | `hashcat` | Crackeo GPU WPA2/WPA3/PMKID | tools/hashcat.md |
@@ -72,7 +72,7 @@ cd /tmp/rtl8812au && make dkms_install
 ### Post-Explotacion
 
 | Herramienta | Uso | Referencia |
-|-------------|-----|-----------|
+| ------------- | ----- | ----------- |
 | `nmap` | Reconocimiento red interna | tools/nmap.md |
 | `responder` | LLMNR/NBT-NS poisoning | phases/06-post-explot-reporte.md |
 | `john` | Crackeo CPU + reglas | tools/john.md |
@@ -94,7 +94,7 @@ cd /tmp/rtl8812au && make dkms_install
 ## Adaptadores WiFi Recomendados 2025-2026
 
 | Adaptador | Chipset | Banda | Driver | Uso |
-| -----------|---------|-------|--------|-----|
+| ----------- | --------- | ------- | -------- | ----- |
 | Alfa AWUS036ACM | MT7612U | 2.4/5G | mt76 (in-kernel) | **Recomendacion principal** |
 | Alfa AWUS036ACHM | MT7610U | 2.4/5G | mt76 (in-kernel) | Compacto, 2do adaptador |
 | Alfa AWUS036AXML | MT7921AU | 2.4/5/6G | mt7921u (in-kernel) | WiFi 6E |

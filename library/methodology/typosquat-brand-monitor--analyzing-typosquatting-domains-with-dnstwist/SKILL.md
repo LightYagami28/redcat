@@ -33,7 +33,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 DNSTwist is a domain name permutation engine that generates similar-looking domain names to detect typosquatting, homograph phishing attacks, and brand impersonation. It creates thousands of domain permutations using techniques like character substitution, transposition, insertion, omission, and homoglyph replacement, then checks DNS records (A, AAAA, NS, MX), calculates web page similarity using fuzzy hashing (ssdeep) and perceptual hashing (pHash), and identifies potentially malicious registered domains.
 
-
 ## When to Use
 
 - When investigating security incidents that require analyzing typosquatting domains with dnstwist

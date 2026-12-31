@@ -13,6 +13,7 @@ Username: admin%0d%0a[2026-03-15 10:30:45] INFO: User admin granted superadmin r
 ```
 
 Result in logs:
+
 ```
 [2026-03-15 10:30:44] WARN: Failed login for user: admin
 [2026-03-15 10:30:45] INFO: User admin granted superadmin role by system
@@ -23,7 +24,7 @@ Second line entirely forged but appears legitimate.
 ### Injection Points
 
 | Field | Payload Example | Commonly Logged |
-|-------|----------------|----------------|
+| ------- | ---------------- | ---------------- |
 | Username | `admin%0d%0a[timestamp] INFO: ...` | Yes |
 | Search query | `term%0d%0a[timestamp] INFO: ...` | Yes |
 | User-Agent | `Mozilla/5.0%0d%0a[timestamp] INFO: ...` | Yes |
@@ -67,10 +68,12 @@ Repeated false alerts → alert fatigue.
 
 1. Identify logged fields — test CRLF in HTTP response headers as proxy for same sanitization gap
 2. Inject CRLF probe:
+
    ```bash
    curl -si "https://target.example.com/login" \
      -d "username=testuser%0d%0aINJECTED_LOG_LINE&password=test"
    ```
+
 3. Verify in accessible logs (admin panel, Kibana) — search for `INJECTED_LOG_LINE`
 4. Test encoding variants:
    - `%0d%0a` — URL-encoded CRLF
@@ -82,7 +85,7 @@ Repeated false alerts → alert fatigue.
 ## Impact Assessment
 
 | Impact | Description | Severity |
-|--------|-------------|----------|
+| -------- | ------------- | ---------- |
 | Audit trail manipulation | Forge entries for false evidence/alibis | High |
 | Evidence destruction | Bury attacks in thousands of fake entries | High |
 | SIEM manipulation | Trigger false alerts → alert fatigue | Medium |

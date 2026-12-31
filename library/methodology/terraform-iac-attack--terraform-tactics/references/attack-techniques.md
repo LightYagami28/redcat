@@ -309,7 +309,7 @@ curl -s -u admin:secret http://state-server:8080/terraform/state
 ### 攻击向量
 
 | 向量 | 前提条件 | 影响范围 |
-| ---|---|---|
+| --- | --- | --- |
 | Module 源替换 | 有 .tf 文件写权限 | 使用该 Module 的所有 Workspace |
 | Git Tag 劫持 | 有 Module Git 仓库写权限 | 使用 tag 引用的所有项目 |
 | Registry 投毒 | 有私有 Registry 写权限 | Registry 内所有消费方 |

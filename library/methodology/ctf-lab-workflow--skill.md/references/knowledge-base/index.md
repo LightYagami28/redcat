@@ -3,6 +3,7 @@
 This directory indexes public DVWA walkthrough knowledge by challenge type.
 
 Primary sources:
+
 - CNBlogs DVWA series index: <https://www.cnblogs.com/chadlas/p/15707475.html>
 - GitHub DVWA WalkThrough: <https://github.com/ffffffff0x/1earn/blob/master/1earn/Security/RedTeam/Web%E5%AE%89%E5%85%A8/%E9%9D%B6%E5%9C%BA/DVWA-WalkThrough.md>
 

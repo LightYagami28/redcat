@@ -9,7 +9,7 @@
 ## MITRE ATT&CK (Enterprise / Cloud)
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | T1078 | Valid Accounts | Stratus runs as a legitimate cloud identity; many techniques emulate abuse of valid accounts and credentials. |
 | T1078.004 | Valid Accounts: Cloud Accounts | Credential-access and persistence techniques specifically abuse cloud account access. |
 | T1580 | Cloud Infrastructure Discovery | Discovery-tactic techniques enumerate cloud resources. |
@@ -18,6 +18,6 @@
 
 ## Supporting References
 
-- Datadog Stratus Red Team — https://stratus-red-team.cloud
-- MITRE ATT&CK Cloud Matrix — https://attack.mitre.org/matrices/enterprise/cloud/
-- NIST CSF 2.0 — https://www.nist.gov/cyberframework
+- Datadog Stratus Red Team — <https://stratus-red-team.cloud>
+- MITRE ATT&CK Cloud Matrix — <https://attack.mitre.org/matrices/enterprise/cloud/>
+- NIST CSF 2.0 — <https://www.nist.gov/cyberframework>

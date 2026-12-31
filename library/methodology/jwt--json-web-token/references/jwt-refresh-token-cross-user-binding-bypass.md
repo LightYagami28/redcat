@@ -134,6 +134,7 @@ echo "<RETURNED_TOKEN>" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq '{sub,email
 **EXPLOIT:** Obtain any historical access token for privileged account (admin, support, billing). Use it with your own refresh token to receive fresh privileged access token. Apply token to API endpoints requiring elevated permissions.
 
 **POC progression:**
+
 1. Log in as attacker → capture `ATTACKER_REFRESH_TOKEN`
 2. Obtain `VICTIM_ACCESS_TOKEN` (expired acceptable)
 3. POST to `/auth/refresh` with victim's token in header, attacker's refresh in body

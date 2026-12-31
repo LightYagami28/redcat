@@ -14,7 +14,6 @@ exploitation aims at and that the finding's `vulnerable_code_location` needs.
 
 ## When to reach for it
 
-
 - Whitebox pass over the connected repo for injection, XSS sinks, SSRF, authz
   gaps, secrets-in-code, and language-specific bug classes.
 - To produce precise code locations that anchor each finding's fingerprint.
@@ -36,7 +35,6 @@ clean bill — note it and lean on the Task-agent review.
 
 ## Key flags
 
-
 - `--config p/owasp-top-ten|p/csharp|<rule-dir>|auto` — repeat to stack rulesets.
 - `--json -o out.json` structured output (SARIF: `--sarif`).
 - `--severity ERROR|WARNING`; `--include '*.cs'` to focus the backend; `--metrics=off`.
@@ -53,13 +51,11 @@ semgrep --config p/csharp --config p/owasp-top-ten --config p/nosql \
 
 ## Evidence to capture
 
-
 - Per-finding `check_id`, `path`, `start.line`, the matched code snippet, message.
 - The taint source→sink path: feeds the exploit agent a concrete hypothesis and
   populates `vulnerable_code_location` + `missing_defense`.
 
 ## Scope & rate caveats
-
 
 - Operates on source, not the live target — no rate/egress concern, but it is
   **static**: a match is a candidate, confirmed only by a live PoC (XBOW pattern).

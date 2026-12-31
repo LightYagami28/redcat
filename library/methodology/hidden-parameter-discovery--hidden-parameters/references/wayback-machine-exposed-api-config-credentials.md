@@ -1,6 +1,6 @@
 # Wayback Machine Exposed API Config Endpoint with Credentials
 
-Source: https://rashahacks.com/how-i-pwned-10-admin-panels-and-rewarded-8000/
+Source: <https://rashahacks.com/how-i-pwned-10-admin-panels-and-rewarded-8000/>
 Bounty: $5,000 + additional per panel
 
 API config endpoint (`/api/v1/config`) returned credentials, accessible historically via Wayback Machine even though live returns 404. Archived credentials → admin panel → 10+ linked admin panels via SSO.
@@ -19,6 +19,7 @@ waymore -i target.com -mode U -oU urls.txt && grep -i "config\|setting\|credenti
 ```
 
 Config endpoints often leak:
+
 ```json
 {
   "username": "admin",
@@ -55,9 +56,11 @@ https://admin.vulnerable.redacted.com/api/v1/config
 ## SSO Pivot
 
 Single admin panel w/ app-switching → compromising one grants access to all:
+
 ```
 Panel A → authenticates → redirect to Panel B/C/D... with same session
 ```
+
 Check for "Applications", "Products", "Switch App" menu items after login.
 
 ## Tools

@@ -8,7 +8,6 @@ description: >-
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
@@ -21,6 +20,7 @@ Before going deep, consider loading:
 ### Advanced Reference
 
 Also load [CREDENTIAL_DUMPING.md](./CREDENTIAL_DUMPING.md) when you need:
+
 - LSASS dump techniques (MiniDump, comsvcs.dll, nanodump)
 - SAM/SYSTEM/SECURITY extraction
 - DPAPI, credential manager, cached domain credentials
@@ -31,7 +31,7 @@ Also load [CREDENTIAL_DUMPING.md](./CREDENTIAL_DUMPING.md) when you need:
 ## 1. REMOTE EXECUTION METHODS COMPARISON
 
 | Method | Port | Cred Type | Creates Service? | File on Disk? | OPSEC | Admin Required? |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **PsExec** | 445 (SMB) | Password/Hash | Yes (PSEXESVC) | Yes (.exe) | Low | Yes |
 | **Impacket smbexec** | 445 | Password/Hash | Yes (temp service) | No | Medium | Yes |
 | **Impacket atexec** | 445 | Password/Hash | No (scheduled task) | No | Medium | Yes |

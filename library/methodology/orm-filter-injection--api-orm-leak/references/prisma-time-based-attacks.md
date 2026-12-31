@@ -102,6 +102,7 @@ PostgreSQL planner timing payload — `_count` runs only when `startsWith` TRUE:
   }
 }
 ```
+
 `startsWith` TRUE → `_count` subquery runs → delay. FALSE → planner short-circuits → fast.
 
 ### 5. Automated Extraction via plormber
@@ -143,6 +144,7 @@ Content-Type: application/json
 ```
 
 Django equivalent:
+
 ```
 GET /api/v1/users/?filter[password__startswith]=a HTTP/1.1
 # → WHERE password LIKE 'a%'

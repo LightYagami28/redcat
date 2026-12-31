@@ -8,7 +8,6 @@ verified: 2026-07-26
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 A disk image is a frozen crime scene, and the whole discipline is preserving
 that. Work only from a verified, read-only copy, prove nothing changed with
 hashes at every step, and remember that the deleted and the unallocated often

@@ -59,7 +59,7 @@ bloodhound-python -d domain.local -u user -p pass -c All -ns <DC>
 ## 工具链
 
 | 工具 | 用途 |
-|------|------|
+| ------ | ------ |
 | BloodHound / SharpHound | 路径图 |
 | Certipy | AD CS |
 | Impacket / NetExec | 横向与枚举 |

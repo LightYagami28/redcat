@@ -36,7 +36,6 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
 
 Use this skill when:
@@ -80,6 +79,7 @@ Cloud (AWS VPC)      Canary EC2 + S3     Cloud lateral movement detection
 Configure Canary devices mimicking real infrastructure:
 
 **Windows File Server Canary:**
+
 ```json
 {
   "device_name": "FILESERVER-BK04",
@@ -107,6 +107,7 @@ Configure Canary devices mimicking real infrastructure:
 ```
 
 **Database Server Canary:**
+
 ```json
 {
   "device_name": "DB-ARCHIVE-02",
@@ -155,6 +156,7 @@ cmdkey /add:fileserver-bk04.company.local /user:company\svc_sql_backup /pass:Fak
 ```
 
 **Monitor honeytoken usage in Splunk:**
+
 ```spl
 index=wineventlog sourcetype="WinEventLog:Security"
 (EventCode=4624 OR EventCode=4625 OR EventCode=4648 OR EventCode=4768 OR EventCode=4769)
@@ -169,6 +171,7 @@ TargetUserName="svc_sql_backup"
 Plant tracked documents that beacon when opened:
 
 **Canary Document (Word doc with tracking):**
+
 ```python
 # Using Thinkst Canary API to create a canary token document
 import requests
@@ -189,6 +192,7 @@ print(f"Download canary doc: {download_url}")
 ```
 
 **AWS Canary Token (S3 access key):**
+
 ```python
 # Create AWS canary token — alerts when access key is used
 response = requests.post(
@@ -210,6 +214,7 @@ print(f"Secret Key: {aws_keys['canarytoken']['secret_access_key']}")
 All deception alerts are high-fidelity — any interaction is suspicious:
 
 **Splunk Alert for Canary Triggers:**
+
 ```spl
 index=canary sourcetype="canary:alerts"
 | eval severity = "CRITICAL"
@@ -220,6 +225,7 @@ index=canary sourcetype="canary:alerts"
 ```
 
 **SOAR Automated Response:**
+
 ```python
 def canary_triggered(container):
     """Auto-response for deception alerts — high confidence, no approval needed"""
@@ -262,7 +268,7 @@ Regularly update decoys to maintain believability:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **Honeypot** | Decoy system mimicking real infrastructure to attract and detect attackers in the network |
 | **Honeytoken** | Fake credential, file, or data record that triggers an alert when accessed or used |
 | **Canary** | Lightweight deception device or token that alerts on any interaction (Thinkst Canary platform) |

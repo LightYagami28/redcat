@@ -36,6 +36,7 @@ static void io_put_identity(struct io_uring_task *tctx, struct io_kiocb *req)
 ```
 
 **Exploitation chain:**
+
 1. **Trigger race**: Race `execve` against `IORING_SETUP_IOPOLL` I/O. In containers (overlayfs), use `/etc/resolv.conf` as `O_DIRECT`-capable file
 2. **Heap grooming**: Spray `msg_msgseg` around target freed slot in `kmalloc-256`
 3. **Info leak**: Place `struct timerfd_ctx` at freed slot; `timerfd_settime(CLOCK_REALTIME)` → read `timerfd_ctx->t.tmr->function` → kernel base; self-referential list ptrs → heap addr
@@ -45,7 +46,7 @@ static void io_put_identity(struct io_uring_task *tctx, struct io_kiocb *req)
 7. **Clean return via Telefork**: `fork()` + `msleep()` from interrupt context; child returns to userspace as root
 
 | Constraint | Bypass |
-| ---|---|
+| --- | --- |
 | `CONFIG_HARDENED_USERCOPY` | Use `timerfd_ctx` — no `copy_from_user` across slab slot boundary needed |
 | `CONFIG_SLAB_FREELIST_HARDENED` | Leak `s->random` by filling slab and freeing `timerfd_ctx`; NULL ptr reveals XOR key |
 | overlayfs / no `O_DIRECT` | Use `/etc/resolv.conf` (accessible via `O_DIRECT` in containers) |
@@ -89,7 +90,7 @@ static void *io_mem_alloc(size_t size)
 ```
 
 | Property | Benefit |
-|---|---|
+| --- | --- |
 | Exact slab alignment | Rings occupy same physical pages as freed object |
 | No allocator races | Bypasses per-slab freelists; one allocation reclaims exact pages |
 | Live R/W via mmap | Every byte written from userspace immediately visible to kernel code |

@@ -38,6 +38,7 @@ func (r *FakeUserRepo) Save(ctx context.Context, u User) error {
 ## When mocks are appropriate
 
 Use a mock when you need to assert:
+
 - a call happened
 - arguments were specific
 - ordering matters

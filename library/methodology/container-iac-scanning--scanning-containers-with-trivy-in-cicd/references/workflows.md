@@ -97,7 +97,7 @@ trivy config ./charts/myapp/
 ## Output Format Options
 
 | Format | Use Case | Flag |
-| --------|----------|------|
+| -------- | ---------- | ------ |
 | table | Human-readable terminal output | `--format table` |
 | json | Programmatic processing and storage | `--format json` |
 | sarif | GitHub Security tab upload | `--format sarif` |
@@ -109,7 +109,7 @@ trivy config ./charts/myapp/
 ## Severity Threshold Matrix
 
 | Environment | Block On | Ignore Unfixed | Rationale |
-| -------------|----------|----------------|-----------|
+| ------------- | ---------- | ---------------- | ----------- |
 | Development | CRITICAL | Yes | Fast feedback, focus on worst issues |
 | Staging | CRITICAL, HIGH | Yes | Catch more issues before production |
 | Production | CRITICAL, HIGH | No | Full visibility even for unfixed CVEs |
@@ -131,7 +131,6 @@ trivy image --download-java-db-only --cache-dir /shared/trivy-cache
 ```
 
 ### Cache Locations
-
 
 - Default: `~/.cache/trivy/`
 - CI override: `TRIVY_CACHE_DIR=/tmp/trivy-cache`

@@ -165,7 +165,7 @@ frequent in real engagements, split it into a dedicated skill later.
 ## MITRE ATT&CK Mapping
 
 | Technique | ID | Notes |
-| ---|---:|---|
+| --- | ---: | --- |
 | Network Service Discovery | T1046 | Odd-port and legacy-service triage |
 | Exploit Public-Facing Application | T1190 | AJP/distcc/legacy service exploitation risk |
 | Remote Services | T1021 | R-services, X11, VNC, SVN |

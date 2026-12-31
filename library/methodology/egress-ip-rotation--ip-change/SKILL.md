@@ -18,6 +18,7 @@ System-wide tunnel: ALL host traffic routes through Mullvad while connected.
 ## When to Use This
 
 **Geo-fenced behavior:**
+
 - **HTTP 451** (Unavailable For Legal Reasons)
 - **Region-locked API endpoint** — 404/403 keyed off country header
 - **Country-restricted IdP/SSO** redirect
@@ -26,6 +27,7 @@ System-wide tunnel: ALL host traffic routes through Mullvad while connected.
 - **Program ROE requires testing from specific geography**
 
 **Host-IP reputation / WAF block** (engagement-start or mid-hunt):
+
 - **Akamai** — `Access Denied` HTML + `Reference #<hex>` (no auth involvement, hits on `GET /`)
 - **Cloudflare** — challenge / 1006 / 1015 / 1020 / `cf-mitigated: block` header
 - **Imperva / Incapsula** — block page + `X-Iinfo` header, error code 16 (IP reputation) or 40
@@ -56,7 +58,7 @@ mullvad status --json | jq -r '.details.location.ipv4'    # confirm
 ## Decision Tree
 
 | Need | Tool | Why |
-|---|---|---|
+| --- | --- | --- |
 | One-time geography flip | `openhunt ip <CC>` (this skill) | Country-accurate exit |
 | Host IP already WAF-blocked (Akamai/CF/Imperva block on baseline `GET /`) | `openhunt ip <CC>` (this skill) | New Mullvad exit = new IP = bypass reputation list |
 | Datacenter ASN flagged by target | Try different country in `mullvad relay list` | Some Mullvad relays = residential ISPs, others = datacenter |
@@ -65,6 +67,7 @@ mullvad status --json | jq -r '.details.location.ipv4'    # confirm
 ## Methodology
 
 ### Geo-bypass path
+
 1. Confirm program ROE permits VPN use (see Operator Responsibility below)
 2. Pick exit country from program scope or vuln context
 3. `openhunt ip <CC>` — daemon connects, system-wide tunnel up

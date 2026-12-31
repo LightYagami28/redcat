@@ -27,7 +27,7 @@ NTSTATUS NtCreateThreadEx(
 ### CreateFlags
 
 | Flag | Value | Meaning |
-| ---|---|---|
+| --- | --- | --- |
 | THREAD_CREATE_FLAGS_CREATE_SUSPENDED | 0x0001 | Thread starts suspended; resume with NtResumeThread |
 | THREAD_CREATE_FLAGS_SKIP_THREAD_ATTACH | 0x0002 | Skip DLL_THREAD_ATTACH notifications on DllMain chain |
 | THREAD_CREATE_FLAGS_HIDE_FROM_DEBUGGER | 0x0004 | Thread is hidden from `CreateToolhelp32Snapshot` / debugger |
@@ -49,7 +49,7 @@ NTSTATUS NtCreateThreadEx(
 Critical for advanced thread creation. Each attribute is an `{attr_id, size, value}` triple.
 
 | Attribute | Value | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | PS_ATTRIBUTE_PARENT_PROCESS | ... | PPID spoofing (for NtCreateUserProcess) |
 | PS_ATTRIBUTE_MITIGATION_OPTIONS | ... | Per-process mitigation mask |
 | PS_ATTRIBUTE_TEB_ADDRESS | ... | Custom TEB address |
@@ -85,7 +85,7 @@ typedef struct _CONTEXT {
 ### ContextFlags — which fields are populated
 
 | Flag | Value | Fields |
-|---|---|---|
+| --- | --- | --- |
 | CONTEXT_CONTROL | 0x100001 | Rip, Rsp, Rbp, EFlags, segment regs |
 | CONTEXT_INTEGER | 0x100002 | Rax..R15 (all GPRs) |
 | CONTEXT_SEGMENTS | 0x100004 | Segment registers only |
@@ -214,6 +214,7 @@ Classic APC injection:
 4. Wait for thread to enter alertable state → APC fires → shellcode runs
 
 Modern variant with Special User APC:
+
 1. Target thread exists (any thread)
 2. Allocate remote shellcode
 3. `NtQueueApcThreadEx(target_thread, (HANDLE)0x1, shellcode_addr, ...)` — Special APC
@@ -311,7 +312,7 @@ Requires `PROCESS_CREATE_PROCESS` access on the target "parent". With explorer.e
 ## Thread access rights
 
 | Right | Value | Enables |
-|---|---|---|
+| --- | --- | --- |
 | THREAD_TERMINATE | 0x0001 | TerminateThread |
 | THREAD_SUSPEND_RESUME | 0x0002 | Suspend/Resume |
 | THREAD_GET_CONTEXT | 0x0008 | GetContext |
@@ -330,7 +331,7 @@ Use lower bitmask when possible — opening LSASS threads with `THREAD_ALL_ACCES
 ## Process object rights (relevant for thread ops on remote processes)
 
 | Right | Value | Enables |
-|---|---|---|
+| --- | --- | --- |
 | PROCESS_CREATE_THREAD | 0x0002 | NtCreateThreadEx in this process |
 | PROCESS_VM_OPERATION | 0x0008 | Alloc, Free, Protect |
 | PROCESS_VM_READ | 0x0010 | Read memory |

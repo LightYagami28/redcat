@@ -122,6 +122,7 @@ commix --url="http://target.com/?ip=1" --flush-session
 ## Post-Exploitation Checklist
 
 After getting OS shell via commix:
+
 ```bash
 # System info
 id && uname -a && cat /etc/os-release

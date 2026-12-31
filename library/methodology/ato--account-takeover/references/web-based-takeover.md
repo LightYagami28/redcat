@@ -40,7 +40,7 @@ Web-based ATO vectors: XSS cookie theft, HTTP request smuggling, CSRF, JWT manip
 ### JWT Manipulation
 
 | Attack | Description |
-| --------|-------------|
+| -------- | ------------- |
 | **Claim tampering** | Modify `sub`, `email`, or `user_id` to victim's identifier; replay without re-signing |
 | **Algorithm None** | Change `alg` header to `none`, remove signature segment |
 | **Weak HMAC secret** | Brute-force signing secret; re-sign with forged claims |
@@ -85,7 +85,7 @@ X-Ignore: x
 ```
 
 | Type | Description |
-| ------|-------------|
+| ------ | ------------- |
 | **CL.TE** | Front-end uses `Content-Length`, back-end uses `Transfer-Encoding` |
 | **TE.CL** | Front-end uses `Transfer-Encoding`, back-end uses `Content-Length` |
 | **TE.TE** | Both use `Transfer-Encoding` but parse differently (obfuscation required) |

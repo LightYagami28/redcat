@@ -116,7 +116,7 @@ For WEP in Wireshark GUI, add the key under `IEEE 802.11` decryption preferences
 ## Common Failure Points
 
 | Symptom | Likely cause | Fix |
-| ---|---|---|
+| --- | --- | --- |
 | No APs appear | driver/monitor issue | check chipset, try another adapter |
 | Deauth has no effect | no injection or PMF/MFP present | verify adapter, test passive methods |
 | Fake auth loops or gets deauthed | not really associated | lock channel, verify ESSID/BSSID, reassociate periodically |

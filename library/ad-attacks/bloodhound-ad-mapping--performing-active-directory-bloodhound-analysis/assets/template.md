@@ -3,7 +3,7 @@
 ## Engagement Details
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Engagement ID | [ID] |
 | Domain | [domain.local] |
 | Collection Date | YYYY-MM-DD |
@@ -13,7 +13,7 @@
 ## Domain Statistics
 
 | Metric | Count |
-|---|---|
+| --- | --- |
 | Users | XXX |
 | Enabled Users | XXX |
 | Computers | XXX |
@@ -26,7 +26,7 @@
 ## High-Risk Findings Summary
 
 | # | Finding | Severity | Count | MITRE |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Kerberoastable Accounts | Critical | XX | T1558.003 |
 | 2 | Unconstrained Delegation (non-DC) | Critical | XX | T1558.001 |
 | 3 | AS-REP Roastable Accounts | High | XX | T1558.004 |
@@ -85,29 +85,30 @@
 ## Kerberoastable Accounts
 
 | Account | SPN | Privileged | Password Age | Risk |
-|---|---|---|---|---|
-| SVC_SQL@CORP.LOCAL | MSSQLSvc/SQL01:1433 | Yes (AdminCount) | 365 days | Critical |
-| SVC_WEB@CORP.LOCAL | HTTP/WEB01 | No | 180 days | High |
-| SVC_BACKUP@CORP.LOCAL | HOST/BACKUP01 | Yes (Backup Ops) | 730 days | Critical |
+| --- | --- | --- | --- | --- |
+| <SVC_SQL@CORP.LOCAL> | MSSQLSvc/SQL01:1433 | Yes (AdminCount) | 365 days | Critical |
+| <SVC_WEB@CORP.LOCAL> | HTTP/WEB01 | No | 180 days | High |
+| <SVC_BACKUP@CORP.LOCAL> | HOST/BACKUP01 | Yes (Backup Ops) | 730 days | Critical |
 
 ## Unconstrained Delegation
 
 | Computer | OS | Domain Controller | Risk |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | WEB01.CORP.LOCAL | Server 2019 | No | Critical |
 | PRINT01.CORP.LOCAL | Server 2016 | No | Critical |
 
 ## ACL Misconfigurations
 
 | Source | Edge | Target | Risk |
-|---|---|---|---|
-| HELPDESK@CORP.LOCAL | GenericAll | IT_ADMINS@CORP.LOCAL | High |
-| SVC_DEPLOY@CORP.LOCAL | WriteDACL | SERVER_ADMINS@CORP.LOCAL | High |
-| HR_USERS@CORP.LOCAL | AddMember | VPN_USERS@CORP.LOCAL | Medium |
+| --- | --- | --- | --- |
+| <HELPDESK@CORP.LOCAL> | GenericAll | <IT_ADMINS@CORP.LOCAL> | High |
+| <SVC_DEPLOY@CORP.LOCAL> | WriteDACL | <SERVER_ADMINS@CORP.LOCAL> | High |
+| <HR_USERS@CORP.LOCAL> | AddMember | <VPN_USERS@CORP.LOCAL> | Medium |
 
 ## Remediation Priorities
 
 ### Immediate (0-7 days)
+
 1. Remove unconstrained delegation from WEB01, PRINT01
 2. Reset passwords on Kerberoastable privileged accounts (25+ chars)
 3. Remove GenericAll permission from HELPDESK on IT_ADMINS
@@ -120,6 +121,7 @@
 4. Implement LAPS for local administrator passwords
 
 ### Long-Term (30-90 days)
+
 1. Implement Active Directory Tier Model
 2. Deploy Privileged Access Workstations (PAWs)
 3. Enable Advanced Audit Policy for Kerberos events

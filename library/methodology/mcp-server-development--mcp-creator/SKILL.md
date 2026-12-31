@@ -69,7 +69,7 @@ For implementation, make the smallest cohesive change that establishes these con
 Load the narrowest reference that matches the current subtask. Keep `SKILL.md` as the navigation layer; keep heavy detail in `references/`.
 
 | Reference | Load when |
-| ---|---|
+| --- | --- |
 | [protocol-v2.md](references/protocol-v2.md) | Wire-level implementation, migration, or any MCP conformance claim |
 | [patterns.md](references/patterns.md) | Architecture decisions: catalog routing, execution classes, state, artifacts, Apps, adapters |
 | [security.md](references/security.md) | Exposing sensitive, stateful, asynchronous, destructive, UI, file, network, command, or credential behavior |
@@ -80,7 +80,7 @@ Load the narrowest reference that matches the current subtask. Keep `SKILL.md` a
 Deterministic helpers under [scripts/](scripts/):
 
 | Script | Run when |
-|---|---|
+| --- | --- |
 | `scripts/scaffold_mcp_server.py` | Bootstrap a dependency-free stateless server skeleton (core + stdio + Streamable HTTP + adapters + smoke test) that already implements `server/discover`, `resultType`, cache metadata, MRTR, and header routing. Run `python scripts/scaffold_mcp_server.py <target> --name <server-name> [--transport stdio\|http\|both]`, then `python <target>/smoke_test.py`. |
 | `scripts/check_mcp_conformance.py` | Statically lint server source/docs for `2026-07-28` violations (removed sessions/`Last-Event-ID`, `tasks/list`, deprecated handshake/roots/sampling defaults, missing `resultType`/cache metadata/`server/discover`, sensitive `x-mcp-header`). Run `python scripts/check_mcp_conformance.py <path> [--strict]`. Point it at server code, not this skill's references. |
 

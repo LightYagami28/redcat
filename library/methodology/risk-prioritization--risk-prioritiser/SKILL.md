@@ -38,7 +38,7 @@ Cron daily after `attack-path-stitcher` (task #6) completes. Also event-fires wh
 ## Tier weights
 
 | Tier | Weight |
-| ---|---|
+| --- | --- |
 | `crown_jewel` | 1.00 |
 | `revenue` | 0.70 |
 | `support` | 0.40 |

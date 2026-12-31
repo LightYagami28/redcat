@@ -2,7 +2,6 @@
 
 > Methodology for auditing serialization/deserialization attack surfaces across all platforms.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -126,7 +125,7 @@ What deserializer processes the data?
 ## Serialization Format Indicators
 
 | Format | Magic Bytes / Indicators |
-| ---|---|
+| --- | --- |
 | Java serialized | `AC ED 00 05` (hex) / `rO0AB` (base64) |
 | .NET BinaryFormatter | `00 01 00 00 00 FF FF FF FF 01 00 00 00` |
 | Python pickle | `\x80\x04\x95` (protocol 4) |
@@ -140,7 +139,7 @@ What deserializer processes the data?
 When mitigations exist, assess bypass potential:
 
 | Mitigation | Bypass Potential |
-|---|---|
+| --- | --- |
 | Type allowlist | Limited — unless allowlist includes gadget-capable types |
 | Type denylist | High — new gadget chains regularly discovered |
 | Integrity check (HMAC) | Low — unless key is leaked or weak |

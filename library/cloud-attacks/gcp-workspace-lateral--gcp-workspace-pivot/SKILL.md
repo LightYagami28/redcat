@@ -48,7 +48,7 @@ Domain-Wide Delegation 是 Google Workspace 的一项功能，允许 GCP Service
 ### DWD 滥用的前提条件
 
 | 条件 | 说明 |
-| ------|------|
+| ------ | ------ |
 | 拥有 SA 私钥或可创建新密钥 | `iam.serviceAccountKeys.create` 权限 |
 | SA 已配置 DWD | Admin Console 中已授权该 SA 的 Client ID |
 | 知道至少一个有效 Workspace 用户邮箱 | 用于冒充，Super Admin 效果最佳 |
@@ -209,7 +209,7 @@ for scope in SCOPE_LIST:
 ### 高价值 Scope 列表
 
 | OAuth Scope | 能力 | 危险等级 |
-|-------------|------|----------|
+| ------------- | ------ | ---------- |
 | `https://mail.google.com/` | Gmail 完全读写（含发送） | 极高 |
 | `https://www.googleapis.com/auth/gmail.readonly` | 读取所有邮件 | 高 |
 | `https://www.googleapis.com/auth/drive` | Drive 完全读写 | 极高 |
@@ -244,7 +244,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 → 读 [references/workspace-post-exploit.md](references/workspace-post-exploit.md)
 
 | 服务 | 关键 API | 典型操作 |
-|------|----------|----------|
+| ------ | ---------- | ---------- |
 | Gmail | `gmail.googleapis.com/gmail/v1/users/me/messages` | 搜索/读取邮件，提取附件 |
 | Drive | `www.googleapis.com/drive/v3/files` | 列出/下载文件，搜索敏感文档 |
 | Calendar | `www.googleapis.com/calendar/v3/calendars` | 读取会议安排，查看参会人 |
@@ -277,7 +277,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 ## Workspace 持久化概览
 
 | 技术 | 前置条件 | 隐蔽性 | 持久性 |
-|------|----------|--------|--------|
+| ------ | ---------- | -------- | -------- |
 | 创建新 DWD 配置 | Workspace Super Admin | 中 | 永久（直到手动删除） |
 | 跨组织 DWD | 攻击者 GCP 账户 + 目标 Super Admin | 高 | 永久 |
 | Gmail 转发规则 | 被冒充用户身份 | 低 | 持续（直到发现） |
@@ -313,7 +313,7 @@ gcloud iam service-accounts describe \
 ## 推荐工具
 
 | 工具 | 用途 | 链接/命令 |
-|------|------|-----------|
+| ------ | ------ | ----------- |
 | DeleFriend | 自动化 DWD 发现与利用 | `github.com/axon-git/DeleFriend` |
 | DelePwn | DeleFriend 增强版，含域枚举/Drive/Gmail | `github.com/n0tspam/delepwn` |
 | gcpwn | GCP 综合利用框架 | `github.com/NetSPI/gcpwn` |
@@ -338,7 +338,7 @@ Google Workspace Admin Console 的审计日志会记录以下操作：
 ### 高危告警触发器
 
 | 操作 | 告警级别 | 说明 |
-|------|----------|------|
+| ------ | ---------- | ------ |
 | 创建新 Admin 用户 | 高 | Admin 审计日志 + 邮件通知 |
 | 新增 DWD 配置 | 中 | Admin 审计日志（但很多组织未监控） |
 | 大量 API 调用 | 中 | 异常流量检测 |

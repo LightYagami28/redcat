@@ -3,7 +3,7 @@
 ## Libraries Used
 
 | Library | Purpose |
-| ---------|---------|
+| --------- | --------- |
 | `requests` | HTTP client for MobSF REST API v1 |
 | `json` | Parse scan reports and finding data |
 | `os` | Read `MOBSF_URL` and `MOBSF_API_KEY` environment variables |
@@ -34,7 +34,7 @@ headers = {"Authorization": MOBSF_KEY}
 ## REST API v1 Endpoints
 
 | Method | Endpoint | Description |
-| --------|----------|-------------|
+| -------- | ---------- | ------------- |
 | POST | `/api/v1/upload` | Upload APK, IPA, ZIP, or APPX for analysis |
 | POST | `/api/v1/scan` | Trigger static analysis on uploaded file |
 | GET | `/api/v1/report_json` | Get full JSON analysis report |
@@ -85,6 +85,7 @@ def start_scan(file_hash, scan_type, file_name):
 ```
 
 ### Retrieve JSON Report
+
 ```python
 def get_report(file_hash):
     resp = requests.post(

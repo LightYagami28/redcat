@@ -6,7 +6,6 @@ Use this reference when the core weakness is in how `n = p*q` was generated.
 
 ### Signal
 
-
 - `p` and `q` are close (`|p-q|` small).
 - Indicator: prime structure appears designed (near-squares / consecutive-like primes).
 
@@ -27,9 +26,11 @@ RsaCtfTool --publickey key.pub --attack fermat --private
 - Generic moderate-size factors; no stronger clue available.
 
 ### Why it works
+
 Pseudo-random cycle detection can reveal non-trivial divisors faster than naive trial division.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack pollard_rho --private
 ```
@@ -42,6 +43,7 @@ RsaCtfTool --publickey key.pub --attack pollard_rho --private
 - Indicator: non-standard prime generation pattern.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack pollard_p_1 --private
 RsaCtfTool --publickey key.pub --attack williams_pp1 --private
@@ -55,6 +57,7 @@ RsaCtfTool --publickey key.pub --attack williams_pp1 --private
 - Other fast methods fail but `n` not too hard.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --publickey key.pub --ecmdigits 25 --private
 ```
@@ -66,7 +69,9 @@ RsaCtfTool --publickey key.pub --ecmdigits 25 --private
 - General integer factorization stage when simpler methods fail.
 
 ### Typical run
+
 Use automatic mode and let RsaCtfTool escalate:
+
 ```bash
 RsaCtfTool --publickey key.pub --private
 ```
@@ -78,6 +83,7 @@ RsaCtfTool --publickey key.pub --private
 - Known key-generation fingerprint/vulnerability class.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --isroca --publickey key.pub
 ```
@@ -90,6 +96,7 @@ RsaCtfTool --isroca --publickey key.pub
 - Reused prime across keys.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --publickey "keys/*.pub" --attack common_factors --private
 ```
@@ -101,6 +108,7 @@ RsaCtfTool --publickey "keys/*.pub" --attack common_factors --private
 - Public key is already known or partially factored.
 
 ### Typical run
+
 ```bash
 RsaCtfTool --publickey key.pub --attack factordb --private
 ```

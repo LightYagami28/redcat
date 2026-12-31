@@ -25,7 +25,7 @@ arjun -u https://example.com/ -w params.txt
 ## Wordlists
 
 | Wordlist | Source |
-|----------|--------|
+| ---------- | -------- |
 | [large.txt](https://github.com/s0md3v/Arjun/blob/master/arjun/db/large.txt) | Arjun |
 | [medium.txt](https://github.com/s0md3v/Arjun/blob/master/arjun/db/medium.txt) | Arjun |
 | [small.txt](https://github.com/s0md3v/Arjun/blob/master/arjun/db/small.txt) | Arjun |
@@ -40,7 +40,7 @@ arjun -u https://example.com/ -w params.txt
 ## Tools
 
 | Tool | Description |
-|------|-------------|
+| ------ | ------------- |
 | [PortSwigger/param-miner](https://github.com/PortSwigger/param-miner) | Caido ParamFinder plugin |
 | [s0md3v/Arjun](https://github.com/s0md3v/Arjun) | HTTP parameter discovery suite |
 | [xnLinkFinder](https://github.com/xnl-h4ck3r/xnLinkFinder) | Passive param discovery from JS |

@@ -3,7 +3,7 @@
 ## Case Information
 
 | Field | Details |
-|-------|---------|
+| ------- | --------- |
 | Case ID | IR-AD-YYYY-XXX |
 | Investigator | |
 | Date Initiated | |
@@ -19,11 +19,13 @@
 ## Scope of Investigation
 
 ### Domain Controllers Examined
+
 | DC Name | OS Version | IP Address | Role | Status |
 |---------|-----------|------------|------|--------|
 | | | | | |
 
 ### Log Sources Collected
+
 - [ ] Security Event Logs (all DCs)
 - [ ] System Event Logs
 - [ ] Directory Service Logs
@@ -36,7 +38,7 @@
 ## Attack Timeline
 
 | Timestamp | Event | Source | Severity |
-|-----------|-------|--------|----------|
+| ----------- | ------- | -------- | ---------- |
 | | Initial access | | |
 | | Privilege escalation | | |
 | | Lateral movement | | |
@@ -46,12 +48,14 @@
 ## Findings
 
 ### Finding 1: [Attack Category]
+
 - **Severity:** CRITICAL / HIGH / MEDIUM / LOW
 - **Evidence:** [Event IDs, log entries, artifacts]
 - **Impact:** [Accounts, systems, data affected]
 - **MITRE ATT&CK:** [Technique ID and name]
 
 ### Finding 2: [Attack Category]
+
 - **Severity:**
 - **Evidence:**
 - **Impact:**
@@ -67,12 +71,14 @@
 ## Kerberos Analysis
 
 ### Golden Ticket Assessment
+
 - [ ] krbtgt password age: _____ days
 - [ ] TGTs with abnormal lifetimes detected: Yes / No
 - [ ] RC4 encryption on tickets detected: Yes / No
 - [ ] Service tickets without TGT requests: Yes / No
 
 ### Kerberoasting Assessment
+
 - [ ] Bulk TGS requests from single source: Yes / No
 - [ ] Service accounts with weak passwords: Yes / No
 - [ ] Service accounts targeted: _____ accounts
@@ -100,6 +106,7 @@
 ## Remediation Actions
 
 ### Immediate (0-24 hours)
+
 - [ ] Disable all compromised accounts
 - [ ] Isolate compromised systems
 - [ ] Block attacker IP addresses at firewall
@@ -115,6 +122,7 @@
 - [ ] Remove persistence mechanisms
 
 ### Long-term (1-4 weeks)
+
 - [ ] Force all user password changes
 - [ ] Implement tiered administration model
 - [ ] Deploy Privileged Access Workstations
@@ -126,6 +134,7 @@
 ## Indicators of Compromise
 
 ### Accounts
+
 | Account | Type | Activity |
 |---------|------|----------|
 | | | |
@@ -137,6 +146,7 @@
 | | | | |
 
 ### Tools Detected
+
 | Tool | Hash | Location | Purpose |
 |------|------|----------|---------|
 | | | | |
@@ -146,5 +156,7 @@
 ### Event Log Analysis Summary
 
 ### BloodHound Attack Path Diagrams
+
 ### GPO Change Detail
+
 ### Network Diagram with Lateral Movement Overlay

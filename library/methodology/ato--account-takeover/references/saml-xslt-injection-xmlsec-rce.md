@@ -21,7 +21,7 @@ Affects: ManageEngine (CVE-2022-47966), any Java app using Apache Santuario with
 XSLT injection locations with different pre/post-auth requirements:
 
 | Location | Condition | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | XML Signature `References` | Always exploitable | Post-auth after xmlsec 1.4.2 |
 | XML Signature `KeyInfo/RetrievalMethod` | Server resolves key from input | Bypass in xmlsec < 2.2.3 and < 2.1.7 |
 | XML Encryption `CipherReference` | Server decrypts SAMLResponse | Pre-auth on affected versions |

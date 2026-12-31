@@ -11,6 +11,7 @@ version: 4.0.0
 **Send notification BEFORE doing anything else when skill invoked.**
 
 1. **Send voice notification** (localhost target — exempt from ccurl chokepoint, raw `curl` here):
+
    ```bash
    curl -s -X POST http://localhost:8888/notify \
      -H "Content-Type: application/json" \
@@ -19,6 +20,7 @@ version: 4.0.0
    ```
 
 2. **Output text notification**:
+
    ```
    Running the **WorkflowName** workflow in the **Browser** skill to ACTION...
    ```
@@ -36,7 +38,7 @@ The `chrome-devtools` binary is provided by the `chrome-devtools-mcp` npm packag
 ## Workflow Routing (READ FIRST)
 
 | Trigger Words | Workflow | What It Does |
-|--------------|----------|-------------|
+| -------------- | ---------- | ------------- |
 | "review stories", "run stories", "ui review", "validate stories" | `procedures/ReviewStories.md` | Fan out YAML stories to parallel UIReviewers |
 | "automate", "recipe", "template", or recipe name | `procedures/Automate.md` | Load and execute parameterized recipe template |
 | "update", "check version" | `procedures/Update.md` | Verify browser tools current and working |
@@ -50,7 +52,7 @@ If request matches trigger, route to workflow. Else, use decision tree below.
 Every browser task enters tree. Pick FIRST match:
 
 | Task | Tool | Time | Tokens | Cost |
-|------|------|------|--------|------|
+| ------ | ------ | ------ | -------- | ------ |
 | **Multi-step interaction** (navigate, click, fill, assert) | `chrome-devtools` CLI | ~3s | 0 | Free |
 | **Screenshot URL** | `chrome-devtools new_page <url>` + `chrome-devtools take_screenshot --filePath <file>` | ~2s | 0 | Free |
 | **Save page as PDF** | Headless Chrome `--print-to-pdf` (chrome-devtools has no PDF tool) | ~2s | 0 | Free |
@@ -180,7 +182,7 @@ For genuinely **isolated** parallel sessions (cookies, storage, JS state), spawn
 ### Daemon Launch Flags (set once at `chrome-devtools start`)
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `--executablePath '/usr/bin/google-chrome'` (daemon flag) | Pin the Chrome binary (OpenHunt: beta-149 symlink). Without it Puppeteer defaults to channel `stable` → `/opt/google/chrome/chrome` (not installed) → every navigate fails. |
 | `--headless` (daemon flag) | mcp 1.1.1: sets headless; Puppeteer then injects `--headless=new` into Chrome. NEVER `--chromeArg='--headless=new'` — chromeArg headless leaves Puppeteer headful → "Missing X server", CDP nav fails. |
 | `--categoryExtensions=true` (daemon flag) | REQUIRED to keep extensions. Puppeteer adds `--enable-unsafe-extension-debugging` when set, ELSE `--disable-extensions` unconditionally → CapSolver + emulation-helper ext off. |
@@ -277,11 +279,13 @@ Mandatory verification loop for web dev:
 For tasks needing AI decision-making about next action. Both agents use the `chrome-devtools` CLI internally.
 
 **When to use BrowserAgent:**
+
 - Complex flows needing page inspection to decide next action
 - Combined check: screenshot + console errors + network requests + diagnosis
 - Adaptive navigation (SPAs, dynamic content)
 
 **When to use UIReviewer:**
+
 - Structured user story validation with defined steps and assertions
 - Parallel test execution (one UIReviewer per story)
 
@@ -322,18 +326,21 @@ For tasks needing your logged-in browser state, extensions, or cookies.
 **How it works:** Claude Code's `--chrome` flag connects to your actual Chrome browser. Single session, not parallelizable, but has access to all cookies, sessions, extensions.
 
 **When to use:**
+
 - Sites needing login you can't easily replicate (SSO, 2FA)
 - Tasks needing browser extensions (Claude extension, password managers)
 - Shopping, booking, account management
 - Any task where "use my Chrome" makes sense
 
 **Usage:**
+
 ```bash
 # Proper way: launch Claude Code with Chrome integration
 claude --chrome
 ```
 
 **Mid-session workaround** (need headed Chrome without restart):
+
 ```bash
 # Launch Chrome with remote debugging on your profile, then point chrome-devtools at it
 google-chrome \
@@ -347,6 +354,7 @@ chrome-devtools start --browserUrl http://127.0.0.1:9222
 ```
 
 **Limits:**
+
 - Single session only (bound to physical browser)
 - NOT parallelizable
 - Visible browser window required
@@ -357,6 +365,7 @@ chrome-devtools start --browserUrl http://127.0.0.1:9222
 ## Accessibility Snapshots (Token-Efficient Browsing)
 
 `chrome-devtools take_snapshot` returns a structured accessibility tree. This is:
+
 - **Zero tokens** — runs as CLI command, no AI needed
 - **Machine-readable** — elements have UIDs you can click/fill directly
 - **Better for content extraction** — structured text, not pixels
@@ -370,6 +379,7 @@ Use snapshots when reading page content or interacting with elements. Use screen
 **Scenario: "Why isn't user list loading?"**
 
 **Step 1 (CLI — free):**
+
 ```bash
 # Quick check: does page load at all?
 ccurl recon HEAD "http://myapp.com/users" | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])'
@@ -384,6 +394,7 @@ chrome-devtools close_page 1
 ```
 
 **Step 2 (only if CLI insufficient — 30K tokens):**
+
 ```
 Task(subagent_type="BrowserAgent", prompt="
   Navigate to http://myapp.com/users.
@@ -430,7 +441,7 @@ Reusable Markdown templates with `{PROMPT}` injection and frontmatter defaults.
 **Directory:** `recipes/`
 
 | Recipe | Description | Tool |
-|--------|-------------|------|
+| -------- | ------------- | ------ |
 | `SummarizePage.md` | Navigate to URL, extract content summary | BrowserAgent |
 | `ScreenshotCompare.md` | Before/after screenshot comparison | chrome-devtools |
 | `FormFill.md` | Fill form fields with provided data | chrome-devtools |

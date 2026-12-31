@@ -79,6 +79,7 @@ grep -rn 'extends Application\|: Application()' sources/
 ```
 
 Look for:
+
 - Retrofit/OkHttp client setup
 - Dagger/Hilt/Koin component initialization
 - Firebase/analytics initialization
@@ -244,7 +245,6 @@ When code is obfuscated (ProGuard/R8):
 
 ### What gets obfuscated
 
-
 - Class names -> `a`, `b`, `c`
 - Method names -> `a()`, `b()`, `c()`
 - Field names -> `f1234a`, `f1235b`
@@ -284,7 +284,7 @@ Result: `LoginActivity -> ViewModel -> Repository -> Retrofit @POST("auth/login"
 ## 11. Tools and Commands Summary
 
 | Goal | Command |
-| ---|---|
+| --- | --- |
 | Find entry points | `grep 'android:name' resources/AndroidManifest.xml` |
 | Find lifecycle methods | `grep -rn 'onCreate\|onResume' sources/` |
 | Find click handlers | `grep -rn 'setOnClickListener\|onClick' sources/` |

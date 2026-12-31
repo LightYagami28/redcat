@@ -144,7 +144,8 @@ Content-Type: application/json
 **EXPLOIT:** Obtain any known user's email address (registration page, user directory, public profile). Use it in token generation request to receive signed JWT. Submit to callback endpoint to authenticate as that user.
 
 **POC progression:**
-1. Register attacker@test.example.com as legitimate user via normal OIDC flow
+
+1. Register <attacker@test.example.com> as legitimate user via normal OIDC flow
 2. POST `{"email": "admin@target.example.com"}` to token generation endpoint
 3. Receive signed `id_token` with `"email": "admin@target.example.com"`
 4. Submit `id_token` to `/api/v1/auth/social/callback`

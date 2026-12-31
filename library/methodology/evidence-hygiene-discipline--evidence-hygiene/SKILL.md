@@ -23,7 +23,7 @@ The core principle: **Bug-bounty evidence is meant to convince a triager. Anythi
 Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript) potentially contains data that needs different treatment.
 
 | Category | Examples | Treatment |
-|---|---|---|
+| --- | --- | --- |
 | **Your-account secrets** | Session cookies, OAuth tokens, refresh tokens, API keys | Always redact. Even in private bug-bounty platform attachments. Your account, your session — protect it. |
 | **Other users' PII** | Real names, emails, phone numbers, addresses, profile photos, account IDs | Redact unless explicitly demonstrating cross-account impact. Even then, mask faces and minimize the data you display. |
 | **Triager-useful metadata** | Trace IDs (`x-datadog-trace-id`), request IDs, server timestamps, your test account UID/email, GraphQL operation names, response shapes | **Leave visible** — these help the triager correlate to logs and reproduce. |
@@ -54,15 +54,18 @@ The session cookie value is the highest-value secret in any PoC. Mask:
 ### 2.3 Redaction methods (ranked by practicality)
 
 **Method A — Don't capture the cookies in the first place** (preferred when possible)
+
 - For DevTools Console PoCs: use `credentials: 'include'` so the browser sends cookies automatically. Console output won't echo the cookie. Screenshot the Console output, never the Network tab Headers panel.
 - For Burp Repeater PoCs: drag the bottom request/response panel divider DOWN to hide the request body before screenshotting. Capture only the Results table for Intruder runs.
 
 **Method B — Black-bar in image editor** (when capture inevitably includes cookies)
+
 - macOS: Open screenshot in Preview → Tools → Annotate → Rectangle → set fill color to black → drag rectangle over the cookie value → save
 - Windows: Use Snip & Sketch's annotationtools or any image editor (Paint.NET, etc.)
 - Burp itself: in Burp's Proxy → Match and Replace, you can pre-emptively redact cookie values to placeholder strings before screenshotting
 
 **Method C — Find/replace in raw text** (for HAR files, terminal transcripts)
+
 - See §4 for the jq commands
 
 ### 2.4 Pre-screenshot checklist
@@ -114,11 +117,13 @@ When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by 
 ### 3.3 Worked example — IDOR PoC body
 
 **Bad (leaks victim's full PII):**
+
 ```json
 {"data":{"contact":{"first_name":"Nadene","last_name":"Afton","email":"nadene.afton@example.com","phone":"+1-555-867-5309"}}}
 ```
 
 **Good (proves the bug, masks the PII):**
+
 ```json
 {"data":{"contact":{"first_name":"<REDACTED — real first name>","last_name":"<REDACTED — real last name>","email":"<REDACTED>@example.com","phone":"<REDACTED>"}}}
 ```
@@ -245,6 +250,7 @@ fetch('/api/endpoint', {
 ```
 
 Why this is clean:
+
 - `credentials: 'include'` means the browser sends cookies. Your code never references them. They never appear in screenshots.
 - `console.log("LABEL:", ...)` produces a labeled output line you can search for in the screenshot
 - `JSON.stringify(j)` formats the response on a single line — easier to crop tightly
@@ -326,20 +332,23 @@ In the report body, reference each by filename:
 
 When publishing ANY output to public channels (GitHub README, blog posts, reports, shared dashboards):
 
-### Rules — NEVER include:
+### Rules — NEVER include
+
 - **Company/domain names** with specific vulnerability details.
 - **Person names** (employees, users, researchers)
 - **Email addresses** of real people
 - **Internal IPs, hostnames, or AD domains**
 - **Raw credentials** (even if expired)
 
-### Safe alternatives:
+### Safe alternatives
+
 - Replace company names with a sector or neutral target label.
 - Replace counts with ranges: `several users` instead of `11 users`
 - Describe reusable patterns without engagement identifiers.
 - Use agnostic tables: `| Critical | 8 | MySQL exposed, PHPInfo + exec |` not naming specific targets
 
-### Checklist before public push:
+### Checklist before public push
+
 ```markdown
 [ ] Scanned for hardcoded domain names (grep -E '[a-z]+\\.(com|io|app)' *.md)
 [ ] Scanned for email addresses (grep -E '[a-zA-Z.+-]+@[a-zA-Z-]+\\.[a-zA-Z.]+' *.md)
@@ -348,7 +357,8 @@ When publishing ANY output to public channels (GitHub README, blog posts, report
 [ ] Confirmed vuln descriptions are pattern-based, not target-based
 ```
 
-### Real-world consequence:
+### Real-world consequence
+
 Publishing a target name beside a vulnerability discloses engagement data.
 Pattern-based descriptions preserve the reusable lesson without exposing the
 target.
@@ -401,7 +411,7 @@ Quarterly, sweep your `~/security-research/` and `~/Downloads/` for stale HARs /
 ## 9. Pairing with Other Skills
 
 | For this question / task | Use this skill |
-|---|---|
+| --- | --- |
 | "Should I report this finding at all?" | `triage-validation` |
 | "What's the report body template?" | `report-writing` |
 | "What VRT / severity / OOS rebuttal for Bugcrowd?" | `bugcrowd-reporting` |
@@ -416,29 +426,34 @@ Quarterly, sweep your `~/security-research/` and `~/Downloads/` for stale HARs /
 Run this self-test to confirm evidence-hygiene readiness:
 
 1. **HAR sanitizer syntax** — verify the jq filter is syntactically valid:
+
    ```bash
    echo '{"log":{"entries":[{"request":{"headers":[{"name":"Cookie","value":"secret=abc123"}],"cookies":[{"value":"abc123"}]}}]}}' | jq '.log.entries |= map((.request.headers |= map(if .name | ascii_downcase | IN("cookie","authorization") then .value = "<REDACTED>" else . end)) | (.request.cookies |= map(.value = "<REDACTED>")))' >/dev/null 2>&1 && echo "PASS: jq filter valid" || echo "FAIL"
    ```
 
 2. **Cookie redaction checklist** — confirm the pre-screenshot checklist exists:
+
    ```bash
    grep -q "Pre-screenshot checklist" SKILL.md && echo "PASS" || echo "FAIL"
    grep -q "Network tab Headers panel is collapsed" SKILL.md && echo "PASS" || echo "FAIL"
    ```
 
 3. **PII black-bar protocol** — confirm PII masking is documented:
+
    ```bash
    grep -q "PII Black-Bar" SKILL.md && echo "PASS" || echo "FAIL"
    grep -q "real names, emails, phone numbers" SKILL.md && echo "PASS" || echo "FAIL"
    ```
 
 4. **Console PoC pattern** — confirm clean fetch pattern exists:
+
    ```bash
    grep -q "credentials: .include." SKILL.md && echo "PASS: credentials:include pattern" || echo "FAIL"
    grep -q "allow pasting" SKILL.md && echo "PASS: allow-pasting reminder" || echo "FAIL"
    ```
 
 5. **Post-submission hygiene** — confirm rotation protocol:
+
    ```bash
    grep -q "Rotate the test account credentials" SKILL.md && echo "PASS" || echo "FAIL"
    ```

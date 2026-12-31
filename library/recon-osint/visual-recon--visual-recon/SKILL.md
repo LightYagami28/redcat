@@ -102,7 +102,7 @@ gowitness report list --db gowitness.db \
 **What to look for:**
 
 | Screenshot shows | Meaning |
-| ---|---|
+| --- | --- |
 | WordPress install page | Fresh WordPress — test registration on /wp-admin/install.php |
 | phpMyAdmin login | Database access panel — try default creds |
 | Jenkins login | CI/CD server — check for unauthenticated access |

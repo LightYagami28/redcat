@@ -1,4 +1,5 @@
 # disable_functions 绕过方法详解
+
 ## 方法 A: LD_PRELOAD + mail()/error_log()（首选）
 
 **原理**：`putenv()` 设置 `LD_PRELOAD` 环境变量指向恶意 .so，当 `mail()` 或 `error_log()` 内部调用 `execve()` 启动 `/usr/sbin/sendmail` 时，恶意 .so 被加载执行。
@@ -116,6 +117,7 @@ echo file_get_contents("/tmp/output.txt");
 ```
 
 **备选（popen）**：
+
 ```php
 <?php
 $ffi = FFI::cdef("
@@ -144,6 +146,7 @@ $ffi->pclose($fp);
 - PHP Backtrace UAF: 7.0-7.4.x, 8.0-8.0.7
 
 搜索利用脚本：
+
 ```bash
 # 在 AboutSecurity 工具库中搜索
 find /pentest/ -name "*disable*function*" -o -name "*php*uaf*" 2>/dev/null

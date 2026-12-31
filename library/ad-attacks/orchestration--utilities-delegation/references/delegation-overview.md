@@ -5,7 +5,7 @@ Skill scope: routing parallelizable work across background/foreground agents, bu
 ## Two Delegation Systems
 
 | System | Tool | Use Case |
-|---|---|---|
+| --- | --- | --- |
 | Custom agents (one-shot) | `Task(subagent_type="general-purpose", prompt=<ComposeAgent output>)` | Parallel workers with unique identity (trait composition). No shared state. |
 | Claude Code Teams (persistent) | `TeamCreate` → `TaskCreate` → `SendMessage` | Coordinated team with shared task list, message passing, multi-turn collaboration. |
 

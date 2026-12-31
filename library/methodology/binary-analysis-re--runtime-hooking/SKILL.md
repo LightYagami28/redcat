@@ -20,6 +20,7 @@ frida -U -p 1234 -l hook.js                 # attach by PID
 ```
 
 ### Module & symbol
+
 ```javascript
 const mod = Process.getModuleByName("libssl.so");
 const ptr = mod.getExportByName("SSL_read");
@@ -40,6 +41,7 @@ Interceptor.replace(ptr, new NativeCallback(function (a0, a1) {
 ```
 
 ### NativeFunction & Memory
+
 ```javascript
 const open = new NativeFunction(Module.findGlobalExportByName("open"), "int", ["pointer","int"]);
 const fd = open(Memory.allocUtf8String("/etc/hosts"), 0);
@@ -70,6 +72,7 @@ if (Java.available) {
 ```
 
 ### Timing: hook native module on load (important)
+
 Never assume a `.so` is loaded. Hook `android_dlopen_ext`/`dlopen`, install hooks in `onLeave` (after constructors). Dedupe by module base.
 
 ```javascript
@@ -99,16 +102,20 @@ function hookNowOrOnLoad(moduleName, callback) {
     hookModuleLoad(moduleName, callback);
 }
 ```
+
 Polling (`setInterval`) only as a last-resort fallback.
 
 ### Do NOT blindly hook init/constructors
+
 Don't advise hooking `.init`/`.init_array`/constructors/`JNI_OnLoad` blindly (crashes before target logic runs). Order:
+
 1. Stable exported function after module load
 2. `RegisterNatives`/`dlsym`/first business function
 3. `JNI_OnLoad` only if anti-debug/registration happens there
 4. Constructors only with strong evidence; prefer hooking the **dispatcher** (`call_constructors`/`call_array`) to log the sequence before patching
 
 ### Guidelines & logging
+
 1. Modern API (`Process.getModuleByName`, `mod.getExportByName`)
 2. No `--no-pause`; hook by event, not polling
 3. Readable pointer/buffer output; wrap risky hooks in `try/catch`
@@ -120,7 +127,6 @@ Emulate a code fragment/function offline — no full binary run. Use to: decode 
 
 ### Principles
 
-
 1. **Load raw** — don't parse ELF/PE headers; map bytes into memory (only map needed segments when code references absolute addresses)
 2. **Identify deps** — hook external calls (JNI/syscall/libc/imports) and simulate responses
 3. **Use callbacks heavily** — `UC_HOOK_CODE/BLOCK/MEM_*/INTR`
@@ -128,8 +134,9 @@ Emulate a code fragment/function offline — no full binary run. Use to: decode 
 5. **Minimal trace** — block-level over instruction-level; counters/summaries
 
 ### Environment simulation
+
 | Type | Examples | Strategy |
-| ------|----------|----------|
+| ------ | ---------- | ---------- |
 | libc | malloc/free/memcpy/strlen/printf | hook + implement in Python (bump allocator) |
 | JNI | GetStringUTFChars/FindClass/GetMethodID | fake JNIEnv table + RET stubs, hook stubs |
 | Syscalls | read/write/mmap/ioctl | `UC_HOOK_INTR`, dispatch by number |
@@ -139,9 +146,11 @@ Emulate a code fragment/function offline — no full binary run. Use to: decode 
 Hook pattern: `UC_HOOK_CODE` — when PC hits a known import address, run the Python simulation, then set PC=LR.
 
 ### Callback types
+
 `UC_HOOK_CODE` (import intercept / narrow trace) · `UC_HOOK_BLOCK` (preferred trace) · `UC_HOOK_MEM_UNMAPPED` (auto-map) · `UC_HOOK_MEM_READ|WRITE` (data-range trace) · `UC_HOOK_INTR` (syscalls)
 
 ### Iterative loop
+
 ```
 Run → crash → read fault (addr? read/write/fetch?) →
   unmapped fetch → map code page
@@ -152,8 +161,9 @@ Run → crash → read fault (addr? read/write/fetch?) →
 ```
 
 ### Architecture quick ref
+
 | Arch | Const | Mode | SP | LR | Args | Return | Syscall |
-|------|-------|------|----|----|------|--------|---------|
+| ------ | ------- | ------ | ---- | ---- | ------ | -------- | --------- |
 | ARM64 | `UC_ARCH_ARM64` | LE | SP | X30 | X0-X7 | X0 | X8+SVC#0 |
 | ARM32 | `UC_ARCH_ARM` | THUMB/ARM | SP | LR | R0-R3 | R0 | R7+SVC#0 |
 | x86-64 | `UC_ARCH_X86` | 64 | RSP | stack | RDI,RSI,RDX,RCX,R8,R9 | RAX | RAX+syscall |

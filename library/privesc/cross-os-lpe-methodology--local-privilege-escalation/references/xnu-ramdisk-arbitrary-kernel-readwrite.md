@@ -30,6 +30,7 @@ static int mdevrw(dev_t dev, struct uio *uio, __unused int ioflag) {
 ```
 
 Safe vs vulnerable:
+
 ```c
 // SAFE: clamp size
 min_size = min(uio_resid(uio), device_size - uio->uio_offset);

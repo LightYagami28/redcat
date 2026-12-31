@@ -24,7 +24,7 @@ Parent: [`offensive-iot`](../offensive-iot/SKILL.md). Extraction: [`offensive-io
 ## RTOS Landscape
 
 | RTOS | Notes |
-|---|---|
+| --- | --- |
 | FreeRTOS | Ubiquitous; tasks share address space; stack overflow → PC control |
 | Zephyr | Optional MPU/MMU — verify Kconfig actually enabled in build |
 | ESP-IDF | FreeRTOS on ESP32; Wi-Fi/BLE + OTA + secure boot v2 |
@@ -84,7 +84,7 @@ Reversing focus: `xTaskCreate` sites (stack sizes), parsers on external I/O, cry
 ## ESP-IDF / ESP32
 
 | Surface | Attack |
-|---|---|
+| --- | --- |
 | UART download mode | Strap pins → `esptool` reflash |
 | OTA | Unsigned / rollback / partial verify |
 | Secure Boot v2 | Strong when correctly fused; mis-burnt eFuses = bypass |

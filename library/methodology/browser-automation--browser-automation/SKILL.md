@@ -24,7 +24,6 @@ description: |
 
 ### 浏览器场景（Playwright / agent-browser）
 
-
 - 打开网页并操作页面元素（点击、填表、提交）
 - 爬取页面内容或截图
 - 自动化登录流程
@@ -33,7 +32,6 @@ description: |
 - 批量表单提交
 
 ### 桌面应用场景（OpenReverse）
-
 
 - 操作 Windows 桌面应用（IDA Pro、x64dbg、Wireshark 等）
 - 需要视觉驱动交互（CUA 模式）
@@ -45,7 +43,7 @@ description: |
 ### 与其他工具的分工
 
 | 场景 | 用什么 |
-| ------|--------|
+| ------ | -------- |
 | 操作网页（浏览器内） | **Playwright / agent-browser** |
 | 操作桌面应用（Windows GUI） | **OpenReverse** |
 | 抓包分析、HTTP 请求捕获 | anything-analyzer 或 OpenReverse network lane |
@@ -110,7 +108,6 @@ agent-browser wait --load networkidle
 
 ### 注意事项
 
-
 - 必须执行 `agent-browser close`，否则进程泄漏
 - 操作前先 snapshot，不要猜元素引用
 - 提交表单后用 `wait --load networkidle` 等页面稳定
@@ -130,14 +127,14 @@ agent-browser wait --load networkidle
 ### 交互模式选择
 
 | 模式 | 适合场景 | 底层 |
-| ------|---------|------|
+| ------ | --------- | ------ |
 | UIA | 目标应用有标准 Windows 控件（按钮、文本框、列表） | Windows UI Automation API |
 | CUA | 目标应用 UI 复杂或非标准控件（IDA 的反汇编视图、自定义渲染界面） | 视觉识别 + 鼠标键盘 |
 
 ### 网络观察模式
 
 | 模式 | 适合场景 |
-| ------|---------|
+| ------ | --------- |
 | Proxy Lane | 目标应用可以配置代理（推荐） |
 | Local Lane | 目标应用无法走代理，需要本地抓取 |
 
@@ -166,7 +163,7 @@ npm run doctor:network
 ### 常见组合
 
 | 需求 | 配置 |
-| ------|------|
+| ------ | ------ |
 | 只操作桌面应用 | UIA 或 CUA，不接网络 lane |
 | 操作桌面应用 + 抓包 | UIA/CUA + proxy lane |
 | 操作桌面应用 + 本地抓取 | UIA/CUA + local lane |
@@ -200,7 +197,7 @@ npm run doctor:network
 ### 自动化能力边界
 
 | 工具 | 可自动安装 | 安装方式 | 说明 |
-| ------|-----------|---------|------|
+| ------ | ----------- | --------- | ------ |
 | Playwright | ✓ | npm + npx playwright install | 浏览器自动化引擎 |
 | agent-browser CLI | ✓ | npm install -g agent-browser | 浏览器操作 CLI |
 | Node.js | ✓ | winget | 前置依赖 |
@@ -243,7 +240,6 @@ npm run doctor:network
 - 桌面应用是逆向工具 → `ida-reverse/`
 
 **同级关联模块**: `js-reverse`（浏览器操作后可能需要分析 JS）、`ida-reverse`（OpenReverse 可以自动化操作 IDA GUI）
-
 
 ## 任务完成自检（声称完成前 MUST 通过）
 

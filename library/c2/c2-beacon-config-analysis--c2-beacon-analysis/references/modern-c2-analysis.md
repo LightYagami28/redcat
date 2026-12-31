@@ -411,7 +411,7 @@ C2 HTTP 通信的常见异常:
 ## 6. 自动化分析工具
 
 | 工具 | 用途 | 目标 C2 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | JARM (salesforce) | TLS 服务器指纹 | 所有 |
 | BeaconEye | 内存实时扫描 Beacon | Cobalt Strike |
 | 1768.py (JPCERT) | CS 配置解析 | Cobalt Strike |

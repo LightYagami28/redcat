@@ -3,7 +3,7 @@
 ## Rotation Campaign
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Campaign Date | |
 | Rotation Window | |
 | Operator | |

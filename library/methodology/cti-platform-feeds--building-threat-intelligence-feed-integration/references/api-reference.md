@@ -7,7 +7,7 @@ Ingests threat intelligence from TAXII 2.1 servers, Abuse.ch URLhaus, and Feodo 
 ## Dependencies
 
 | Package | Version | Purpose |
-| ---------|---------|---------|
+| --------- | --------- | --------- |
 | requests | >=2.28 | HTTP API calls |
 | taxii2-client | >=2.3 | TAXII 2.1 server communication |
 | stix2 | >=3.0 | STIX 2.1 object creation and serialization |
@@ -57,7 +57,7 @@ Pushes indicators to the Splunk ES threat intelligence framework via REST API.
 ## External APIs Used
 
 | API | Endpoint | Auth | Purpose |
-| -----|----------|------|---------|
+| ----- | ---------- | ------ | --------- |
 | TAXII 2.1 | Configurable | Basic auth | STIX indicator ingestion |
 | URLhaus | `https://urlhaus-api.abuse.ch/v1/` | None | Malicious URL feed |
 | Feodo Tracker | `https://feodotracker.abuse.ch/downloads/` | None | C2 IP blocklist |

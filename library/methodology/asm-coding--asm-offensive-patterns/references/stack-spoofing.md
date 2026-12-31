@@ -50,6 +50,7 @@ typedef struct {
 ### Stack Layout Built on Heap Buffer (bottom-up)
 
 ```
+
 [bufBase]                     <- bottom of heap buffer
 ...
 [bufBase + N]   = 0          <- sentinel (thread bottom)
@@ -60,11 +61,13 @@ typedef struct {
                 - TrampolineSize
 [             ] = JmpRbxGadget   <- RSP when CALL R15 fires
 [             + 8..] = syscall args
+
 ```
 
 ### Assembly Sketch (Plan9)
 
 ```
+
 PUSHQ R12           ; save real RSP
 MOVQ  SP, R12
 MOVQ  bufTop(CTX), SP          ; switch to heap buffer top
@@ -78,6 +81,7 @@ MOVQ  JmpRbxGadget(CTX), 0(SP)
 ; copy args to [SP+8..], set RBX = fixup addr
 CALL  R15                      ; R15 = syscall;ret gadget
 ; on return: RBX gadget -> fixup -> restores R12 -> RSP
+
 ```
 
 ### Finding Return Addresses
@@ -96,12 +100,14 @@ The CPU executes one code flow; the unwinder sees a different one.
 ### DESYNC Mechanism
 
 ```
+
 Execution path:
   our_code -> CALL R15 (syscall;ret) -> returns to AddRspX;RET gadget
               -> JMP [RBX] -> fixup
 
 Unwind path (what .pdata metadata describes):
   AddRspX frame -> JmpRbx frame (PUSH_NONVOL RBP) -> SecondFrame (SET_FPREG) -> FirstFrame
+
 ```
 
 The `AddRspX;RET` gadget appears to the unwinder as if it were called from `JmpRbx`,
@@ -143,14 +149,15 @@ typedef struct {
 ### What Eclipse Checks
 
 Eclipse walks the fake stack and verifies that each return address is **preceded by a CALL instruction**:
+
 ```
 *(ret_addr - 5) == 0xE8   (CALL rel32)
 *(ret_addr - 2) == 0xFF   (CALL r/m16|32|64 — indirect)
 ```
+
 If a return address lacks a CALL instruction before it, Eclipse flags it as spoofed.
 
 ### Defense
-
 
 - All gadget addresses used as return addresses must be **call-preceded** in their source module
 - Source gadgets from modules Eclipse typically doesn't harden: `wininet.dll`, `user32.dll`
@@ -161,6 +168,7 @@ If a return address lacks a CALL instruction before it, Eclipse flags it as spoo
 ## 4. LayeredSyscall — Live VEH Frame Overwrite
 
 ### Concept
+
 No pre-built heap frame — instead, intercept the thread at the exact moment it enters `NtXxx`
 and overwrite the real call frames on the thread's existing stack.
 
@@ -180,13 +188,11 @@ and overwrite the real call frames on the thread's existing stack.
 
 ### Advantages over Draugr/DESYNC
 
-
 - No dependency on correct frame-size calculation
 - Works with any call chain — no pre-switch to heap buffer
 - Survives CFG checks on the calling path
 
 ### Disadvantages
-
 
 - VEH is visible in the vectored handler list (IOC)
 - Dr7 modification visible via `GetThreadContext`
@@ -223,11 +229,13 @@ This breaks EDR signature rules that match specific module sequences.
 ### Defeating Elastic EDR Specifically
 
 Elastic's call-stack detection rules look for:
+
 ```
 process.thread.Ext.call_stack_summary:"unbacked|ntdll.dll|..."
 ```
 
 By inserting a signed module (via call gadget), the pattern changes to:
+
 ```
 process.thread.Ext.call_stack_summary:"dsdmo.dll|ntdll.dll|..."
 ```
@@ -236,13 +244,11 @@ The rule no longer matches because `dsdmo.dll` is a legitimate Microsoft-signed 
 
 ### Advantages
 
-
 - No heap buffer, no frame-size calculation, no RSP switching
 - Works alongside indirect syscalls and existing call chains
 - Minimal code change: trigger one extra LoadLibrary before the sensitive operation
 
 ### Limitations
-
 
 - Gadget DLL must be present on the target system (Windows version dependent)
 - EDR vendor may add the gadget DLL to their signature pattern
@@ -257,13 +263,11 @@ Implications for stack spoofing techniques:
 
 ### What breaks under CET
 
-
 - Draugr/DESYNC: Synthetic frames on heap buffer contain return addresses that were never
   pushed by a matching `CALL` → shadow stack mismatch → `STATUS_STACK_BUFFER_OVERRUN`
 - Return-address overwrites: `RET` compares main stack vs shadow stack → fault
 
 ### What survives CET
-
 
 - **LayeredSyscall (VEH+HWBP)**: Exception dispatch resets the CET context;
   `NtContinue` properly updates the shadow stack

@@ -28,7 +28,7 @@ curl -H "Origin: https://evil.com" -I https://target.com/api/userinfo
 **危险配置模式**
 
 | 模式 | 风险 | 说明 |
-| ------|------|------|
+| ------ | ------ | ------ |
 | `Access-Control-Allow-Origin: *` | 高 | 通配符，任意域可读取(但不可带Cookie) |
 | 动态反射Origin | 极高 | 将请求Origin直接作为响应头返回 |
 | `null` Origin允许 | 高 | `<iframe sandbox>`可构造null来源 |
@@ -145,7 +145,7 @@ mutation { updateRole(userId: 1, role: "admin") { success } }
 ### 3.2 三种攻击类型
 
 | 类型 | 前端解析 | 后端解析 | 说明 |
-| ------|----------|----------|------|
+| ------ | ---------- | ---------- | ------ |
 | CL.TE | Content-Length | Transfer-Encoding | 前端按CL转发，后端按TE解析 |
 | TE.CL | Transfer-Encoding | Content-Length | 前端按TE转发，后端按CL解析 |
 | TE.TE | Transfer-Encoding | Transfer-Encoding | 混淆TE头使一方忽略 |
@@ -255,7 +255,7 @@ ws.send('{"cmd": "ls; cat /etc/passwd"}');           // 命令注入
 ### 4.4 认证不足
 
 | 问题 | 风险 | 说明 |
-|------|------|------|
+| ------ | ------ | ------ |
 | 仅握手时认证 | Session过期后连接仍有效 | ws连接可持续数小时 |
 | 无消息级鉴权 | 任何已连接客户端可执行全部操作 | 缺乏per-message授权检查 |
 | Token明文传输 | WebSocket不加密(ws://) | 使用wss://强制加密 |
@@ -297,7 +297,7 @@ redirect_uri=https://app.com/callback?next=https://attacker.com # 开放重定�
 ### 5.3 常见攻击向量
 
 | 攻击类型 | 原理 | 利用条件 |
-|----------|------|----------|
+| ---------- | ------ | ---------- |
 | CSRF攻击 | state参数缺失或可预测 | 将攻击者账号绑定到受害者 |
 | Token泄露(Referer) | 隐式模式token在URL Fragment中 | 页面含外部资源引用 |
 | Token泄露(日志) | 授权码/token记录在服务端日志 | 日志可访问 |

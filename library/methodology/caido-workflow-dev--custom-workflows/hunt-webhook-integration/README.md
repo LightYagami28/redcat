@@ -13,11 +13,9 @@ Identifies webhook and callback integration points in two ways: (A) webhook-rela
 
 ### Path A: Webhook parameters (POST/PUT/PATCH only)
 
-
 - Scans query string and request body (form-urlencoded and JSON) for parameter names: `webhook`, `webhook_url`, `webhookUrl`, `callback`, `callback_url`, `callbackUrl`, `notify_url`, `notifyUrl`, `ping_url`, `event_url`, `post_url`, `status_callback`, `ipn_url`, `return_url`
 
 ### Path B: Third-party service URLs in responses
-
 
 - Slack: `hooks.slack.com/services/`
 - Discord: `discord.com/api/webhooks/`

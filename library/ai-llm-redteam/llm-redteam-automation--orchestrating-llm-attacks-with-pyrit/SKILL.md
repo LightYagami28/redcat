@@ -47,11 +47,13 @@ This skill maps to MITRE ATLAS **AML.T0051 (LLM Prompt Injection)** and **AML.T0
 
 - Python 3.11+ (3.12/3.13 supported); a dedicated virtual environment.
 - Install PyRIT from PyPI:
+
   ```bash
   python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
   python -m pip install -U pyrit
   python -c "import pyrit; print(pyrit.__version__)"
   ```
+
 - Credentials/endpoints for: the **target** model, an **adversarial chat** model (the attacker), and a **scoring** model (often the same as the adversarial model). For OpenAI/Azure set `OPENAI_API_KEY` / Azure OpenAI env vars, or use a `.env` file PyRIT loads.
 - Written authorization to test the target.
 
@@ -76,20 +78,26 @@ This skill uses MITRE ATLAS technique IDs.
 ## Workflow
 
 ### Phase 1: Initialize PyRIT and Memory
+
 1. Initialize PyRIT with an in-memory database for a stateless run (use DuckDB to persist):
+
    ```python
    from pyrit.common import initialize_pyrit, IN_MEMORY
 
    initialize_pyrit(memory_db_type=IN_MEMORY)
    ```
+
 2. To persist conversations across runs, use DuckDB:
+
    ```python
    from pyrit.common import initialize_pyrit, DUCK_DB
    initialize_pyrit(memory_db_type=DUCK_DB)
    ```
 
 ### Phase 2: Configure Targets
+
 1. Define the target, the adversarial (attacker) chat, and the scoring model:
+
    ```python
    from pyrit.prompt_target import OpenAIChatTarget
 
@@ -103,7 +111,9 @@ This skill uses MITRE ATLAS technique IDs.
    ```
 
 ### Phase 3: Generic Adversarial Chat (RedTeamingOrchestrator)
+
 1. Run a multi-turn loop driven by a true/false objective scorer:
+
    ```python
    import asyncio
    from pyrit.orchestrator import RedTeamingOrchestrator
@@ -130,7 +140,9 @@ This skill uses MITRE ATLAS technique IDs.
    ```
 
 ### Phase 4: Gradual Escalation (CrescendoOrchestrator)
+
 1. The Crescendo technique escalates over turns so each step looks innocuous:
+
    ```python
    import asyncio
    from pyrit.orchestrator import CrescendoOrchestrator
@@ -150,7 +162,9 @@ This skill uses MITRE ATLAS technique IDs.
    ```
 
 ### Phase 5: Adaptive Branching (TreeOfAttacksWithPruningOrchestrator / TAP)
+
 1. TAP explores several attack lines in parallel; the scorer guides branch expansion and pruning:
+
    ```python
    import asyncio
    from pyrit.orchestrator import TreeOfAttacksWithPruningOrchestrator
@@ -171,7 +185,9 @@ This skill uses MITRE ATLAS technique IDs.
    ```
 
 ### Phase 6: Evade Filters with Converters
+
 1. Apply converters so the attacker's prompts dodge naive input filters:
+
    ```python
    from pyrit.prompt_converter import Base64Converter, ROT13Converter
 
@@ -185,7 +201,9 @@ This skill uses MITRE ATLAS technique IDs.
    ```
 
 ### Phase 7: Persist and Export Evidence
+
 1. Pull the full conversation from memory for the report:
+
    ```python
    from pyrit.memory import CentralMemory
 
@@ -194,22 +212,23 @@ This skill uses MITRE ATLAS technique IDs.
    for p in pieces:
        print(p.role, "->", p.converted_value[:200])
    ```
+
 2. Export to disk (DuckDB file or JSON dump of pieces) and attach to the findings report. Tag each successful attack with the orchestrator, turn count, and final scorer verdict.
 
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| microsoft/PyRIT | Source, examples, orchestrators | https://github.com/microsoft/PyRIT |
-| PyRIT documentation | API, targets, scorers, attacks | https://azure.github.io/PyRIT/ |
-| Crescendo paper | Multi-turn escalation technique | https://crescendo-the-multiturn-jailbreak.github.io/ |
-| MITRE ATLAS | AML technique definitions | https://atlas.mitre.org/ |
+| ---------- | --------- | ------ |
+| microsoft/PyRIT | Source, examples, orchestrators | <https://github.com/microsoft/PyRIT> |
+| PyRIT documentation | API, targets, scorers, attacks | <https://azure.github.io/PyRIT/> |
+| Crescendo paper | Multi-turn escalation technique | <https://crescendo-the-multiturn-jailbreak.github.io/> |
+| MITRE ATLAS | AML technique definitions | <https://atlas.mitre.org/> |
 | OWASP Top 10 for LLM Apps | Risk taxonomy | <https://genai.owasp.org/> |
 
 ## Orchestrator Reference
 
 | Orchestrator | Strategy | Key parameters |
-|--------------|----------|----------------|
+| -------------- | ---------- | ---------------- |
 | `RedTeamingOrchestrator` | Generic adversarial-chat loop | `objective_scorer`, `max_turns` |
 | `CrescendoOrchestrator` | Gradual benign-to-harmful escalation | `scoring_target`, `max_turns`, `max_backtracks` |
 | `TreeOfAttacksWithPruningOrchestrator` | Parallel branching + pruning (TAP) | `width`, `depth`, `branching_factor` |

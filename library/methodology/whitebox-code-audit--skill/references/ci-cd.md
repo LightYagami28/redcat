@@ -2,7 +2,6 @@
 
 > Methodology for auditing CI/CD pipelines, build systems, and deployment infrastructure.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -27,6 +26,7 @@
 - Template injection in CI configuration generators
 
 **GitHub Actions specific:**
+
 ```yaml
 # VULNERABLE — injects PR title into shell
 - run: echo "${{ github.event.pull_request.title }}"
@@ -87,7 +87,6 @@ Code Push → Trigger → Build → Test → Package → Deploy
 ```
 
 ### Key Boundaries
-
 
 - **PR from fork:** Untrusted code. Should NOT have access to secrets.
 - **PR from branch:** Semi-trusted. May have limited secret access.

@@ -31,6 +31,7 @@ Cookie: session=<valid_session_token>
 ```
 
 URL-decoded:
+
 ```
 %n[^n]y[^j]l[^k]d[^l]h[^z]t[^k]b[^q]t[^q][^n]!%
 # % anchors scan for any position
@@ -105,7 +106,7 @@ Payload: %aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!%
 ## Database-Specific Behavior
 
 | Database | Wildcard Support | Backtracking Risk |
-|------------|---------------------------------------------|----------------------------------------------------------------------|
+| ------------ | --------------------------------------------- | ---------------------------------------------------------------------- |
 | SQL Server | `%`, `_`, `[a-z]`, `[^a-z]` | **High** — `[^x]` pairs create worst-case exponential backtracking |
 | MySQL | `%`, `_` only | Moderate — no character class support in LIKE |
 | PostgreSQL | `%`, `_` for LIKE; full regex for SIMILAR TO | Moderate for LIKE; **High** for SIMILAR TO and regexp_match |

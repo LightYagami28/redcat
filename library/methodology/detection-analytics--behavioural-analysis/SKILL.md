@@ -8,7 +8,6 @@ tags: [methodology, intelligence]
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > "A single request tells you what the server does. Two requests to the same endpoint tell you what the server assumes. When those assumptions don't line up, you've found the fault line."
 
 Passive single-request analysis finds what each response reveals individually. Behavioural analysis finds what **patterns across requests** reveal — inconsistencies indicating broken assumptions, misconfigured controls, or logic flaws.
@@ -24,7 +23,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## THE FIVE ANOMALY CLASSES
 
 | # | Class | What It Detects | Impact If Exploitable |
-|---|-------|----------------|----------------------|
+| --- | ------- | ---------------- | ---------------------- |
 | 1 | **Auth Inconsistency** | Same auth endpoint returns different status codes for similar credentials | Account enumeration, race conditions, auth bypass |
 | 2 | **CORS Variance** | CORS headers vary based on origin but don't fully validate | Cross-origin data theft, CSRF bypass |
 | 3 | **Rate Limit Reset** | Rate limit counters reset on header manipulation | Brute force, credential stuffing |
@@ -38,7 +37,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 Behavioural analysis runs during Pass 4 of intelligence-analyst methodology. Primarily uses data already gathered in Passes 1-2 (surface map, headers).
 
 | Resource | Budget | Notes |
-|----------|--------|-------|
+| ---------- | -------- | ------- |
 | Additional headers-only reads | 10 max | Only for verifying anomalies detected from Pass 1/2 data |
 | Additional body reads | 5 max | Only for response size delta confirmation |
 | Reasoning | No limit | Use extended thinking for pattern detection |
@@ -54,12 +53,14 @@ Behavioural analysis runs during Pass 4 of intelligence-analyst methodology. Pri
 Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 **Normalization:**
+
 - Collapse numeric path segments: `/users/123` → `/users/{id}`
 - Collapse UUID segments: `/users/abc-123-def` → `/users/{id}`
 - Preserve query parameter keys but collapse values: `/search?q=foo` → `/search?q={val}`
 - Keep method as part of group key: `GET /api/users` and `POST /api/users` are separate groups
 
 **For each group, record from Pass 1/2 data:**
+
 - All request IDs in group
 - Status codes per request
 - Response sizes per request (from Content-Length or search metadata)
@@ -73,6 +74,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 **Target:** Auth-related path groups (`/auth`, `/login`, `/oauth`, `/token`, `/session`, `/password`, `/register`, `/verify`)
 
 **Detection algorithm:**
+
 1. For each auth path group, collect all (status_code, response_size) pairs
 2. If same path has both 2xx and 4xx responses: flag as potential inconsistency
 3. Read headers for divergent pair (`get REQUEST_ID --headers-only`)
@@ -84,6 +86,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 6. If same credentials produce different results over time: race condition or state bug
 
 **Output per anomaly:**
+
 ```
 ### Anomaly: Auth Status Variance on /api/auth/login
 - Type: AUTH_INCONSISTENCY
@@ -100,6 +103,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 **Target:** All path groups where any request has `Access-Control-Allow-Origin` in response.
 
 **Detection algorithm:**
+
 1. From Pass 2 headers data, find all requests with CORS response headers
 2. Group by path and compare `Access-Control-Allow-Origin` values:
    - All same value (e.g., `*` or fixed origin) → no anomaly
@@ -111,6 +115,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 4. If origins reflected but not fully validated: CORS misconfiguration
 
 **Output per anomaly:**
+
 ```
 ### Anomaly: CORS Origin Reflection on /api/v1/user/profile
 - Type: CORS_VARIANCE
@@ -127,6 +132,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 **Target:** Path groups where any request has `X-RateLimit-*`, `RateLimit-*`, or `Retry-After` response headers.
 
 **Detection algorithm:**
+
 1. From Pass 2 headers data, find all requests with rate limit headers
 2. For each rate-limited path, track `remaining` counter across sequential requests
 3. Flag if counter resets without sufficient elapsed time:
@@ -137,6 +143,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 5. Read headers of reset pair to confirm trigger
 
 **Output per anomaly:**
+
 ```
 ### Anomaly: Rate Limit Reset via X-Forwarded-For on /api/auth/login
 - Type: RATE_LIMIT_RESET
@@ -153,6 +160,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 **Target:** All path groups with 3+ requests (need statistical significance).
 
 **Detection algorithm:**
+
 1. For each path group, compute:
    - Mean roundtrip time
    - Standard deviation
@@ -165,11 +173,13 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 4. Read headers of fastest and slowest request in group to compare
 
 **Filtering out noise:**
+
 - Ignore first request in any group (cold start / DNS resolution)
 - Ignore requests with roundtrip > 10s (likely timeouts, not timing oracles)
 - Require at least 3 requests in group for statistical validity
 
 **Output per anomaly:**
+
 ```
 ### Anomaly: Timing Oracle on /api/auth/reset-password
 - Type: TIMING_ANOMALY
@@ -186,6 +196,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 **Target:** Path groups where same endpoint returns significantly different response sizes.
 
 **Detection algorithm:**
+
 1. For each path group, collect response sizes (from Content-Length or search metadata)
 2. Compute variance: if `max_size / min_size > 1.2` (>20% difference), flag group
 3. For flagged groups, compare request details:
@@ -196,6 +207,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 5. Diff response structures to identify what data present in larger response but absent in smaller one
 
 **Output per anomaly:**
+
 ```
 ### Anomaly: Response Size Variance on /api/v1/users/{id}
 - Type: SIZE_DELTA
@@ -212,7 +224,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 ## EXPLOITATION DECISION TREE
 
 | Anomaly Pattern | Hypothesis | Specialist | Priority |
-|----------------|------------|------------|----------|
+| ---------------- | ------------ | ------------ | ---------- |
 | Auth endpoint: 200 and 4xx for similar requests | Auth state inconsistency / race condition | auth-credential | P2-P3 |
 | Auth endpoint: fast vs slow responses for valid/invalid input | Timing oracle for enumeration | auth-credential | P3 |
 | CORS headers vary per request with credentials | Origin validation flaw → cross-origin data theft | client-side (cors-misconfiguration) | P2 |
@@ -234,7 +246,7 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 ## TECHNIQUE REFERENCE INDEX
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [behavioural-analysis-overview.md](references/behavioural-analysis-overview.md) | Core concept, five anomaly classes, real-world examples |
 | [auth-inconsistency-detection.md](references/auth-inconsistency-detection.md) | Auth status code variance, credential enumeration, race conditions |
 | [cors-variance-analysis.md](references/cors-variance-analysis.md) | Origin reflection detection, CORS misconfiguration patterns |

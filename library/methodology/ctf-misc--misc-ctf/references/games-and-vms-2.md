@@ -5,6 +5,7 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 # CTF Misc - Games, VMs & Constraint Solving (Part 2)
 
 ## Table of Contents
+
 - [Cookie Checkpoint Game Brute-Forcing]
 - [Flask Session Cookie Game State Leakage]
 - [WebSocket Game Manipulation + Cryptic Hint Decoding]
@@ -66,6 +67,7 @@ flask-unsign -d -c '<cookie_value>'
 ```
 
 **Example decoded state:**
+
 ```json
 {
   "all_food_pos": [{"x": 16, "y": 12}, {"x": 16, "y": 28}, {"x": 9, "y": 24}],
@@ -85,6 +87,7 @@ flask-unsign -d -c '<cookie_value>'
 **Pattern:** Browser-based maze game with invisible walls. Checkpoints verified server-side via WebSocket. Cryptic hint encodes target coordinates.
 
 **Technique:**
+
 1. Open browser console, inspect WebSocket messages and `player` object
 2. Decode cryptic hints (e.g., "mosquito were not available" → MQTT → port 1883)
 3. Teleport directly to target coordinates via console
@@ -102,6 +105,7 @@ teleport(1883, 404);
 ```
 
 **Common cryptic hint mappings:**
+
 - "mosquito" → MQTT (Mosquitto broker, port 1883)
 - "not found" / "not available" → HTTP 404
 - Port numbers, protocol defaults, or ASCII values as coordinates
@@ -176,6 +180,7 @@ payload = seq + seq[:11]  # Linearize: 4096 + 11 = 4107 chars
 **Pattern:** Large Brainfuck program (10K+ instructions) validates a flag character-by-character. Full reverse engineering is impractical.
 
 **Per-character brute-force via instrumentation:**
+
 1. Instrument a Brainfuck interpreter to track tape cell values
 2. Identify a "wrong count" cell that increments per incorrect character
 3. For each position, try all printable ASCII — pick the character that doesn't increment the wrong counter
@@ -222,6 +227,7 @@ for pos in range(40):
 **Pattern:** Browser game compiled to WebAssembly with win conditions requiring luck (e.g., 15 consecutive coin flips). WASM linear memory is flat and unprotected.
 
 **Direct memory patching in Node.js:**
+
 ```javascript
 const { readFileSync } = require('fs');
 const wasmBuffer = readFileSync('game.wasm');
@@ -243,6 +249,7 @@ const result = instance.exports.flipCoin();
 -
 
 ## References
+
 - "Signal from the Deck": Cookie checkpoint game brute-forcing
 - "Hungry, Not Stupid": Flask cookie game state leakage
 - "Maze of the Unseen": WebSocket teleportation + cryptic hints

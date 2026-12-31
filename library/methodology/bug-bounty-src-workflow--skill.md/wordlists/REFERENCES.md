@@ -7,7 +7,7 @@ context-specific lists (graphql, cloud, mobile, etc.) you can swap into ffuf/nuc
 ## Bigger wordlists
 
 | Source | Why | Install |
-| ---|---|---|
+| --- | --- | --- |
 | `danielmiessler/SecLists` | The de-facto reference; web/discovery/passwords/usernames/payloads | `git clone https://github.com/danielmiessler/SecLists $HOME/SecLists` |
 | `six2dez/OneListForAll` | "rockyou for web fuzzing" — single 5M-entry merged list | `git clone https://github.com/six2dez/OneListForAll` |
 | `0xPugal/fuzz4bounty` | Curated 1337 lists for bounty fuzzing (params, sub, dirs) | `git clone https://github.com/0xPugal/fuzz4bounty` |
@@ -21,7 +21,7 @@ context-specific lists (graphql, cloud, mobile, etc.) you can swap into ffuf/nuc
 ## Payload collections
 
 | Source | Why | Install |
-|---|---|---|
+| --- | --- | --- |
 | `swisskyrepo/PayloadsAllTheThings` | The authoritative payload + bypass library (every class) | `git clone https://github.com/swisskyrepo/PayloadsAllTheThings` |
 | `ZephrFish/Wordlists` | Mixed payload wordlists (XSS, XXE, CMD, traversal) | `git clone https://github.com/ZephrFish/Wordlists` |
 | `thegsoinfosec/BurpSuite_payloads` | Burp Intruder payloads ripped from PayloadsAllTheThings | `git clone https://github.com/thegsoinfosec/BurpSuite_payloads` |
@@ -32,7 +32,7 @@ context-specific lists (graphql, cloud, mobile, etc.) you can swap into ffuf/nuc
 Nuclei ships its own community templates, but these add value:
 
 | Source | Why |
-| ---|---|
+| --- | --- |
 | `projectdiscovery/nuclei-templates` | Default community templates — auto-updated by `nuclei -update-templates` |
 | `0xKayala/NucleiFuzzer` | Wraps nuclei + ParamSpider for one-shot vuln fuzz |
 | `trickest/cve` | Updated CVE PoCs (often ahead of nuclei templates) |

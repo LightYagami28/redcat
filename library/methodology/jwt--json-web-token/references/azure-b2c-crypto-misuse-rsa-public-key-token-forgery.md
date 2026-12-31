@@ -144,6 +144,7 @@ grant_type=refresh_token
 **EXPLOIT:** Replace email with victim's address (known from registration, user directory, or public information). Redeem forged token and use resulting `access_token` to call application's API endpoints.
 
 **POC progression:**
+
 1. Recover RSA public key for B2C tenant
 2. Craft payload with `"email": "admin@target.example.com"`, `"isAdmin": true`
 3. RSA-encrypt payload → forged refresh token

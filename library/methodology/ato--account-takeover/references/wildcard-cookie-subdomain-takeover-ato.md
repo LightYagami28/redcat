@@ -59,6 +59,7 @@ Set-Cookie: authtoken=<token>; Domain=.target.example.com; Path=/; Secure; HttpO
 ```
 
 **Attacker's server log:**
+
 ```http
 GET /x.gif HTTP/1.1
 Host: compromised-subdomain.target.example.com
@@ -85,7 +86,7 @@ HTTP/1.1 200 OK
 ### Token Architecture
 
 | Token | Scope | Used For |
-| ---|---|---|
+| --- | --- | --- |
 | `authtoken` cookie | `*.target.example.com` (wildcard) | Sent automatically by browser for any subdomain resource requests |
 | Session token (e.g., `skypetoken`) | App API | All authenticated API operations |
 

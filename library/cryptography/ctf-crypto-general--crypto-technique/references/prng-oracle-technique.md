@@ -52,6 +52,7 @@ print(f"Bits needed: {max(outputs).bit_length()}")
 ### 1.2 LCG (Linear Congruential Generator) State Recovery
 
 **Preconditions:**
+
 - PRNG is LCG: `x_{i+1} = (a*x_i + c) mod m`.
 - You have multiple consecutive outputs (or truncated outputs).
 
@@ -111,6 +112,7 @@ print(f"Next output: {x_next}")
 ### 1.3 LFSR (Linear Feedback Shift Register) Recovery
 
 **Preconditions:**
+
 - PRNG is LFSR-based (used in some embedded systems and older ciphers).
 - You have consecutive output bits.
 
@@ -160,6 +162,7 @@ if feedback:
 ### 1.4 Seed Recovery via Brute Force or Timing
 
 **Preconditions:**
+
 - PRNG has small seed space (< 2^32 or < 2^40).
 - You know seed generation function or can measure timing.
 
@@ -187,6 +190,7 @@ for seed in range(2**32):
 
 **What this looks like:**
 A PRNG generates bits by computing whether its internal state `a` is a quadratic residue mod `p`:
+
 - `bit = 1 if pow(a, (p-1)//2, p) == 1 else 0`
 - `a += 1` (state increments by 1 each step)
 
@@ -276,6 +280,7 @@ otp = bin(rng.getrandbits(flag_len * 8))[2:]
 **Complexity:** `O(N / STEP)` steps where `N` is the full state space and `STEP = sqrt(N)` → O(sqrt(N)).
 
 **When to suspect:**
+
 - PRNG emits single bits, not integers.
 - Bit generation involves modular exponentiation or a primality-style test.
 - Protocol sends ElGamal-like signatures that could encode internal PRNG state via DLP.
@@ -352,6 +357,7 @@ if solver.check() == sat:
 ```
 
 **When to suspect:**
+
 - Application uses Python's `random` module for session tokens, password resets, or secrets.
 - You can observe a stream of `random.randint` or `random.random()` values.
 - Token space analysis shows 624+ sequential values available.
@@ -394,6 +400,7 @@ print(f"Predicted token: {predicted_token}")
 ```
 
 **When to suspect:**
+
 - Application exposes floating-point values influenced by `random.random()`.
 - Password reset tokens or session IDs are short MD5 digests of random floats.
 - High-volume API endpoints return values that correlate statistically with a PRNG.
@@ -446,6 +453,7 @@ def recover_java_full_state(observed_int):
 ```
 
 **When to suspect:**
+
 - LCG is identified (linear correlation between outputs).
 - You need to recover seed or early states from a later-generation output.
 - Java's `java.util.Random` is used with sequential `nextInt()` calls.
@@ -457,10 +465,12 @@ def recover_java_full_state(observed_int):
 ### 2.1 RSA Padding Oracles (Bleichenbacher / Manger)
 
 **Two attacks — pick by padding scheme:**
+
 - **Bleichenbacher (1998)** → PKCS#1 v1.5 encryption padding. Oracle bit: does `m` begin with `0x00 0x02`? Cost ~10^6 queries per 1024-bit key. ROBOT (2017/2018) revived it against TLS.
 - **Manger (2001)** → RSAES-OAEP (PKCS#1 v2.x). Oracle bit: is the OAEP-decoded MSB `0x00`? Cost ~1100 queries per 1024-bit key. Do not attack v1.5 with Manger.
 
 **Preconditions (both):**
+
 - You can submit ciphertexts to a decryption oracle.
 - Oracle leaks validity via timing, error text, status code, TLS alert, or connection behavior.
 
@@ -507,6 +517,7 @@ def padding_oracle_attack(n, e, c, conn):
 ```
 
 **When to suspect:**
+
 - Oracle is available (decryption service, web app with error messages).
 - Timing varies between valid and invalid padding.
 - Error messages distinguish padding errors.
@@ -518,6 +529,7 @@ def padding_oracle_attack(n, e, c, conn):
 ### 2.2 Timing Oracle
 
 **Preconditions:**
+
 - Server implementation has timing differences based on computation path.
 - Example: RSA decryption timing varies with ciphertext.
 - Example: AES-CBC padding validation returns early on wrong first byte vs. correct.
@@ -632,6 +644,7 @@ Some protocols are not passive oracles — they actively send mathematical tasks
 4. After N rounds, server reveals a protected secret or capability.
 
 **Preconditions:**
+
 - You have network access to the server.
 - Each round's problem type is predictable (factorization, DLP, EC arithmetic).
 - Sage can solve each problem type programmatically.
@@ -735,6 +748,7 @@ while True:
 ### 4.3 Detecting Last Round
 
 **Methods to detect when a protocol ends:**
+
 - Server sends a different message format containing a key, secret, or hexadecimal blob.
 - Server closes connection after last response.
 - Response length is substantially longer than previous rounds.
@@ -754,6 +768,7 @@ elif b"round" in response.lower():
 ```
 
 **When to suspect:**
+
 - Problem description says "prove you can compute X" repeatedly.
 - Server prints "stage 1 complete", "stage 2 complete", etc.
 - Source code shows a `for i in range(rounds):` loop.
@@ -800,4 +815,3 @@ Q5: Does the service send iterative math tasks?
   YES → Protocol state machine interaction (§4.1–4.3)
   NO → Static oracle; apply §1–3 techniques
 ```
-

@@ -12,7 +12,7 @@ Inventories Google API authentication primitives observed in proxied traffic and
 Primitives detected:
 
 | Primitive | Where | Fires on |
-| -----------|-------|----------|
+| ----------- | ------- | ---------- |
 | `X-Goog-Api-Key: AIza...` header | Request | Header present, value matches `AIza[0-9A-Za-z_-]{35}` |
 | `?key=AIza...` query param | Request | Query string contains `key=AIza...` |
 | `Authorization: SAPISIDHASH ...` (and 1P/3P/OriginalAccount variants) | Request | Header matches `SAPISID(1P\|3P)?HASH\s` |

@@ -12,7 +12,7 @@ Fetches payloads from PayloadsAllTheThings on demand. Use `model="haiku"` when s
 ## URL Map
 
 | Category | Raw URL |
-| ---|---|
+| --- | --- |
 | SQL Injection | <https://raw.githubusercontent.com/swisskyrepo/PayloadsAllTheThings/master/SQL%20Injection/README.md> |
 | XSS | <https://raw.githubusercontent.com/swisskyrepo/PayloadsAllTheThings/master/XSS%20Injection/README.md> |
 | Command Injection | <https://raw.githubusercontent.com/swisskyrepo/PayloadsAllTheThings/master/Command%20Injection/README.md> |

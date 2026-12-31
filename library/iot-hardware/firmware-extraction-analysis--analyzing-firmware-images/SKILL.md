@@ -186,6 +186,7 @@ every CGI script for this pattern -- `system()`, `popen()`, backtick
 execution, `os.execute()`, and `io.popen()` with any user-controlled input.
 
 Also check for:
+
 - Authentication bypass (pages accessible without login)
 - Cross-site scripting in diagnostic pages (ping, traceroute, DNS lookup)
 - Path traversal in file-serving handlers
@@ -225,6 +226,7 @@ r2 -a mips -b 32 -e cfg.bigendian=true rootfs/usr/bin/target
 ```
 
 Focus disassembly on:
+
 - The web server and CGI handler binaries
 - Custom daemons (anything not from BusyBox or standard packages)
 - Shared libraries that implement device-specific functionality
@@ -265,6 +267,7 @@ find rootfs -name 'snmpd' -o -name 'snmp.conf'
 ```
 
 **Common findings:**
+
 - Telnet enabled with default or no credentials
 - UPnP/SSDP exposing internal service descriptions to the WAN
 - MQTT brokers with no authentication

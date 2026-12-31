@@ -62,6 +62,7 @@ Use this skill when:
 ### Step 1: Design Enrichment Pipeline Architecture
 
 Define the enrichment flow for each IOC type:
+
 ```
 SIEM Alert → Extract IOCs → Classify Type → Route to enrichment functions
   IP Address → AbuseIPDB + Shodan + VirusTotal IP + MISP
@@ -201,7 +202,7 @@ Track pipeline performance weekly:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **SOAR** | Security Orchestration, Automation, and Response — platform for automating security workflows and integrating disparate tools |
 | **Enrichment Playbook** | Automated workflow sequence that adds contextual intelligence to raw security events |
 | **Rate Limiting** | API provider restrictions on request frequency (e.g., VT free: 4 requests/minute); pipelines must respect these limits |

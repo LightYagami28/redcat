@@ -46,7 +46,7 @@ The spray is only as good as the user list. Gather usernames BEFORE touching any
 ### Universal Enumeration Sources
 
 | Source | Technique | Lockout Risk | Skill Reference |
-| --------|-----------|-------------|-----------------|
+| -------- | ----------- | ------------- | ----------------- |
 | **LinkedIn / company page** | Scrape employee names → `username-anarchy` | Zero | — |
 | **OneDrive personal site** | `GET /personal/<user>_<domain>_com/_layouts/15/onedrive.aspx` → 302=exists, 404=no | Zero | `m365-entra-attack` |
 | **Kerberos pre-auth** | `kerbrute userenum --dc <DC> --domain <DOMAIN> users.txt` | Zero (KDC_ERR_PREAUTH_REQUIRED does not count as auth failure) | — |
@@ -89,7 +89,7 @@ cewl -d 3 -m 6 --lowercase https://target.com -w target_words.txt
 Before spraying, classify the target endpoint into one of four states:
 
 | State | Signal | Spray Feasible? |
-|-------|--------|----------------|
+| ------- | -------- | ---------------- |
 | **Hard lockout** | Account disabled after N fails; correct creds also fail | No (DoS finding instead) |
 | **Soft IP throttle** | 429 or increasing latency keyed on source IP | Yes — bypass via IP rotation |
 | **CAPTCHA injection** | 200 but body switches to CAPTCHA after N attempts | Maybe — check if API path skips it |
@@ -141,7 +141,7 @@ done
 ### Concrete Throttle References
 
 | Protocol | Safe Rate | Source |
-|----------|----------|--------|
+| ---------- | ---------- | -------- |
 | M365 ROPC | ≤30 req/sec to login.microsoftonline.com (per IP) | Authorized engagement |
 | M365 Smart Lockout | ≤1 attempt per user LIFETIME per engagement | Mathematical guarantee |
 | Okta /authn | ≤2 attempts per user lifetime; slower than Entra (tuner-different anti-automation) | Authorized engagement |
@@ -161,7 +161,7 @@ Password complexity policies (uppercase + lowercase + digit + special) produce M
 
 Observations from PACK analysis (Kacherginsky, 2013) across RockYou, LinkedIn, MySpace, Stratfor, Singles.org, FaithWriters, phpBB:
 
-1. **`: ` (no transformation)** — 2-25% of all passwords are straight dictionary words
+1. **`:` (no transformation)** — 2-25% of all passwords are straight dictionary words
 2. **`$1` (append "1")** — 0.5-5.5% of all passwords
 3. **`$1 $2 $3`** — 0.1-0.6%
 4. **`$1 $2`** — 0.08-0.5%
@@ -206,7 +206,7 @@ for func in functional:
 ### Wordlist Strategy
 
 | Stage | Wordlist | When |
-|-------|----------|------|
+| ------- | ---------- | ------ |
 | **1. Leaked creds** | Client-provided dump, stealer logs | Always first — each is the strongest guess for that user |
 | **2. Company-specific** | CeWL output + brand patterns (Phase 3 recipe) | Every engagement |
 | **3. Probable-Wordlists** | Top 100 from berzerk0's frequency-sorted list | When company patterns fail |
@@ -224,7 +224,7 @@ hashcat --stdout -r /usr/share/hashcat/rules/best64.rule target_words.txt | sort
 ## Phase 4 — Spray Execution Matrix
 
 | Protocol | Endpoint | Spray Command | Rate Limit | Skill Ref |
-|----------|----------|---------------|------------|-----------|
+| ---------- | ---------- | --------------- | ------------ | ----------- |
 | **M365 ROPC** | `login.microsoftonline.com/common/oauth2/token` | Python `attempt()` with state file | ≤1/user/lifetime | `m365-entra-attack` |
 | **Okta** | `<tenant>.okta.com/api/v1/authn` | curl POST `{"username":"...","password":"..."}` | ≤2/user/lifetime | `okta-attack` |
 | **Exchange OWA** | `/owa/auth.owa` (POST), `/ews/Exchange.asmx` (Basic) | curl HTTP POST or Basic Auth | Test 5 rapid first | `exchange-owa-attack` |
@@ -290,7 +290,7 @@ The difference between "wrong password" and "correct password but blocked" is ev
 ### AADSTS Codes (M365/Entra — from `m365-entra-attack`)
 
 | Code | Meaning | Password Valid? | Action |
-|------|---------|----------------|--------|
+| ------ | --------- | ---------------- | -------- |
 | **AADSTS50034** | User does not exist | N/A | Remove from list |
 | **AADSTS50126** | Invalid password | ❌ | User exists — retry within cap |
 | **AADSTS50053** | Account locked (Smart Lockout) | Unknown | PRE-EXISTING → SOC finding |
@@ -306,7 +306,7 @@ When CA requires MFA, the error body includes `"claims":{"access_token":{"capoli
 ### Okta Codes (from `okta-attack`)
 
 | Response | Meaning | Password Valid? |
-|----------|---------|----------------|
+| ---------- | --------- | ---------------- |
 | `200 status=MFA_REQUIRED` | MFA challenge waiting | ✅ YES |
 | `200 status=SUCCESS + sessionToken` | Full auth (no MFA) | ✅ YES |
 | `200 status=PASSWORD_EXPIRED` | Must change password | ✅ YES |
@@ -318,7 +318,7 @@ When CA requires MFA, the error body includes `"claims":{"access_token":{"capoli
 ### Exchange OWA Codes
 
 | Status | Meaning |
-|--------|---------|
+| -------- | --------- |
 | 302 + Location to `/owa/` | ✅ VALID — authenticated |
 | 200 with same login page | ❌ Invalid |
 | Consistent HTTP codes across 5 rapid attempts | No rate limit — spray viable |
@@ -365,7 +365,7 @@ The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker detector
 ## Chain Table
 
 | Chain | From | To | Impact |
-|-------|------|-----|--------|
+| ------- | ------ | ----- | -------- |
 | User enum → spray → valid cred | `hunt-ntlm-info` | This skill | ATO |
 | Sprayed cred → email access | This skill | `m365-entra-attack` | Data exfil |
 | Spray → MFA challenge → bypass | This skill | `hunt-mfa-bypass` | Full ATO |
@@ -379,7 +379,7 @@ The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker detector
 ## Tool Summary
 
 | Tool | Purpose | Command |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | **Kerbrute** | AD user enum + spray (no lockout) | `kerbrute userenum/passwordspray` |
 | **NetExec (nxc)** | Multi-protocol spray (SMB, WinRM, MSSQL, RDP) | `netexec smb 10.0.0.0/24 -u users.txt -p passwords.txt` |
 | **Burp Intruder** | HTTP POST spray (OWA, custom portals) | Sniper mode, variable username, fixed password |
@@ -396,15 +396,18 @@ The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker detector
 ## Verification
 
 1. **Spray tool availability** — confirm spray tools:
+
    ```bash
    which crackmapexec 2>/dev/null && echo "PASS: crackmapexec installed" || echo "NOTE: crackmapexec not installed"
    pip3 show o365spray 2>/dev/null | grep -q "Name:" && echo "PASS: o365spray installed" || echo "NOTE: o365spray not installed"
    ```
+
 All tests verify password spray readiness.
 
 ---
 
 ## Pitfalls
+
 - **Spraying without lockout policy knowledge** — Entra ID Smart Lockout, Okta lockout, and on-prem AD lockout all work differently. Know the threshold before spraying.
 - **One-password spray** — spraying only "Password123" is nearly useless. Use a targeted list of 2-4 high-probability passwords per org.
 - **Spray without user enumeration first** — validating usernames before spraying reduces noise and lockout risk. Always enum first.

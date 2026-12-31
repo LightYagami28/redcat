@@ -25,6 +25,7 @@ $ 7z l zip-slip-win.zip
 Reference PoC archives: <https://github.com/snyk/zip-slip-vulnerability>
 
 Targeting specific paths:
+
 ```
 # Unix separator variant
 ../../../../home/user/.bashrc
@@ -55,7 +56,7 @@ dir "C:\Program Files\VendorName\AppName\"
 ### Step 4 — Escalate
 
 | Technique | Target Path | Impact |
-| -----------|-------------|--------|
+| ----------- | ------------- | -------- |
 | DLL hijacking | `C:\Program Files\<AppName>\*.dll` | Code exec in application process context |
 | System DLL planting | `C:\Windows\System32\*.dll` | Code exec as SYSTEM (if app runs elevated) |
 | Startup persistence | `%APPDATA%\...\Startup\payload.bat` | Payload executes on every user login |
@@ -66,6 +67,7 @@ dir "C:\Program Files\VendorName\AppName\"
 ### CONFIRM — Verify Path Traversal Write
 
 Import `zip-slip-win.zip` via app's archive import feature, then:
+
 ```
 dir C:\Temp\evil.txt
 # Vulnerable: file exists w/ attacker-controlled content

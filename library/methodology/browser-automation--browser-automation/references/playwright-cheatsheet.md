@@ -263,7 +263,7 @@ await Promise.all([
 ### 模式选择
 
 | 模式 | 命令前缀 | 适合场景 |
-| ------|---------|---------|
+| ------ | --------- | --------- |
 | UIA | `openreverse uia ...` | 标准 Windows 控件（按钮、文本框、列表） |
 | CUA | `openreverse cua ...` | 复杂/非标准 GUI（IDA 反汇编视图、自定义渲染界面） |
 
@@ -369,7 +369,7 @@ openreverse network stop
 ## 常见问题与解决
 
 | 问题 | 原因 | 解决 |
-| ------|------|------|
+| ------ | ------ | ------ |
 | agent-browser 无响应 | 进程泄漏 | 先 `agent-browser close`，再重新 open |
 | 元素引用失效 | 页面已刷新 | 重新 `snapshot -i` 获取新引用 |
 | 填表无效 | JS 监听 input 事件 | 用 `type` 代替 `fill` |
@@ -418,7 +418,7 @@ npm run doctor:network
 ## 相关资源
 
 | 资源 | 说明 | 链接 |
-|------|------|------|
+| ------ | ------ | ------ |
 | Playwright 官方文档 | API 参考 | <https://playwright.dev/docs/intro> |
 | OpenReverse | 桌面自动化框架 | <https://github.com/zhexulong/openreverse> |
 | mitmproxy | HTTP/HTTPS 代理 | <https://mitmproxy.org/> |

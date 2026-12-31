@@ -3,7 +3,7 @@
 ## Document Information
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Facility | [Facility Name and Location] |
 | Assessment Date | YYYY-MM-DD to YYYY-MM-DD |
 | Lead Assessor | [Name, Certification] |
@@ -30,7 +30,7 @@
 ### 1.1 Assessment Scope
 
 | Purdue Level | In Scope | Activity Type |
-| -------------|----------|---------------|
+| ------------- | ---------- | --------------- |
 | Level 0-1 (Field) | Yes/No | Passive Only |
 | Level 2 (Control) | Yes/No | Passive + Limited Active |
 | Level 3 (Operations) | Yes/No | Active Permitted |
@@ -39,12 +39,10 @@
 
 ### 1.2 Exclusions
 
-
 - [List safety-critical systems excluded from assessment]
 - [List maintenance windows utilized for active testing]
 
 ### 1.3 Methodology
-
 
 - Passive network monitoring via SPAN ports ([duration])
 - Industrial protocol deep packet inspection
@@ -53,8 +51,6 @@
 
 ### 1.4 Tools Used
 
-
-- [Tool 1]: [Purpose]
 ]
 
 ## 2. Asset Inventory
@@ -62,7 +58,7 @@
 ### 2.1 Asset Summary by Purdue Level
 
 | Level | Device Type | Count | Key Vendors |
-| -------|------------|-------|-------------|
+| ------- | ------------ | ------- | ------------- |
 | Level 0-1 | PLCs, RTUs, I/O | [N] | [Vendors] |
 | Level 2 | HMI, EWS | [N] | [Vendors] |
 | Level 3 | Historian, OPC | [N] | [Vendors] |
@@ -72,7 +68,7 @@
 ### 2.2 Industrial Protocol Distribution
 
 | Protocol | Port | Packet Count | Device Count | Auth Support |
-| ----------|------|-------------|-------------|-------------|
+| ---------- | ------ | ------------- | ------------- | ------------- |
 | Modbus/TCP | 502 | [N] | [N] | No |
 | EtherNet/IP | 44818 | [N] | [N] | No |
 | OPC UA | 4840 | [N] | [N] | Yes |
@@ -147,21 +143,17 @@ Compensating Controls:
 
 ### Phase 1: Immediate (0-30 days)
 
-
 - [Critical finding remediation items]
 
 ### Phase 2: Short-term (30-90 days)
-
 
 - [High finding remediation items]
 
 ### Phase 3: Medium-term (90-180 days)
 
-
 - [Medium finding remediation items]
 
 ### Phase 4: Long-term (6-12 months)
-
 
 - [Architecture improvements and low findings]
 
@@ -170,7 +162,7 @@ Compensating Controls:
 ### IEC 62443-3-3 Compliance
 
 | Requirement | Status | Gap Description |
-| ------------|--------|----------------|
+| ------------ | -------- | ---------------- |
 | SR 1.1 Human User IAC | [Met/Partial/Not Met] | [Gap detail] |
 | SR 2.1 Authorization Enforcement | [Met/Partial/Not Met] | [Gap detail] |
 | SR 3.1 Communication Integrity | [Met/Partial/Not Met] | [Gap detail] |

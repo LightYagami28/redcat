@@ -40,6 +40,7 @@ Resilience controls protect app logic, keys, and business rules from reverse eng
 ## Methodology
 
 **Android:**
+
 1. Check `android:debuggable` in manifest — should be `false` in release build
 2. Attach debugger: `adb shell jdwp | xargs` → connect Android Studio debugger → if attaches: no anti-debug
 3. Run on emulator (AVD) — does the app detect and exit?
@@ -49,6 +50,7 @@ Resilience controls protect app logic, keys, and business rules from reverse eng
 7. Check obfuscation: `jadx decompiled/` — are class/method names meaningful (no obfuscation) or mangled?
 
 **iOS:**
+
 1. Check `get-task-allow` entitlement: `codesign -d --entitlements :- App.ipa`
 2. Attach lldb: `lldb -p TARGET_PID` — does app detect and exit?
 3. Jailbreak detection: run on jailbroken device — does app behave normally?

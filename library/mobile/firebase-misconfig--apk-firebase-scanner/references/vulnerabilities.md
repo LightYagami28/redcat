@@ -31,6 +31,7 @@ curl -X POST -H "Content-Type: application/json" \
 ```
 
 Access "authenticated" resources with anonymous token:
+
 ```bash
 curl "https://PROJECT.firebaseio.com/users.json?auth=eyJhbGciOiJSUzI1NiIs..."
 ```
@@ -115,6 +116,7 @@ curl "https://firebasestorage.googleapis.com/v0/b/PROJECT-ID.appspot.com/o"
 ```
 
 Download exposed files:
+
 ```bash
 curl "https://firebasestorage.googleapis.com/v0/b/PROJECT-ID.appspot.com/o/user_uploads%2Fprivate_document.pdf?alt=media"
 ```
@@ -165,6 +167,7 @@ May expose: internal API endpoints, feature flags, hardcoded secrets, debug sett
 ## 11. INSECURE SECURITY RULES PATTERNS
 
 Common mistakes:
+
 - **Trusting client data** — client controls `isAdmin` field in rules
 - **Missing validation** — no field validation on writes; arbitrary fields injected
 - **Overly broad wildcards** — `match /{document=**}` grants authenticated users access to ALL data
@@ -177,6 +180,7 @@ Common mistakes:
 ## 12. API KEY EXPOSURE AND MISUSE
 
 Extraction locations:
+
 ```text
 google-services.json          → client[].api_key[].current_key
 res/values/strings.xml        → google_api_key, firebase_api_key
@@ -187,7 +191,7 @@ Smali code                    → const-string with "AIza"
 Format: `AIza[A-Za-z0-9_-]{35}`
 
 | API | Risk | Mitigation |
-| -----|------|------------|
+| ----- | ------ | ------------ |
 | Identity Toolkit | Account creation, enumeration | Restrict signup, enable protections |
 | Realtime Database | Read/write if rules allow | Proper security rules |
 | Remote Config | Read config parameters | Don't store secrets |

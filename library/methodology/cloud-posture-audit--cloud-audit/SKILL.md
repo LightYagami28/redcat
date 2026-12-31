@@ -14,7 +14,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > **Runtime: portable (agentskills.io).** Prefer the f0_pentest MCP tool servers when wired — `f0-recon` (nmap/httpx/subfinder), `f0-web` (nuclei/surface), `f0-ad-enum` (netexec reads), `f0-entra` (Entra ID reads), `f0-report` (findings store, CVSS, reporting); fall back to the documented CLI commands when MCP is unavailable. `<active-engagement>` is the engagement folder recorded in `~/.f0pentest/engagements/active` (or `~/.claude/engagements/active`). Active scope: `<active-engagement>/scope.yaml`. Write outputs to the engagement's numbered subfolders. Discipline for small local models: one tool at a time, never fabricate IDs or output, relay posture findings instead of retrying.
 
 ## MCP Tools
@@ -26,7 +25,6 @@ When the f0_pentest MCP servers are wired, prefer these tools for this skill's w
 - `audit_gcp` (f0-cloud)
 - `parse_cloud_report` (f0-cloud)
 - `list_cloud_findings` (f0-cloud)
-
 
 CLOUD IDENTITY phase. Audit a cloud account's security configuration — AWS, Azure, or GCP —
 for misconfigurations: public storage, over-permissive IAM, open network/security groups, and

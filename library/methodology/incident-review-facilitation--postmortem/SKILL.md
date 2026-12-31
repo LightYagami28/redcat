@@ -33,13 +33,14 @@ Work through each section systematically. Focus on systems and processes, not in
 All times in [timezone].
 
 | Time | Event | Actor |
-|------|-------|-------|
+| ------ | ------- | ------- |
 | HH:MM | [What happened] | [Who/what did it] |
 | HH:MM | [Detection] | [How it was noticed] |
 | HH:MM | [Response action] | [Who responded] |
 | HH:MM | [Resolution] | [What fixed it] |
 
 **Key Moments**
+
 - **Trigger**: [What initiated the incident]
 - **Detection**: [How/when we knew something was wrong]
 - **Mitigation**: [When bleeding was stopped]
@@ -50,11 +51,13 @@ All times in [timezone].
 ## Impact
 
 **Customer Impact**
+
 - Users affected: [number]
 - Duration of impact: [time]
 - Symptoms experienced: [what users saw]
 
 **Business Impact**
+
 - Revenue impact: [if applicable]
 - SLA/SLO breach: [yes/no, details]
 
@@ -69,11 +72,13 @@ All times in [timezone].
 [The immediate cause—what set things in motion]
 
 **Contributing Factors**
+
 | Factor | How It Contributed |
 |--------|-------------------|
 | [factor] | [explanation] |
 
 **Why Wasn't This Caught?**
+
 - Why didn't tests catch it?
 - Why didn't monitoring alert earlier?
 
@@ -98,11 +103,13 @@ All times in [timezone].
 ## Action Items
 
 **Immediate** (This week)
+
 | Action | Owner | Due |
 |--------|-------|-----|
 | [action] | [owner] | [date] |
 
 **Short-term** (This month)
+
 | Action | Owner | Due |
 |--------|-------|-----|
 | [action] | [owner] | [date] |

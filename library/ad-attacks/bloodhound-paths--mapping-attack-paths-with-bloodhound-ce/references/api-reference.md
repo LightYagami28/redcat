@@ -3,7 +3,7 @@
 ## SharpHound (CE / .NET collector)
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-c, --collectionmethods <m>` | Methods: `All`, `DCOnly`, `Session`, `LocalAdmin`, `ACL`, `Trusts`, `Group`, `GPOLocalGroup`, `Container`, `CertServices` |
 | `--outputdirectory <dir>` | Directory to write the output ZIP |
 | `-d, --domain <fqdn>` | Target domain |
@@ -16,7 +16,7 @@
 ## bloodhound-ce-python (Linux)
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `-u <user>` | Username |
 | `-p <pass>` | Password |
 | `-d <domain>` | Domain FQDN |
@@ -28,7 +28,7 @@
 ## AzureHound (Entra ID / Azure RM)
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `list` | Subcommand: collect all supported data |
 | `-u <user>` | Username |
 | `-p <pass>` | Password |
@@ -40,7 +40,7 @@
 ## BloodHound CE REST API (selected endpoints)
 
 | Method | Endpoint | Purpose |
-|--------|----------|---------|
+| -------- | ---------- | --------- |
 | POST | `/api/v2/login` | Obtain a session JWT (`login_method: secret`) |
 | POST | `/api/v2/file-upload/start` | Begin a file-ingest job |
 | PUT | `/api/v2/file-upload/{id}` | Upload collector ZIP/JSON to the job |

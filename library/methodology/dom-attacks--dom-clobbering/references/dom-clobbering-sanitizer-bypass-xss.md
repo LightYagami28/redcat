@@ -25,6 +25,7 @@ Named HTML elements automatically exposed on `window`/`document`:
 Runtime accesses `window.someProperty` to retrieve URL/config; attacker injects `<a id="someProperty" href="javascript:alert(1)">` → runtime receives `HTMLAnchorElement`. Depending on subsequent `.href`, `.src`, `.url` access, attacker controls string passed to dangerous operation.
 
 Chain:
+
 1. Sanitizer allows `id`/`name` on permitted element
 2. Attacker sets value to match global property runtime reads
 3. Runtime receives HTML element reference instead of expected value

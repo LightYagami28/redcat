@@ -9,8 +9,8 @@ description: Strix Katana 爬虫命令手册,覆盖深度、JS 抓取与稳定�
 
 Official docs:
 
-- https://docs.projectdiscovery.io/opensource/katana/usage
-- https://docs.projectdiscovery.io/opensource/katana/running
+- <https://docs.projectdiscovery.io/opensource/katana/usage>
+- <https://docs.projectdiscovery.io/opensource/katana/running>
 - <https://github.com/projectdiscovery/katana>
 
 Canonical syntax:

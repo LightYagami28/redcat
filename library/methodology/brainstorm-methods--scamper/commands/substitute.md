@@ -27,14 +27,12 @@ Identify components that could be swapped for alternatives. Consider materials, 
 
 ### Materials/Ingredients
 
-
 | Current | Substitute | New Possibility |
 |---------|------------|-----------------|
 | [material] | [alternative] | [what it enables] |
 | [material] | [alternative] | [what it enables] |
 
 ### Process/Approach
-
 
 | Current Way | Different Way | Benefit |
 |-------------|---------------|---------|
@@ -43,20 +41,17 @@ Identify components that could be swapped for alternatives. Consider materials, 
 
 ### People/Roles
 
-
 | Current Role | Different Role | Possibility |
 |--------------|----------------|-------------|
 | [who does it] | [who else could] | [what changes] |
 
 ### Place/Time/Context
 
-
 | Current Context | Different Context | Possibility |
 |-----------------|-------------------|-------------|
 | [where/when] | [elsewhere/another time] | [what changes] |
 
 ### Technology
-
 
 | Current Tech | Alternative Tech | Possibility |
 |--------------|------------------|-------------|

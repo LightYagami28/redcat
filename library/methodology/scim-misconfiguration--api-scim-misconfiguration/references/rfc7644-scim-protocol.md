@@ -13,7 +13,7 @@ Anonymous requests MAY be acceptable in some deployments (e.g., self-registratio
 ## 3.2. Endpoints and HTTP Methods
 
 | HTTP Method | SCIM Usage |
-| ---|---|
+| --- | --- |
 | GET | Retrieve complete or partial resources |
 | POST | Create, search, or bulk-modify |
 | PUT | Replace attributes (MUST NOT create new) |
@@ -21,7 +21,7 @@ Anonymous requests MAY be acceptable in some deployments (e.g., self-registratio
 | DELETE | Delete resource |
 
 | Resource | Endpoint | Operations |
-| ---|---|---|
+| --- | --- | --- |
 | User | /Users | GET, POST, PUT, PATCH, DELETE |
 | Group | /Groups | GET, POST, PUT, PATCH, DELETE |
 | Self | /Me | GET, POST, PUT, PATCH, DELETE |

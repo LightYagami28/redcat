@@ -15,7 +15,6 @@
 
 ## Diamond Model of Intrusion Analysis
 
-
 - **Adversary**: Threat actor or group
 - **Capability**: Tools, techniques, and malware
 - **Infrastructure**: C2 servers, domains, hosting
@@ -23,15 +22,13 @@
 
 ## Infrastructure Types (STIX vocabulary)
 
-
 - command-and-control, botnet, exfiltration, hosting-malware
 - hosting-target-lists, phishing, staging, undefined
 
 ## Network Fingerprinting Methods
 
-
 | Method | Type | Description |
-| --------|------|-------------|
+| -------- | ------ | ------------- |
 | JARM | Active | TLS server fingerprint from 10 TLS handshakes |
 | JA3S | Passive | Server Hello hash from TLS negotiation |
 | JA3 | Passive | Client Hello hash for client fingerprinting |
@@ -41,7 +38,6 @@
 
 ## Passive DNS Record Types
 
-
 - A/AAAA: Domain to IP mapping
 - CNAME: Domain alias
 - MX: Mail server records
@@ -49,7 +45,6 @@
 - TXT: Text records (SPF, DKIM, verification)
 
 ## References
-
 
 - [Diamond Model Paper](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf)
 - [STIX Infrastructure](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9)

@@ -31,7 +31,7 @@ Discover the full attack surface of a web target: subdomains, live hosts, URLs, 
 Score before spending time. Skip if score < 4.
 
 | Criterion | Points |
-| ---|---|
+| --- | --- |
 | Max bounty >= $5K | +2 |
 | Large user base (>100K) or handles money | +2 |
 | Program launched < 60 days ago | +2 |
@@ -78,6 +78,7 @@ Every check below MUST be performed. Tool choice is yours — examples are given
 MUST collect subdomains from at least 3 independent passive sources. Active brute-forcing is recommended but optional depending on scope rules.
 
 **Passive sources to query (e.g.):**
+
 - Certificate Transparency logs (e.g., crt.sh, Certspotter)
 - DNS aggregation APIs (e.g., ProjectDiscovery Chaos API, SecurityTrails, VirusTotal)
 - Multi-source passive enumeration (e.g., subfinder, assetfinder, amass passive, or equivalent)
@@ -147,7 +148,7 @@ MUST scan at minimum these high-value ports beyond 80/443. Non-standard ports fr
 **High-value port list:**
 
 | Port | Common service |
-|---|---|
+| --- | --- |
 | 8080 | Alt HTTP, Tomcat, Jenkins, Spring Boot |
 | 8443 | Alt HTTPS, management interfaces |
 | 3000 | Grafana, Node.js dev servers, Gitea |
@@ -348,10 +349,11 @@ Extend with your own knowledge: also search Pastebin, Postman public workspaces,
 For every discovered service with a login interface, MUST check default credentials.
 
 **Reference databases:**
-- https://default-password.info/
-- https://cirt.net/passwords/
-- https://www.passwordsdatabase.com/
-- https://github.com/ihebski/DefaultCreds-cheat-sheet
+
+- <https://default-password.info/>
+- <https://cirt.net/passwords/>
+- <https://www.passwordsdatabase.com/>
+- <https://github.com/ihebski/DefaultCreds-cheat-sheet>
 
 Also use your own knowledge of default credentials for the identified product/version. Common examples: `admin:admin`, `admin:password`, `root:root`, `test:test`, Tomcat `tomcat:s3cret`, Jenkins (no auth by default), Elasticsearch (no auth by default), Redis (no auth by default), MongoDB (no auth by default), Grafana `admin:admin`, Spring Boot Actuator (no auth by default).
 
@@ -455,7 +457,7 @@ The checks above are the minimum. At every stage, supplement with:
 ### Tech stack → primary bug class map
 
 | Stack | Hunt First | Hunt Second |
-|---|---|---|
+| --- | --- | --- |
 | Ruby on Rails | Mass assignment | IDOR (`:id` routes) |
 | Django | IDOR (ModelViewSet, no object perms) | SSTI (mark_safe) |
 | Flask | SSTI (render_template_string) | SSRF (requests lib) |
@@ -630,17 +632,20 @@ mkdir -p $RECON_DIR
 When testing 15-20+ targets across multiple sectors, use a dual-track approach:
 
 **Track 1 — Manual fast probe (you do this while Track 2 runs)**
+
 1. Probe each domain with `curl --max-time 10 --connect-timeout 5 -sI` for alive check + server headers (takes ~30s per 5 domains)
 2. Immediately check promising signals: WordPress link headers, CORS origins, interesting cookies
 3. Run subdomain enumeration on interesting domains while they're fresh in mind
 4. Chase live subdomains immediately (app., dashboard., staging., etc.)
 
 **Track 2 — Automated scanner (background)**
+
 - Launch a scanner with bounded delays and parallel tasks
 - The scanner does the systematic work: CMS detection, CORS test, sensitive file check, subdomain enum for every domain
 - Check progress periodically; by the time it finishes you already have the high-signal findings
 
 **Why this works:**
+
 - Manual probes reveal high-value targets (CRITICAL CORS, WP users, exposed staging) in the first 5 minutes
 - The automated scanner validates the rest without burning your attention on dead targets
 - Subdomains found manually can be probed immediately while the scanner is still running
@@ -649,6 +654,7 @@ When testing 15-20+ targets across multiple sectors, use a dual-track approach:
 ### 30-minute recon protocol
 
 **Minutes 0-5: Read program page**
+
 - Note ALL in-scope assets (every domain listed)
 - Read out-of-scope list carefully — common trap
 - Check safe harbor statement
@@ -663,6 +669,7 @@ When testing 15-20+ targets across multiple sectors, use a dual-track approach:
 
 **Minutes 25-30: Manual exploration**
 — Open an intercepting proxy (e.g., Burp Suite, Caido, mitmproxy, or equivalent). Browse the app:
+
 1. Register an account
 2. Perform main user actions (create/read/update/delete resources)
 3. Note all API calls in proxy history
@@ -751,10 +758,13 @@ Recon is complete when you have:
 ## Verification
 
 1. **Core recon tools** — confirm key tools are installed:
+
    ```bash
    which subfinder httpx nuclei katana 2>/dev/null | wc -l | xargs -I{} echo "{} of 4 core tools found"
    ```
+
 2. **HTTP probe** — confirm httpx works:
+
    ```bash
    echo "example.com" | httpx -silent -status-code 2>/dev/null && echo "PASS: httpx operational" || echo "NOTE: httpx not installed — use curl fallback"
    ```

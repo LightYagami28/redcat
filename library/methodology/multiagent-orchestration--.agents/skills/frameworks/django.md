@@ -40,6 +40,7 @@ Security testing for Django web applications and Django REST Framework (DRF) API
 ## Reconnaissance
 
 **Fingerprinting**
+
 ```
 curl -I https://target/ -H "Cookie: sessionid=test"
 # X-Frame-Options, Set-Cookie (sessionid, csrftoken), Server header
@@ -53,10 +54,12 @@ GET /api/  /api/v1/  /swagger/  /api/schema/
 - `/static/`, error pages with stack traces revealing paths and ORM queries
 
 **OpenAPI / DRF**
+
 ```
 GET /api/schema/
 GET /swagger.json
 ```
+
 Map endpoints, authentication classes, and permission classes per route.
 
 ## Key Vulnerabilities
@@ -86,10 +89,12 @@ Map endpoints, authentication classes, and permission classes per route.
 
 **ORM SQL Injection**
 Vulnerable patterns (more common in legacy code):
+
 ```python
 User.objects.raw(f"SELECT * FROM auth_user WHERE username = '{user_input}'")
 User.objects.extra(where=[f"username = '{user_input}'"])
 ```
+
 Test: `' OR 1=1 --`, time-based payloads, database-specific syntax.
 
 **DRF Filter Backends**
@@ -99,11 +104,13 @@ Test: `' OR 1=1 --`, time-based payloads, database-specific syntax.
 
 **Template Injection**
 Django templates auto-escape by default; risk rises with:
+
 ```python
 mark_safe(user_input)
 |safe filter in templates
 Template(user_input).render(...)  # SSTI if user controls template source
 ```
+
 Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigured.
 
 ### CSRF

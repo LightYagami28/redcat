@@ -4,7 +4,6 @@ This package follows the USAP Agent Skills Standard v1 and claude-skills-compati
 
 ## Structure
 
-
 - SKILL.md
 - scripts/
 - references/
@@ -12,6 +11,5 @@ This package follows the USAP Agent Skills Standard v1 and claude-skills-compati
 - expected_outputs/
 
 ## Runtime Contract
-
 
 - ../../agents/tool-execution-broker.yaml

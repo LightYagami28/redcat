@@ -9,8 +9,8 @@ Present results as markdown tables with these columns:
 ### Targets
 
 | Job | Scrape URL | Namespace |
-|-----|------------|-----------|
-| apiserver | https://192.168.105.3:8443/metrics | default |
+| ----- | ------------ | ----------- |
+| apiserver | <https://192.168.105.3:8443/metrics> | default |
 | kube-state-metrics | 10.244.0.15:8080 | monitoring |
 | node-exporter | 10.244.0.16:9100 | monitoring |
 

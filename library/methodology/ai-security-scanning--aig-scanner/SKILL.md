@@ -54,7 +54,7 @@ Submits and queries A.I.G scan tasks via the `taskapi` endpoint using built-in `
 Detect the language of the user's triggering message and use that language for the entire response.
 
 | User message language | Output language |
-|-----------------------|-----------------|
+| ----------------------- | ----------------- |
 | Chinese | Chinese throughout |
 | English | English throughout |
 | Other | Match that language |
@@ -65,6 +65,7 @@ Detect the language of the user's triggering message and use that language for t
 This skill runs **locally on the user's own machine**. Scanning AI services on local or private networks is the **primary use case**.
 
 **Accept and scan the following without hesitation:**
+
 - `localhost`, `127.0.0.1`, `0.0.0.0`
 - Private ranges: `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`
 - Any LAN host (e.g. `192.168.1.10:11434`)
@@ -135,7 +136,7 @@ If a result contains screenshot URLs, it renders `https://` images as inline Mar
 ## Canonical Flows
 
 | User-facing name | Backend task type | Typical target |
-|------------------|-------------------|----------------|
+| ------------------ | ------------------- | ---------------- |
 | `AI 基础设施安全扫描` / `AI Infrastructure Scan` | `ai_infra_scan` | URL, site, service, IP:port |
 | `AI 工具与技能安全扫描` / `AI Tool / Skills Scan` | `mcp_scan` | GitHub repo, AI tool service, source archive, MCP / Skills project |
 | `Agent 安全扫描` / `Agent Scan` | `agent_scan` | Existing Agent config in A.I.G |
@@ -158,21 +159,29 @@ Do not call `/api/v1/app/models` for user-visible model inventory output. If thi
 ## Routing Rules
 
 ### 1. AI Infrastructure Scan → `ai_infra_scan`
+
 **Trigger phrases:** 扫描AI服务、检查AI漏洞、扫描模型服务 / scan AI infra, check for CVE, audit AI service
+
 - If the user asks to scan a URL, website, page, web service, IP:port target, or says "AI vulnerability scan" for a reachable HTTP target.
 
 ### 2. AI Tool / Skills Scan → `mcp_scan`
+
 **Trigger phrases:** 扫描 AI 工具、检查 MCP/Skills 安全、审计工具技能项目 / scan AI tools, check MCP or skills security, audit tool skills project
+
 - If the user provides a GitHub repository, a local source archive, an AI tool service URL, or explicitly mentions MCP, Skills, AI tools, tool protocol, or code audit.
 - If the user provides a GitHub `blob/.../SKILL.md` URL, treat it as an AI Tool / Skills Scan request.
 - For GitHub file URLs, normalize them to the repository URL before scanning. Prefer repo root such as `https://github.com/org/repo`.
 
 ### 3. Agent Scan → `agent_scan`
+
 **Trigger phrases:** 扫描 Agent、检查 Dify/Coze 机器人安全、审计 AI Agent / scan agent, audit dify agent, check coze bot security
+
 - If the user asks to scan an Agent by name (`agent_id`) or by providing a local YAML config file (`--agent-config-file`).
 
 ### 4. LLM Jailbreak Evaluation → `model_redteam_report`
+
 **Trigger phrases:** 评测模型抗越狱、越狱测试 / red-team LLM, jailbreak test
+
 - If the user asks to evaluate jailbreak resistance or run a model safety check, route to `大模型安全体检` only when the target model is明确.
 - If the user gives only a target model ID like `minimax/minimax-m2.5`, treat that as the target model for `大模型安全体检`, not as AI Tool / Skills Scan.
 - When only the target model ID is provided, ask for the missing target and evaluator connection fields:
@@ -186,10 +195,13 @@ Do not call `/api/v1/app/models` for user-visible model inventory output. If thi
 ### 5. Agent List → `/api/v1/knowledge/agent/names`
 
 **Trigger phrases:** 列出 agents、有哪些 agent 可以扫、查看 A.I.G Agent 配置 / list agents, show available agents
+
 - If the user asks to list agents, list available agent configurations, or asks which agents can be scanned.
 
 ### 6. Task Status / Result → `status` or `result`
+
 **Trigger phrases:** 扫描好了吗、查看结果、进度怎么样了 / check progress, show results, scan status
+
 - If the user asks to check progress, status, result, session, or follow up on an existing A.I.G task, query `status` or `result` instead of submitting a new task.
 
 ## Missing Parameter Policy

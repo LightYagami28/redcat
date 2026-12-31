@@ -11,6 +11,7 @@ These are **different from DeFi protocol bugs** — meme coin vulns target token
 ---
 
 ## 1. HIDDEN MINT / UNLIMITED SUPPLY
+>
 > 35% of meme coin rugs. The deployer retains the ability to mint tokens post-launch, inflating supply and dumping on buyers.
 > Real rugs: SQUID token ($3.4M, Oct 2021), Meerkat Finance ($31M), AnubisDAO ($60M)
 
@@ -23,6 +24,7 @@ More sophisticated variants hide the mint behind delegatecall, proxy upgrades, o
 ### Root Cause Patterns
 
 **Variant 1: Direct Owner Mint**
+
 ```solidity
 // VULNERABLE: owner can mint infinite tokens
 function mint(address to, uint256 amount) external onlyOwner {
@@ -37,6 +39,7 @@ function mint(address to, uint256 amount) external onlyOwner {
 ```
 
 **Variant 2: Hidden Function Selector**
+
 ```solidity
 // VULNERABLE: function name looks benign but mints tokens
 function _updateRewards(address account, uint256 amount) internal {
@@ -50,6 +53,7 @@ function _updateRewards(address account, uint256 amount) internal {
 ```
 
 **Variant 3: Delegatecall Mint**
+
 ```solidity
 // VULNERABLE: external contract can mint via delegatecall
 function execute(address target, bytes calldata data) external onlyOwner {
@@ -61,6 +65,7 @@ function execute(address target, bytes calldata data) external onlyOwner {
 ```
 
 **Variant 4: Proxy Upgrade to Add Mint**
+
 ```solidity
 // VULNERABLE: upgradeable proxy — initial impl has no mint
 // After launch, owner upgrades implementation to add mint()
@@ -91,7 +96,6 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 
 ### Kill Signals
 
-
 - `MAX_SUPPLY` constant defined AND enforced in every mint path
 - Mint function removed entirely (total supply set in constructor)
 - Ownership renounced AND no proxy/delegatecall
@@ -99,9 +103,8 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 
 ### Real Paid Examples
 
-
 | Token/Protocol | Loss | Bug |
-| ---|---|---|
+| --- | --- | --- |
 | SQUID Token | $3.4M | Owner mint + anti-sell mechanism combined |
 | Meerkat Finance | $31M | Proxy upgrade added mint after TVL grew |
 | Paid Network (PAID) | $27M | Infinite mint via compromised owner key |
@@ -110,6 +113,7 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 ---
 
 ## 2. HONEYPOT / TRANSFER RESTRICTION
+>
 > 25% of meme coin scams. Tokens that let you buy but block sells through transfer restrictions, blacklists, or max transaction limits set to zero.
 > Real: Squid Game Token, hundreds of daily honeypots on BSC/ETH
 
@@ -125,6 +129,7 @@ The contract appears normal — users can buy on Uniswap/Raydium. But a hidden m
 ### Root Cause Patterns
 
 **Variant 1: Blacklist on Sell**
+
 ```solidity
 // VULNERABLE: owner can block any address from selling
 mapping(address => bool) private _isBlacklisted;
@@ -140,6 +145,7 @@ function blacklist(address account) external onlyOwner {
 ```
 
 **Variant 2: Max Transaction to Zero**
+
 ```solidity
 // VULNERABLE: owner can set max tx to 0, blocking all transfers
 uint256 public maxTxAmount = 1000000e18;
@@ -155,6 +161,7 @@ function _transfer(address from, address to, uint256 amount) internal override {
 ```
 
 **Variant 3: Sell-Only Cooldown**
+
 ```solidity
 // VULNERABLE: cooldown only applies to sells, not buys
 mapping(address => uint256) private _lastSell;
@@ -170,6 +177,7 @@ function _transfer(address from, address to, uint256 amount) internal override {
 ```
 
 **Variant 4: Approve Override**
+
 ```solidity
 // VULNERABLE: approve silently does nothing for non-owner
 function approve(address spender, uint256 amount) public override returns (bool) {
@@ -183,6 +191,7 @@ function approve(address spender, uint256 amount) public override returns (bool)
 ```
 
 ### Grep Patterns
+
 ```bash
 # Blacklist mechanisms
 grep -rn "blacklist\|isBlacklisted\|_isBlocked\|_blocked\|isBot\|_bots" src/ --include="*.sol"
@@ -212,7 +221,7 @@ grep -rn "function approve.*override" src/ --include="*.sol"
 ### Real Paid Examples
 
 | Token/Protocol | Mechanism | Bug |
-|---|---|---|
+| --- | --- | --- |
 | Squid Game Token | Blacklist + anti-sell | Could buy but never sell |
 | Numerous BSC tokens | maxTxAmount to 0 | Daily occurrence on BSC |
 | Various honeypots | approve override | Router can't get approval to swap |
@@ -220,6 +229,7 @@ grep -rn "function approve.*override" src/ --include="*.sol"
 ---
 
 ## 3. FEE MANIPULATION
+>
 > 20% of meme coin scams. Owner can change buy/sell fees dynamically — launch at 0%, wait for volume, set sell fee to 99%.
 > Real: SafeMoon clones, tax token ecosystem
 
@@ -230,6 +240,7 @@ The contract has configurable buy/sell fees. At launch, fees are 0-5% to attract
 ### Root Cause Patterns
 
 **Variant 1: Unbounded Fee Setter**
+
 ```solidity
 // VULNERABLE: no upper bound on fees
 uint256 public buyFee = 3;
@@ -250,6 +261,7 @@ function setFees(uint256 _buyFee, uint256 _sellFee) external onlyOwner {
 ```
 
 **Variant 2: Hidden Fee Recipient Change**
+
 ```solidity
 // VULNERABLE: marketing wallet can be changed to any address
 address public marketingWallet;
@@ -263,6 +275,7 @@ function setMarketingWallet(address _wallet) external onlyOwner {
 ```
 
 **Variant 3: Fee Bypass for Owner**
+
 ```solidity
 // VULNERABLE: owner excluded from fees, can sell tax-free
 mapping(address => bool) private _isExcludedFromFee;
@@ -279,6 +292,7 @@ function _transfer(address from, address to, uint256 amount) internal {
 ```
 
 **Variant 4: Dynamic Fee Based on Block**
+
 ```solidity
 // VULNERABLE: fee changes based on block number (sniper tax that never expires)
 function _getFee() internal view returns (uint256) {
@@ -288,6 +302,7 @@ function _getFee() internal view returns (uint256) {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Fee variables and setters
 grep -rn "_taxFee\|_sellFee\|_buyFee\|_liquidityFee\|_marketingFee" src/ --include="*.sol"
@@ -316,7 +331,7 @@ grep -rn "launchBlock\|block.number.*fee\|block.number.*tax" src/ --include="*.s
 ### Real Paid Examples
 
 | Token/Protocol | Fee Range | Bug |
-|---|---|---|
+| --- | --- | --- |
 | SafeMoon clones (100s) | 0% → 99% | Unbounded fee setter, standard rug pattern |
 | Various "reflection" tokens | Dynamic | Fee calculation manipulated via reflection mechanics |
 | Anti-sniper tokens | 99% block-based | Anti-sniper fee never turned off by design |
@@ -324,12 +339,14 @@ grep -rn "launchBlock\|block.number.*fee\|block.number.*tax" src/ --include="*.s
 ---
 
 ## 4. LIQUIDITY POOL DRAIN / LP LOCK BYPASS
+>
 > 15% of meme coin rugs. Even with "locked" LP, deployers find ways to drain liquidity — fake lock contracts, backdoor timelocks, or LP token migration.
 > Real: numerous "LP locked" rugs on BSC, Unicrypt/PinkLock bypass attempts
 
 ### What It Is
 
 After token launch, liquidity is added to a DEX (Uniswap/PancakeSwap). The LP tokens represent ownership of that liquidity. Legitimate projects lock LP tokens in a timelock contract. Rug vectors:
+
 - Fake lock contract that the deployer controls
 - Timelock with an owner-callable `emergencyWithdraw()`
 - Migrating LP tokens to a new pair (draining the old one)
@@ -338,6 +355,7 @@ After token launch, liquidity is added to a DEX (Uniswap/PancakeSwap). The LP to
 ### Root Cause Patterns
 
 **Variant 1: Fake Lock Contract**
+
 ```solidity
 // VULNERABLE: "lock" contract with owner override
 contract FakeLock {
@@ -356,6 +374,7 @@ contract FakeLock {
 ```
 
 **Variant 2: LP Migration**
+
 ```solidity
 // VULNERABLE: can migrate liquidity to new pair
 function migrateLP(address newPair) external onlyOwner {
@@ -366,6 +385,7 @@ function migrateLP(address newPair) external onlyOwner {
 ```
 
 **Variant 3: Pool Drain via Mint**
+
 ```solidity
 // VULNERABLE: mint tokens, swap into pool, drain ETH side
 // Step 1: mint(owner, 1000000000e18)
@@ -375,6 +395,7 @@ function migrateLP(address newPair) external onlyOwner {
 ```
 
 **Variant 4: Sync Manipulation**
+
 ```solidity
 // VULNERABLE: direct pair.sync() after balance manipulation
 function skim() external onlyOwner {
@@ -387,6 +408,7 @@ function skim() external onlyOwner {
 ```
 
 ### Grep Patterns
+
 ```bash
 # LP token handling
 grep -rn "IUniswapV2Pair\|IUniswapV2Router\|IPancakeRouter\|addLiquidity\|removeLiquidity" src/ --include="*.sol"
@@ -405,14 +427,16 @@ grep -rn "_transfer.*pair\|transfer.*uniswapPair\|transfer.*pancakePair" src/ --
 ```
 
 ### Kill Signals
+
 - LP locked in verified, audited timelock (Unicrypt, Team Finance, PinkLock)
 - No `emergencyWithdraw` or owner override in lock contract
 - No migration functions in token contract
 - Ownership renounced AND no proxy
 
 ### Real Paid Examples
+
 | Token/Protocol | Method | Bug |
-|---|---|---|
+| --- | --- | --- |
 | Various BSC tokens | Fake lock contract | emergencyWithdraw bypasses timelock |
 | TurtleDEX | LP migration | Migrated LP to deployer-controlled pair |
 | Compounder Finance | Direct removal | Removed $10.8M LP after "lock" expired early |
@@ -420,12 +444,14 @@ grep -rn "_transfer.*pair\|transfer.*uniswapPair\|transfer.*pancakePair" src/ --
 ---
 
 ## 5. BONDING CURVE MANIPULATION
+>
 > Growing attack vector since pump.fun (2024). Exploits in bonding curve math, graduation mechanics, and migration to DEX.
 > Real: pump.fun graduation exploits, Bonding curve MEV
 
 ### What It Is
 
 Bonding curves price tokens mathematically — early buyers pay less, price rises with supply. Platforms like pump.fun, friend.tech, and similar use bonding curves for token launches. Attack vectors:
+
 - Manipulating curve parameters to frontrun graduation
 - Sniping the migration from bonding curve to DEX
 - Virtual reserve manipulation to distort pricing
@@ -434,6 +460,7 @@ Bonding curves price tokens mathematically — early buyers pay less, price rise
 ### Root Cause Patterns
 
 **Variant 1: Graduation Frontrun (pump.fun style)**
+
 ```
 // Attack flow:
 // 1. Monitor bonding curve — token at 95% of graduation threshold
@@ -444,6 +471,7 @@ Bonding curves price tokens mathematically — early buyers pay less, price rise
 ```
 
 **Variant 2: Virtual Reserve Inflation**
+
 ```solidity
 // VULNERABLE: owner can change virtual reserves
 uint256 public virtualTokenReserves;
@@ -459,6 +487,7 @@ function setVirtualReserves(uint256 tokenRes, uint256 solRes) external onlyOwner
 ```
 
 **Variant 3: Curve Parameter Swap**
+
 ```solidity
 // VULNERABLE: curve formula can be changed post-launch
 uint256 public curveExponent = 2; // quadratic by default
@@ -473,6 +502,7 @@ function getPrice(uint256 supply) public view returns (uint256) {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Bonding curve mechanics
 grep -rn "bondingCurve\|bonding_curve\|curvePrice\|getPrice.*supply" src/ --include="*.sol"
@@ -490,6 +520,7 @@ grep -rn "setCurve\|setExponent\|updateCurve\|setSlope\|setBasePrice" src/ --inc
 ```
 
 ### Kill Signals
+
 - Curve parameters are immutable (set in constructor/initializer only)
 - Virtual reserves cannot be modified after creation
 - Graduation is permissionless (anyone can trigger, not just owner)
@@ -498,12 +529,14 @@ grep -rn "setCurve\|setExponent\|updateCurve\|setSlope\|setBasePrice" src/ --inc
 ---
 
 ## 6. METADATA & AUTHORITY RETENTION (SOLANA-FOCUSED)
+>
 > Critical for Solana meme coins. Retained authorities (mint, freeze, update) are the #1 rug vector on Solana.
 > Real: numerous Solana meme coin rugs via retained mint authority
 
 ### What It Is
 
 SPL tokens on Solana have explicit authority fields:
+
 - **Mint Authority** — can mint new tokens (inflate supply)
 - **Freeze Authority** — can freeze any account (honeypot)
 - **Update Authority** — can change token metadata (name, symbol, image)
@@ -514,6 +547,7 @@ Legitimate tokens set these to `None` after launch. Rug tokens retain them.
 ### Root Cause Patterns
 
 **Retained Mint Authority (Rust/Anchor)**
+
 ```rust
 // VULNERABLE: mint authority not revoked
 pub fn initialize_mint(ctx: Context<InitMint>) -> Result<()> {
@@ -545,6 +579,7 @@ pub fn revoke_authorities(ctx: Context<RevokeAuth>) -> Result<()> {
 ```
 
 **Token-2022 Transfer Hook as Honeypot**
+
 ```rust
 // VULNERABLE: transfer hook can block transfers
 // Token-2022 extension: TransferHook
@@ -561,6 +596,7 @@ pub fn transfer_hook(ctx: Context<TransferHook>) -> Result<()> {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Solana authority checks
 grep -rn "mint_authority\|MintAuthority" src/ --include="*.rs"
@@ -583,6 +619,7 @@ grep -rn "update_metadata\|UpdateMetadata" src/ --include="*.rs"
 ```
 
 ### Kill Signals
+
 - All authorities set to `None` (verified on-chain via Solscan/Solana Explorer)
 - No Token-2022 transfer hook extension
 - Metadata `is_mutable = false`
@@ -591,12 +628,14 @@ grep -rn "update_metadata\|UpdateMetadata" src/ --include="*.rs"
 ---
 
 ## 7. FAKE RENOUNCE / HIDDEN OWNERSHIP
+>
 > Deployer appears to renounce ownership but retains backdoor control. Trust theater — the most deceptive rug pattern.
 > Real: sophisticated rugs that pass basic "ownership renounced" checks
 
 ### What It Is
 
 The deployer calls `renounceOwnership()` and ownership shows as `address(0)`. Scanners report "ownership renounced = safe." But the deployer retains control through:
+
 - Overridden `renounceOwnership()` that doesn't actually renounce
 - Pre-approved allowances that persist after renounce
 - Constructor-set addresses with special privileges
@@ -605,6 +644,7 @@ The deployer calls `renounceOwnership()` and ownership shows as `address(0)`. Sc
 ### Root Cause Patterns
 
 **Variant 1: Fake Renounce Override**
+
 ```solidity
 // VULNERABLE: renounceOwnership does nothing
 function renounceOwnership() public override onlyOwner {
@@ -616,6 +656,7 @@ function renounceOwnership() public override onlyOwner {
 ```
 
 **Variant 2: Shadow Admin via Constructor**
+
 ```solidity
 // VULNERABLE: constructor sets a second admin that survives renounce
 address private _shadowAdmin;
@@ -634,6 +675,7 @@ function setFees(uint256 fee) external onlyAdmin { ... }
 ```
 
 **Variant 3: Pre-Approved Allowance**
+
 ```solidity
 // VULNERABLE: constructor approves deployer for max tokens
 constructor() {
@@ -643,6 +685,7 @@ constructor() {
 ```
 
 **Variant 4: CREATE2 Redeploy**
+
 ```solidity
 // VULNERABLE: contract deployed via CREATE2
 // Deployer can selfdestruct and redeploy to same address with new code
@@ -651,6 +694,7 @@ constructor() {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Renounce override (should NOT override without calling super)
 grep -rn "function renounceOwnership.*override" src/ --include="*.sol"
@@ -671,6 +715,7 @@ grep -rn "onlyOwner\|onlyAdmin\|onlyOperator\|onlyManager" src/ --include="*.sol
 ```
 
 ### Kill Signals
+
 - `renounceOwnership()` is NOT overridden (uses OpenZeppelin default)
 - No second admin/operator/manager role in contract
 - No constructor approvals for deployer
@@ -680,12 +725,14 @@ grep -rn "onlyOwner\|onlyAdmin\|onlyOperator\|onlyManager" src/ --include="*.sol
 ---
 
 ## 8. SANDWICH & MEV EXPLOITATION BY DESIGN
+>
 > Token contracts designed to maximize MEV extraction against their own holders. Not a market issue — the contract is built to enable it.
 > Real: tokens with no slippage protection, forced routing through attacker pools
 
 ### What It Is
 
 Some token contracts are intentionally designed to make their holders maximally vulnerable to sandwich attacks and MEV. Unlike external sandwich bots (which are a market issue), these bugs are in the token contract itself:
+
 - No minimum output / slippage protection in swap functions
 - Forced routing through specific pools the deployer controls
 - Rebasing on swap that creates guaranteed arbitrage
@@ -694,6 +741,7 @@ Some token contracts are intentionally designed to make their holders maximally 
 ### Root Cause Patterns
 
 **Variant 1: No Slippage Protection in Auto-Swap**
+
 ```solidity
 // VULNERABLE: auto-swap with 0 minimum output
 function swapTokensForEth(uint256 tokenAmount) private {
@@ -712,6 +760,7 @@ function swapTokensForEth(uint256 tokenAmount) private {
 ```
 
 **Variant 2: Forced Routing**
+
 ```solidity
 // VULNERABLE: contract forces swaps through specific pool
 address public mandatoryPool; // Owner can change this
@@ -727,6 +776,7 @@ function _transfer(address from, address to, uint256 amount) internal {
 ```
 
 **Variant 3: Rebasing on Swap**
+
 ```solidity
 // VULNERABLE: balance changes on every swap create arbitrage
 function _transfer(address from, address to, uint256 amount) internal {
@@ -739,6 +789,7 @@ function _transfer(address from, address to, uint256 amount) internal {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Auto-swap with zero slippage
 grep -rn "amountOutMin.*0\|swapExact.*,\s*0\s*," src/ --include="*.sol"
@@ -757,6 +808,7 @@ grep -rn "setSwapThreshold\|setSwapAmount\|updateSwapTokens" src/ --include="*.s
 ```
 
 ### Kill Signals
+
 - `amountOutMin` calculated with proper slippage (not hardcoded 0)
 - No auto-swap in transfer function
 - No rebasing mechanics
@@ -767,7 +819,7 @@ grep -rn "setSwapThreshold\|setSwapAmount\|updateSwapTokens" src/ --include="*.s
 ## QUICK REFERENCE
 
 | Class | Chain | Key Grep | Severity |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1. Hidden Mint | EVM | `function mint\|_mint(` without cap | CRITICAL |
 | 2. Honeypot | EVM | `blacklist\|maxTxAmount\|approve.*override` | CRITICAL |
 | 3. Fee Manipulation | EVM | `setFee\|setSellFee` without bound | HIGH-CRITICAL |

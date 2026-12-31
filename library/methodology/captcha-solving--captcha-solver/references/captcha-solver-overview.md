@@ -5,7 +5,7 @@ End-to-end model: `openhunt captcha solve` is a thin shell wrapper around `cli/l
 ## Endpoints
 
 | Endpoint | Purpose |
-| ---|---|
+| --- | --- |
 | `POST /createTask` | Submit task with `{clientKey, task: {type, websiteURL, websiteKey, ...}}`, returns `{taskId}` |
 | `POST /getTaskResult` | Poll with `{clientKey, taskId}`, returns `{status: "ready"\|"processing", solution: {...}}` |
 | `POST /getBalance` | Returns `{balance: float}` |
@@ -16,7 +16,7 @@ Server-A: `https://api.capsolver.com`. Server-B fallback: `https://api-stable.ca
 ## Task-Type Matrix
 
 | Wrapper `<type>` | Library class | Capsolver task `type` | Solution field | Inject as |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `recaptcha-v2` | `ReCaptcha` | `ReCaptchaV2TaskProxyLess` | `gRecaptchaResponse` | `g-recaptcha-response` form/textarea |
 | `recaptcha-v3` | `ReCaptcha` | `ReCaptchaV3TaskProxyLess` | `gRecaptchaResponse` | `g-recaptcha-response` form/textarea |
 | `turnstile` | `Cloudflare` | `AntiTurnstileTaskProxyLess` | `token` | `cf-turnstile-response` form field |
@@ -26,7 +26,7 @@ Server-A: `https://api.capsolver.com`. Server-B fallback: `https://api-stable.ca
 Phase 2 — added once Phase 1 ships:
 
 | Wrapper `<type>` | Library class | Capsolver task `type` |
-| ---|---|---|
+| --- | --- | --- |
 | `aws-waf-recognition` | `AwsWaf` | `AwsWafClassification` |
 | `datadome` | `DatadomeSlider` | `DatadomeSliderTask` |
 | `geetest` | `GeeTest` | `GeetestTaskProxyLess` |
@@ -38,7 +38,7 @@ Library handles polling internally — caller invokes `ReCaptcha(api_key=...).ca
 ## Common Error Codes
 
 | Code | Meaning | Wrapper exit |
-|---|---|---|
+| --- | --- | --- |
 | `ERROR_KEY_DOES_NOT_EXIST` | Bad API key | 3 |
 | `ERROR_ZERO_BALANCE` | Out of credit | 3 |
 | `ERROR_TASK_NOT_SUPPORTED` | Sitekey/url not supported for this task type | 3 |

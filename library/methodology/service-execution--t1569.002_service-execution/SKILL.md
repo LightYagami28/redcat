@@ -111,7 +111,7 @@ This atomic attempts to emulate the unique behavior of BlackCat ransomware prior
 **Elevation Required:** Yes
 
 ```powershell
-cmd.exe /c "wmic  csproduct 	get UUID"
+cmd.exe /c "wmic  csproduct  get UUID"
 cmd.exe /c "fsutil behavior  set SymlinkEvaluation R2L:1"
 cmd.exe /c "fsutil behavior set  SymlinkEvaluation R2R:1"
 reg    add    HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters    /v MaxMpxCt /d 65535 /t REG_DWORD /f

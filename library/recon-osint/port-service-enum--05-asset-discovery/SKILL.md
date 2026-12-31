@@ -76,6 +76,7 @@ naabu -list "$OUT/alive-dns.txt" -p 80,443,8080,8443,3000,5000,8000,8888,9000,94
 ```
 
 **For deeper service detection on found ports, use nmap follow-up:**
+
 ```bash
 # Convert naabu output to nmap input
 cat "$OUT/ports.txt" | awk -F: '{print $1}' | sort -u > "$OUT/hosts-with-open-ports.txt"

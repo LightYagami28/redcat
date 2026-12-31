@@ -32,7 +32,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### BloodHound CE Full Collection
 
-
 - **Signal**: hosts in a Windows domain
 - **Hypothesis**: the domain contains abusable ACLs, certificate templates, delegation relationships, or cross-domain trusts
 - **Verify**: SharpHound v4.3+ collection (new edges: `DCSync`/`SyncLAPSPassword`/`DumpSMSAPassword`/`AddKeyCredentialLink`/`WriteSPN`) → AzureHound collection for Entra ID → BloodHound analyzes shortest paths to DA/domain controllers/CA
@@ -81,7 +80,6 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 
 ### Network Topology Inference (native API, no process creation)
 
-
 - **Signal**: you only know your own machine and need to infer the internal network structure
 - **Hypothesis**: ARP/routing/DNS/DHCP information can all be obtained via native APIs, without spawning separate processes
 - **Verify**: all via BOF or direct API calls:
@@ -96,6 +94,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: map the topology → decide the next lateral hop
 
 ### Message Queue / CI/CD / K8s Non-Traditional Channel Discovery
+
 - **Signal**: traditional SMB/WinRM is heavily monitored; need non-standard lateral channels
 - **Hypothesis**: the internal network has message queues/CI/CD/K8s/databases usable as code execution springboards
 - **Verify**: port checks via `ConnectEx` / raw socket SYN probes (BOF), no external port scanner → MSSQL directly executes `SELECT * FROM sys.servers` via SQL BOF → K8s reads `/var/run/secrets/kubernetes.io/serviceaccount/token` via KubeHound BOF or `ReadFile` BOF
@@ -109,6 +108,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 > Goal: reach the next target host while looking like normal admin traffic. Prefer the target's own tools (LOL).
 
 ### Credential Extraction (no files on disk)
+
 - **Signal**: have local admin or SYSTEM privileges
 - **Hypothesis**: memory holds usable plaintext passwords/hashes/tickets
 - **Verify**: all via in-memory operations — `CreateToolhelp32Snapshot` + `Process32First/Next` to enumerate processes and find the LSASS PID → nanodump's multiple bypass modes (handle duplication / seclogon leak / process fork / PPL bypass / SSP loading) → `--spoof-callstack` to fool EDR stack walkback → Seatbelt `SecPackageCreds` BOF extracts security package credentials without touching LSASS. Alternative offline extraction — use native registry API (`RegSaveKeyEx`) to dump SAM/SECURITY → secretsdump offline
@@ -116,6 +116,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: PTH/PTT → lateral movement
 
 ### PTH / PTT Lateral Movement (LOL style)
+
 - **Signal**: have the target's NTLM hash or Kerberos ticket
 - **Hypothesis**: the target credentials can be used for lateral movement over legitimate Windows protocols
 - **Verify**: WMI called directly via COM interface (`IWbemServices::ExecMethod`), no wmic.exe → WinRM via WinRS BOF or direct SOAP calls, no winrs.exe → scheduled tasks via `ITaskScheduler` COM interface, no schtasks.exe → services via `OpenSCManager` + `CreateService` native APIs, no sc.exe → RDP Restricted Admin BOF. PTT — Rubeus BOF version `asktgt` + Kerberos ticket injection → all post-Kerberos-auth operations use native APIs
@@ -123,6 +124,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: new host check-in → restart Phase 1 (collect information on the new host)
 
 ### MSSQL Linked Server Chained Lateral Movement (LOL style)
+
 - **Signal**: MSSQL instance has Linked Servers (sysservers is not empty)
 - **Hypothesis**: OPENQUERY chaining can use native database features to move laterally hop by hop
 - **Verify**: `SELECT * FROM sys.servers` to find links → `EXECUTE ('SELECT * FROM sys.servers') AT [LinkedServer1]` for chained discovery → `EXECUTE ('EXEC xp_cmdshell ''whoami''') AT [LinkedServerN]` for multi-hop execution → each hop uses the MSSQL service account, no external tools introduced
@@ -130,13 +132,15 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: hop-by-hop penetration → cross-domain/cross-forest → new RECON
 
 ### RMM Tool Abuse Lateral Movement
+
 - **Signal**: target has remote monitoring and management tools installed (TeamViewer/AnyDesk/ScreenConnect/MeshCentral, etc.)
 - **Hypothesis**: RMM tools are legitimate remote management channels; their traffic and processes are not scrutinized by EDR
-- **Verify**: see the LOLRMM project (https://lolol.farm/) → enumerate installed RMM → extract pre-shared keys/agent keys from RMM configuration → use the RMM's own features to move between targets (that is exactly what they are for)
+- **Verify**: see the LOLRMM project (<https://lolol.farm/>) → enumerate installed RMM → extract pre-shared keys/agent keys from RMM configuration → use the RMM's own features to move between targets (that is exactly what they are for)
 - **Confirm**: moved between targets over the RMM channel, zero EDR alerts
 - **Escalate**: multi-host control → continued lateral movement
 
 ### VxLAN/GRE Stateless Tunnel Spoofing
+
 - **Signal**: the internal network uses VxLAN/GRE tunnels; RouterOS enables VxLAN by default
 - **Hypothesis**: stateless tunnels need no handshake, so source addresses can be spoofed to inject internal network traffic
 - **Verify**: confirm VxLAN/GRE exists → spoof the source address → hijack the entire tunnel when RouterOS has VxLAN enabled by default → inject malicious internal network traffic to reach otherwise unreachable segments
@@ -144,13 +148,15 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: internal network traffic hijacking → man-in-the-middle → credential theft
 
 ### Dev Tunnels / LOT Tunnels Covert Channels
+
 - **Signal**: need egress C2, but outbound rules are strict
 - **Hypothesis**: C2 can be built over legitimate tunnel services, with traffic looking like Microsoft/Cloudflare/Ngrok
-- **Verify**: see the LOT Tunnels + LOLC2 projects (https://lolol.farm/) → Dev Tunnels: `code --tunnel` Microsoft-signed binary → WebSocket over SSH → traffic via *.devtunnels.ms → Cloudflare Tunnel / Ngrok / Tailscale Funnel as alternatives
+- **Verify**: see the LOT Tunnels + LOLC2 projects (<https://lolol.farm/>) → Dev Tunnels: `code --tunnel` Microsoft-signed binary → WebSocket over SSH → traffic via *.devtunnels.ms → Cloudflare Tunnel / Ngrok / Tailscale Funnel as alternatives
 - **Confirm**: C2 communication works; IDS flags it as legitimate cloud service traffic
 - **Escalate**: long-term C2 channel → multi-host control
 
 ### Kerberos Coerced Authentication Reflection Lateral Movement
+
 - **Signal**: DNS records can be registered in the domain (allowed by default), or DCOM OXID resolution can be triggered
 - **Hypothesis**: the target machine can be coerced to authenticate to us, then its Kerberos ticket reflected back to the target's own services
 - **Verify**: Ghost SPNs — find ghost (unresolvable) SPNs on computer objects → register the matching DNS name pointing to the attacker → PrinterBug/PetitPotam coerced authentication → capture the Kerberos AP-REQ → reflect it to the target's own SMB (CVE-2025-58726, fixed in Server 2025). DCOM OXID resolution — craft a special hostname containing a CMTI blob → register DNS → trigger OXID resolution → relay Kerberos to ADCS Web Enrollment
@@ -158,6 +164,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: machine account → SYSTEM → machine account on the DC → DCSync
 
 ### Windows Admin Center Reflection RPE (CVE-2026-26119)
+
 - **Signal**: target runs Windows Admin Center (ports 443/6516)
 - **Hypothesis**: WAC uses Kestrel (not IIS) and EPA is not implemented → machine authentication can be reflected to the WAC REST API → PowerShell execution
 - **Verify**: low-privilege domain user → coerce the target machine to authenticate to WAC → reflect the authentication to the WAC REST API → PowerShell execution endpoint → if on an AD CS server → Golden Certificate → full domain controller control
@@ -171,6 +178,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 > Goal: escalate from the current privilege level to SYSTEM/DA and build covert, persistent control.
 
 ### ADCS ESC14-17 (certificate attacks beyond ESC13)
+
 - **Signal**: ADCS exists and regular ESC1-13 are not usable
 - **Hypothesis**: the ESC14-17 variants discovered in 2025 can bypass earlier fixes
 - **Verify**: Certify `find /vulnerable` → ESC14 — weak explicit mapping (altSecurityIdentities writable, four sub-variants: direct overwrite/mail attribute manipulation/DNSHostName manipulation/X509SubjectOnly) → ESC15 (CVE-2024-49019) — v1 template Application Policy overrides EKU → ESC16 — CA globally omits the security extension + StrongCertificateBindingEnforcement set to 0/1 → Certighost (new 2026 ADCS vulnerability, PoC published)
@@ -178,6 +186,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: domain admin TGT → DCSync → full domain control
 
 ### BadSuccessor dMSA → Domain Admin
+
 - **Signal**: Windows Server 2025 domain environment; dMSA is configured or its permissions are writable
 - **Hypothesis**: dMSA delegation permissions can be abused to force the DC to issue tickets
 - **Verify**: audit dMSA permission assignments → find an exploitable delegation chain → force the DC to issue Kerberos tickets for DA/domain controller accounts → can even extract all users' NTLM hashes without touching the DC
@@ -185,6 +194,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: full domain control
 
 ### DCSync + Golden Ticket + Cross-Forest
+
 - **Signal**: have domain admin privileges or Replication-Get-Changes-All rights
 - **Hypothesis**: the krbtgt hash can be extracted to forge any ticket and extend cross-forest
 - **Verify**: Get-DomainController → Execute-DCSync to extract the krbtgt hash → Golden Ticket forgery → if cross-forest trusts exist, inject the Enterprise Admins SID → cross-forest access
@@ -192,6 +202,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: multi-domain/multi-forest control
 
 ### 9 AD Persistence Techniques
+
 - **Signal**: have domain admin privileges and need long-term access
 - **Hypothesis**: multiple mechanisms can independently restore domain admin — if the blue team removes one, the others survive
 - **Verify**: (1) DSRM password sync (2) DCShadow fake DC replication injection (3) custom SSP DLL intercepting authentication credentials (4) SID History injection of the Enterprise Admins SID (5) AdminSDHolder malicious ACL — SDProp syncs to all privileged groups every 60 minutes (6) Golden Certificate — export the CA private key + import the CA certificate (7) delegation backdoor — unconstrained delegation + Printer Bug (8) Custom SSP (9) BadSuccessor dMSA fallback path
@@ -199,13 +210,15 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: long-term covert access → continuous data collection
 
 ### WMI Event Subscription Fileless Persistence
+
 - **Signal**: Windows environment needs covert persistence
 - **Hypothesis**: WMI event subscriptions can trigger a payload without any files on disk
-- **Verify**: __EventFilter + __FilterToConsumerBinding + __CommandLineEventConsumer → subscribe to system events (process start/service creation/user logon) → trigger a PowerShell payload → GadgetToJScript → WMI event chain spreads across machines
+- **Verify**: __EventFilter +__FilterToConsumerBinding + __CommandLineEventConsumer → subscribe to system events (process start/service creation/user logon) → trigger a PowerShell payload → GadgetToJScript → WMI event chain spreads across machines
 - **Confirm**: payload executes automatically after reboot/logon
 - **Escalate**: multi-layer combination — WMI + registry Run + scheduled tasks + COM hijacking + DLL hijacking
 
 ### ADFS Device Registration Persistence + Golden JWT
+
 - **Signal**: ADFS 2016+ and DRS is not disabled
 - **Hypothesis**: ADFS DRS can be abused via OAuth2 Device Code Phishing to register an attacker device and obtain a PRT
 - **Verify**: OAuth2 Device Code Phishing → register the attacker device's msDS-Device → generate a PRT → long-term persistence → the ADFS signing key signs both SAML and JWT → Golden JWT extends Golden SAML
@@ -213,6 +226,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: impersonation across OAuth2 apps → cloud resource access
 
 ### AAD Connect Password Extraction → Cloud Persistence
+
 - **Signal**: target uses Azure AD Connect to sync on-premises AD to Azure
 - **Hypothesis**: the AAD Connect server stores sync credentials that can be extracted and used for cloud access
 - **Verify**: extract sync credentials from the AAD Connect server → pivot Kerberos tickets to the cloud → Azure resource access → Entra ID backdoor (see below)
@@ -220,13 +234,15 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Azure subscription control → cloud-side persistence
 
 ### Entra ID Hybrid Persistence
+
 - **Signal**: target uses Entra ID (Azure AD) + on-premises AD hybrid
 - **Hypothesis**: cloud-side backdoors can bypass on-premises AD hardening
-- **Verify**: see EntraGoat's six scenarios (https://github.com/Semperis/EntraGoat) → Service Principal ownership abuse / App-Only Graph permission privilege escalation / Group Membership abuse / PIM activation escape / Administrative Units boundary break / CBA certificate authentication abuse → Conditional Access bypass (resource exclusion gaps + sccauth as Token Broker replacement + Azure AD Graph API covert recon)
+- **Verify**: see EntraGoat's six scenarios (<https://github.com/Semperis/EntraGoat>) → Service Principal ownership abuse / App-Only Graph permission privilege escalation / Group Membership abuse / PIM activation escape / Administrative Units boundary break / CBA certificate authentication abuse → Conditional Access bypass (resource exclusion gaps + sccauth as Token Broker replacement + Azure AD Graph API covert recon)
 - **Confirm**: obtained Global Admin from the Entra ID side or synced back to on-premises AD
 - **Escalate**: hybrid persistence → backdoors on both sides → cleaning one side is useless
 
 ### LSA Protection Bypass + Credential Dump (nanodump methodology)
+
 - **Signal**: need to extract credentials from LSASS but PPL/EDR protection is active
 - **Hypothesis**: there are multiple bypass layers; just pick the one matching the target environment
 - **Verify**: handle duplication (reuse an existing LSASS handle) → handle elevation (PROCESS_QUERY_LIMITED_INFORMATION → full access) → seclogon leak (three variants) → process fork (dump the cloned process) → PssNtCaptureSnapshot (avoid reading LSASS directly) → Silent Process Exit/WerFault → PPL bypass (pick the exploit by Windows build) → SSP loading (inject directly into LSASS via named pipe) → `--spoof-callstack` disguise throughout
@@ -236,17 +252,17 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ### Reference Projects Quick Lookup
 
 | Need | Reference project | URL |
-|------|---------|------|
-| Windows native tools | LOLBAS | https://lolbas-project.github.io/ |
-| AD native commands | LOLAD | https://lolol.farm/ → LOLAD |
-| Vulnerable drivers | LOLDrivers | https://www.loldrivers.io/ |
-| RMM tools | LOLRMM | https://lolol.farm/ → LOLRMM |
-| Tunnels/C2 | LOT Tunnels + LOLC2 | https://lolol.farm/ → LOT Tunnels |
-| Data exfiltration methods | LOLEXFIL | https://lolol.farm/ → LOLEXFIL |
-| Windows/AD command quick reference | WADComs | https://wadcoms.github.io/ |
-| Persistence mechanisms | Persistence Info | https://lolol.farm/ → Persistence Info |
-| ESXi native tools | LOLESXi | https://lolol.farm/ → LOLESXi |
-| Entra ID attack lab | EntraGoat | https://github.com/Semperis/EntraGoat |
+| ------ | --------- | ------ |
+| Windows native tools | LOLBAS | <https://lolbas-project.github.io/> |
+| AD native commands | LOLAD | <https://lolol.farm/> → LOLAD |
+| Vulnerable drivers | LOLDrivers | <https://www.loldrivers.io/> |
+| RMM tools | LOLRMM | <https://lolol.farm/> → LOLRMM |
+| Tunnels/C2 | LOT Tunnels + LOLC2 | <https://lolol.farm/> → LOT Tunnels |
+| Data exfiltration methods | LOLEXFIL | <https://lolol.farm/> → LOLEXFIL |
+| Windows/AD command quick reference | WADComs | <https://wadcoms.github.io/> |
+| Persistence mechanisms | Persistence Info | <https://lolol.farm/> → Persistence Info |
+| ESXi native tools | LOLESXi | <https://lolol.farm/> → LOLESXi |
+| Entra ID attack lab | EntraGoat | <https://github.com/Semperis/EntraGoat> |
 
 ---
 
@@ -257,7 +273,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - `library/ad-attacks/acl-abuse--ad-acl-abuse` (elite, 25/30) — Active Directory ACL/ACE enumeration and controlled abuse for authorized internal assessments: security descriptors, BloodHound ACL edge val
 - `library/ad-attacks/ad-methodology--active-directory-technique` (elite, 25/30) — Auth assessment: AD decision support; LDAP/SMB/Kerberos, BloodHound graph, ADCS, NTLM relay risk, ACL/trust paths, evidence-first routing.
 - `library/ad-attacks/adcs--domain-escalation` (elite, 25/30) — Active Directory Certificate Services (AD CS) domain escalation techniques. Use this skill whenever the user mentions AD CS, certificate tem
-- `library/ad-attacks/asrep--ad-asreproasting` (elite, 25/30) — Active Directory ASREPRoasting workflow: discover accounts with Kerberos pre-authentication disabled, request AS-REP material safely, crack 
+- `library/ad-attacks/asrep--ad-asreproasting` (elite, 25/30) — Active Directory ASREPRoasting workflow: discover accounts with Kerberos pre-authentication disabled, request AS-REP material safely, crack
 - `library/ad-attacks/cred-dumping--mimikatz` (elite, 25/30) — Auth/lab ref: Mimikatz secret-exposure audit; LSASS, DPAPI, Kerberos tickets/keys, token/ticket artifacts, Windows lab validation.
 - `library/ad-attacks/kerberoast--kerberoast` (elite, 25/30) — Kerberoasting attack methodology for Active Directory penetration testing. Use this skill whenever the user mentions kerberoasting, TGS tick
 - `library/ad-attacks/kerberos-advanced--kerberos-advanced-attack` (elite, 25/30) — 高级 Kerberos 协议攻击技术集合。当基础 Kerberoasting/AS-REP Roasting 和委派攻击不够用时，使用本技能中的高级技术。覆盖 sAMAccountName spoofing (noPac/CVE-2021-42278)、Kerberos rela
@@ -265,5 +281,5 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - `library/ad-attacks/ticket-harvesting--harvesting-tickets-from-linux` (elite, 25/30) — Harvest Kerberos tickets from Linux systems during post-exploitation. Use this skill whenever you have shell access to a Linux machine and n
 - `library/ad-attacks/trust-attacks--external-forest-domain-oneway-inbound` (elite, 25/30) — Active Directory external forest trust exploitation methodology. Use this skill whenever the user mentions forest trusts, cross-domain acces
 - `library/ad-attacks/bloodhound-paths--mapping-attack-paths-with-bloodhound-ce` (elite, 24/30) — Collect Active Directory data with SharpHound and Entra ID data with AzureHound, ingest into BloodHound Community Edition, and analyze on-pr
-- `library/ad-attacks/ad-persistence--golden-dmsa-gmsa` (strong, 22/30) — Execute Golden gMSA/dMSA attacks to derive managed service account passwords offline. Use this skill whenever the user mentions gMSA, dMSA, 
+- `library/ad-attacks/ad-persistence--golden-dmsa-gmsa` (strong, 22/30) — Execute Golden gMSA/dMSA attacks to derive managed service account passwords offline. Use this skill whenever the user mentions gMSA, dMSA,
 …41 more: `grep -i <keyword> library/INDEX.tsv | grep ad.md`

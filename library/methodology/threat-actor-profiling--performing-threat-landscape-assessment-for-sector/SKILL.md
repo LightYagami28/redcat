@@ -46,7 +46,6 @@ mitre_attack:
 
 A sector-specific threat landscape assessment analyzes the cyber threat environment facing a particular industry vertical (healthcare, financial services, energy, government, manufacturing) by examining which threat actors target the sector, their preferred attack vectors and TTPs, common vulnerabilities exploited, historical incident data, and emerging threats. This produces actionable intelligence for risk management, security investment prioritization, and board-level reporting.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing threat landscape assessment for sector

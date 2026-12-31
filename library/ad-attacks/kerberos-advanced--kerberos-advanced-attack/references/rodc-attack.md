@@ -154,7 +154,7 @@ ticketer.py -nthash "$KRBTGT_NT" -aesKey "$KRBTGT_AES" \
 ### 与普通 Golden Ticket 对比
 
 | 特征 | 普通 Golden Ticket | RODC Golden Ticket |
-|------|:------------------:|:------------------:|
+| ------ | :------------------: | :------------------: |
 | 所需密钥 | 主 krbtgt | RODC krbtgt_XXXXX |
 | 获取难度 | 需要 DC admin | 需要 RODC admin |
 | 受 PRP 限制 | 否 | 是 (Denied List) |
@@ -167,6 +167,7 @@ ticketer.py -nthash "$KRBTGT_NT" -aesKey "$KRBTGT_AES" \
 ### 攻击前提
 
 拥有对 RODC 计算机对象的写权限:
+
 - GenericWrite
 - WriteDacl
 - GenericAll
@@ -309,7 +310,7 @@ Pre-Windows 2000 计算机账户的可预测密码使 Timeroasting 更有效:
 ### UAC 值说明
 
 | UAC 值 | 含义 |
-|--------|------|
+| -------- | ------ |
 | 4096 | WORKSTATION_TRUST_ACCOUNT |
 | 32 | PASSWD_NOTREQD |
 | 4128 | 4096 + 32 (Pre-Windows 2000 典型值) |

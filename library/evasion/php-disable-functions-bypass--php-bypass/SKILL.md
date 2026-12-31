@@ -68,7 +68,7 @@ putenv() 可用？
 ## 实战速查表
 
 | 看到什么 | 方法 | 命令 |
-|----------|------|------|
+| ---------- | ------ | ------ |
 | putenv + mail 可用 | LD_PRELOAD | 上传 .so → putenv → mail() |
 | putenv + error_log 可用 | LD_PRELOAD | 同上，用 error_log() 替代 |
 | putenv + iconv 可用 | GCONV_PATH | 上传 gconv-modules + .so |

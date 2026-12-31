@@ -49,7 +49,7 @@ OT pentesting is not IT pentesting with different ports. The rules of engagement
 ## Protocol Overview
 
 | Protocol | Default Port | Auth by Design | Encryption | Notes |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Modbus TCP | 502 | No | No | Most common ICS protocol; any host on the network can read/write |
 | DNP3 | 20000 | Optional (SA) | No | SCADA polling; Secure Authentication is rarely deployed |
 | EtherNet/IP (CIP) | 44818 | No | No | Rockwell/Allen-Bradley ecosystem |
@@ -63,6 +63,7 @@ OT pentesting is not IT pentesting with different ports. The rules of engagement
 Start here. Passive observation carries no risk of disrupting devices and provides the asset inventory you need before touching anything.
 
 **Wireshark with ICS dissectors:**
+
 ```bash
 # Capture on the OT network interface (mirror/span port or tap)
 tcpdump -i eth0 -w ics_capture.pcap -n
@@ -108,6 +109,7 @@ Build a table: IP, MAC, vendor (from OUI), protocol(s) observed, role (master/sl
 Only proceed after: (1) passive recon is complete, (2) OT engineer has reviewed the asset list and approved active testing, (3) scope explicitly includes active ICS enumeration.
 
 **Safe nmap usage for ICS:**
+
 ```bash
 # NEVER use aggressive timing or default scripts against OT devices
 # Use slow timing and specific ICS scripts only
@@ -133,6 +135,7 @@ nmap -Pn -sT -p 4840 --script opcua-endpoints TARGET
 ```
 
 **Dedicated ICS scanning tools:**
+
 ```bash
 # plcscan — lightweight PLC scanner
 plcscan -t TARGET
@@ -149,6 +152,7 @@ nmap --script redpoint/ -p 502,44818,47808,102,20000 TARGET
 Modbus has no authentication. Any host that can reach port 502 can read sensors, write to coils, and control the PLC. This is by design — it was created in 1979 for serial links in isolated environments.
 
 **Reading coils and registers (read-only, lower risk):**
+
 ```bash
 # Using modbus-cli
 modbus read TARGET 0 10          # Read 10 holding registers starting at address 0
@@ -170,6 +174,7 @@ client.close()
 ```
 
 **Key Modbus function codes:**
+
 ```
 FC 01 - Read Coils (digital outputs)
 FC 02 - Read Discrete Inputs (digital inputs)
@@ -189,6 +194,7 @@ FC 43 - Read Device Identification
 OPC UA is the one ICS protocol that was designed with security in mind. Whether it is actually secure depends on how it is configured.
 
 **Discovery and endpoint enumeration:**
+
 ```bash
 # List OPC UA endpoints and their security modes
 # Using opcua-client-gui or UaExpert
@@ -207,11 +213,13 @@ for ep in endpoints:
 ```
 
 **Authentication modes to check:**
+
 - **Anonymous** — no credentials required. If this endpoint exists and is reachable, report it.
 - **Username/Password** — test for defaults (admin/admin, user/password, opcua/opcua).
 - **Certificate** — strongest mode. Verify certificates are validated, not just accepted.
 
 **Common OPC UA findings:**
+
 - Anonymous authentication enabled alongside authenticated endpoints
 - Security Mode set to None (no signing or encryption)
 - Self-signed certificates accepted without validation
@@ -347,4 +355,4 @@ When reviewing ICS security posture rather than attacking:
 - `engineering-detections` — writing detection rules for ICS-specific threats
 - `reporting-security-findings` — structuring ICS findings for maximum impact
 - IEC 62443 (industrial automation security); NIST SP 800-82 (guide to ICS security)
-- MITRE ATT&CK for ICS: https://attack.mitre.org/techniques/ics/
+- MITRE ATT&CK for ICS: <https://attack.mitre.org/techniques/ics/>

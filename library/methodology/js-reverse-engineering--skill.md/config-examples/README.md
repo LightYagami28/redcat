@@ -3,7 +3,7 @@
 按 **目标站点的反爬强度** 选配置文件，不要一上来就全装：
 
 | 文件 | 站点类型 | 装的 MCP | 适用场景 |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | `claude-code.json` (3-MCP) | 中弱反爬 | reverse-skill + js-reverse + camoufox-reverse | 默认起步推荐 |
 | `claude-code-full.json` (4-MCP) | 强反爬 | + chrome-devtools | RS / Akamai / CF / DataDome / 抖音 webmssdk |
 | `claude-desktop.json` (3-MCP) | 同上 | 同上 | Claude Desktop 用户 |
@@ -25,6 +25,7 @@
 ```
 
 或者让 skill 自己判断：
+
 ```
 新会话里直接说: "我要分析 <url>, 帮我看看该用哪个 MCP 套餐"
 AI 会调 mcp__reverse-skill__mcp_stack_recommendation, 自动给出 tier 1-4 + 装机命令
@@ -50,6 +51,7 @@ python -c "import camoufox_reverse_mcp; print('OK')"
 ```
 
 也可以让 skill 帮你算：
+
 ```
 新会话: 帮我装 camoufox-reverse-mcp
 AI 会调 mcp__reverse-skill__camoufox_install_helper(host='claude-code')

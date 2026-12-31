@@ -19,7 +19,6 @@ review_status: peer_reviewed
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Philosophy
 
 Docker images are snapshots of a system; registries are artifact stores. The
@@ -42,7 +41,7 @@ Operator rules:
 ## MITRE ATT&CK Mapping
 
 | Tactic | Technique | Context |
-| ---|---|---|
+| --- | --- | --- |
 | TA0007 — Discovery | T1613 — Container and Resource Discovery | Image tags, manifests, layer history, registry enumeration |
 | TA0006 — Credential Access | T1552 — Unsecured Credentials | Secrets in image layers, environment variables, build args |
 | TA0004 — Privilege Escalation | T1610 — Escape to Host | Docker socket abuse, privileged container, hostPath mounts |
@@ -52,7 +51,7 @@ Operator rules:
 ## MITRE ATT&ACK Mapping
 
 | Tactic | Technique | Context |
-|---|---|---|
+| --- | --- | --- |
 | TA0007 — Discovery | T1613 — Container and Resource Discovery | Image tags, manifests, layer history, registry enumeration |
 | TA0006 — Credential Access | T1552 — Unsecured Credentials | Secrets in image layers, environment variables, build args |
 | TA0004 — Privilege Escalation | T1610 — Escape to Host | Docker socket abuse, privileged container, hostPath mounts |

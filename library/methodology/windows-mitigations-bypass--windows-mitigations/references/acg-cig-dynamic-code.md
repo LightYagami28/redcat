@@ -8,7 +8,7 @@ processes (Edge content process, Chrome with `--win-renderer`, EMET-style harden
 ## Theory / Mechanism
 
 | Mitigation | Policy enum | Blocks | Allows |
-| ------------|-------------|--------|--------|
+| ------------ | ------------- | -------- | -------- |
 | ACG (Arbitrary Code Guard) | `ProcessDynamicCodePolicy.ProhibitDynamicCode` | `VirtualAlloc(PAGE_EXECUTE_*)`, `VirtualProtect`→executable, `MapViewOfFile` w/ execute, `WriteProcessMemory` to RX | loading signed images; existing RX |
 | CIG (Code Integrity Guard) | `ProcessSignaturePolicy.MicrosoftSignedOnly` / `StoreSignedOnly` | loading non-Microsoft / unsigned DLLs | loading MS- or Store-signed images |
 | Dynamic Code (per-thread opt-out) | `ProcessDynamicCodePolicy.AllowThreadOptOut` | n/a | a thread may call `SetThreadInformation(ThreadDynamicCodePolicy)` to opt out (if app enabled opt-out) |
@@ -43,8 +43,10 @@ mechanics). Combine with a data-only objective where possible so no code-executi
 needed at all.
 
 ### 2. Per-thread Dynamic Code opt-out
+
 If the process set ACG with `AllowThreadOptOut = TRUE` (some apps do, for plugin compatibility),
 a thread you control can lift ACG for itself:
+
 ```c
 // Runs INSIDE the target after you have code-flow control on a thread.
 PROCESS_MITIGATION_DYNAMIC_CODE_POLICY tdc = {0};
@@ -52,6 +54,7 @@ tdc.ProhibitDynamicCode = 0;            // request opt-out for this thread
 SetThreadInformation(GetCurrentThread(), ThreadDynamicCodePolicy, &tdc, sizeof tdc);
 // now VirtualProtect to RX / VirtualAlloc RWX succeeds on this thread
 ```
+
 Only works when the app enabled opt-out; check `AllowThreadOptOut` during recon.
 
 ### 3. JIT / browser exemption
@@ -65,9 +68,11 @@ content process via a shared section. Two angles:
 - Pivot: inject into any cooperating helper process that does not have ACG and operate from there.
 
 ### 4. SEC_IMAGE section abuse
+
 Create a section with `SEC_IMAGE` so the OS treats it as a module image (modules get execute even
 under ACG). The catch is CIG: the "image" must pass code-integrity (be MS/Store-signed) if CIG is
 on. Without CIG, an attacker-controlled but well-formed PE mapped `SEC_IMAGE` can become RX.
+
 ```c
 // Map an on-disk PE as an image section -> pages get execute even under ACG.
 HANDLE hFile = CreateFileW(L"signed_or_crafted.dll", GENERIC_READ, FILE_SHARE_READ,
@@ -81,6 +86,7 @@ NtMapViewOfSection(hSec, GetCurrentProcess(), &base, 0, 0, NULL, &vs, ViewShare,
 ```
 
 ### 5. Cross-process pivot (most reliable in practice)
+
 Find a process **without** ACG/CIG (a legacy helper, an updater, an old non-MS app), inject
 shellcode there normally, and have it operate on the hardened target (read its memory, drive it
 via IPC, or just achieve the objective from the un-mitigated context). Pair with
@@ -110,6 +116,7 @@ detection:
 falsepositives: [browsers JIT, .NET ReadyToRun, legitimate updaters]
 level: high
 ```
+
 Telemetry/IOCs: EDR sees executable memory whose backing is not a signed image (unbacked RX), or
 a `SEC_IMAGE` section created from a non-image-cache / user-writable path; ETW image-load events
 for DLLs outside `System32`/program dirs; CIG blocks log as `STATUS_INVALID_IMAGE_HASH`

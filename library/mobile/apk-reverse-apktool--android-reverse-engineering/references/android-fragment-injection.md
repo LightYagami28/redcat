@@ -11,7 +11,7 @@ Detection and exploitation playbook for the Android **Fragment Injection** vulne
 `android.preference.PreferenceActivity` (the legacy settings base class) accepts an Intent extra that tells it **which Fragment class to instantiate and display**:
 
 | Constant | Extra key | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `EXTRA_SHOW_FRAGMENT` | `:android:show_fragment` | Fully-qualified Fragment class name to load |
 | `EXTRA_SHOW_FRAGMENT_ARGUMENTS` | `:android:show_fragment_arguments` | `Bundle` passed to the fragment |
 | `EXTRA_SHOW_FRAGMENT_TITLE` | `:android:show_fragment_title` | Title resource/charsequence |
@@ -22,7 +22,7 @@ If an attacker can launch the activity (it is `exported="true"`, or it has an `<
 The framework mitigation added in API 19 (KitKat) is `PreferenceActivity.isValidFragment(String fragmentName)`: before instantiating, the framework asks the activity whether the requested class is allowed. The behavior depends on `targetSdkVersion`:
 
 | `targetSdkVersion` | `isValidFragment` override present? | Behavior |
-|---|---|---|
+| --- | --- | --- |
 | < 19 | (irrelevant) | Framework **does not call** `isValidFragment` — the extra is honoured unconditionally → **vulnerable** |
 | ≥ 19 | missing | Default impl **throws** → app crashes on launch (broken, not exploitable) |
 | ≥ 19 | `return true;` unconditionally | **Vulnerable** — any class accepted |
@@ -255,7 +255,7 @@ To *force* exploitation past a permissive-but-present check, you do not need to 
 ## 5. Result classification
 
 | Observation | Verdict |
-|---|---|
+| --- | --- |
 | Candidate activity + `isValidFragment` `always_true` or missing + adb launches an internal fragment (lifecycle logs or fragment-stack crash) | **Vulnerable** — Fragment Injection confirmed |
 | Candidate activity + `targetSdk < 19` + fragment instantiates without `isValidFragment` being called | **Vulnerable** — legacy unvalidated path |
 | `DYNAMIC_FRAGMENT_LOAD` + adb extra reaches `Class.forName`/`instantiate` with attacker name | **Vulnerable** — generic fragment injection variant |

@@ -34,7 +34,7 @@ ImmutableID usually from on-prem `ms-DS-ConsistencyGuid` / `objectGUID` mapping 
 ## Other checks
 
 | Check | Why |
-|-------|-----|
+| ------- | ----- |
 | Federation metadata XML | Endpoints, certs, claims |
 | Service account / gMSA | Kerberoast / lateral |
 | `wreply` / RelayState | Open redirect → token theft |

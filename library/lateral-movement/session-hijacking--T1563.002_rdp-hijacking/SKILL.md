@@ -118,7 +118,7 @@ Consider removing the local Administrators group from the list of groups allowed
 
 ## Detection
 
-### Detection fo Remote Service Session Hijacking for RDP.
+### Detection fo Remote Service Session Hijacking for RDP
 
 ## Risk Assessment
 

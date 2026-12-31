@@ -20,7 +20,7 @@ wrong year, wrong country.
 ## Triage: what question are you actually answering
 
 | The claim under test | Do this first | Not this |
-| ---|---|---|
+| --- | --- | --- |
 | "This shows event X in place Y" | `find-the-original-image`, then `geolocate-from-pixels` | Any forensic filter. Recontextualisation leaves no pixel trace at all. |
 | "This is an unaltered photograph" | Signal-level analysis, on the least-processed copy you can obtain | Analysing a screenshot or a platform download; both destroy the signal. |
 | "This person said this on video" | Provenance, then audio-visual consistency, then face-boundary behaviour frame by frame | An AI-detector score. |
@@ -230,7 +230,7 @@ your assumptions, then hand the package to `write-the-intel-brief`.
 ## Pivots
 
 | What you got | Send to |
-|---|---|
+| --- | --- |
 | Earlier copies, credits, original caption | `find-the-original-image` |
 | Editing chain, device, timestamps | `secrets-in-file-metadata` |
 | Location and date verification | `geolocate-from-pixels`, `where-was-this-taken` |

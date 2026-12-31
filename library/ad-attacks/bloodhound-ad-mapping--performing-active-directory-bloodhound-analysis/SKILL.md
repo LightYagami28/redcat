@@ -43,7 +43,6 @@ mitre_attack:
 
 BloodHound is an open-source Active Directory reconnaissance tool that uses graph theory to reveal hidden relationships, attack paths, and privilege escalation opportunities within AD environments. By collecting data with SharpHound (or AzureHound for Azure AD), BloodHound visualizes how an attacker can escalate from a low-privilege user to Domain Admin through chains of misconfigurations, group memberships, ACL abuses, and trust relationships. MITRE ATT&CK classifies BloodHound as software S0521.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing active directory bloodhound analysis
@@ -59,13 +58,12 @@ BloodHound is an open-source Active Directory reconnaissance tool that uses grap
 - Neo4j database (Legacy) or PostgreSQL (CE)
 - Network access to domain controllers (LDAP TCP/389, LDAPS TCP/636)
 
-
 > **Legal Notice:** This skill is for authorized security testing and educational purposes only. Unauthorized use against systems you do not own or have written permission to test is illegal and may violate computer fraud laws.
 
 ## MITRE ATT&CK Mapping
 
 | Technique ID | Name | Tactic |
-|---|---|---|
+| --- | --- | --- |
 | T1087.002 | Account Discovery: Domain Account | Discovery |
 | T1069.002 | Permission Groups Discovery: Domain Groups | Discovery |
 | T1018 | Remote System Discovery | Discovery |
@@ -208,24 +206,28 @@ MATCH (u:User {hasspn:true})-[:AdminTo]->(c:Computer) RETURN u.name, c.name
 ## Step 4: Common Attack Paths
 
 ### Path 1: Kerberoasting to DA
+
 ```
 User (owned) -> Kerberoastable SVC Account -> Crack Hash -> SVC is AdminTo Server ->
 Server HasSession DA -> Steal Token -> Domain Admin
 ```
 
 ### Path 2: ACL Abuse Chain
+
 ```
 User (owned) -> GenericAll on User2 -> Reset Password -> User2 MemberOf ->
 IT Admins -> AdminTo DC -> Domain Admin
 ```
 
 ### Path 3: Unconstrained Delegation
+
 ```
 User (owned) -> AdminTo Server (Unconstrained Delegation) ->
 Coerce DC Auth (PrinterBug/PetitPotam) -> Capture TGT -> DCSync
 ```
 
 ### Path 4: GPO Abuse
+
 ```
 User (owned) -> GenericWrite on GPO -> Modify GPO -> Scheduled Task on OU Computers ->
 Code Execution as SYSTEM
@@ -234,7 +236,7 @@ Code Execution as SYSTEM
 ## Step 5: Remediation Recommendations
 
 | Finding | Risk | Remediation |
-|---|---|---|
+| --- | --- | --- |
 | Kerberoastable DA | Critical | Use gMSA, rotate passwords, AES-only |
 | Unconstrained Delegation | Critical | Migrate to constrained/RBCD delegation |
 | Domain Users local admin | High | Remove DA from local admin, use LAPS |
@@ -244,8 +246,8 @@ Code Execution as SYSTEM
 
 ## References
 
-- BloodHound GitHub: https://github.com/BloodHoundAD/BloodHound
-- BloodHound CE: https://github.com/SpecterOps/BloodHound
+- BloodHound GitHub: <https://github.com/BloodHoundAD/BloodHound>
+- BloodHound CE: <https://github.com/SpecterOps/BloodHound>
 - SharpHound: <https://github.com/BloodHoundAD/SharpHound>
-- MITRE ATT&CK S0521: https://attack.mitre.org/software/S0521/
-- SpecterOps BloodHound Documentation: https://bloodhound.readthedocs.io/
+- MITRE ATT&CK S0521: <https://attack.mitre.org/software/S0521/>
+- SpecterOps BloodHound Documentation: <https://bloodhound.readthedocs.io/>

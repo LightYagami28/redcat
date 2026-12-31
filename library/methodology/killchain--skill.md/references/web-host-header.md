@@ -1,4 +1,5 @@
 # Host 头注入实战参考
+
 - 缓存投毒配合 Host 头 → `web-cache-poison.md`
 - CRLF 注入可操控响应头 → `web-crlf.md`
 
@@ -183,7 +184,9 @@ curl -H "Host: whitelist-allowed.com" "https://target.com/admin"
 ```
 
 ---
+
 ## 相关参考
+
 - 缓存投毒配合 Host 头 → `web-cache-poison.md`
 - CRLF 注入可操控响应头 → `web-crlf.md`
 

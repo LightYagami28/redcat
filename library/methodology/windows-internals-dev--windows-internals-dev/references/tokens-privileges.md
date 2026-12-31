@@ -7,7 +7,7 @@ Every thread runs under a security context represented by an access token. Token
 Undocumented but stable layout (`nt!_TOKEN`). Offsets vary between builds — use symbols when precision matters.
 
 | Field | Purpose |
-| ---|---|
+| --- | --- |
 | `TokenSource` | SOURCE_NAME and LUID tying token to logon session |
 | `TokenType` | 1 = primary, 2 = impersonation |
 | `ImpersonationLevel` | Anonymous/Identification/Impersonation/Delegation |
@@ -28,7 +28,7 @@ Undocumented but stable layout (`nt!_TOKEN`). Offsets vary between builds — us
 Userland equivalents returned by `NtQueryInformationToken`:
 
 | Class | Structure |
-|---|---|
+| --- | --- |
 | `TokenUser` | `TOKEN_USER { SID_AND_ATTRIBUTES User }` |
 | `TokenGroups` | `TOKEN_GROUPS { DWORD GroupCount; SID_AND_ATTRIBUTES Groups[] }` |
 | `TokenPrivileges` | `TOKEN_PRIVILEGES { DWORD PrivilegeCount; LUID_AND_ATTRIBUTES Privileges[] }` |
@@ -79,7 +79,7 @@ typedef struct _SID {
 Text form `S-R-IA-SA1-SA2-...`. Common authorities:
 
 | Value | Authority | Notes |
-| ---|---|---|
+| --- | --- | --- |
 | 0 | NULL | S-1-0-0 Nobody |
 | 1 | WORLD | S-1-1-0 Everyone |
 | 2 | LOCAL | S-1-2-0 local logon |
@@ -91,7 +91,7 @@ Text form `S-R-IA-SA1-SA2-...`. Common authorities:
 Well-known NT authority SIDs:
 
 | SID | Meaning |
-|---|---|
+| --- | --- |
 | S-1-5-18 | LocalSystem |
 | S-1-5-19 | LocalService |
 | S-1-5-20 | NetworkService |
@@ -109,7 +109,7 @@ Well-known NT authority SIDs:
 Integrity levels (authority 16):
 
 | SID | Level | RID | Value |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | S-1-16-0 | Untrusted | 0x0000 | 0 |
 | S-1-16-4096 | Low | 0x1000 | 4096 |
 | S-1-16-8192 | Medium | 0x2000 | 8192 |
@@ -134,7 +134,7 @@ UIPI (User Interface Privilege Isolation) layers on top: Medium-IL processes can
 Privileges are per-token LUIDs paired with attribute bits:
 
 | Attribute | Meaning |
-|---|---|
+| --- | --- |
 | `SE_PRIVILEGE_ENABLED_BY_DEFAULT` (0x1) | Initially enabled |
 | `SE_PRIVILEGE_ENABLED` (0x2) | Currently enabled (checked at access time) |
 | `SE_PRIVILEGE_REMOVED` (0x4) | Permanently stripped (cannot be re-added) |
@@ -143,13 +143,13 @@ Privileges are per-token LUIDs paired with attribute bits:
 High-value privileges for offensive work:
 
 | Constant | What it grants |
-|---|---|
+| --- | --- |
 | `SeDebugPrivilege` | `OpenProcess`/`OpenThread` with ALL_ACCESS on almost any non-PPL process; read/write `\Device\PhysicalMemory` indirectly via some APIs; attach debugger |
 | `SeImpersonatePrivilege` | `SetThreadToken` / `ImpersonateLoggedOnUser` with tokens not derivable from current context — the core of Potato-family escalation |
 | `SeAssignPrimaryTokenPrivilege` | `CreateProcessAsUser` / `CreateProcessWithTokenW` with an arbitrary token (usually paired with SeImpersonate) |
 | `SeTcbPrivilege` | "Act as part of the OS" — required for `LogonUser` with arbitrary credentials into an interactive session, and some token-manipulation operations like `LsaLogonUser` with `MSV1_0_S4U_LOGON` into privileged packages |
 | `SeLoadDriverPrivilege` | `NtLoadDriver` — load a kernel driver (BYOVD pivot) |
-| `SeBackupPrivilege` | Read-any-file regardless of DACL (opens with `FILE_FLAG_BACKUP_SEMANTICS` and `READ_CONTROL|ACCESS_SYSTEM_SECURITY`) — dumps`SAM`/`SECURITY`/`SYSTEM` hives |
+| `SeBackupPrivilege` | Read-any-file regardless of DACL (opens with `FILE_FLAG_BACKUP_SEMANTICS` and `READ_CONTROL | ACCESS_SYSTEM_SECURITY`) — dumps`SAM`/`SECURITY`/`SYSTEM` hives |
 | `SeRestorePrivilege` | Write-any-file + set owner to any SID — file-system pivots |
 | `SeTakeOwnershipPrivilege` | Change Owner in security descriptor |
 | `SeSecurityPrivilege` | Read/write SACL, read security event log |
@@ -182,7 +182,7 @@ A **primary** token is attached to a process (`EPROCESS->Token`). An **impersona
 Impersonation levels:
 
 | Level | Value | Behavior |
-|---|---|---|
+| --- | --- | --- |
 | `SecurityAnonymous` | 0 | Server cannot obtain user identity — access checks fail for most operations |
 | `SecurityIdentification` | 1 | Server can query identity but cannot act as the user — no token operations on other objects |
 | `SecurityImpersonation` | 2 | Server can act as user on the local machine — the useful level |
@@ -221,7 +221,7 @@ NTSTATUS NtOpenThreadToken(
 Access rights:
 
 | Constant | Bit |
-|---|---|
+| --- | --- |
 | `TOKEN_ASSIGN_PRIMARY` | 0x0001 |
 | `TOKEN_DUPLICATE` | 0x0002 |
 | `TOKEN_IMPERSONATE` | 0x0004 |
@@ -417,7 +417,7 @@ CreateProcessAsUserW(hDupPrimary, ...);
 Pattern: an unprivileged service account holding `SeImpersonatePrivilege` coerces a higher-privileged principal (usually `NT AUTHORITY\SYSTEM`) into authenticating against an attacker-controlled endpoint, then relays/captures the resulting token.
 
 | Variant | Coercion mechanism | State |
-|---|---|---|
+| --- | --- | --- |
 | Hot Potato | WPAD + NBNS spoofing + HTTP→SMB relay | Patched pre-2017 on modern builds |
 | Rotten Potato | DCOM IStorage marshalled NTLM | Blocked by NTLM reflection fixes |
 | Juicy Potato | Picks a COM server running as SYSTEM | Broken on 1809+ (COM IL checks) |
@@ -483,7 +483,7 @@ Orthogonal to PPL. The `TokenProcessTrustLevel` encodes signer origin as a SID l
 Tokens are the most-watched objects on a Windows host.
 
 | Event ID | Source | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | 4624 | Security | Logon success — includes logon type, package, token elevation type, process name |
 | 4625 | Security | Logon failure |
 | 4634 / 4647 | Security | Logoff |

@@ -20,7 +20,7 @@ Workflows and patterns for building extenders (agents, listeners, services) for 
 AdaptixC2 has three extension points — all are Go plugins (`.so`, `-buildmode=plugin`):
 
 | Type | Purpose | InitPlugin signature |
-|------|---------|---------------------|
+| ------ | --------- | --------------------- |
 | **Agent** | Implant builder + session handler | `InitPlugin(ts any, moduleDir string, watermark string) adaptix.PluginAgent` |
 | **Listener** | Network transport + agent traffic handler | `InitPlugin(ts any, moduleDir string, listenerDir string) adaptix.PluginListener` |
 | **Service** | Auxiliary pipeline (wrapper, hook, tool) | `InitPlugin(ts any, moduleDir string, serviceConfig string) adaptix.PluginService` |
@@ -204,7 +204,7 @@ AxScript is JavaScript (Goja engine) with bridge APIs for UI, commands, menus, a
 ### Lifecycle summary
 
 | Plugin type | Required functions | Boot call |
-|---|---|---|
+| --- | --- | --- |
 | **Agent** | `RegisterCommands(listenerType)` → returns `{commands_windows, commands_linux, commands_macos}`; `GenerateUI(listeners_type)` → returns `{ui_panel, ui_container, ui_height, ui_width}` | None (top-level menus/events registered imperatively) |
 | **Listener** | `ListenerUI(mode_create)` → returns `{ui_panel, ui_container, ui_height, ui_width}` | None |
 | **Service** | `InitService()`, `ServiceUI()`, `data_handler(data)` | `ServiceUI();` must be last line |
@@ -326,7 +326,7 @@ Use this when a Rust agent is wrapped into shellcode by a service such as Ashura
 ## 8 — Hard Constraints
 
 | Forbidden | Correct |
-|-----------|---------|
+| ----------- | --------- |
 | Edit `output/` by hand in regeneration workflow | Fix template, re-generate |
 | `adaptix.OS_MACOS` | `adaptix.OS_MAC` |
 | `SessionInfo.Sleep` (string) → `AgentData.Sleep` (uint) | `time.ParseDuration(si.Sleep)` then cast |
@@ -355,12 +355,12 @@ Use this when a Rust agent is wrapped into shellcode by a service such as Ashura
 ## Resources
 
 | File | When to load |
-|---|---|
+| --- | --- |
 | [references/plugin-patterns.md](references/plugin-patterns.md) | CreateCommand/ProcessData patterns, adding commands end-to-end, protocol/wrapper/build workflows |
 | [references/axscript-patterns.md](references/axscript-patterns.md) | AxScript lifecycle examples, UI layout, signals, commands, containers, gotchas |
 | [references/axscript-api.md](references/axscript-api.md) | Complete AxScript function reference with signatures |
 | [references/teamserver-api.md](references/teamserver-api.md) | Full Teamserver method signatures and data types |
 | [references/generator-details.md](references/generator-details.md) | Placeholders, protocol overlays, toolchain YAML, evasion gate |
-| Online docs | https://adaptix-framework.gitbook.io/adaptix-framework/development/ |
-| Extension-Kit | https://github.com/Adaptix-Framework/Extension-Kit |
+| Online docs | <https://adaptix-framework.gitbook.io/adaptix-framework/development/> |
+| Extension-Kit | <https://github.com/Adaptix-Framework/Extension-Kit> |
 | axc2 module | `github.com/Adaptix-Framework/axc2` v1.2.0 |

@@ -897,7 +897,7 @@ Detection Validation Loop Workflow:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **Atomic Red Team** | Open-source library by Red Canary containing small, focused tests mapped to MITRE ATT&CK techniques for validating detection capabilities |
 | **Invoke-AtomicRedTeam** | PowerShell execution framework for running atomic tests locally or remotely, with prereq checking and cleanup |
 | **ATT&CK Navigator** | Web-based tool for annotating and visualizing MITRE ATT&CK matrices as layered heatmaps showing detection coverage |
@@ -937,6 +937,7 @@ Detection Validation Loop Workflow:
 7. Export Navigator layer and coverage report for the deployment ticket
 
 **Pitfalls**:
+
 - Running credential dumping atomics without local admin privileges (tests will fail silently)
 - Forgetting to enable Sysmon ProcessAccess logging (EventCode 10) which is disabled by default
 - Not running cleanup, leaving test artifacts (created accounts, registry keys, scheduled tasks)
@@ -948,6 +949,7 @@ Detection Validation Loop Workflow:
 **Context**: The CISO requires monthly metrics on detection coverage mapped to MITRE ATT&CK. The security team needs to run recurring tests, track improvements, and produce a visual heatmap showing coverage growth over time.
 
 **Approach**:
+
 1. Define a test plan covering the top 50 ATT&CK techniques from Red Canary Threat Detection Report
 2. Schedule continuous atomic testing via Windows Task Scheduler running the PowerShell pipeline weekly
 3. Export execution logs and SIEM detection query results to JSON after each run
@@ -957,6 +959,7 @@ Detection Validation Loop Workflow:
 7. Prioritize detection engineering sprints on the highest-impact blind spots
 
 **Pitfalls**:
+
 - Counting "logged" as "detected" (seeing an event in logs is not the same as having an alert rule)
 - Not updating the atomics repository (new tests are added frequently)
 - Focusing only on technique count rather than detection quality (a noisy rule with 90% false positives is worse than no rule)

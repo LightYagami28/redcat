@@ -23,6 +23,7 @@ nm binary 2>/dev/null | grep -iE "NimMain|nimGC|HEX[0-9A-F]+"
 - `nimRawNewObj`, `nimGCref`, `nimGCunref` — GC runtime symbols
 
 **Nim version markers:**
+
 ```bash
 strings binary | grep -E "^\d+\.\d+\.\d+ \[" | head -5   # Version in error messages
 strings binary | grep "Nim-"                               # Build tag
@@ -39,7 +40,7 @@ Nim 1.x and 2.x strip symbols differently. Attempt recovery before manual analys
 Nim mangles names but leaves them in the symbol table. Demangling is mechanical:
 
 | Mangled pattern | Decoded rule |
-| ---|---|
+| --- | --- |
 | `HEX41` → `A` | Each `HEXnn` is a hex-encoded ASCII char |
 | `_uNNN` | underscore + decimal code point |
 | `__` double-underscore | Nim module separator |
@@ -48,6 +49,7 @@ Nim mangles names but leaves them in the symbol table. Demangling is mechanical:
 | `_star_` | `*` (exported symbol) |
 
 **Python demangle helper:**
+
 ```python
 import re
 
@@ -80,6 +82,7 @@ Without symbols, use signature-based recovery:
 ```
 
 **Nim stdlib static lib location:**
+
 ```
 ~/.choosenim/toolchains/nim-X.X.X/lib/
 Windows: %USERPROFILE%\.nimble\pkgs\  # vendored libs
@@ -150,6 +153,7 @@ Every Nim closure (lambda passed as proc var) captures its environment in an aut
 # Source
 let mult = proc(x: int): int = x * factor
 ```
+
 ```asm
 ; Compiled: closure = (funcPtr, envPtr)
 ; envPtr → struct { factor: int64 }

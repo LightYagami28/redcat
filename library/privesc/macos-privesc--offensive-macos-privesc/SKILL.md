@@ -195,7 +195,7 @@ Auto-start locations (LaunchAgents, Login Items, LoginHooks) — see HackTricks 
 ## Detection / Defender View
 
 | Signal | Notes |
-| ---|---|
+| --- | --- |
 | New LaunchDaemon / helper | Monitor `/Library/LaunchDaemons` + PrivilegedHelperTools |
 | `authtrampoline` usage | Rare — worth alerting |
 | DYLD_* on sensitive apps | Unified log / ES client |

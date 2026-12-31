@@ -40,7 +40,7 @@ If the question is "what function do I call" — wrong skill. If the question is
 Everything below is a pointer into a reference file. Load only what you need.
 
 | Domain | File | Covers |
-| --------|------|--------|
+| -------- | ------ | -------- |
 | **Process/thread state blocks** | `references/peb-teb.md` | PEB, TEB, LDR data, InMemoryOrderModuleList, ApiSetMap, module walking, hash-based resolution |
 | **PE / COFF** | `references/pe-format.md` | DOS/NT headers, sections, exports (incl. forwarded), imports, relocations, TLS callbacks, .pdata, COFF object files |
 | **Syscalls** | `references/syscalls.md` | Syscall ABI (x64/ARM64), SSN resolution strategies, direct/indirect dispatch, gate variants, stub layout |
@@ -58,7 +58,7 @@ Everything below is a pointer into a reference file. Load only what you need.
 Non-negotiable invariants. Violating any of these causes silent corruption that surfaces later.
 
 | Invariant | Rule |
-| ---|---|
+| --- | --- |
 | Stack alignment | `rsp % 16 == 0` at every `call` site |
 | Shadow space | 32 bytes reserved by caller before every `call` (`sub rsp, 0x28` min with alignment) |
 | Integer args (1–4) | `rcx`, `rdx`, `r8`, `r9` |
@@ -77,7 +77,7 @@ Non-negotiable invariants. Violating any of these causes silent corruption that 
 ## Quick-reference: ARM64 Windows ABI
 
 | Invariant | Rule |
-|---|---|
+| --- | --- |
 | Stack alignment | `sp % 16 == 0` (hardware enforced at PSTATE transitions) |
 | Integer args (1–8) | `x0`–`x7` |
 | Float args (1–8) | `d0`–`d7` |
@@ -98,7 +98,7 @@ ARM64EC (x64 emulation compatible) uses a modified register mapping — x0..x15 
 These are the 12 offsets you will look up most often. Full layouts in `references/peb-teb.md`.
 
 | Structure | Field | Offset | Notes |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | TEB | ProcessEnvironmentBlock | 0x60 | PEB pointer |
 | TEB | ThreadLocalStoragePointer | 0x58 | TLS slot array |
 | TEB | LastErrorValue | 0x68 | GetLastError storage |
@@ -208,7 +208,7 @@ Need to invoke an Nt* function without touching ntdll's hooked stub?
 When you apply any technique, the following signals are potentially visible. This is a high-level map; details in `evasion-surface.md`.
 
 | Signal | Who sees it | What triggers it |
-|---|---|---|
+| --- | --- | --- |
 | Userland hooks | EDR in-process agent | Calling `Nt*` via ntdll stub |
 | ETW (userland) | EDR agent or `Microsoft-Windows-*` consumers | `EtwEventWrite` inside ntdll/kernel32 wrappers |
 | ETW-TI (kernel) | PPL service consuming kernel events | Memory writes to remote processes, SUSPEND/RESUME, APC queue, etc. |
@@ -226,30 +226,35 @@ When you apply any technique, the following signals are potentially visible. Thi
 ## Pitfalls and invariants
 
 **PEB walk invariants**
+
 - First entry after list head in `InLoadOrderModuleList` is the main executable
 - First entry in `InMemoryOrderModuleList` is ntdll.dll (loader init guarantees this)
 - `BaseDllName` is a `UNICODE_STRING` (16 bytes: Length, MaximumLength, Buffer). Length is in **bytes**, not chars
 - Module name comparisons must be case-insensitive (use lowercase for both operands of hash)
 
 **PE parsing invariants**
+
 - Validate `e_magic == 0x5A4D` ("MZ") and `e_lfanew > 0 && e_lfanew < PE_file_size`
 - Validate `NT_Signature == 0x00004550` ("PE\0\0")
 - On 64-bit PE, `OptionalHeader.Magic == 0x20B`; export directory RVA at `OptionalHeader + 0x70` (DataDirectory[0].VirtualAddress lives at offset 0x88 of OptionalHeader on x64, or offset 0x78 of IMAGE_NT_HEADERS64 if counting from NT base)
 - Forwarded exports: if an export RVA is **within** `DataDirectory[0]` range, it is a forwarder string `"dll.function"` — recursively resolve
 
 **Manual mapping / reflective DLL invariants**
+
 - The OS loader normally runs TLS callbacks and calls the PE `AddressOfEntryPoint`, which is usually CRT startup before user `DllMain`.
 - A custom reflective loader may define a different contract: exported `DllMain` can be a minimal shellcode attach gate, followed by an explicit reflective start export. Do not replace that with `AddressOfEntryPoint` just because it resembles the OS loader; verify the payload's `reserved` semantics and runtime markers first.
 - For Rust cdylibs, distinguish loader lifecycle bugs from runtime-library boundary bugs. If profile decode, session encode, and DNS resolve already work, a crash in `TcpStream::connect_timeout` is more likely a socket/runtime primitive issue than an earlier PE entrypoint issue.
 - Generated shellcode arrays are build artifacts. After changing a reflective loader, regenerate and rebuild the final wrapper before testing; source edits alone do not change the payload under test.
 
 **Syscall invariants**
+
 - On x64, before `syscall`: `r10 = rcx`. Kernel clobbers `rcx` with return address
 - Wow64 processes have a 32→64 transition through `wow64cpu!CpupReturnFromSimulatedCode`; direct `syscall` from 32-bit code does **not** work — must go through the transition
 - SSN drift between builds: hard-coded SSNs break on the first Patch Tuesday. Always resolve at runtime
 - On ARM64: `svc #0` is the instruction; SSN goes in `x8` (not `w8`), args in `x0`–`x7`, then stack
 
 **Unwind invariants**
+
 - `UNWIND_INFO.CountOfCodes` is rounded up to even; iterate in pairs
 - `UWOP_ALLOC_SMALL`: size encoded as `OpInfo * 8 + 8` (range 8..128)
 - `UWOP_ALLOC_LARGE`: size in following 2 or 4 bytes; `OpInfo == 0` → 2-byte scaled by 8, `OpInfo == 1` → 4-byte raw
@@ -257,12 +262,14 @@ When you apply any technique, the following signals are potentially visible. Thi
 - Functions without `.pdata` (leaf functions with no prologue) cannot be unwound — useless as spoof frames
 
 **Token invariants**
+
 - `NtOpenProcessToken(NtCurrentProcess(), TOKEN_QUERY, ...)` always succeeds — you own your own token
 - `NtOpenProcessToken` on another process requires at minimum `PROCESS_QUERY_LIMITED_INFORMATION` on the process handle and `TOKEN_DUPLICATE` for impersonation
 - Primary tokens cannot be assigned to threads — must `DuplicateTokenEx` with `TokenImpersonation` first, or use `CreateProcessWithTokenW` for new process
 - Impersonation token integrity cannot exceed thread's primary token integrity without `SeImpersonatePrivilege`
 
 **Memory invariants**
+
 - `NtProtectVirtualMemory` rounds up to page granularity — querying the old protection returns the protection of the **first** page in the range
 - `NtAllocateVirtualMemory` with `MEM_COMMIT` over an already-committed region succeeds (idempotent commit) and preserves contents; over a reserved-but-not-committed region zero-fills
 - Writing to a `PAGE_NOACCESS` guard page raises `STATUS_GUARD_PAGE_VIOLATION` once, then converts to normal access — useful for trap-then-continue primitives

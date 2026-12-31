@@ -4,7 +4,6 @@ Complete field reference for OpenCode agents. Agents are defined either as Markd
 
 ## Contents
 
-
 - [Locations](#locations)
 - [Built-in agents](#built-in-agents)
 - [Markdown agent skeleton](#markdown-agent-skeleton)
@@ -29,7 +28,7 @@ Complete field reference for OpenCode agents. Agents are defined either as Markd
 OpenCode ships these — extend or route to them rather than cloning. Names are case-insensitive in config.
 
 | Agent | Mode | Role |
-| ---|---|---|
+| --- | --- | --- |
 | `build` | primary | Default. All tools enabled — full file ops + system commands. |
 | `plan` | primary | Analysis/planning. `edit` (writes/patches/edits) and `bash` default to `ask` — no unintended changes. |
 | `general` | subagent | Full tool access **except** `todo`. For multi-step work and **running multiple units of work in parallel**. Can make file changes. |
@@ -61,7 +60,7 @@ The Markdown file name becomes the agent name; there is **no `name` field** in f
 ## Field reference
 
 | Field | Values | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `description` | string (required) | Routing signal. For subagents it becomes the Task-tool entry the supervisor reads — make it assertive and specific so auto-routing works. |
 | `mode` | `primary` \| `subagent` \| `all` | `primary` = Tab-selectable, handles main conversation. `subagent` = invoked via Task tool or `@mention`. `all` (default) = usable as either. |
 | `model` | `provider/model-id` | If omitted: a primary uses the globally configured/selected model; a subagent **inherits the model of the primary that invoked it**. Pin it to control cost. |
@@ -82,7 +81,7 @@ The Markdown file name becomes the agent name; there is **no `name` field** in f
 Current permission keys:
 
 | Key | Governs | Granular? |
-|---|---|---|
+| --- | --- | --- |
 | `read` | reading a file | by file path |
 | `edit` | all file modifications (covers `edit`, `write`, `patch`) | by path glob |
 | `glob` | file globbing | by glob pattern |

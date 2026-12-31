@@ -5,11 +5,13 @@
 ### 1.1 Dynamic Updates vs LDAP 注入
 
 **Dynamic Updates**：
+
 - 标准 DNS 动态更新协议（RFC 2136）
 - 域用户默认有权创建新 DNS 记录
 - 无法修改已存在的记录（除非是记录所有者）
 
 **LDAP 注入**：
+
 - 直接操作 AD 中的 dnsNode 对象
 - dnstool.py 和 Powermad 使用此方式
 - 可绕过部分 DNS 安全策略
@@ -17,6 +19,7 @@
 ### 1.2 通配符记录原理
 
 通配符 `*` 记录匹配所有未明确定义的 DNS 查询：
+
 - `server1.domain.com` 已有 A 记录 → 正常解析
 - `notexist.domain.com` 无记录 → 匹配 `*` → 解析到攻击者 IP
 - 效果：所有拼写错误、不存在的主机名都指向攻击者
@@ -24,6 +27,7 @@
 ### 1.3 WINS Forward Lookup 干扰（Type 65281）
 
 ADIDNS 区域可能配置了 WINS Forward Lookup（DNS 记录类型 65281）：
+
 - 当 DNS 查询无结果时，转发到 WINS 服务器
 - WINS 查询可能返回正确结果，绕过通配符记录
 - 检查方法：
@@ -173,6 +177,7 @@ dnschef --fakeip $ATTACKER_IP --interface $ATTACKER_IP --port 53
 ```
 
 GQBL（Global Query Block List）默认包含 `wpad` 和 `isatap`，但 ADIDNS 注入可绕过：
+
 - 直接添加 A 记录可能被 GQBL 阻止
 - NS 记录委派不受 GQBL 限制
 - 通配符记录间接匹配，也不受 GQBL 限制
@@ -251,6 +256,7 @@ UsoClient StartInstall
 ### 3.5 CVE-2020-1013 本地提权
 
 WSUS 本地提权漏洞，可在已有本地访问时利用：
+
 - 修改本地代理设置指向攻击者
 - 拦截 WSUS 更新流量
 - 注入恶意更新以 SYSTEM 权限执行

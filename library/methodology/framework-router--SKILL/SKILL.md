@@ -74,7 +74,7 @@ digraph flow {
 ## Routing
 
 | Situation | Invoke |
-|-----------|--------|
+| ----------- | -------- |
 | Starting / running an engagement | `engagement-flow` |
 | About to send a request to ANY target | `scope-discipline` (confirm in-scope first) |
 | About to record / report a finding | `finding-discipline` (no `[CONFIRMED]` without proof) |
@@ -85,7 +85,7 @@ digraph flow {
 ## Red Flags — STOP, you're rationalizing
 
 | Thought | Reality |
-|---------|---------|
+| --------- | --------- |
 | "This is just a quick scan" | Touching a target → scope-discipline first. |
 | "I'm sure it's exploitable" | No `[CONFIRMED]` without proof → finding-discipline. |
 | "Scope is obviously fine" | Confirm against `scope.json`, don't assume. |

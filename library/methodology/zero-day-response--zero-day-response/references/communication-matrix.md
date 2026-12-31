@@ -1,7 +1,7 @@
 # Communication Decision Matrix
 
 | Condition | Notification Target | Timeline | Channel |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | True zero-day confirmed, Critical exposure | CISO + CTO | Within 1 hour | Secure call |
 | Active exploitation confirmed against org | CEO + Board Chair | Within 2 hours | Secure call + written brief |
 | Customer data at risk of exposure | Legal + DPO | Within 1 hour | Privileged communication |

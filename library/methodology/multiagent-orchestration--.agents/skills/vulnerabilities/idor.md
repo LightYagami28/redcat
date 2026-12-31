@@ -168,6 +168,7 @@ query IDOR {
 - Time-of-check vs time-of-use: change the referenced ID between validation and execution using parallel requests
 
 **Blind Channels**
+
 - Use differential responses (status, size, ETag, timing) to detect existence
 - Error shape often differs for owned vs foreign objects
 - HEAD/OPTIONS, conditional requests (`If-None-Match`/`If-Modified-Since`) can confirm existence without full content

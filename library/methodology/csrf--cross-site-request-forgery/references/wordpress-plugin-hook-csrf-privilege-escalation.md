@@ -69,6 +69,7 @@ Secondary bypass: `bbp_validate_registration_role()` blocked Keymaster assignmen
 ```
 
 Zero-click variant:
+
 ```html
 <img src="https://target.example.com/account/settings?param=value">
 ```

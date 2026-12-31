@@ -1,9 +1,10 @@
 # RedCat
+
 ![Linguaggio](https://img.shields.io/badge/Linguaggio-Python-3776AB?logo=python&logoColor=white)
 
 [![Versione](https://img.shields.io/badge/versione-1.3.2-blue)](.claude-plugin/plugin.json) [![Licenza](https://img.shields.io/badge/licenza-MIT%20(glue)-green)](LICENSE)
 
-> Progetto originale: **RedCat** di Aels, https://github.com/aels/redcat (licenza MIT per integration glue e contenuti originali; le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repository è la copia standalone mantenuta da Light Yagami: https://github.com/LightYagami28/redcat.
+> Progetto originale: **RedCat** di Aels, <https://github.com/aels/redcat> (licenza MIT per integration glue e contenuti originali; le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repository è la copia standalone mantenuta da Light Yagami: <https://github.com/LightYagami28/redcat>.
 
 ## Stato attuale
 
@@ -181,7 +182,7 @@ Two machine gates protect you: `case_guard.py` at the start (no locked scope →
 ## Configuration
 
 | Variabile / opzione | Uso |
-|---|---|
+| --- | --- |
 | `REDCAT_LIBRARY` | percorso della libreria quando l'agente non la trova accanto alla skill |
 | `case/` | cartella di sessione (scope e ledger) creata dal flusso operativo |
 | `route.py --index <file>` | indice alternativo a `library/INDEX.tsv` |
@@ -222,7 +223,6 @@ library/                 1687 curated skills + INDEX/MANIFEST/LINKS/GAPS + licen
 NOTICE.md                upstream credits and per-skill provenance
 LICENSE                  MIT (glue code; upstream keeps its own licenses)
 ```
-
 
 ## Contributing
 

@@ -86,7 +86,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 This test simulates an infected host beaconing to command and control. Upon execution, no output will be displayed.
 Use an application such as Wireshark to record the session and observe user agent strings and responses.
 
-Inspired by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat
+Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** windows
 
@@ -102,7 +102,7 @@ Invoke-WebRequest #{domain} -UserAgent "*<|>*" | out-null
 This test simulates an infected host beaconing to command and control. Upon execution, no out put will be displayed.
 Use an application such as Wireshark to record the session and observe user agent strings and responses.
 
-Inspired by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat
+Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** windows
 
@@ -120,7 +120,7 @@ Inspired by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/m
 ### Atomic Test 3: Malicious User Agents - Nix
 
 This test simulates an infected host beaconing to command and control.
-Inspired by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat
+Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** linux, macos
 

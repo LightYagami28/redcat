@@ -144,7 +144,7 @@ Piping through `grep -v` with exclusion patterns before dedup saves time.
 For sectors dominated by **national/regional chains** (dental, gyms, bakeries, auto body), use Google searches because chain domain names rarely contain sector keywords:
 
 | Sector | How to Find Candidates | Example Chains |
-| --------|----------------------|----------------|
+| -------- | ---------------------- | ---------------- |
 | Dental chains | Google "top dental chains USA" | Aspen Dental, Gentle Dental, Coast Dental, DentalWorks, Heartland Dental, Pacific Dental |
 | Gym/fitness | Google "largest fitness chains USA" | F45, Barry's, CrossFit, Gold's Gym, 24 Hour Fitness, LA Fitness, OrangeTheory |
 | Bakery chains | Google "largest bakery chains USA" | Cinnabon, Crumbl, Insomnia Cookies, Sprinkles, Nothing Bundt Cakes |
@@ -274,7 +274,7 @@ for domain, sector in domains.items():
 Review findings for these high-signal patterns:
 
 | Pattern | How to Spot | Severity |
-| ---------|------------|----------|
+| --------- | ------------ | ---------- |
 | **Credentialled CORS** | `Access-Control-Allow-Origin: http://evil.com` + `Access-Control-Allow-Credentials: true` on `/wp-json/wp/v2/users` | HIGH |
 | **WordPress users exposed** | REST API at `/wp-json/wp/v2/users` returns array of user objects with names, slugs, avatars | MEDIUM |
 | **Wildcard CORS** | `Access-Control-Allow-Origin: *` (no credentials) | MEDIUM |
@@ -295,6 +295,7 @@ heartlanddental.com  pacificdental.com  dentalcarealliance.com
 ```
 
 ### Gym / Fitness
+
 ```
 [FITNESS_CHAIN]  barrys.com  crossfit.com  goldsgym.com
 24hourfitness.com  lafitness.com  orangetheory.com  planetfitness.com
@@ -302,12 +303,14 @@ anytimefitness.com  snapfitness.com  crunch.com
 ```
 
 ### Bakery
+
 ```
 cinnabon.com  crumbl.com  insomniacookies.com  sprinkles.com
 bakery.example.com  restaurant.example.com  donut.example.com
 ```
 
 ### Auto Body / Collision Repair
+
 ```
 abracollision.com  serviceking.com  sterlingautobody.com  crashchampions.com
 fixauto.com  true2form.com  auto-body-shop.com
@@ -315,36 +318,42 @@ calibercollision.com  carstar.com  gerbercollision.com  maaco.com
 ```
 
 ### Carpet Cleaning
+
 ```
 chemdry.com  servpro.com  rainbowintl.com  heavenlycarpet.com
 stanleysteemer.com  zerorez.com  coit.com
 ```
 
 ### Laundry
+
 ```
 poplin.com  rinse.com  washlava.com  laundryheap.com
 speedqueen.com  spincyclelaundry.com
 ```
 
 ### Daycare
+
 ```
 brighthorizons.com  childrenofamerica.com  kindercare.com  goddardschool.com
 primroseschools.com  montessori.com  lajollamontessori.com  tutortime.com
 ```
 
 ### Pest Control
+
 ```
 terminix.com  orkin.com  echols.com  bulwarkpest.com
 arrowpest-control.example.com  dodsonbros.com  massey-services.com
 ```
 
 ### Tree Services
+
 ```
 treecare.com  arborcare.com  davey.com  savatree.com
 bartlett.com  allstatetree.com  firstchoicetree.com
 ```
 
 ### Roofing (Local/Regional — crt.sh Discovered)
+
 ```
 aastro[SECTOR_EXAMPLE]  abcarnes[SECTOR_EXAMPLE]  americaschoiceroofers.com  arvada[SECTOR_EXAMPLE]
 bacon[SECTOR_EXAMPLE]  baker[SECTOR_EXAMPLE]  bricor[SECTOR_EXAMPLE]  capitol[SECTOR_EXAMPLE]
@@ -357,6 +366,7 @@ universityroof.com  vanguardroofingltd.com  wallace[SECTOR_EXAMPLE]
 ```
 
 ### Landscaping (Local/Regional — crt.sh Discovered)
+
 ```
 delliquadrilandscape.com  dundeedig.com  guardyouryardpa.com
 landscapingsi.com  miles[SECTOR_EXAMPLE]  moss[SECTOR_EXAMPLE]
@@ -365,11 +375,13 @@ moss[SECTOR_EXAMPLE]  eo[SECTOR_EXAMPLE]  brucewilson[SECTOR_EXAMPLE]
 ```
 
 ### HVAC (Local/Regional — crt.sh Discovered)
+
 ```
 airzonahvac.com  bigfishhvac.com  dormarhvac.com  specializedhvac.com
 ```
 
 ### General Contractors & Other (crt.sh Discovered)
+
 ```
 allysonsflowers.com  [INSURANCE_CO]  canopyroofers.com
 gelinc.com  rvroofrepairflorida.com  spartanroofingbc.com
@@ -398,15 +410,20 @@ gelinc.com  rvroofrepairflorida.com  spartanroofingbc.com
 9. **Python JSON parsing edge case.** The WP REST API user endpoint may return an object instead of a list for protected endpoints (HTTP 401 vs 200 response codes). Always check `isinstance(users, list)`.
 
 ## Verification
+
 1. **Sector domain generation** — confirm sector keywords produce candidate domains:
+
    ```bash
    echo 'roofing landscaping pestcontrol' | tr ' ' '
+
 ' | wc -l
+
    ```
 2. **crt.sh accessibility** — confirm crt.sh CDX endpoint reachable:
    ```bash
    curl -s --max-time 10 --connect-timeout 10 -o /dev/null -w '%{http_code}' 'https://crt.sh/?q=test&excluded=expired&dedup=Y'
    ```
+
 All tests verify sector expansion readiness.
 
 ---

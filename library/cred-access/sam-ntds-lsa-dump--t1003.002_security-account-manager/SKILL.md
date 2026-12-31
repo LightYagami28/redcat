@@ -91,7 +91,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: Registry dump of SAM, creds, and secrets
 
 Local SAM (SAM & System), cached credentials (System & Security) and LSA secrets (System & Security) can be enumerated
-via three registry keys. Then processed locally using https://github.com/Neohapsis/creddump7
+via three registry keys. Then processed locally using <https://github.com/Neohapsis/creddump7>
 
 Upon successful execution of this test, you will find three files named, sam, system and security in the %temp% directory.
 

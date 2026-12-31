@@ -3,7 +3,6 @@
 > Cross-cutting dangerous operations that apply across all target categories.
 > These are starting points for deeper analysis — never report a sink match alone.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -22,7 +21,7 @@ A finding requires: **attacker-controlled input → traverses trust boundary →
 ### Direct Execution
 
 | Language | Patterns |
-| ---|---|
+| --- | --- |
 | C/C++ | `system()`, `popen()`, `exec*()`, `posix_spawn()` |
 | Java | `Runtime.exec()`, `ProcessBuilder`, `ScriptEngine.eval()` |
 | C# | `Process.Start()`, `PowerShell.Create()`, `Invoke-Expression` |
@@ -46,7 +45,7 @@ A finding requires: **attacker-controlled input → traverses trust boundary →
 ## SQL / Data Store Injection Sinks
 
 | Language | Patterns |
-|---|---|
+| --- | --- |
 | Any | String concatenation in SQL queries |
 | Java | `Statement.execute()`, `createQuery()` with string concat, JPQL injection |
 | C# | `SqlCommand` with string interpolation, raw EF queries |
@@ -79,7 +78,7 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 ### Dangerous File Operations
 
 | Language | Patterns |
-|---|---|
+| --- | --- |
 | C/C++ | `fopen()`, `open()`, `rename()`, `unlink()`, `symlink()`, `readlink()` |
 | Java | `new File()`, `Paths.get()`, `Files.*`, `FileInputStream` |
 | Python | `open()`, `os.path.join()`, `shutil.*`, `pathlib` |
@@ -91,7 +90,7 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 ## Deserialization Sinks
 
 | Language | Patterns |
-|---|---|
+| --- | --- |
 | Java | `ObjectInputStream.readObject()`, `XMLDecoder`, `XStream`, `Fastjson`, `Jackson` (with polymorphic types), `SnakeYAML.load()` |
 | C# | `BinaryFormatter`, `NetDataContractSerializer`, `JavaScriptSerializer`, `Json.NET` (with TypeNameHandling), `XmlSerializer` (with attacker-controlled type) |
 | Python | `pickle.loads()`, `yaml.load()` (without SafeLoader), `marshal.loads()`, `shelve` |
@@ -110,7 +109,7 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 - Webhook/callback registration with attacker-controlled URLs
 
 | Language | Patterns |
-|---|---|
+| --- | --- |
 | Java | `HttpURLConnection`, `HttpClient`, `RestTemplate`, `WebClient`, `URL.openStream()` |
 | Python | `requests.*`, `urllib.*`, `httplib.*`, `aiohttp` |
 | Go | `http.Get()`, `http.NewRequest()`, `net.Dial()` |
@@ -145,7 +144,7 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 ## Memory Safety Sinks (Native Code)
 
 | Category | Patterns |
-|---|---|
+| --- | --- |
 | Buffer operations | `strcpy`, `strcat`, `sprintf`, `gets`, `scanf` without limits |
 | Memory allocation | `malloc`/`free` pairing errors, double free, use-after-free |
 | Array access | Missing bounds checks, integer overflow in size calculations |
@@ -163,7 +162,7 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 - XPath injection in queries
 
 | Language | Patterns |
-|---|---|
+| --- | --- |
 | Java | `DocumentBuilderFactory` (without `setFeature` hardening), `SAXParser`, `XMLReader` |
 | C# | `XmlDocument.Load()`, `XmlReader` (without prohibiting DTDs) |
 | Python | `xml.etree`, `lxml` (with resolve_entities), `xml.sax` |

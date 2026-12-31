@@ -28,7 +28,7 @@ CSTI is SSTI’s browser cousin: the **framework compiles attacker-controlled te
 ```
 
 | Framework | Clues |
-| -----------|--------|
+| ----------- | -------- |
 | AngularJS | `ng-app`, `ng-controller`, `window.angular` |
 | Vue | `v-html`, `v-bind`, Vue root |
 | Alpine | `x-data`, `x-html` |

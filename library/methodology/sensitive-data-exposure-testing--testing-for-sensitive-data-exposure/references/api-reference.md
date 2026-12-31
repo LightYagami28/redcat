@@ -15,9 +15,8 @@ hsts = resp.headers.get("Strict-Transport-Security", "")
 
 ## Secret Detection Patterns
 
-
 | Pattern | Regex | Example |
-| ---------|-------|---------|
+| --------- | ------- | --------- |
 | AWS Access Key | `AKIA[0-9A-Z]{16}` | AKIAIOSFODNN7EXAMPLE |
 | Google API Key | `AIza[0-9A-Za-z\-_]{35}` | AIzaSyA... |
 | Stripe Secret | `sk_live_[0-9a-zA-Z]{24,}` | sk_live_... |
@@ -26,9 +25,8 @@ hsts = resp.headers.get("Strict-Transport-Security", "")
 
 ## Exposed File Checks
 
-
 | File | Risk |
-| ------|------|
+| ------ | ------ |
 | `.env` | Environment variables with secrets |
 | `.git/config` | Git configuration (may contain tokens) |
 | `config.json` | Application configuration |
@@ -53,8 +51,7 @@ Pragma: no-cache
 
 ## References
 
-
-- OWASP A02:2021 Cryptographic Failures: https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+- OWASP A02:2021 Cryptographic Failures: <https://owasp.org/Top10/A02_2021-Cryptographic_Failures/>
 - OWASP Sensitive Data Exposure: <https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/>
 - trufflehog: <https://github.com/trufflesecurity/trufflehog>
 - gitleaks: <https://github.com/gitleaks/gitleaks>

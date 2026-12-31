@@ -35,7 +35,7 @@ sudo snap install rustscan
 ## Core Flags
 
 | Flag | Purpose | Default |
-| ------|---------|---------|
+| ------ | --------- | --------- |
 | `-a <addr>` | Target — IP, CIDR, hostname, or file | required |
 | `-p <ports>` | Specific ports to scan | all 65535 |
 | `--range <start-end>` | Port range (e.g. `1-1024`) | — |
@@ -134,6 +134,7 @@ PORT    STATE SERVICE VERSION
 ```
 
 **Greppable output:**
+
 ```bash
 rustscan -a TARGET --no-nmap -g | grep "Open"
 ```

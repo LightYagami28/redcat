@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [Search Tools](#search-tools)
 2. [Scraping Tools](#scraping-tools)
 3. [Apify Actor Runner](#apify-actor-runner-embedded)
@@ -19,13 +18,11 @@
 
 ### Brave Search (web_search built-in)
 
-
 - No setup, FREE plan 2000 queries/month, rate limit 1/sec
 - Best for: general web, articles, profile discovery
 - Weakness: rate limited, no geo-targeting
 
 ### Jina s.reader (scripts/jina.sh search)
-
 
 - Top 10 results as full markdown
 - Best for: broad search with content extraction
@@ -33,13 +30,11 @@
 
 ### Parallel AI (scripts/parallel.sh search)
 
-
 - AI-powered search with reasoning and citations
 - Best for: social media discovery, cross-referencing
 - Weakness: sometimes returns irrelevant AI-reasoned results
 
 ### Bright Data (scripts/brightdata.sh search)
-
 
 - Google/Bing/Yandex with geo-targeting, bypasses CAPTCHA
 - search-geo: `brightdata.sh search-geo ru "query"` (search as if from Russia)
@@ -50,18 +45,15 @@
 
 ### web_fetch (built-in)
 
-
 - Basic URL → markdown. First attempt, fallback to better tools
 - Fails on: LinkedIn, Facebook, Cloudflare
 
 ### Jina r.reader (scripts/jina.sh read)
 
-
 - Clean markdown, faster than web_fetch
 - Fails on: LinkedIn authwall, Facebook authwall, Instagram JS
 
 ### Bright Data (scripts/brightdata.sh scrape)
-
 
 - **Bypasses EVERYTHING**: bot detection, CAPTCHA, authwall, Cloudflare
 - The nuclear option. Use when others fail.
@@ -103,7 +95,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### Instagram (12 actors)
 
 | Actor ID | Best For | OSINT Use |
-| ----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `apify/instagram-profile-scraper` | Profile data, follower counts, bio | **Primary** — bio, location, links |
 | `apify/instagram-post-scraper` | Individual post details, engagement | Content analysis |
 | `apify/instagram-comment-scraper` | Comment extraction | Sentiment, social graph |
@@ -120,7 +112,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### Facebook (14 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `apify/facebook-pages-scraper` | Page data, metrics, contact info | **Primary** for public pages |
 | `apify/facebook-page-contact-information` | Emails, phones, addresses | Contact enrichment |
 | `apify/facebook-posts-scraper` | Post content and engagement | Writing style analysis |
@@ -141,7 +133,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### TikTok (14 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `clockworks/tiktok-scraper` | Comprehensive TikTok data | Full platform deep dive |
 | `clockworks/free-tiktok-scraper` | Free TikTok extraction | **Budget fallback** |
 | `clockworks/tiktok-profile-scraper` | Profile data, bio, stats | **Primary** — bio, follower data |
@@ -160,7 +152,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### YouTube (5 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `streamers/youtube-scraper` | Video data and metrics | Content analysis |
 | `streamers/youtube-channel-scraper` | Channel info, subscriber data | **Primary** — channel metadata |
 | `streamers/youtube-comments-scraper` | Comment extraction | Audience sentiment |
@@ -170,7 +162,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### Google Maps (4 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `compass/crawler-google-places` | Business listings, ratings, contact | **Primary** — verify business owners |
 | `compass/google-maps-extractor` | Detailed business data | Deep business intel |
 | `compass/Google-Maps-Reviews-Scraper` | Review extraction | Writing style in responses |
@@ -179,7 +171,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### Other Platforms (6 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `apify/google-search-scraper` | Google search results | Structured search |
 | `apify/google-trends-scraper` | Google Trends data | Interest tracking |
 | `voyager/booking-scraper` | Booking.com hotel data | Travel/business intel |
@@ -190,6 +182,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### LinkedIn
 
 LinkedIn actors are volatile on Apify. Current primary:
+
 - `supreme_coder~linkedin-profile-scraper` via `apify.sh linkedin` → $0.005/profile
 - Fallback: `brightdata.sh scrape` (always works, higher cost)
 - If primary fails: `bash scripts/apify.sh store-search "linkedin scraper"`
@@ -199,7 +192,7 @@ LinkedIn actors are volatile on Apify. Current primary:
 ## Actor Selection by OSINT Task
 
 | OSINT Phase | What You Need | Primary Actors |
-|-------------|---------------|----------------|
+| ------------- | --------------- | ---------------- |
 | **Profile discovery** | Find accounts | `apify/instagram-search-scraper`, `clockworks/tiktok-user-search-scraper`, `apify/facebook-search-scraper` |
 | **Profile deep dive** | Extract bio/stats | `apify/instagram-profile-scraper`, `clockworks/tiktok-profile-scraper`, `streamers/youtube-channel-scraper` |
 | **Social graph** | Who they interact with | `apify/instagram-tagged-scraper`, `apify/instagram-comment-scraper`, `clockworks/tiktok-followers-scraper`, `apify/facebook-followers-following-scraper` |
@@ -211,7 +204,7 @@ LinkedIn actors are volatile on Apify. Current primary:
 ### Multi-Actor Workflows (OSINT-specific)
 
 | Workflow | Step 1 → | Step 2 |
-|----------|----------|--------|
+| ---------- | ---------- | -------- |
 | **Full Instagram** | `apify/instagram-profile-scraper` → | `apify/instagram-tagged-scraper` + `apify/instagram-comment-scraper` |
 | **Business owner** | `compass/crawler-google-places` → | `vdrmota/contact-info-scraper` on website |
 | **Content creator** | `streamers/youtube-channel-scraper` → | `streamers/youtube-comments-scraper` |
@@ -235,6 +228,7 @@ bash scripts/apify.sh store-search "keyword1 keyword2"
 ```
 
 Tips:
+
 - Use 1-3 simple keywords (e.g., "LinkedIn profiles", "Twitter scraper")
 - Sort by: PAY_PER_EVENT (works with small budgets), high rating, high run count
 - Actors on Apify are volatile — always have a Bright Data fallback
@@ -270,6 +264,7 @@ timeout, and CSV/JSON export automatically.
 ## Apify Troubleshooting
 
 When an Apify actor fails:
+
 1. Check if it blocks API on free plan ("run through UI only" error)
 2. Check input field names (profileUrls vs urls vs user_name — varies per actor)
 3. Check run status: `bash scripts/apify.sh run-status <run_id>`
@@ -282,7 +277,7 @@ When an Apify actor fails:
 ## Cost Reference
 
 | Tool | Cost | Notes |
-|------|------|-------|
+| ------ | ------ | ------- |
 | LinkedIn (Apify supreme_coder) | $0.005/profile | |
 | Instagram (Apify) | free tier | Limited runs |
 | TikTok (Apify clockworks) | $0.01-0.05/profile | free-tiktok-scraper = free |

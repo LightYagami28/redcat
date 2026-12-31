@@ -62,6 +62,6 @@ If you skip this pairing, downstream agents can receive malformed history.
 
 ## Source links
 
-- Handoffs conceptual: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs
-- Customer-support handoff tutorial: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs-customer-support
-- `Command` reference: https://reference.langchain.com/python/langgraph/types/Command
+- Handoffs conceptual: <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs>
+- Customer-support handoff tutorial: <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs-customer-support>
+- `Command` reference: <https://reference.langchain.com/python/langgraph/types/Command>

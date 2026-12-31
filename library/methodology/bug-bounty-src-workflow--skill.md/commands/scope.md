@@ -49,6 +49,7 @@ python3 tools/scope_checker.py \
 ### Step 1: Read In-Scope List
 
 Go to the program page and extract:
+
 ```
 In-scope:
 - *.target.com
@@ -81,7 +82,7 @@ dig +short api.target.com CNAME
 ### Step 3: Wildcard Interpretation
 
 | Scope Pattern | Covers | Does NOT Cover |
-| ---|---|---|
+| --- | --- | --- |
 | `*.target.com` | `api.target.com`, `app.target.com` | `target.com` itself |
 | `target.com` | `target.com` only | `api.target.com` |
 | `*.target.com` + `target.com` | Both | Sub-subdomains like `a.api.target.com` (depends on program) |
@@ -89,6 +90,7 @@ dig +short api.target.com CNAME
 ### Step 4: Path Exclusions
 
 Some programs exclude specific paths on in-scope domains:
+
 ```
 Domain: target.com (in scope)
 But: target.com/terms, target.com/privacy, target.com/help/* = usually excluded
@@ -102,6 +104,7 @@ Check for:
 ### Step 5: Staging / Dev Check
 
 Unless the program explicitly includes staging:
+
 ```
 staging.target.com     → NOT in scope (usually)
 dev.target.com         → NOT in scope (usually)
@@ -122,6 +125,7 @@ Always confirm: does scope say "*.target.com" or only list production domains?
 ## Safe Harbor Check
 
 Before testing, confirm the program has a safe harbor clause:
+
 ```
 Look for: "We will not pursue legal action against security researchers who..."
 If no safe harbor → be more careful → stick strictly to documented scope

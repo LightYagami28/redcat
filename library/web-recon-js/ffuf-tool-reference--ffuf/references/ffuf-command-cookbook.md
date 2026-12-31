@@ -82,7 +82,6 @@ ffuf -w wordlist.txt -u https://target.com -H "X-Custom-Header: FUZZ" -ac
 
 ### Matchers (include results)
 
-
 - `-mc` status codes (default: 200-299,301,302,307,401,403,405,500)
 - `-ml` line count
 - `-mr` regex
@@ -91,7 +90,6 @@ ffuf -w wordlist.txt -u https://target.com -H "X-Custom-Header: FUZZ" -ac
 - `-mw` word count
 
 ### Filters (exclude results)
-
 
 - `-fc` status codes (`-fc 404,403,401`)
 - `-fl` line count
@@ -188,6 +186,7 @@ done
 
 `~/.config/ffuf/ffufrc`:
 ```
+
 [http]
 headers = ["User-Agent: Mozilla/5.0"]
 timeout = 10
@@ -198,6 +197,7 @@ threads = 40
 
 [matcher]
 status = "200-299,301,302,307,401,403,405,500"
+
 ```
 
 ## Quick Reference Card

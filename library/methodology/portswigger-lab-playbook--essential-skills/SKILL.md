@@ -20,19 +20,16 @@ difficulty: "advanced"
 
 ## When to Use
 
-
 - BSCP certification prep
 - Real-world bug bounty hunting
 - Building exploitation chains
 
 ## Prerequisites
 
-
 - Burp Suite Professional
 - Browser with proxy configured
 
 ## Workflow
-
 
 ### Phase 1: Reconnaissance
 
@@ -64,7 +61,6 @@ Zero-day tip: Often, applications correctly sanitize standard form-data but fail
 
 ## Key Concepts
 
-
 | Concept | Description |
 |---------|-------------|
 | PortSwigger Vectors | Standardized approaches to vulnerability classes. |
@@ -83,17 +79,16 @@ Impact Explanation: [Impact]
 
 ## 🔵 Blue Team
 
-
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -101,6 +96,5 @@ Impact Explanation: [Impact]
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - [PortSwigger Labs](https://portswigger.net/web-security/all-labs)

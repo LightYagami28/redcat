@@ -62,9 +62,11 @@ ccurl recon HEAD https://other-target.example.com/
 ```
 
 ### Case A: both return 200/301/302
+
 Reputation reset worked. Proceed with hunt. Log the exit IP + country to engagement notes for finding reproducibility.
 
 ### Case B: one or both still blocked
+
 Mullvad's US relay providers (e.g. M247 / Tzulo) may also be on the WAF denylist. Cycle:
 
 ```bash
@@ -80,6 +82,7 @@ openhunt ip ch              # Privex / DataPacket — Switzerland
 ```
 
 ### Case C: all 2-3 country cycles still blocked
+
 WAF denylists Mullvad ASN globally. Stop cycling. Escalate:
 
 1. Operator-managed residential proxy

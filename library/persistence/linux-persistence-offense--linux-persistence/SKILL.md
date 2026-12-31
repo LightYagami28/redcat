@@ -465,7 +465,7 @@ disown
 ⚠️ **Detection risks:**
 
 | Method | Detection Risk | TTL |
-| ---|---|---|
+| --- | --- | --- |
 | **SSH Key** | 🔴 High (auth logs) | Forever |
 | **Cron** | 🟠 Medium (cron logs) | 1 year (log rotation) |
 | **Systemd Service** | 🟠 Medium (systemctl list) | Forever (visible) |
@@ -493,7 +493,7 @@ disown
 ## Integration with Other Tools
 
 | Tool | Use |
-| ---|---|
+| --- | --- |
 | **pwncat** | Auto-adds SSH key + cron backdoor |
 | **LinPEAS** | Identifies persistence opportunities (writable cron, sudoers) |
 | **ssh-key-scanner** | Finds existing SSH keys for pivoting |
@@ -504,7 +504,7 @@ disown
 ## References & Resources
 
 | Resource | Topic |
-|---|---|
+| --- | --- |
 | `references/` | Detailed exploitation chains, bypass techniques, forensic evasion |
 | GTFOBins | Binaries with persistence gadgets |
 | HackTricks | Linux persistence techniques & detection evasion |

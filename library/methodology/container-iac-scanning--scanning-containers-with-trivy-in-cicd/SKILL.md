@@ -37,7 +37,6 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## When to Use
 
 - When building Docker container images in CI/CD and needing automated vulnerability scanning before registry push
@@ -266,7 +265,7 @@ trivy image --scanners vuln,license --severity HIGH,CRITICAL app:latest
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | CVE | Common Vulnerabilities and Exposures — standardized identifiers for publicly known security vulnerabilities |
 | Vulnerability DB | Trivy's regularly updated database aggregating CVE data from NVD, vendor advisories, and language-specific sources |
 | Misconfiguration | Security-relevant configuration issue in Dockerfiles, Kubernetes manifests, or IaC templates |

@@ -16,7 +16,6 @@ python agent.py --shodan-key <key> [--abuseipdb-key <key>] bulk --ips <ip1> <ip2
 
 ### `shodan_host_lookup(api_key, ip)` — Shodan host details
 
-
 - `shodan.Shodan(api_key)` / `api.host(ip)`
 - Returns: org, ASN, ISP, country, open ports, vulns, services
 
@@ -30,7 +29,7 @@ python agent.py --shodan-key <key> [--abuseipdb-key <key>] bulk --ips <ip1> <ip2
 ## Risk Classification
 
 | Risk | Criteria |
-| ------|---------|
+| ------ | --------- |
 | Critical | Abuse score >= 80 or 3+ known vulns |
 | High | Abuse score >= 50 or 1+ known vulns |
 | Medium | Abuse score >= 20 |

@@ -17,7 +17,7 @@ Identify web technologies, CMS platforms, frameworks, and server software using 
 ## Safety
 
 | Aggression Level | Behavior | Approval |
-| -----------------|----------|----------|
+| ----------------- | ---------- | ---------- |
 | 1 (Stealthy) | Single HTTP request | Not required |
 | 2 (Unused) | Not used | — |
 | 3 (Aggressive) | Multiple requests, follow links | Required |
@@ -99,6 +99,7 @@ Parse the WhatWeb output and present:
 ## Batch Scanning
 
 For scanning multiple subdomains from subfinder:
+
 ```bash
 # Feed subfinder results into whatweb
 cat /tmp/subfinder-output.txt | while read sub; do echo "http://$sub"; done > /tmp/whatweb-targets.txt

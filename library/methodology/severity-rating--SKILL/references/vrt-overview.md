@@ -13,6 +13,7 @@ Category → Subcategory → Variant → Priority (P1–P5 or Varies)
 ```
 
 **Example:**
+
 ```
 Cross-Site Scripting (XSS)
   → Stored
@@ -22,6 +23,7 @@ Cross-Site Scripting (XSS)
 ```
 
 Some subcategories have direct priority (no variants):
+
 ```
 Broken Authentication and Session Management
   → Authentication Bypass  → P1
@@ -30,7 +32,7 @@ Broken Authentication and Session Management
 ## Priority Definitions
 
 | Priority | Label | Definition | Impact Threshold |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | **P1** | Critical | Direct, immediate compromise of C/I/A. No/minimal user interaction. | Full data breach, RCE, auth bypass, ATO at scale, unauthorized fund transfer |
 | **P2** | High | Significant compromise, minimal prerequisites. | Stored XSS to any user, application-wide CSRF, SSRF to internal high-value, OAuth ATO |
 | **P3** | Medium | Real impact with constraints — limited scope, specific conditions, or non-critical functions. | Reflected XSS (non-self), IDOR view sensitive data (iterable), subdomain takeover, 2FA bypass |
@@ -49,7 +51,7 @@ Broken Authentication and Session Management
 4. Document mapping: "Race condition demonstrated → fund duplication → maps to P1 (comparable to unauthorized fund transfer)"
 
 | Vulnerability | Demonstrated Impact | Maps To | Priority |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Race condition | Duplicate $10 coupon | Limited financial impact | P4 |
 | Race condition | Transfer funds between accounts | Unauthorized fund transfer | P1 |
 | Path traversal | Read /etc/passwd | Local file read | P1 (File Inclusion > Local) |
@@ -60,7 +62,7 @@ Broken Authentication and Session Management
 ## Platform Mapping
 
 | VRT Priority | Bugcrowd | HackerOne | Intigriti | CVSS Range (approx.) |
-| ---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | P1 | P1 — Critical | Critical | Exceptional/Critical | 9.0–10.0 |
 | P2 | P2 — Severe | High | High | 7.0–8.9 |
 | P3 | P3 — Moderate | Medium | Medium | 4.0–6.9 |

@@ -25,7 +25,7 @@ abandoning the step.
 ## Bitcoin and UTXO chains
 
 | Tool | Access | Good for |
-|---|---|---|
+| --- | --- | --- |
 | mempool.space | Free, no account; public REST API | Best default. Transaction detail, fee context, mempool state, address history. Also serves other UTXO chains and has self-hostable code. |
 | Blockstream.info | Free, no account; public REST API | Solid second opinion, useful when cross-checking one explorer against another. |
 | Blockchain.com explorer | Free | Long-established, widely cited; adequate for basics. |
@@ -44,7 +44,7 @@ aggregate balance.
 ## Ethereum and EVM chains
 
 | Tool | Access | Good for |
-|---|---|---|
+| --- | --- | --- |
 | Etherscan and its per-chain siblings | Free web; API needs a free key, rate-limited | The default. Read the Internal Txns, Token Transfers (ERC-20), NFT Transfers, Contract and Events tabs — the main list alone hides most of what happened. |
 | Blockscout | Open source; hosted instances per chain | The explorer of record on many chains that lack an Etherscan-family deployment. |
 | Otterscan | Open source, runs against your own archive node | Fast local tracing, no third-party rate limits or filtering. |
@@ -59,7 +59,7 @@ wallet, and check verified source before you assert what a contract does.
 ## Other chains
 
 | Chain family | Explorers |
-|---|---|
+| --- | --- |
 | Solana | Solana Explorer, Solscan, Solana Beach. Remember token balances live in derived token accounts, not the wallet address. |
 | Tron | Tronscan. High stablecoin transfer volume makes it a common laundering leg. |
 | XRP Ledger | XRPSCAN, Bithomp. Capture destination tags. |
@@ -70,7 +70,7 @@ wallet, and check verified source before you assert what a contract does.
 ## Clustering, flow and attribution
 
 | Tool | Access | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Breadcrumbs | Free tier; account required | Build and share flow graphs. Good for producing something a non-specialist can read. |
 | Arkham | Account required | Entity labelling and flow visualisation. Labels are its product; treat them as claims. |
 | MetaSleuth | Account required | Multi-chain flow tracing with an emphasis on incident investigation. |
@@ -83,7 +83,7 @@ date. Labels change silently.
 ## Query and analytics
 
 | Tool | Access | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Dune | Free tier; account required | SQL over decoded chain data, with a large library of community queries you can fork. Best tool for population-level questions. |
 | Flipside | Free tier; account required | Similar model, different data coverage. |
 | Bitquery | Free tier; keyed API | GraphQL across many chains, including cross-chain queries that are painful elsewhere. |

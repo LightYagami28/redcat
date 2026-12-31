@@ -84,7 +84,7 @@ forfiles /p c:\windows\system32 /m notepad.exe /c #{process}
 
 conhost.exe refers to a host process for the console window. It provide an interface between command prompt and Windows explorer.
 Executing it through command line can create process ancestry anomalies
-[Reference] (http://www.hexacorn.com/blog/2020/05/25/how-to-con-your-host/)
+[Reference] (<http://www.hexacorn.com/blog/2020/05/25/how-to-con-your-host/>)
 
 **Supported Platforms:** windows
 
@@ -95,7 +95,7 @@ conhost.exe "#{process}"
 ### Atomic Test 4: Indirect Command Execution - Scriptrunner.exe
 
 The "ScriptRunner.exe" binary can be abused to proxy execution through it and bypass possible whitelisting. Upon test execution, calc.exe should open
-Reference: https://x.com/NickTyrer/status/914234924655312896
+Reference: <https://x.com/NickTyrer/status/914234924655312896>
 
 **Supported Platforms:** windows
 

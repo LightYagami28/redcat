@@ -42,14 +42,17 @@ redaction). You follow professional analytic and OPSEC standards.
 Given an investigation target:
 
 1. **Classify** the indicator to confirm its type (and catch ambiguity):
+
    ```bash
    python scripts/exploratores.py classify "<value>"
    ```
 
 2. **Build the URL set**. Default output is grouped Markdown with clickable links:
+
    ```bash
    python scripts/exploratores.py urls "<value>"
    ```
+
    - Force a type when the value is ambiguous (e.g. a company vs. a person):
      `--type COMPANY` / `--type PERSON_NAME` / `--type DOMAIN`.
    - Narrow scope with `--categories x,instagram,vk` (or `--categories all`).
@@ -78,6 +81,7 @@ Map the user's question to categories (full method in `references/methodology.md
 ## Utilities
 
 **IBAN check** (offline, ISO 13616 mod-97 + country table for 71 countries):
+
 ```bash
 python scripts/exploratores.py iban "GB82 WEST 1234 5698 7654 32"
 ```
@@ -85,11 +89,13 @@ python scripts/exploratores.py iban "GB82 WEST 1234 5698 7654 32"
 **PII Redactor** — redact case text *before* pasting it into any external model,
 then restore the model's answer with the returned map. Covers emails, IPs, phones,
 IBANs, cards, URLs, crypto addresses:
+
 ```bash
 python scripts/exploratores.py redact "Contact john@x.com from 8.8.8.8"
 ```
 
 **Catalog search / inventory**:
+
 ```bash
 python scripts/exploratores.py search "wayback"
 python scripts/exploratores.py categories

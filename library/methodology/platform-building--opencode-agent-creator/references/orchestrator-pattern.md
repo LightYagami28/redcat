@@ -4,7 +4,6 @@ Field-tested pattern for an OpenCode team: one visible primary that thinks and d
 
 ## Contents
 
-
 - [Why this shape](#why-this-shape)
 - [The native dispatch model](#the-native-dispatch-model)
 - [Supervisor prompt skeleton (lean)](#supervisor-prompt-skeleton-lean)

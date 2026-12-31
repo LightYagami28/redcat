@@ -20,6 +20,7 @@ Automates: scope parsing → parallel testing per asset → **authoritative find
 ## Scope CSV format
 
 Expected columns:
+
 - `identifier` — asset URL/domain.
 - `asset_type` — URL, WILDCARD, API, CIDR.
 - `eligible_for_submission` — must be `true`.
@@ -69,6 +70,7 @@ The HackerOne PoC contract is a superset of the standard finding contract (`skil
 ## Submission report format
 
 Build each report from a validated finding only. Required sections per HackerOne standard:
+
 1. Summary (2-3 sentences).
 2. Severity (CVSS + business impact; v4.0 primary, v3.1 → v3.0 → v2.0 fallback) — use the score `validate-findings` recomputed from the vector and the risk bucket it assigned, not a hand-typed number.
 3. Steps to Reproduce (numbered, clear) — mirror the validated `verification-script.py`.
@@ -118,7 +120,7 @@ Standard `OUTPUT_DIR` (`skills/coordination/reference/output-discipline.md`) plu
 ## Common rejections (preempt)
 
 | Rejection | Prevention |
-|-----------|------------|
+| ----------- | ------------ |
 | Out of Scope | Verify `eligible_for_submission=true` and asset-type match |
 | Cannot Reproduce | `validate-findings` re-runs (and repairs) the PoC 3× and requires a vuln-class evidence token — only reproducible findings pass the gate |
 | Duplicate | Search disclosed reports before submission; submit quickly |

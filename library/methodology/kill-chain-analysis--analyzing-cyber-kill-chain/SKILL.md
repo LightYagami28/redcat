@@ -40,6 +40,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - Conducting post-incident analysis to determine how far an adversary progressed through an attack sequence
 - Designing layered defensive controls with the goal of interrupting attacks at the earliest possible phase
 - Producing threat intelligence reports that communicate attack progression to non-technical stakeholders
@@ -60,29 +61,37 @@ Use this skill when:
 The Lockheed Martin Cyber Kill Chain consists of seven phases. Map all observed adversary actions:
 
 **Phase 1 - Reconnaissance**: Adversary gathers target information before attack.
+
 - Indicators: DNS queries from adversary IP, LinkedIn scraping, job posting analysis, Shodan scans of organization infrastructure
 
 **Phase 2 - Weaponization**: Adversary creates attack tool (malware + exploit).
+
 - Indicators: Malware compilation timestamps, exploit document metadata, builder artifacts in malware samples
 
 **Phase 3 - Delivery**: Adversary transmits weapon to target.
+
 - Indicators: Phishing emails, malicious attachments, drive-by downloads, USB drops, supply chain compromise
 
 **Phase 4 - Exploitation**: Adversary exploits vulnerability to execute code.
+
 - Indicators: CVE exploitation events in application/OS logs, memory corruption artifacts, shellcode execution
 
 **Phase 5 - Installation**: Adversary establishes persistence on target.
+
 - Indicators: New scheduled tasks, registry run keys, service installation, web shells, bootkits
 
 **Phase 6 - Command & Control (C2)**: Adversary communicates with compromised system.
+
 - Indicators: Beaconing traffic (regular intervals), DNS tunneling, HTTPS to uncommon domains, C2 framework signatures (Cobalt Strike, Sliver)
 
 **Phase 7 - Actions on Objectives**: Adversary achieves goals.
+
 - Indicators: Data staging/exfiltration, lateral movement, ransomware execution, destructive activity
 
 ### Step 2: Identify Phase Completion and Detection Points
 
 Create a phase matrix for the incident:
+
 ```
 Phase 1: Recon        → Completed (undetected)
 Phase 2: Weaponize    → Completed (undetected — pre-attack)
@@ -98,6 +107,7 @@ For each phase completed without detection, document the defensive control gap.
 ### Step 3: Map to MITRE ATT&CK for Technique Detail
 
 Each kill chain phase maps to multiple ATT&CK tactics:
+
 - Delivery → Initial Access (TA0001)
 - Exploitation → Execution (TA0002)
 - Installation → Persistence (TA0003), Privilege Escalation (TA0004)
@@ -109,6 +119,7 @@ Within each phase, enumerate specific ATT&CK techniques observed and map to exis
 ### Step 4: Identify Courses of Action per Phase
 
 For each phase, document applicable defensive courses of action (COAs):
+
 - **Detect COA**: What detection would alert on adversary activity in this phase?
 - **Deny COA**: What control would prevent the adversary from completing this phase?
 - **Disrupt COA**: What control would interrupt the adversary mid-phase?
@@ -119,6 +130,7 @@ For each phase, document applicable defensive courses of action (COAs):
 ### Step 5: Produce Kill Chain Analysis Report
 
 Structure findings as:
+
 1. Attack narrative (timeline of phases)
 2. Phase-by-phase analysis with evidence
 3. Detection point analysis (what worked, what failed)
@@ -128,7 +140,7 @@ Structure findings as:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------ | ----------- |
 | **Kill Chain** | Sequential model of adversary intrusion phases; breaking any link theoretically stops the attack |
 | **Courses of Action (COA)** | Defensive responses mapped to each kill chain phase: detect, deny, disrupt, degrade, deceive, destroy |
 | **Beaconing** | Regular, periodic C2 check-in pattern from compromised host to adversary server; detectable by frequency analysis |

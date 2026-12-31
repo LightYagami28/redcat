@@ -33,7 +33,7 @@ Three different things get called "email validation". They are not
 interchangeable.
 
 | Method | What it proves | Cost |
-| ---|---|---|
+| --- | --- | --- |
 | Syntactic | The string could be an address | Free, passive, proves nothing about the mailbox |
 | Domain / MX | The domain exists and accepts mail | Free, passive, `dig MX example.com` |
 | SMTP `RCPT TO` probe | The server claims the mailbox exists | Interactive, often blocked or lied to, and logged |
@@ -182,7 +182,7 @@ is the working selector.
 ## Pivots
 
 | New selector | Skill |
-| ---|---|
+| --- | --- |
 | Name from local part or Gravatar | `find-anyone` |
 | Local part as username | `hunt-a-handle` |
 | Email domain | `who-owns-this-domain`, `recon-a-domain-passively` |

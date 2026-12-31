@@ -52,7 +52,6 @@
 
 Use Burp/ZAP to replay the form request and compare responses. Use OS command output as proof only in the DVWA host context. Do not use destructive commands, persistence commands, or external callbacks for this lab module.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.

@@ -18,7 +18,7 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 ## Parsers (`fwrr.parsers.*`)
 
 | Parser | Version | Skill |
-|---|---|---|
+| --- | --- | --- |
 | `fortigate` | `0.2.0` | `vendor-parsers/fortigate-parser/` |
 | `palo-alto` | `0.1.0` | `vendor-parsers/palo-alto-parser/` |
 | `cisco-asa` | `0.1.0` | `vendor-parsers/cisco-asa-parser/` |
@@ -30,7 +30,7 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 ## Detectors (`fwrr.detectors.*`)
 
 | Detector | Version | Severity (default) | Skill |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `any-any-broadness` | `0.2.0` | Critical/High/Medium (scales) | `detectors/any-any-broadness/` |
 | `public-source-allow` | `0.2.0` | Critical | `detectors/public-source-allow/` |
 | `allow-any-ip` | `0.2.0` | Medium | `detectors/allow-any-ip/` |
@@ -65,14 +65,14 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 ## Validation passes (`fwrr.validation.*`)
 
 | Module | Version | Skill |
-|---|---|---|
+| --- | --- | --- |
 | `precedence-awareness` | `0.1.0` | `validation/precedence-awareness/` |
 | `post-process-enrich` | `0.1.0` | `validation/post-process-enrich/` |
 
 ## Reporting
 
 | Module | Version | Skill |
-|---|---|---|
+| --- | --- | --- |
 | `report-writer-excel` | `0.2.0` | `reporting/report-writer-excel/` |
 | `report-writer-pdf` | `0.2.0` | `reporting/report-writer-pdf/` |
 | `narrative-framer` | `0.1.0` | `reporting/narrative-framer/` |
@@ -83,7 +83,7 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 These are reusable operating contracts, not claims about implemented `fwrr` modules.
 
 | Component | Version | Skill |
-|---|---|---|
+| --- | --- | --- |
 | `evidence-state-contract` | `1.0.0` | `validation/evidence-state-contract.md` |
 | `network-team-review-workbook` | `1.0.0` | `reporting/network-team-review-workbook.md` |
 | `custom-policy-benchmark` | `1.0.0` | `semantic/custom-policy-benchmark.md` |
@@ -91,7 +91,7 @@ These are reusable operating contracts, not claims about implemented `fwrr` modu
 ## Personas (`fwrr.personas.*`)
 
 | Persona | Version | Skill |
-|---|---|---|
+| --- | --- | --- |
 | `citation-verifier` | `0.1.0` | `personas/citation-verifier/` |
 | `cto-reviewer` | `0.1.0` | `personas/cto-reviewer/` |
 | `ciso-reviewer` | `0.1.0` | `personas/ciso-reviewer/` |
@@ -101,7 +101,7 @@ These are reusable operating contracts, not claims about implemented `fwrr` modu
 ## Compliance frameworks (pinned)
 
 | Framework | Pinned version | Source | Skill |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | NIST CSF | `2.0` (Feb 2024) | nist.gov/cyberframework | `compliance/nist-csf-2/` |
 | PCI DSS | `v4.0.1` (June 2024) | pcisecuritystandards.org | `compliance/pci-dss-4.0.1/` |
 | ISO/IEC 27001 | `2022` (Oct 2022) | iso.org | `compliance/iso-27001-2022/` |
@@ -122,6 +122,7 @@ Distinct from the CIS Controls v8.1 mapping above: this is a product-hardening b
 When a detector emits a version pin not in this table, the citation-verifier should quarantine the finding and surface to the operator. Same for parser versions.
 
 When the operator bumps a detector version (e.g. `any-any-broadness:0.2.0 → 0.3.0`), update:
+
 1. The detector's `_version` constant in [`lib/fwrr/detectors/<name>.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/<name>.py)
 2. This table
 3. CHANGELOG.md with the per-detector behaviour delta

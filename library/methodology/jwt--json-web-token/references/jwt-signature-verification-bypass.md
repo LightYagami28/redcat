@@ -177,6 +177,7 @@ Content-Type: application/json
 ```
 
 Decoded payload:
+
 ```json
 {"email": "attacker@attacker.com", "id": "123", "created_date": "1585900000"}
 ```
@@ -447,7 +448,7 @@ With fake JWT stored in session storage and redirect patched:
 ### Common SPA Authentication Anti-Patterns
 
 | Mistake | Consequence |
-|---------|-------------|
+| --------- | ------------- |
 | No server-side JWT validation | Any token (fake/expired) grants access |
 | JWT signature not verified server-side | Attacker crafts arbitrary claims |
 | API endpoints completely unauthenticated | Auth bypass via direct API calls |

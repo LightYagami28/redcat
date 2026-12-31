@@ -9,9 +9,9 @@ clear explanation.
 ## Pools observed in production
 
 | Pool | `vpn_server_id` | What it serves |
-|------|------------------|----------------|
+| ------ | ------------------ | ---------------- |
 | `release_arena` | 671 | Release-Arena machines (newly released, before retirement). Also Seasonal sometimes. |
-| `dedivip_lab`   | 704 | **All retired machines** — Easy/Medium/Hard/Insane archives, including every Active Directory track machine. |
+| `dedivip_lab` | 704 | **All retired machines** — Easy/Medium/Hard/Insane archives, including every Active Directory track machine. |
 | `eulab` / others | varies | EU regional pools — same lab content, different geo. |
 
 Other pool names exist for ProLabs, Endgames, Fortresses, Starting Point, etc.

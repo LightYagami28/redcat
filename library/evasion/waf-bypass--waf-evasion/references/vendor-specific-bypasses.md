@@ -7,6 +7,7 @@
 **Inspection Limits**: ~128KB body (free tier).
 
 **Top Bypasses**:
+
 1. Body padding >128KB — most reliable for free/pro
 2. Unicode normalization: `＜script＞alert(1)＜/script＞`
 3. Chunked TE with payload split across chunks
@@ -25,6 +26,7 @@
 **Inspection Limits**: 8KB default (lowest among major cloud WAFs); configurable 16/32/64KB.
 
 **Top Bypasses**:
+
 1. Body padding >8KB — extremely effective
 2. Rule group specificity — bypass one group, others may not fire
 3. Case randomization: `sElEcT` — managed rules often match exact case
@@ -40,6 +42,7 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **Detection**: `AkamaiGHost` header, `Reference #XX.XXXXXXXX.XXXXXXXXXX.XXXXXXXX` in error page.
 
 **Top Bypasses**:
+
 1. Chunked TE with small chunk sizes
 2. Content-Type: JSON → form-encoded → XML
 3. HPP: duplicate params, benign first value
@@ -67,6 +70,7 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **Detection**: `TS` cookies (`TS01xxxxxx`), `BigIP`/`BIGipServer` in headers, `F5` in errors.
 
 **Top Bypasses**:
+
 1. Chunked TE — F5 has historically had reassembly issues
 2. `X-HTTP-Method-Override`
 3. `charset=utf-7` or `charset=ibm037`
@@ -80,13 +84,14 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **Detection**: `ModSecurity` in errors, `Mod_Security`/`NOYB` in headers.
 
 | PL | Focus | Common Bypasses |
-|----|-------|----------------|
+| ---- | ------- | ---------------- |
 | 1 | Basic | Case randomization, comments |
 | 2 | SQLi/XSS | Double encoding, UTF-8, alt event handlers |
 | 3 | Aggressive | Chunked TE, body padding, Content-Type manipulation |
 | 4 | Maximum | Body padding usually only reliable bypass |
 
 **CRS Rules**:
+
 - Rule 942100 (SQLi): `CASE WHEN ... THEN ... END` bypasses `UNION SELECT`
 - Rule 941100 (XSS): `<svg><animate onbegin=alert(1)>` or `<math><mi><table><mglyph><svg><mtext><style><img src onerror=alert(1)>`
 - Anomaly scoring: minimal single-keyword payloads stay below threshold
@@ -99,6 +104,7 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **Limit**: 128KB default body inspection.
 
 **Top Bypasses**:
+
 1. Body padding >128KB
 2. URL encoding + Unicode normalization chains
 3. CRLF header injection

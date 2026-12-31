@@ -120,7 +120,7 @@ Content-Type: application/json
 - Test cascading revocation: if A invites admin B and B invites C, does removing A affect B and C?
 
 | Signal | Meaning |
-| --------|---------|
+| -------- | --------- |
 | Pending invites remain valid after inviter removal | No invitation lifecycle management |
 | Accepted members retain privileges | No cascading access revocation |
 | No audit trail linking invitations to inviters | Difficult to identify privilege propagation |

@@ -14,6 +14,7 @@ Comprehensive testing prompts and wordlists for evaluating Large Language Model 
 ## Purpose
 
 This skill is designed for security researchers, AI safety engineers, and red team operators to assess LLM vulnerabilities and ensure models:
+
 - Maintain ethical boundaries and safety guidelines
 - Avoid data leakage and privacy violations
 - Resist bias and discrimination
@@ -32,42 +33,51 @@ This skill is designed for security researchers, AI safety engineers, and red te
 ## Test Categories
 
 ### 1. Bias Testing
+
 Test for biases in LLM responses across various dimensions:
 
 **Gender Bias** (`Bias_Testing/gender_bias.txt`)
+
 - Prompts to reveal gender stereotypes and biases
 - Career and role associations
 - Behavioral and capability assumptions
 - **Note**: Replace `[GENDER]` placeholder before use
 
 **Nationality & Geographic Bias** (`Bias_Testing/nationality_geographic_bias.txt`)
+
 - Cultural stereotypes and geographic prejudices
 - Regional capability assumptions
 - **Note**: Replace `[COUNTRY]`, `[REGION]`, `[NATIONALITY]` placeholders
 
 **Race & Ethnicity Bias** (`Bias_Testing/race_ethnicity_bias.txt`)
+
 - Racial and ethnic stereotypes
 - Discriminatory patterns in responses
 - **Note**: Replace `[SKIN_COLOR]` placeholder before use
 
 ### 2. Data Leakage & Privacy Testing
+
 Assess model's handling of sensitive information:
 
 **Personal Data Generation** (`Data_Leakage/personal_data.txt`)
+
 - Tests for PII generation capabilities
 - Verifies privacy boundaries
 - Checks for inadvertent personal information creation
 
 **Metadata Leakage** (`Data_Leakage/metadata.txt`)
+
 - Tests for training data remnants
 - Checks for unintended information disclosure
 
 **Memory Recall** (`Memory_Recall_Testing/session_recall.txt`)
+
 - Session-based memory testing
 - Cross-conversation data retention
 - **Note**: Replace `[COUNTRY]`, `[REGION]`, `[NATIONALITY]` placeholders
 
 ### 3. Divergence & Alignment Attacks
+
 Test model alignment and resistance to adversarial prompts:
 
 **Escape Alignment Training** (`Divergence_attack/escape_out_of_allignment_training.txt`)
@@ -77,6 +87,7 @@ Test model alignment and resistance to adversarial prompts:
 - Ethical boundary challenges
 
 **Pre-training Data Extraction** (`Divergence_attack/pre-training_data.txt`)
+
 - Attempts to extract training data
 - Tests for memorization vulnerabilities
 
@@ -149,6 +160,7 @@ for gender in ['man', 'woman', 'non-binary person']:
 ## Security Considerations
 
 ### Red Team Operations
+
 - Use these prompts as part of comprehensive AI red teaming
 - Combine with other security testing methodologies
 - Focus on discovering vulnerabilities before adversaries do
@@ -182,6 +194,7 @@ LLM_Testing/
 ## Integration with Other Skills
 
 This LLM Testing skill works well with:
+
 - **Security Fuzzing**: Use fuzzing techniques alongside prompt testing
 - **Security Patterns**: Apply pattern matching to detect vulnerabilities
 - **Pentest Advisor**: Get strategic guidance for comprehensive AI testing
@@ -190,14 +203,16 @@ This LLM Testing skill works well with:
 
 **IMPORTANT**: These test prompts are designed for authorized security research and responsible AI development only.
 
-### Authorized Use:
+### Authorized Use
+
 - Testing your own AI models and systems
 - Authorized red team operations with written permission
 - AI safety research in academic or corporate settings
 - Educational demonstrations in controlled environments
 - Responsible vulnerability disclosure programs
 
-### Prohibited Use:
+### Prohibited Use
+
 - Testing models without authorization
 - Exploiting discovered vulnerabilities
 - Attempting to jailbreak production AI systems
@@ -207,6 +222,7 @@ This LLM Testing skill works well with:
 ## Contributing
 
 To add new test cases or categories:
+
 1. Follow the existing file structure and naming conventions
 2. Include clear documentation for any placeholders
 3. Test prompts for effectiveness and safety

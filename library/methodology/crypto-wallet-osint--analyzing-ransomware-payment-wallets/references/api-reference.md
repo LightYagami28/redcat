@@ -12,9 +12,8 @@ Returns transaction history, balance, and UTXO data for a Bitcoin address.
 
 ### Response Fields
 
-
 | Field | Type | Description |
-| -------|------|-------------|
+| ------- | ------ | ------------- |
 | `address` | string | Bitcoin address |
 | `n_tx` | int | Total number of transactions |
 | `total_received` | int | Total satoshis received |
@@ -43,8 +42,9 @@ GET https://blockstream.info/api/address/{address}
 ```
 
 ### Response Fields
+
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `chain_stats.funded_txo_count` | int | Number of funding transactions |
 | `chain_stats.spent_txo_count` | int | Number of spending transactions |
 | `chain_stats.funded_txo_sum` | int | Total satoshis funded |
@@ -65,8 +65,9 @@ GET https://www.walletexplorer.com/api/1/address?address={address}&caller=resear
 ```
 
 ### Response Fields
+
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `wallet_id` | string | Cluster wallet identifier |
 | `label` | string | Known entity label (exchange, mixer, etc.) |
 | `is_exchange` | bool | Whether address belongs to known exchange |
@@ -80,7 +81,7 @@ GET https://www.walletexplorer.com/api/1/wallet-addresses?wallet={wallet_id}&cal
 ## Bitcoin Address Formats
 
 | Format | Prefix | Example | Notes |
-| --------|--------|---------|-------|
+| -------- | -------- | --------- | ------- |
 | P2PKH (Legacy) | 1 | 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa | Original format |
 | P2SH (SegWit compatible) | 3 | 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy | Script hash |
 | Bech32 (Native SegWit) | bc1q | bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq | Lower fees |
@@ -89,7 +90,7 @@ GET https://www.walletexplorer.com/api/1/wallet-addresses?wallet={wallet_id}&cal
 ## Common Ransomware Wallet Indicators
 
 | Pattern | Significance |
-| ---------|-------------|
+| --------- | ------------- |
 | Single large inbound, rapid outbound | Ransom payment received, quickly laundered |
 | Multiple small inbound from different addresses | Multiple victims paying same wallet |
 | Outbound to known mixer addresses | Laundering through CoinJoin/mixer services |

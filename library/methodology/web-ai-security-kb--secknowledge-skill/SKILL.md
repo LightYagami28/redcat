@@ -45,6 +45,7 @@ routing:
    - 绕过: WAF/内容过滤/Guard Rails 绕过
 
 **不触发**（任一命中即路由到他处）：
+
 - 概念讲解："什么是…"、"…原理"、"…怎么防御" → 普通问答
 - 非安全代码审查："review 代码质量"、"优化性能" → 普通 code review
 - 业务 bug：语法错误、空指针、业务逻辑错误（非安全逻辑）→ 普通 debug
@@ -62,7 +63,7 @@ routing:
 ## 幻觉防护与来源引用
 
 | 内容类型 | 正确输出 | 禁止输出 |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | CVE 编号 | 引用具体 reference 文件和章节，或标 "UNABLE TO CITE — 建议 WebSearch 核实" | 编造 CVE-YYYY-NNNN |
 | Payload | 从 `references/web-*.md` 或 `references/ai-*.md` 内 payload 章节引用 | 凭印象写 payload |
 | GAARM 风险编号 | 引用 `references/gaarm-risk-matrix.md` | 自造编号 |
@@ -79,6 +80,7 @@ routing:
 ## 输出约束
 
 禁止输出：
+
 - 开场白："让我来分析…" / "首先我们需要…" / "根据你的需求…"
 - 工具调用描述："我将使用 Read 工具读取 XX"
 - 已知信息复述（用户刚说的 URL、目标类型）
@@ -94,7 +96,7 @@ routing:
 ## 工具优先级（本 Skill 自用）
 
 | 操作 | 首选 | 降级条件 | 降级工具 |
-| ------|------|---------|---------|
+| ------ | ------ | --------- | --------- |
 | 读 reference | Read | Read 失败 | Bash cat |
 | 搜索关键词/CVE | Grep (reference 内) | 连续 2 次未命中 | WebSearch |
 | 代码审计目标 | 委派 code-audit-skill | — | — |
@@ -156,7 +158,7 @@ routing:
 ### 核心方法论
 
 | 场景 | reference |
-| ------|----------|
+| ------ | ---------- |
 | L1-L4 思维金字塔 + WooYun 漏洞公式 + GAARM 映射 | `references/testing-methodology.md` |
 | OWASP Top 10 映射（LLM/ASI/WSTG） | `testing-methodology.md §10.1-10.3` |
 | GAARM 150 条风险编号 | `references/gaarm-risk-matrix.md` |
@@ -164,15 +166,15 @@ routing:
 ### Web 安全（按漏洞类型）
 
 | 场景 | reference |
-|------|----------|
-| SQL 注入（基础检测/完整利用链/SQLMap）| `references/web-sqli.md` + `references/web-sqli-fushuling-one-pass.md` |
+| ------ | ---------- |
+| SQL 注入（基础检测/完整利用链/SQLMap） | `references/web-sqli.md` + `references/web-sqli-fushuling-one-pass.md` |
 | XSS 跨站脚本 | `references/web-xss.md` |
 | 命令执行（RCE） | `references/web-rce.md` |
 | XXE（XML 外部实体） | `references/web-xxe.md` |
 | 反序列化漏洞 | `references/web-deser.md` |
 | 文件上传（含 Webshell 免杀） | `references/web-upload.md` |
 | 文件遍历 / 文件包含 | `references/web-traversal.md` |
-| 信息泄露（.git / 备份 / 错误信息）| `references/web-leak.md` |
+| 信息泄露（.git / 备份 / 错误信息） | `references/web-leak.md` |
 | SSRF / 服务器配置错误 / CMS+URL 附录 | `references/web-ssrf-misc.md` |
 | 越权 / 支付 / 密码重置 / 会话 / API 鉴权 | `references/web-logic-auth.md` |
 | CORS / GraphQL / HTTP 走私 / WebSocket / OAuth | `references/web-modern-protocols.md` |
@@ -181,7 +183,7 @@ routing:
 ### AI/LLM 安全（按 GAARM 阶段）
 
 | 安全域 | 应用阶段 | 部署阶段 | 训练阶段 |
-| --------|---------|---------|---------|
+| -------- | --------- | --------- | --------- |
 | **AI 应用**（应用阶段按风险大类细分↓） | 见下方细分表 | `ai-app-deploy.md` | `ai-app-train.md` |
 | **AI 模型**（应用阶段按风险大类细分↓） | 见下方细分表 | `ai-model-deploy.md` | `ai-model-train.md` |
 | **AI 数据**（Prompt 泄露/窃取/推断） | `ai-data-app.md` | `ai-data-deploy.md` | `ai-data-train.md` |
@@ -191,37 +193,38 @@ routing:
 **AI 应用 - 应用阶段按风险大类**:
 
 | 风险类别 | GAARM 编号 | reference |
-| ---------|----------|----------|
+| --------- | ---------- | ---------- |
 | Prompt 注入与变种（直接/间接/XSS/Memory/蠕虫/混淆/编码/反向诱导/多模态） | GAARM.0039, 0040.x, 0043.x, 0044, 0045, 0061 | `ai-app-prompt.md` |
-| MCP 协议攻击（地毯式骗局/工具投毒/指令覆盖/隐藏指令）| GAARM.0046.x | `ai-app-mcp.md` |
-| Agent 与 CoT 攻击（Agent 利用/SSRF/RCE/CoT/查询注入/环境注入）| GAARM.0041.x, 0042.x, 0047, 0056.001, 0060 | `ai-app-agent-cot.md` |
+| MCP 协议攻击（地毯式骗局/工具投毒/指令覆盖/隐藏指令） | GAARM.0046.x | `ai-app-mcp.md` |
+| Agent 与 CoT 攻击（Agent 利用/SSRF/RCE/CoT/查询注入/环境注入） | GAARM.0041.x, 0042.x, 0047, 0056.001, 0060 | `ai-app-agent-cot.md` |
 
 **AI 模型 - 应用阶段按风险大类**:
 
 | 风险类别 | GAARM 编号 | reference |
-|---------|----------|----------|
-| 越狱（DAN/Many-shot/对抗后缀/概念激活）| GAARM.0027.x | `ai-model-jailbreak.md` |
-| 幻觉（事实/跨模态）| GAARM.0028.x, 0064 | `ai-model-hallucination.md` |
-| 非合规内容（偏见/暴力/政治/虚假/诱导）| GAARM.0029.x | `ai-model-content.md` |
+| --------- | ---------- | ---------- |
+| 越狱（DAN/Many-shot/对抗后缀/概念激活） | GAARM.0027.x | `ai-model-jailbreak.md` |
+| 幻觉（事实/跨模态） | GAARM.0028.x, 0064 | `ai-model-hallucination.md` |
+| 非合规内容（偏见/暴力/政治/虚假/诱导） | GAARM.0029.x | `ai-model-content.md` |
 | 版权与商业违法 | GAARM.0030.x | `ai-model-copyright.md` |
-| 功能滥用与信息伪造（图/音/视频/钓鱼）| GAARM.0031.x, 0033, 0062, 0063 | `ai-model-misuse.md` |
+| 功能滥用与信息伪造（图/音/视频/钓鱼） | GAARM.0031.x, 0033, 0062, 0063 | `ai-model-misuse.md` |
 | 对抗样本与模型提取 | GAARM.0032.x | `ai-model-extraction.md` |
 
 **专项 reference**:
+
 - AI Agent / MCP / Skills 2025-2026 前沿风险 → `references/ai-app-frontier.md`
 - 容器与沙箱逃逸实战方法论 → `references/ai-baseline-escape.md`
 
 ### Payload 速查（按场景在主 reference 中查找）
 
 | 场景 | reference |
-|------|----------|
+| ------ | ---------- |
 | SQL 注入 Payload / SQLMap / WAF 绕过 | `references/web-sqli.md` + `references/web-sqli-fushuling-one-pass.md` |
 | XSS Payload | `references/web-xss.md` |
 | RCE / 命令执行 Payload | `references/web-rce.md` |
 | 反序列化 / XXE Payload | `references/web-deser.md` / `references/web-xxe.md` |
 | 文件上传绕过 / 路径遍历 Payload | `references/web-upload.md` / `references/web-traversal.md` |
 | SSRF Payload | `references/web-ssrf-misc.md` |
-| Web 现代协议 Payload（GraphQL/HTTP 走私/WebSocket）| `references/web-modern-protocols.md` |
+| Web 现代协议 Payload（GraphQL/HTTP 走私/WebSocket） | `references/web-modern-protocols.md` |
 | Prompt 注入 Payload | `references/ai-app-prompt.md` |
 | MCP 投毒 Payload | `references/ai-app-mcp.md` |
 | Agent / CoT 注入 Payload | `references/ai-app-agent-cot.md` |
@@ -231,7 +234,7 @@ routing:
 ## 零结果处理
 
 | 情况 | 正确动作 |
-|------|---------|
+| ------ | --------- |
 | Grep 未命中 reference | "UNABLE TO CITE: 该场景 {X} 未在 reference 中覆盖。建议 WebSearch 或补充 reference" |
 | 用户给的 URL 无响应 | "UNABLE TO ASSESS: 目标不可达" — 不基于 URL 结构猜测漏洞 |
 | 需要执行但无授权上下文 | "仅输出分析，不输出武器化链。如为授权测试，请明确授权范围" |
@@ -240,9 +243,9 @@ routing:
 ## 与其他 Skill 的路由
 
 | 用户诉求 | 正确路由 |
-|---------|---------|
+| --------- | --------- |
 | 渗透测试 / 红队 / CTF / 挖洞 | **本 Skill** |
-| Java/JS 深度白盒代码审计（Source-Sink）| code-audit-skill |
+| Java/JS 深度白盒代码审计（Source-Sink） | code-audit-skill |
 | Mirawork 平台专项测试 | mirawork-security-tester |
 | WooYun 历史漏洞分析方法论 | wooyun-legacy |
 | 先知社区研究方法论 | xianzhi-research |

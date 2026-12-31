@@ -10,13 +10,12 @@
 ## MITRE ATT&CK Techniques
 
 | Technique | ID | Vector |
-| -----------|----|--------|
+| ----------- | ---- | -------- |
 | Phishing: Spear Phishing Link | T1566.002 | Email with malicious URL |
 | Phishing: Spear Phishing Attachment | T1566.001 | Email with payload |
 | Phishing: Spear Phishing via Service | T1566.003 | Social media / messaging |
 
 ## Legal Considerations
-
 
 - Must have explicit written authorization
 - Cannot target personal email or devices without consent

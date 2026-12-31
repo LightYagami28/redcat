@@ -7,7 +7,7 @@
 ### Required Fields
 
 | Field | Type | Description |
-| -------|------|-------------|
+| ------- | ------ | ------------- |
 | metadata | object | スキャンメタデータ |
 | metadata.scan_id | string | スキャンID (UUID) |
 | summary | object | 脆弱性サマリー |
@@ -16,7 +16,7 @@
 ### Validation Errors
 
 | Error | Description | Resolution |
-| -------|-------------|------------|
+| ------- | ------------- | ------------ |
 | Invalid JSON | JSONパースエラー | JSONフォーマットを確認 |
 | Missing metadata | metadataフィールドがない | security-scan出力を使用 |
 | Missing vulnerabilities | vulnerabilitiesフィールドがない | security-scan出力を使用 |
@@ -46,7 +46,7 @@ Error: File already exists (use --force to overwrite)
 ### base-test.ts.tmpl
 
 | Variable | Description | Example |
-| ----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | {{VULN_TYPE}} | 脆弱性タイプ | xss |
 | {{ENDPOINT}} | テスト対象エンドポイント | /users/{id} |
 | {{PAYLOAD}} | テストペイロード | <script>alert(1)</script> |
@@ -54,7 +54,7 @@ Error: File already exists (use --force to overwrite)
 ### xss.spec.ts.tmpl
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | {{VULN_ID}} | 脆弱性ID | XSS-001 |
 | {{ENDPOINT}} | テスト対象エンドポイント | /search |
 | {{PARAM_NAME}} | URLパラメータ名（Reflected用） | q |
@@ -64,7 +64,7 @@ Error: File already exists (use --force to overwrite)
 ### csrf.spec.ts.tmpl
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | {{VULN_ID}} | 脆弱性ID | CSRF-001 |
 | {{ENDPOINT}} | テスト対象エンドポイント | /profile/update |
 | {{AUTH_ENDPOINT}} | 認証エンドポイント | /login |
@@ -74,25 +74,25 @@ Error: File already exists (use --force to overwrite)
 ### auth.spec.ts.tmpl
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | {{VULN_ID}} | 脆弱性ID | AUTH-001 |
 | {{AUTH_TYPE}} | 認証タイプ | unauthenticated-access |
 | {{ENDPOINT}} | テスト対象エンドポイント | /admin/dashboard |
 | {{AUTH_ENDPOINT}} | 認証エンドポイント | /login |
-| {{AUTH_EMAIL}} | 認証用メールアドレス | test@example.com |
+| {{AUTH_EMAIL}} | 認証用メールアドレス | <test@example.com> |
 | {{AUTH_PASSWORD}} | 認証用パスワード | password |
 | {{OTHER_USER_ID}} | 他ユーザーID（IDOR用） | 456 |
 
 ### ssrf.spec.ts.tmpl
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | {{VULN_ID}} | 脆弱性ID | SSRF-001 |
 | {{ENDPOINT}} | テスト対象エンドポイント | /webhook/register |
 | {{INPUT_SELECTOR}} | URL入力フィールドセレクタ | #callback_url |
 | {{CALLBACK_PORT}} | コールバックサーバーポート | 9999 |
 | {{AUTH_ENDPOINT}} | 認証エンドポイント（認証必要時） | /login |
-| {{AUTH_EMAIL}} | 認証用メールアドレス | test@example.com |
+| {{AUTH_EMAIL}} | 認証用メールアドレス | <test@example.com> |
 | {{AUTH_PASSWORD}} | 認証用パスワード | password |
 
 ## XSS Test Types
@@ -100,7 +100,7 @@ Error: File already exists (use --force to overwrite)
 XSSテストは3タイプに対応: reflected, dom, stored
 
 | Type | Description | Test Strategy |
-| ------|-------------|---------------|
+| ------ | ------------- | --------------- |
 | reflected | URLパラメータ経由のXSS | URL注入→DOM検証 |
 | dom | クライアントサイドでのXSS | DOM操作→スクリプト実行検証 |
 | stored | 保存後に表示されるXSS | 保存→表示ページで検証 |
@@ -115,7 +115,7 @@ playwright.config.tsのみが出力される。
 CSRFテストは3タイプに対応: csrf-token-missing, csrf-protection-disabled, samesite-cookie-missing
 
 | Type | Description | Test Strategy |
-|------|-------------|---------------|
+| ------ | ------------- | --------------- |
 | csrf-token-missing | CSRFトークンなしでリクエスト成功 | トークンなしPOST→成功検証 |
 | csrf-protection-disabled | CSRF保護が無効化されている | 保護なしリクエスト→成功検証 |
 | samesite-cookie-missing | SameSite属性が未設定/None | Cookie属性チェック |
@@ -130,7 +130,7 @@ playwright.config.tsのみが出力される。
 認証テストは4タイプに対応: unauthenticated-access, privilege-escalation, session-fixation, idor
 
 | Type | Description | Test Strategy |
-|------|-------------|---------------|
+| ------ | ------------- | --------------- |
 | unauthenticated-access | 認証なしで保護リソースアクセス | 401/403期待、200=脆弱 |
 | privilege-escalation | 一般ユーザーで管理者機能アクセス | 403期待、200=脆弱 |
 | session-fixation | ログイン前後のセッションID比較 | ID変化=安全、同一=脆弱 |
@@ -146,7 +146,7 @@ playwright.config.tsのみが出力される。
 SSRFテストは3タイプに対応: ssrf, blind-ssrf, partial-ssrf
 
 | Type | Description | Test Strategy |
-|------|-------------|---------------|
+| ------ | ------------- | --------------- |
 | ssrf | 完全なURL制御によるSSRF | コールバックURL送信→受信確認 |
 | blind-ssrf | レスポンス非表示のSSRF | コールバックURL送信→受信確認 |
 | partial-ssrf | 部分的URL制御によるSSRF | コールバックURL送信→受信確認 |
@@ -188,7 +188,7 @@ Playwright設定ファイル。以下を含む:
 ## Supported Vulnerability Types
 
 | Type | Test Strategy |
-| ------|---------------|
+| ------ | --------------- |
 | xss | DOM検証、レスポンスチェック |
 | csrf | トークン検証、リクエスト送信 |
 | sqli | エラーメッセージ検証 |

@@ -2,9 +2,8 @@
 
 ## Scan Configuration
 
-
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Target | [URL] |
 | Port(s) | [80, 443, 8080] |
 | Tuning | [Options Used] |
@@ -15,7 +14,7 @@
 ## Server Information
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Server Banner | [Apache/2.4.52 (Ubuntu)] |
 | Technologies | [PHP/8.1, OpenSSL/3.0.2] |
 | HTTP Methods | [GET, POST, OPTIONS, HEAD] |
@@ -24,7 +23,7 @@
 ## Findings Summary
 
 | Severity | Count | Action Required |
-| ----------|-------|-----------------|
+| ---------- | ------- | ----------------- |
 | Critical | [N] | Immediate remediation |
 | High | [N] | Remediate within 7 days |
 | Medium | [N] | Remediate within 30 days |
@@ -32,7 +31,6 @@
 | Info | [N] | Review and document |
 
 ## Detailed Findings
-
 
 ### [SEVERITY] - [Finding Title]
 

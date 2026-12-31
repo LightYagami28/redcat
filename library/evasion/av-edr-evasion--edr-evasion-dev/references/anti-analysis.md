@@ -9,7 +9,7 @@ Single-signal hard blocks create false positives and generate unnecessary signal
 ## Anti-Debug Checks
 
 | Check | API / Method | Notes |
-|-------|-------------|-------|
+| ------- | ------------- | ------- |
 | `PEB.BeingDebugged` | Read PEB byte only — no syscall, no kernel event | Cheapest possible baseline signal |
 | Parent process sanity | PPID / parent image allowlist checks | Unusual parent (e.g. automation runner) raises score |
 | Debugger process/window heuristics | Process list + window/title patterns | Keep as weak signal, not hard block |
@@ -29,7 +29,7 @@ Default: disabled. Enable explicitly when secondary validation is needed and the
 ## Anti-VM / Anti-Sandbox Checks
 
 | Check | Method | Notes |
-|-------|--------|-------|
+| ------- | -------- | ------- |
 | Sleep acceleration | RDTSC delta across `Sleep(5000)` — pure usermode, zero syscall | Most reliable signal; generates no IOC |
 | Low-resource profile | Core count / RAM / uptime below realistic target baseline | Stronger when combined, weak alone |
 | Process heuristics | Common sandbox/analysis process names | Weight as weak-to-medium signal |
@@ -65,7 +65,7 @@ Combined with §9 string obfuscation → zero readable API strings + zero suspic
 ML-based AV classifies encrypted/packed binaries by Shannon entropy. Target: **< 7.2 bits/byte** per section.
 
 | Technique | Entropy impact |
-|-----------|---------------|
+| ----------- | --------------- |
 | Custom Base64 with symbol-like alphabet (§10 SKILL.md) | 8.0 → ~6.0 bits/byte |
 | `zlib deflate` before encryption | Final Base64 output is lower entropy |
 | Embed English dictionary as `.data` | Lowers whole-binary average ~0.5 bit/byte |

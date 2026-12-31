@@ -39,7 +39,9 @@ plugin -> upload bypass; LFI -> config secrets; editor role -> template edit ->
 RCE. Prove each link and stop at the authorization boundary.
 
 ---
+
 ## Triggers / When to Use
+
 Use when you see:
 
 - WordPress: `/wp-login.php`, `/wp-admin/`, `/wp-content/`, `/wp-json/`,
@@ -59,6 +61,7 @@ baseline mapping -> `web-methodology` / `recon-web-discovery`.
 ---
 
 ## Phase 0 — Scope and Evidence Setup
+
 ```bash
 export TARGET='https://<TARGET>'
 export OUT='cms-<target>-$(date +%Y%m%d-%H%M%S)'
@@ -68,9 +71,11 @@ curl -skI "$TARGET" | tee "$OUT/raw/headers.txt"
 ```
 
 Record allowed hosts, accounts, rate limits, credential-test approval, and RCE
-proof rules. If exploitation is not explicit, stay read-only.
+proof rules. If exploitation is not explicit, stay read-only
 ---
+
 ## Phase 1 — Fingerprint CMS and Common Files
+
 ```bash
 whatweb -a3 "$TARGET" -v | tee "$OUT/scans/whatweb.txt"
 curl -skL "$TARGET" -o "$OUT/raw/home.html"
@@ -88,6 +93,7 @@ files, cache/CDN/WAF behavior, and confidence level
 ---
 
 ## Phase 2 — Admin Panels and Known CMS Paths
+
 ```bash
 cat > "$OUT/cms-paths.txt" <<'EOF'
 /wp-login.php
@@ -118,9 +124,11 @@ MFA requirement, or exploitable component behavior
 ---
 
 ## Phase 3 — WordPress Workflow
+
 Key paths: uploads `/wp-content/uploads/YYYY/MM/`; plugins
 `/wp-content/plugins/<slug>/`; themes `/wp-content/themes/<theme>/`; config
 `wp-config.php` if disclosed; login `/wp-login.php` or `/wp-admin/`.
+
 ```bash
 curl -skL "$TARGET" | tee "$OUT/raw/wp-home.html"
 grep -Eo 'wp-content/(plugins|themes)/[^/"'"' ]+' "$OUT/raw/wp-home.html" \
@@ -140,13 +148,15 @@ backups/config, REST/API auth bypasses, XML-RPC exposure, and admin/editor
 capabilities. Verify `xmlrpc.php` with `system.listMethods` only; do not use
 multicall brute force or pingback amplification without explicit authorization.
 With approved admin creds in a lab, theme/plugin edit RCE proof must be a minimal
-marker and immediately restored.
+marker and immediately restored
 ---
 
 ## Phase 4 — Drupal Workflow
+
 Signals: `/user/login`, `/core/`, `/sites/default/`, `/sites/default/files/`,
 `CHANGELOG.txt`, `/admin/modules`. Drupal 7-era PHP Filter could evaluate PHP;
 Drupal 8+ does not install it by default.
+
 ```bash
 curl -skL "$TARGET/CHANGELOG.txt" | tee "$OUT/raw/drupal-changelog.txt"
 curl -skL "$TARGET/core/CHANGELOG.txt" | tee "$OUT/raw/drupal-core-changelog.txt"
@@ -163,9 +173,11 @@ create a temporary marker page, capture it, then delete it
 ---
 
 ## Phase 5 — Joomla Workflow
+
 Signals: `/administrator/`, Joomla generator, XML manifests, `README.txt`, robots
 paths. Joomla 4.0.0-4.2.7 is associated with CVE-2023-23752 unauthenticated API
 information disclosure.
+
 ```bash
 curl -skL "$TARGET" | grep -i 'generator.*joomla' | tee "$OUT/scans/joomla-generator.txt"
 curl -skL "$TARGET/administrator/manifests/files/joomla.xml" | tee "$OUT/raw/joomla.xml"
@@ -183,7 +195,9 @@ file, add a harmless marker, request once, restore, and verify marker removal
 ---
 
 ## Phase 6 — Magento / Adobe Commerce Workflow
+
 Lean on routes, static assets, headers, and APIs.
+
 ```bash
 for p in /customer/account/login /admin /static/ /media/ /graphql /rest/V1/store/websites /pub/static/; do
   curl -sk -o /dev/null -w '%{http_code} %{size_download} '$p'\n' "$TARGET$p"
@@ -202,6 +216,7 @@ admin creds. Avoid payment/order mutation unless explicitly authorized
 ---
 
 ## Phase 7 — Generic CVE and Component Triage
+
 ```bash
 cat "$OUT"/scans/* 2>/dev/null | grep -Eio \
   '(wordpress|drupal|joomla|magento|plugin|theme|module|extension)[A-Za-z0-9_./?=&:-]*' \
@@ -218,18 +233,24 @@ Exact component + version beats scanner guesses. A directory path alone is low
 confidence; confirm with manifests, readmes, asset versions, behavior, or UI.
 Read exploit templates/scripts before use; prefer safe check-mode/manual probes
 ---
+
 ## Concrete Default/Admin Credential Checks
+
 Only if rules of engagement allow credential checks. Use provided creds first;
 for lab defaults, keep attempts low-rate and auditable. Never run large wordlists,
 credential stuffing, or password spraying from this skill.
+
 ```bash
 printf 'Checked one approved credential pair against %s at %s: result=<fail/success>\n' \
   "$TARGET" "$(date -Is)" | tee -a "$OUT/evidence/credential-checks.txt"
 ```
+
 If one credential works, stop further attempts and document role, reachable admin
-functions, MFA state, and least-privilege impact.
+functions, MFA state, and least-privilege impact
 ---
+
 ## Exploitation Chains
+
 - **Version leak -> vulnerable extension -> safe PoC:** read public metadata,
   confirm slug/version twice, map affected range, run non-destructive check, and
   capture request/response plus remediation.
@@ -242,8 +263,11 @@ functions, MFA state, and least-privilege impact.
 - **Media/package upload -> executable file:** upload harmless marker first,
   identify path and execution behavior, then do code-execution proof only if
   authorized and delete artifacts.
+
 ---
+
 ## OPSEC / Safety
+
 - Stay within authorized hosts; beware XML-RPC pingback/SSRF causing third-party
   traffic.
 - No blind brute force, password spraying, XML-RPC multicall abuse, or DDoS.
@@ -253,8 +277,11 @@ functions, MFA state, and least-privilege impact.
   imports, order/payment mutation, email/newsletter sends.
 - Rate-limit scanners (`--max-threads`, `-rate-limit`) and prefer staging/lab for
   exploit proof. Redact secrets and follow engagement evidence policy.
+
 ---
+
 ## Pitfalls
+
 - Cached assets and unused plugin directories cause false positives; validate
   active use where impact depends on activation.
 - WordPress `?ver=` may be core version, plugin version, or build cache-buster;
@@ -264,8 +291,11 @@ functions, MFA state, and least-privilege impact.
 - Authenticated template RCE may be intended for admins; severity depends on role
   boundaries and whether lower roles can reach the editor.
 - Public exploit scripts may be destructive or persistent; inspect before use.
+
 ---
+
 ## Deliverables / Evidence
+
 For each finding include target URL; CMS and version confidence; component name,
 slug/path, version and active/inactive state if known; exact proof request and
 response; scanner command/output; CVE/advisory affected range; role required;
@@ -273,9 +303,11 @@ minimal exploit proof; cleanup verification; screenshots for UI changes; and
 remediation (update/remove component, restrict admin, disable risky features,
 harden uploads, block sensitive files, disable XML-RPC if unused, enforce MFA).
 Evidence tree: `$OUT/raw/` HTTP bodies/headers; `$OUT/scans/` tool outputs;
-`$OUT/screens/` screenshots; `$OUT/evidence/` notes, CVE triage, cleanup log.
+`$OUT/screens/` screenshots; `$OUT/evidence/` notes, CVE triage, cleanup log
 ---
+
 ## Related Skills
+
 - `web-methodology` — baseline web fingerprinting and routing.
 - `recon-web-discovery` — crawling, directory discovery, virtual hosts.
 - `web-auth-session` — login, MFA, reset, sessions, credential policy.

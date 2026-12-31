@@ -7,7 +7,7 @@ description: Exact Semgrep CLI structure, metrics-off scanning, scoped ruleset s
 
 Official docs:
 
-- https://semgrep.dev/docs/cli-reference
+- <https://semgrep.dev/docs/cli-reference>
 - <https://semgrep.dev/docs/getting-started/cli>
 - <https://semgrep.dev/docs/semgrep-code/semgrep-pro-engine-intro>
 

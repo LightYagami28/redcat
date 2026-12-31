@@ -54,7 +54,7 @@ touch "$CHAIN_DIR/EXPLOIT_CHAINS.md"
 Use evidence states consistently:
 
 | State | Meaning |
-| ---|---|
+| --- | --- |
 | Observed | Present in captured output |
 | Confirmed | Security impact reproduced with a control |
 | Inferred | Plausible dependency that has not been tested |
@@ -98,7 +98,7 @@ one step is accepted by the next step under the same authorized conditions.
 Examples:
 
 | Candidate path | Transition to prove |
-|---|---|
+| --- | --- |
 | Source map to hidden API | Extracted base URL resolves to the tested API |
 | User enumeration to IDOR | Enumerated identifier addresses another approved identity's object |
 | CORS to protected-data read | Approved browser session returns non-public response to controlled origin |

@@ -12,6 +12,7 @@ You are helping the user decompile Android APK files using jadx to convert DEX b
 ## Tool Overview
 
 Jadx is a dex to Java decompiler that produces clean, readable Java source code from Android APK files. Unlike apktool (which produces smali), jadx generates actual Java code that's much easier to read and analyze. It's essential for:
+
 - Converting DEX bytecode to readable Java source
 - Understanding app logic and control flow
 - Finding security vulnerabilities in code
@@ -31,12 +32,14 @@ Jadx is a dex to Java decompiler that produces clean, readable Java source code 
 Jadx provides two interfaces:
 
 **CLI (jadx)**: Command-line interface
+
 - Best for automation and scripting
 - Batch processing multiple APKs
 - Integration with other tools
 - Headless server environments
 
 **GUI (jadx-gui)**: Graphical interface
+
 - Interactive code browsing
 - Built-in search functionality
 - Cross-references and navigation
@@ -44,6 +47,7 @@ Jadx provides two interfaces:
 - Syntax highlighting
 
 **When to use each:**
+
 - Use **CLI** for automated analysis, scripting, CI/CD pipelines
 - Use **GUI** for interactive exploration and deep-dive analysis
 
@@ -52,16 +56,19 @@ Jadx provides two interfaces:
 ### 1. Basic APK Decompilation (Most Common)
 
 **Standard decompile command:**
+
 ```bash
 jadx <apk-file> -d <output-directory>
 ```
 
 **Example:**
+
 ```bash
 jadx app.apk -d app-decompiled
 ```
 
 **With deobfuscation (recommended for obfuscated apps):**
+
 ```bash
 jadx --deobf app.apk -d app-decompiled
 ```
@@ -93,17 +100,20 @@ app-decompiled/
 #### A. Performance Options
 
 **Multi-threaded decompilation (faster):**
+
 ```bash
 jadx -j 4 app.apk -d output
 # -j specifies number of threads (default: CPU cores)
 ```
 
 **Skip resources (code only, much faster):**
+
 ```bash
 jadx --no-res app.apk -d output
 ```
 
 **Skip source code (resources only):**
+
 ```bash
 jadx --no-src app.apk -d output
 ```
@@ -111,43 +121,53 @@ jadx --no-src app.apk -d output
 #### B. Deobfuscation Options
 
 **Enable deobfuscation:**
+
 ```bash
 jadx --deobf app.apk -d output
 ```
+
 - Renames obfuscated classes (a.b.c → meaningful names)
 - Attempts to recover original names
 - Makes code much more readable
 - Essential for obfuscated/minified apps
 
 **Deobfuscation map output:**
+
 ```bash
 jadx --deobf --deobf-use-sourcename app.apk -d output
 ```
+
 - More aggressive deobfuscation
 - Uses source file names as hints for renamed identifiers
 
 #### C. Output Control
 
 **Show inconsistent/bad code:**
+
 ```bash
 jadx --show-bad-code app.apk -d output
 ```
+
 - Shows code that couldn't be decompiled cleanly
 - Useful for finding obfuscation or anti-decompilation tricks
 - May contain syntax errors but reveals structure
 
 **Export as Gradle project:**
+
 ```bash
 jadx --export-gradle app.apk -d output
 ```
+
 - Creates buildable Gradle Android project
 - Useful for rebuilding/modifying app
 - Includes build.gradle files
 
 **Fallback mode (when decompilation fails):**
+
 ```bash
 jadx --fallback app.apk -d output
 ```
+
 - Uses alternative decompilation strategy
 - Produces less clean code but handles edge cases
 
@@ -180,12 +200,14 @@ grep -r "jdbc\|database\|db.*password" app-decompiled/sources/
 #### B. Finding Security Vulnerabilities
 
 **SQL Injection:**
+
 ```bash
 grep -r "SELECT.*FROM.*WHERE" app-decompiled/sources/ | grep -v "PreparedStatement"
 grep -r "rawQuery\|execSQL" app-decompiled/sources/
 ```
 
 **Insecure Crypto:**
+
 ```bash
 grep -r "DES\|MD5\|SHA1" app-decompiled/sources/
 grep -r "SecureRandom.*setSeed" app-decompiled/sources/
@@ -193,6 +215,7 @@ grep -r "Cipher.getInstance" app-decompiled/sources/ | grep -v "AES/GCM"
 ```
 
 **Insecure Storage:**
+
 ```bash
 grep -r "SharedPreferences" app-decompiled/sources/
 grep -r "MODE_WORLD_READABLE\|MODE_WORLD_WRITABLE" app-decompiled/sources/
@@ -200,6 +223,7 @@ grep -r "openFileOutput" app-decompiled/sources/
 ```
 
 **WebView vulnerabilities:**
+
 ```bash
 grep -r "setJavaScriptEnabled.*true" app-decompiled/sources/
 grep -r "addJavascriptInterface" app-decompiled/sources/
@@ -207,6 +231,7 @@ grep -r "WebView.*loadUrl" app-decompiled/sources/
 ```
 
 **Certificate pinning bypass:**
+
 ```bash
 grep -r "TrustManager\|HostnameVerifier" app-decompiled/sources/
 grep -r "checkServerTrusted" app-decompiled/sources/
@@ -215,6 +240,7 @@ grep -r "checkServerTrusted" app-decompiled/sources/
 #### C. Understanding App Logic
 
 **Find entry points:**
+
 ```bash
 # Main activities
 grep -r "extends Activity\|extends AppCompatActivity" app-decompiled/sources/
@@ -230,6 +256,7 @@ grep -r "extends BroadcastReceiver" app-decompiled/sources/
 ```
 
 **Trace network communication:**
+
 ```bash
 # Find HTTP client usage
 grep -r "HttpURLConnection\|OkHttpClient\|Retrofit" app-decompiled/sources/
@@ -242,6 +269,7 @@ grep -r "baseUrl\|BASE_URL\|API_URL" app-decompiled/sources/
 ```
 
 **Find authentication logic:**
+
 ```bash
 grep -r "login\|Login\|authenticate\|Authorization" app-decompiled/sources/
 grep -r "jwt\|JWT\|bearer\|Bearer" app-decompiled/sources/
@@ -250,6 +278,7 @@ grep -r "jwt\|JWT\|bearer\|Bearer" app-decompiled/sources/
 #### D. Analyzing Specific Classes
 
 **After identifying interesting classes, read them directly:**
+
 ```bash
 # View specific class
 cat app-decompiled/sources/com/example/app/LoginActivity.java
@@ -264,11 +293,13 @@ grep "password" app-decompiled/sources/com/example/app/LoginActivity.java
 ### 5. GUI Mode (Interactive Analysis)
 
 **Launch GUI:**
+
 ```bash
 jadx-gui app.apk
 ```
 
 **GUI features:**
+
 - **Full-text search**: Ctrl+Shift+F (search all code)
 - **Find usage**: Right-click on class/method → "Find usage"
 - **Go to declaration**: Ctrl+Click on any class/method
@@ -277,6 +308,7 @@ jadx-gui app.apk
 - **Export options**: File → Export as Gradle project
 
 **GUI workflow:**
+
 1. Open APK with jadx-gui
 2. Browse package structure in left panel
 3. Use search (Ctrl+Shift+F) to find keywords
@@ -291,16 +323,19 @@ jadx-gui app.apk
 Both tools complement each other:
 
 **Jadx strengths:**
+
 - Readable Java source code
 - Easy to understand logic
 - Fast searching through code
 
 **Apktool strengths:**
+
 - Accurate resource extraction
 - Smali code (closer to original)
 - Can rebuild/repackage APKs
 
 **Recommended workflow:**
+
 ```bash
 # Use jadx for code analysis
 jadx --deobf app.apk -d app-jadx
@@ -430,6 +465,7 @@ jadx --deobf app.apk -d output
 ```
 
 Without `--deobf`, you'll see code like:
+
 ```java
 public class a {
     public void b(String c) { ... }
@@ -437,6 +473,7 @@ public class a {
 ```
 
 With `--deobf`, jadx attempts meaningful names:
+
 ```java
 public class NetworkClient {
     public void sendRequest(String url) { ... }
@@ -464,6 +501,7 @@ Work through the Security Analysis Checklist at the end of this skill rather tha
 ### 5. Use GUI for Deep Analysis
 
 For complex apps:
+
 1. Use CLI for initial decompilation
 2. Search for interesting patterns
 3. Open in GUI for detailed exploration
@@ -472,6 +510,7 @@ For complex apps:
 ### 6. Combine with Runtime Analysis
 
 Static analysis (jadx) + dynamic analysis:
+
 - Use jadx to find API endpoints
 - Test endpoints with curl/burp
 - Use jadx to understand auth flow
@@ -482,6 +521,7 @@ Static analysis (jadx) + dynamic analysis:
 ### Problem: Decompilation fails with errors
 
 **Solution**: Use fallback mode or show bad code:
+
 ```bash
 jadx --fallback --show-bad-code app.apk -d output
 ```
@@ -489,6 +529,7 @@ jadx --fallback --show-bad-code app.apk -d output
 ### Problem: Code is unreadable (obfuscated)
 
 **Solution**: Enable deobfuscation:
+
 ```bash
 jadx --deobf app.apk -d output
 ```
@@ -496,15 +537,18 @@ jadx --deobf app.apk -d output
 ### Problem: Out of memory error
 
 **Solution**: Increase Java heap size via the JVM options the jadx launcher reads (`JAVA_OPTS` or `JADX_OPTS`):
+
 ```bash
 export JAVA_OPTS="-Xmx4096m"
 jadx app.apk -d output
 ```
+
 (jadx has no `-Xmx` argument of its own; the heap size must be passed to the JVM, not to jadx.)
 
 ### Problem: Decompilation is very slow
 
 **Solution**: Skip resources or use more threads:
+
 ```bash
 jadx --no-res -j 8 app.apk -d output
 ```
@@ -512,6 +556,7 @@ jadx --no-res -j 8 app.apk -d output
 ### Problem: Some methods show "Can't load method"
 
 **Solution**: Use `--show-bad-code` to see partial decompilation:
+
 ```bash
 jadx --show-bad-code app.apk -d output
 ```
@@ -519,6 +564,7 @@ jadx --show-bad-code app.apk -d output
 ### Problem: GUI won't open APK
 
 **Solution**: Use CLI first to check for errors:
+
 ```bash
 jadx app.apk -d test-output
 # If successful, try GUI again

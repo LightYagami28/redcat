@@ -75,6 +75,7 @@ GET  /api/v1/auth/me             - Authenticated user profile
 ### Step 2: Analyze Token Format and Security
 
 **JWT Analysis:**
+
 ```bash
 # Decode JWT without verification
 echo "eyJhbGciOiJIUzI1NiIs..." | cut -d. -f2 | base64 -d 2>/dev/null
@@ -96,6 +97,7 @@ hashcat -m 16500 jwt.txt wordlist.txt
 ```
 
 **Opaque Token Analysis:**
+
 ```
 - Test token length and entropy
 - Check if tokens are sequential/predictable
@@ -183,7 +185,7 @@ curl -X GET https://api.target.com/api/v1/users/me \
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **BOLA/IDOR** | Broken Object Level Authorization - accessing resources by changing identifiers without server-side authorization checks |
 | **JWT** | JSON Web Token - self-contained authentication token with header, payload, and signature components |
 | **PKCE** | Proof Key for Code Exchange - OAuth 2.0 extension preventing authorization code interception in mobile apps |

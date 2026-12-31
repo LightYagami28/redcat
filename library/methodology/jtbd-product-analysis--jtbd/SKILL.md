@@ -43,6 +43,7 @@ Identify the underlying jobs customers are trying to accomplish, including funct
 ## Job Dimensions
 
 ### Functional Job
+
 *The practical task they're trying to complete*
 
 | Job | Importance | Current Solution |
@@ -50,6 +51,7 @@ Identify the underlying jobs customers are trying to accomplish, including funct
 | [functional job 1] | High/Med/Low | [how they do it now] |
 
 ### Emotional Job
+
 *How they want to feel*
 
 | Feeling They Want | Feeling They Want to Avoid |
@@ -57,6 +59,7 @@ Identify the underlying jobs customers are trying to accomplish, including funct
 | [positive emotion] | [negative emotion] |
 
 ### Social Job
+
 *How they want to be perceived*
 
 | How They Want to Be Seen | By Whom |
@@ -68,12 +71,14 @@ Identify the underlying jobs customers are trying to accomplish, including funct
 ## Forces Analysis
 
 **Forces pushing toward change**
+
 | Force | Strength |
 |-------|----------|
 | Push: Frustration with current solution | [description] |
 | Pull: Attraction of new solution | [description] |
 
 **Forces resisting change**
+
 | Force | Strength |
 |-------|----------|
 | Anxiety: Fear about new solution | [description] |
@@ -96,7 +101,7 @@ Identify the underlying jobs customers are trying to accomplish, including funct
 *Competition is anything that could be hired for this job*
 
 | Alternative | When It Gets Hired | Strengths | Weaknesses |
-|-------------|-------------------|-----------|------------|
+| ------------- | ------------------- | ----------- | ------------ |
 | [competitor] | [situation] | [pros] | [cons] |
 | [do nothing] | [situation] | [pros] | [cons] |
 

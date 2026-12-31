@@ -35,6 +35,7 @@ Security testing for GraphQL APIs. Focus on resolver-level authorization, field/
 ## Reconnaissance
 
 **Endpoint Discovery**
+
 ```
 POST /graphql         {"query":"{__typename}"}
 POST /api/graphql     {"query":"{__typename}"}
@@ -48,6 +49,7 @@ Check for GraphiQL/Playground exposure with credentials enabled (cross-origin wi
 **Schema Acquisition**
 
 If introspection enabled:
+
 ```graphql
 {__schema{types{name fields{name args{name}}}}}
 ```
@@ -71,6 +73,7 @@ Map: root operations, object types, interfaces/unions, directives, custom scalar
 **Field-Level IDOR**
 
 Test with aliases comparing owned vs foreign objects in single request:
+
 ```graphql
 query {
   own: order(id:"OWNED_ID") { id total owner { email } }
@@ -81,6 +84,7 @@ query {
 **Edge/Child Resolver Gaps**
 
 Parent resolver checks auth, child resolver assumes it's already validated:
+
 ```graphql
 query {
   user(id:"FOREIGN") {
@@ -93,11 +97,13 @@ query {
 **Relay Node Resolution**
 
 Decode base64 global IDs, swap type/id pairs:
+
 ```graphql
 query {
   node(id:"VXNlcjoxMjM=") { ... on User { email } }
 }
 ```
+
 Ensure per-type authorization is enforced inside resolvers. Verify connection filters (owner/tenant) apply before pagination; cursor tampering should not cross ownership boundaries.
 
 **Mutation Bypass**
@@ -108,6 +114,7 @@ Ensure per-type authorization is enforced inside resolvers. Verify connection fi
 ### Batching & Alias Abuse
 
 **Enumeration via Aliases**
+
 ```graphql
 query {
   u1:user(id:"1"){email}
@@ -115,6 +122,7 @@ query {
   u3:user(id:"3"){email}
 }
 ```
+
 Bypasses per-request rate limits; exposes per-field vs per-request auth inconsistencies.
 
 **Array Batching**
@@ -124,6 +132,7 @@ If supported (non-standard), submit multiple operations to achieve partial failu
 ### Input Manipulation
 
 **Type Confusion**
+
 ```
 {id: 123}      vs {id: "123"}
 {id: [123]}    vs {id: null}
@@ -131,9 +140,11 @@ If supported (non-standard), submit multiple operations to achieve partial failu
 ```
 
 **Duplicate Keys**
+
 ```json
 {"id": 1, "id": 2}
 ```
+
 Parser precedence varies; may bypass validation. Also test default argument values.
 
 **Extra Fields**
@@ -151,12 +162,14 @@ Decode cursors (usually base64) to:
 ### Directive Abuse
 
 **@defer/@stream**
+
 ```graphql
 query {
   me { id }
   ... @defer { adminPanel { secrets } }
 }
 ```
+
 May return gated data in incremental delivery. Confirm server supports incremental delivery.
 
 **Custom Directives**
@@ -166,10 +179,12 @@ May return gated data in incremental delivery. Confirm server supports increment
 ### Complexity Attacks
 
 **Fragment Bombs**
+
 ```graphql
 fragment x on User { friends { ...x } }
 query { me { ...x } }
 ```
+
 Test depth/complexity limits, query cost analyzers, timeouts.
 
 **Wide Selection Sets**
@@ -179,11 +194,13 @@ Abuse selection sets and fragments to force overfetching of sensitive subfields.
 ### Federation Exploitation
 
 **SDL Exposure**
+
 ```graphql
 query { _service { sdl } }
 ```
 
 **Entity Materialization**
+
 ```graphql
 query {
   _entities(representations:[
@@ -191,6 +208,7 @@ query {
   ]) { ... on User { email roles } }
 }
 ```
+
 Gateway may enforce auth; subgraph resolvers may not. Look for cross-subgraph IDOR via inconsistent ownership checks.
 
 ### Subscription Security
@@ -235,6 +253,7 @@ GraphQL multipart spec:
 **Fragment Splitting**
 
 Split fields across fragments and inline spreads to avoid naive signatures:
+
 ```graphql
 fragment a on User { email }
 fragment b on User { password }
@@ -244,6 +263,7 @@ query { me { ...a ...b } }
 ## Bypass Techniques
 
 **Transport Switching**
+
 ```
 Content-Type: application/json
 Content-Type: application/graphql
@@ -252,15 +272,18 @@ GET with query params
 ```
 
 **Timing & Rate Limits**
+
 - HTTP/2 multiplexing and connection reuse to widen timing windows
 - Batching to bypass rate limits
 
 **Naming Tricks**
+
 - Case/underscore variations
 - Unicode homoglyphs (server-dependent)
 - Aliases masking sensitive field names
 
 **Cache Confusion**
+
 - CDN caching without Vary on Authorization
 - Variable manipulation affecting cache keys
 - Redirects and 304/206 behaviors leaking partial responses

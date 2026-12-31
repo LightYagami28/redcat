@@ -35,7 +35,7 @@ The `.private/` directory is gitignored. Use it.
 ## What gets auth'd
 
 | Stage | Tool | Auth-aware? |
-| ---|---|---|
+| --- | --- | --- |
 | Subdomain enum | subfinder, amass, crt.sh, wayback | No (passive) |
 | Live host probing | httpx | **Yes** |
 | Active crawl | katana | **Yes** |

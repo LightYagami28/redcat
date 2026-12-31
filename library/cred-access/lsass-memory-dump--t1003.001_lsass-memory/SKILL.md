@@ -130,8 +130,8 @@ C:\Windows\System32\rundll32.exe C:\windows\System32\comsvcs.dll, MiniDump (Get-
 ### Atomic Test 3: Dump LSASS.exe Memory using direct system calls and API unhooking
 
 The memory of lsass.exe is often dumped for offline credential theft attacks. This can be achieved using direct system calls and API unhooking in an effort to avoid detection.
-https://github.com/outflanknl/Dumpert
-https://outflank.nl/blog/2019/06/19/red-team-tactics-combining-direct-system-calls-and-srdi-to-bypass-av-edr/
+<https://github.com/outflanknl/Dumpert>
+<https://outflank.nl/blog/2019/06/19/red-team-tactics-combining-direct-system-calls-and-srdi-to-bypass-av-edr/>
 Upon successful execution, you should see the following file created C:\\windows\\temp\\dumpert.dmp.
 
 If you see a message saying \"The system cannot find the path specified.\", try using the get-prereq_commands to download the tool first.
@@ -151,7 +151,7 @@ If you see a message saying \"The system cannot find the path specified.\", try 
 
 The NanoDump tool uses syscalls and an invalid dump signature to avoid detection.
 
-https://github.com/helpsystems/nanodump
+<https://github.com/helpsystems/nanodump>
 
 Upon successful execution, you should find the nanondump.dmp file in the temp directory
 

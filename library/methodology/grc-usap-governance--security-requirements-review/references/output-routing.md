@@ -3,7 +3,7 @@
 ## Output Routing
 
 | Document Type | Detected Condition | Route To |
-|---|---|---|
+| --- | --- | --- |
 | Architecture Doc | Any finding | `risk-threat-modeling` |
 | PRD / Requirements | PCI, GDPR, HIPAA, SOC2, FedRAMP keywords | `compliance-mapping` |
 | PRD / Requirements | Code/pipeline references | `pipeline-security-scan` |
@@ -23,7 +23,7 @@ Announce discovered context: "Found security-context.md — applying [regulatory
 ## Output Artifacts
 
 | When operator asks for... | You produce... |
-|---|---|
+| --- | --- |
 | Security review of this PRD | Structured JSON output with all critical_gaps, design_findings, missing_controls, and routing recommendations |
 | What are the threat vectors? | MITRE ATT&CK technique list with document evidence references for each technique |
 | What's missing for compliance? | Compliance gap table: regulation → requirement → gap → recommended control |

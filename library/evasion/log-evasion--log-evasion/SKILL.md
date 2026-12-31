@@ -25,7 +25,7 @@ metadata:
 ### Windows 关键 Event ID
 
 | Event ID | 日志源 | 含义 | 红队动作触发 |
-|----------|--------|------|-------------|
+| ---------- | -------- | ------ | ------------- |
 | 4624 | Security | 登录成功 | PTH/PTT/RDP |
 | 4625 | Security | 登录失败 | 密码喷洒 |
 | 4648 | Security | 显式凭据登录 | runas/PsExec |
@@ -48,7 +48,7 @@ metadata:
 ### Linux 关键日志
 
 | 日志 | 位置 | 记录内容 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | auth.log/secure | /var/log/ | SSH 登录、sudo、su |
 | wtmp | /var/log/ | 登录/注销记录 |
 | btmp | /var/log/ | 失败登录 |
@@ -165,7 +165,7 @@ Linux 精准清除:
 ## 对照表
 
 | 蓝队监控 | 触发条件 | 红队对策 |
-|----------|---------|---------|
+| ---------- | --------- | --------- |
 | EventID 4624 | 任何登录 | 正常时段+合法用户名 |
 | EventID 4688 | 新进程 | LOLBins / PPID spoofing |
 | EventID 4104 | PS 脚本 | .NET / AMSI bypass / PS v2 |

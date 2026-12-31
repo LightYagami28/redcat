@@ -7,7 +7,6 @@ description: Build chains from XSS into account takeover or privileged action ex
 
 ## Canonical path
 
-
 1. Confirm script execution in victim context.
 2. Steal session/CSRF token or trigger privileged action.
 3. Use stolen material to access victim/admin account.

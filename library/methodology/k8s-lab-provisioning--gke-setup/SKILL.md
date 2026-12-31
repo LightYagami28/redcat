@@ -15,7 +15,7 @@ description: Provisions a GKE cluster on Google Cloud for Kubernetes security te
 ### Required tools
 
 | Tool | Install check | Install |
-|---|---|---|
+| --- | --- | --- |
 | `gcloud` | `gcloud version` | [cloud.google.com/sdk](https://cloud.google.com/sdk/docs/install) |
 | `kubectl` | `kubectl version --client` | `gcloud components install kubectl` |
 | `gke-gcloud-auth-plugin` | `gke-gcloud-auth-plugin --version` | `gcloud components install gke-gcloud-auth-plugin` |
@@ -82,7 +82,7 @@ export CLUSTER_VERSION=<version-from-list>
 Ask the user whether they want to intentionally misconfigure the cluster. If yes, append the relevant flags to the create command in step 4. These flags weaken security posture deliberately — only use them in isolated lab environments.
 
 | Flag | Risk introduced |
-|---|---|
+| --- | --- |
 | `--no-enable-shielded-nodes` | Disables Secure Boot and vTPM integrity monitoring on nodes |
 | `--enable-legacy-authorization` | Enables ABAC, bypassing RBAC controls |
 | `--enable-insecure-kubelet-readonly-port` | Exposes unauthenticated kubelet read API on port 10255 |
@@ -111,7 +111,7 @@ gcloud container clusters create $CLUSTER_NAME \
 On success, confirm these fields in the output table:
 
 | Field | Expected |
-|---|---|
+| --- | --- |
 | `STATUS` | `RUNNING` |
 | `NUM_NODES` | `1` |
 | `MASTER_IP` | A public IP — this is the API server endpoint |
@@ -170,7 +170,7 @@ If no entries appear, generate traffic (`kubectl get ns`), wait ~30 seconds, the
 ## Troubleshooting
 
 | Symptom | Fix |
-|---|---|
+| --- | --- |
 | No audit log entries | Confirm `--logging=SYSTEM,WORKLOAD` was set. If missing, delete and recreate with the flag. |
 | Auth errors | Run `gcloud auth login` and `gcloud auth application-default login`, then re-fetch credentials. |
 | API not enabled | Run `gcloud services enable container.googleapis.com --project=$PROJECT_ID` and retry. |
@@ -185,7 +185,7 @@ If no entries appear, generate traffic (`kubectl get ns`), wait ~30 seconds, the
 Reflects the default secure baseline created by this skill.
 
 | Category | Setting | Value |
-|---|---|---|
+| --- | --- | --- |
 | Compute | Machine type | `e2-custom-4-8192` (4 vCPU / 8 GB RAM) |
 | Compute | Image type | `COS_CONTAINERD` |
 | Compute | Boot disk | `pd-balanced`, 100 GB |

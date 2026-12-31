@@ -5,7 +5,7 @@ RedCat is a skill package, not a service: there is no build step and no runtime 
 ## Components
 
 | Path | Role |
-|---|---|
+| --- | --- |
 | `.claude-plugin/plugin.json` | plugin manifest: name, version, description, author |
 | `.claude-plugin/marketplace.json` | marketplace entry used by `/plugin marketplace add` |
 | `hooks/hooks.json` | `SessionStart` hook, runs `session_context.py` |
@@ -47,7 +47,7 @@ Each engagement is a `case/` directory:
 ## Tests and checks
 
 | Command | Covers |
-|---|---|
+| --- | --- |
 | `smoke.py .` | end-to-end: routing, no-match exit code, entry gate, ledger lifecycle, unmapped-ledger self-test |
 | `verify_index.py .` | index/routing coherence (every row has a skill, every router exists, ranker data consistency) and calls `golden_rank.py` |
 | `golden_rank.py .` | golden and property tests of ranker v2: determinism, anti-cases, unicode robustness, v1 fallback |

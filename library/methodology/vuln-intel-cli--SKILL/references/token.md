@@ -20,11 +20,13 @@ vulncheck token create "ci-runner" --json 2> secret.txt       # secret to file, 
 ```
 
 **Example stdout:**
+
 ```json
 {"schema_version": 1, "id": "tok_abc123", "label": "ci-runner", "token_on_stderr": true}
 ```
 
 **Example stderr:**
+
 ```text
 vc_a1b2c3d4e5f6...
 ```

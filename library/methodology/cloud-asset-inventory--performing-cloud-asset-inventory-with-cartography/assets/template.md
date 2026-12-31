@@ -2,9 +2,8 @@
 
 ## Environment
 
-
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Cloud Providers | AWS / GCP / Azure |
 | Accounts Scanned | |
 | Cartography Version | |
@@ -13,9 +12,8 @@
 
 ## Asset Summary
 
-
 | Resource Type | Count | Critical Issues |
-| --------------|-------|----------------|
+| -------------- | ------- | ---------------- |
 | EC2 Instances | | |
 | S3 Buckets | | |
 | IAM Users | | |
@@ -25,7 +23,6 @@
 | Security Groups | | |
 
 ## Attack Paths Identified
-
 
 | Path | Source | Target | Severity | Remediation |
 |------|--------|--------|----------|-------------|

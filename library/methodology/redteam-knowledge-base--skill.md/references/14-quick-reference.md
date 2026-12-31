@@ -618,7 +618,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 基础操作
 
 | 命令 | 功能 |
-| ------|------|
+| ------ | ------ |
 | `sleep 5` | 设置心跳 5 秒 |
 | `sleep 0` | 交互模式（慎用） |
 | `pwd` | 当前工作目录 |
@@ -631,7 +631,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 进程与令牌
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `ps` | 列出进程 |
 | `kill <PID>` | 终止进程 |
 | `steal_token <PID>` | 窃取令牌 |
@@ -644,7 +644,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### Shell 执行
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `shell <cmd>` | 执行 cmd |
 | `powershell <cmd>` | 执行 PowerShell |
 | `execute <program> [args]` | 执行程序（有输出） |
@@ -656,7 +656,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 网络
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `net view [target]` | 列举网络主机 |
 | `portscan <target> [ports] [type]` | 端口扫描 |
 | `socks <port>` | 启动 SOCKS4 代理 |
@@ -667,7 +667,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 横向移动
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `jump psexec <target> <listener>` | PsExec 横向 |
 | `jump winrm <target> <listener>` | WinRM 横向 |
 | `jump winrm64 <target> <listener>` | WinRM x64 横向 |
@@ -678,7 +678,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 凭据与持久化
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `hashdump` | 转储密码哈希 |
 | `logonpasswords` | Mimikatz 转储登录凭据 |
 | `dcsync <domain> <user>` | DCSync 攻击 |
@@ -690,7 +690,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 文件操作
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `download <file>` | 下载文件 |
 | `upload <local> <remote>` | 上传文件 |
 | `cp <src> <dst>` | 复制文件 |
@@ -701,7 +701,7 @@ misc::skeleton                      # Skeleton Key 攻击
 ### 会话管理
 
 | 命令 | 功能 |
-|------|------|
+| ------ | ------ |
 | `beacons` | 列出所有 Beacon |
 | `note <text>` | 添加备注 |
 | `exit` | 终止 Beacon |

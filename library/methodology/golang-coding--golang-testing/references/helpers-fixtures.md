@@ -34,6 +34,7 @@ var update = flag.Bool("update", false, "update golden files")
 ```
 
 Cautions:
+
 - normalize line endings where needed
 - keep golden outputs small and meaningful
 - prefer structured assertions for JSON where possible

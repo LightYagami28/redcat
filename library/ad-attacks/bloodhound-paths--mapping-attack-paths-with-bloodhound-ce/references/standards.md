@@ -9,7 +9,7 @@
 ## MITRE ATT&CK
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | T1069 | Permission Groups Discovery | Core technique: SharpHound/AzureHound enumerate group memberships and inter-principal permissions to build the attack graph. |
 | T1087 | Account Discovery | Collectors enumerate user, computer, and service-principal accounts. |
 | T1482 | Domain Trust Discovery | Domain/forest trusts are collected and rendered as graph edges. |
@@ -17,7 +17,7 @@
 
 ## Supporting References
 
-- SpecterOps BloodHound CE documentation — https://bloodhound.specterops.io/
-- SharpHound collection methods — https://bloodhound.specterops.io/collect-data/ce-collection/sharphound-flags
-- AzureHound usage — https://github.com/SpecterOps/AzureHound
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
+- SpecterOps BloodHound CE documentation — <https://bloodhound.specterops.io/>
+- SharpHound collection methods — <https://bloodhound.specterops.io/collect-data/ce-collection/sharphound-flags>
+- AzureHound usage — <https://github.com/SpecterOps/AzureHound>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>

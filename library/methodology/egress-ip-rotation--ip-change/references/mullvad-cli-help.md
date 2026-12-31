@@ -7,7 +7,7 @@ Captured from `mullvad-cli 2026.2`. Re-capture with `mullvad <cmd> --help` if ve
 ## openhunt ip → mullvad mapping
 
 | `openhunt ip` form | Raw mullvad equivalent | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `openhunt ip <CC>` | `mullvad relay set location <CC> && mullvad connect --wait` | set constraint THEN connect; `--wait` blocks until `connected` |
 | `openhunt ip status` | `mullvad status --json` | daemon-side state + exit IP, no external probe |
 | `openhunt ip clear` | `mullvad disconnect --wait` | blocks until `disconnected` |
@@ -148,7 +148,7 @@ Operator-set. `on` = block ALL traffic when VPN drops. `openhunt ip` / fallback 
 ## Fallback failure ladder
 
 | Symptom | Probe | Fix |
-|---|---|---|
+| --- | --- | --- |
 | `openhunt: command not found` or `ip` subcmd missing | `which openhunt` | drop to raw `mullvad` recipe above |
 | `openhunt ip <CC>` no-ops / wrong country | `mullvad relay get` | `mullvad relay set location <CC>` then `mullvad connect --wait` |
 | connect hangs | `mullvad status --debug`; `journalctl -u mullvad-daemon -n 50` | `sudo systemctl restart mullvad-daemon`, retry |

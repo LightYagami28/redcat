@@ -65,6 +65,7 @@ mitre_f3:
 ## When to Use
 
 Use this skill when:
+
 - A phishing email or alert generates IOCs (URLs, IP addresses, file hashes) requiring rapid triage
 - Automated feeds deliver bulk IOCs that need confidence scoring before ingestion into blocking controls
 - An incident investigation requires contextual enrichment of observed network artifacts
@@ -83,6 +84,7 @@ Use this skill when:
 ### Step 1: Normalize and Classify IOC Types
 
 Before enriching, classify each IOC:
+
 - **IPv4/IPv6 address**: Check if RFC 1918 private (skip external enrichment), validate format
 - **Domain/FQDN**: Defang for safe handling (`evil[.]com`), extract registered domain via tldextract
 - **URL**: Extract domain + path separately; check for redirectors
@@ -94,6 +96,7 @@ Defang IOCs in documentation (replace `.` with `[.]` and `://` with `[://]`) to 
 ### Step 2: Multi-Source Enrichment
 
 **VirusTotal (file hash, URL, IP, domain)**:
+
 ```python
 import vt
 
@@ -112,6 +115,7 @@ client.close()
 ```
 
 **AbuseIPDB (IP addresses)**:
+
 ```python
 import requests
 
@@ -125,6 +129,7 @@ print(f"Confidence: {data['abuseConfidenceScore']}%, Reports: {data['totalReport
 ```
 
 **MalwareBazaar (file hashes)**:
+
 ```python
 response = requests.post(
     "https://mb-api.abuse.ch/api/v1/",
@@ -138,6 +143,7 @@ if result["query_status"] == "ok":
 ### Step 3: Contextualize with Campaign Attribution
 
 Query MISP for existing events matching the IOC:
+
 ```python
 from pymisp import PyMISP
 
@@ -152,6 +158,7 @@ Check Shodan for IP context (hosting provider, open ports, banners) to identify 
 ### Step 4: Assign Confidence Score and Disposition
 
 Apply a tiered decision framework:
+
 - **Block (High Confidence ≥ 70%)**: ≥15 AV detections on VT, AbuseIPDB score ≥70, matches known malware family or campaign
 - **Monitor/Alert (Medium 40–69%)**: 5–14 AV detections, moderate AbuseIPDB score, no campaign attribution
 - **Whitelist/Investigate (Low <40%)**: ≤4 AV detections, no abuse reports, legitimate service (Google, Cloudflare CDN IPs)
@@ -160,6 +167,7 @@ Apply a tiered decision framework:
 ### Step 5: Document and Distribute
 
 Record findings in TIP/MISP with:
+
 - All enrichment data collected (timestamps, source, score)
 - Disposition decision and rationale
 - Blocking actions taken (firewall, proxy, DNS sinkhole)
@@ -170,7 +178,7 @@ Export to STIX indicator object with confidence field set appropriately.
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------ | ----------- |
 | **IOC** | Indicator of Compromise — observable network or host artifact indicating potential compromise |
 | **Enrichment** | Process of adding contextual data to a raw IOC from multiple intelligence sources |
 | **Defanging** | Modifying IOCs (replacing `.` with `[.]`) to prevent accidental activation in documentation |

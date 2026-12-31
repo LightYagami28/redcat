@@ -7,7 +7,6 @@ description: "WPA3 / SAE (Simultaneous Authentication of Equals) attack methodol
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 WPA3 fixes the offline-handshake-cracking weakness of WPA2 by replacing the 4-way PSK exchange with SAE (a Dragonfly-derived password-authenticated key exchange). The straightforward offline crack disappears — but transition-mode misconfigurations and the original SAE implementation's side-channel leaks open new paths.
 
 ## Quick Workflow
@@ -81,7 +80,7 @@ python3 dragondrain.py wlan0mon AA:BB:CC:DD:EE:FF
 ### Patched Versions
 
 | Implementation | Fixed |
-| ---|---|
+| --- | --- |
 | hostapd / wpa_supplicant | 2.10 (April 2022) |
 | Apple iOS / macOS | 2019 patches |
 | Windows | KB-batched 2019-2020 |

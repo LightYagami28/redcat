@@ -133,6 +133,7 @@ The authorized-engagement case: SQLi confirmed on one sub-app (`<app-A>`); four 
 ## Mindset correction #3 — WAPT vs Red Team scope discipline
 
 **Skip these in red team scope (they don't yield access):**
+
 - IDOR (cross-user read/write *without* an ATO / privilege-escalation / sensitive-data-exfil chain — WAPT class). NOTE: IDOR is NOT a blanket-skip. IDOR on admin/role-assignment endpoints yields privilege escalation; on password-reset or session objects yields ATO; on file-download or PII handlers yields exfil; on token/key endpoints yields credential capture. Pursue those per the decision rule below.
 - CSRF (state-change-via-tricked-user — WAPT class)
 - Reflected XSS (without account-takeover chain — WAPT class)
@@ -143,6 +144,7 @@ The authorized-engagement case: SQLi confirmed on one sub-app (`<app-A>`); four 
 - Username enumeration (intel-gathering, not access)
 
 **Pursue these (they DO yield access):**
+
 - SQL injection (data exfil → DB creds → lateral)
 - Command injection / RCE (foothold)
 - File upload → webshell (foothold)
@@ -169,6 +171,7 @@ The authorized-engagement case: SQLi confirmed on one sub-app (`<app-A>`); four 
 > "Until I've actively probed every login form, every API endpoint, every parameter, every CVE-matched version, the engagement is not done."
 
 Aggressive defaults:
+
 1. **Probe every live host** for top 20 paths (admin, api, login, /.git, /.env, server-status, swagger, openapi.json, robots.txt, /actuator, /healthz, etc.)
 2. **For every login form discovered**, attempt 1-of-leaked + 1-of-spray-pattern + SQLi + auth-bypass-via-parameter-tampering
 3. **For every JS bundle**, grep for hardcoded API keys, JWT, base URLs, hidden endpoints, admin paths
@@ -191,6 +194,7 @@ Aggressive defaults:
 Decision-tree for blockers:
 
 **Captcha:**
+
 1. Omit field → check if required
 2. Empty value → check validation
 3. Reuse value across multiple submits → check session-bind
@@ -200,6 +204,7 @@ Decision-tree for blockers:
 7. Audio captcha if available (much weaker)
 
 **WAF:**
+
 1. Slower pace
 2. Encode the payload (URL, hex, base64, mixed case)
 3. Different injection context (cookie, header, JSON)
@@ -209,12 +214,14 @@ Decision-tree for blockers:
 7. Probe origin server directly (find via certificate transparency)
 
 **Rate limit:**
+
 1. IP rotation (multiple cloud regions)
 2. User-Agent rotation
 3. Slower pace + jitter
 4. Distribute across multiple TLS sessions
 
 **Slow target (timing-based exfil too slow):**
+
 1. Different injection point (avoid per-row SLEEP context)
 2. BENCHMARK or GET_LOCK as alternate timing oracle
 3. Error-based extraction
@@ -229,6 +236,7 @@ Decision-tree for blockers:
 ## Mindset correction #6 — Real-time IR observation is a finding
 
 When the client SOC patches mid-engagement (you observe a vulnerability disappear during your test):
+
 - **Treat it as evidence**, not as a failure
 - **Capture timestamps** before and after the change
 - **Document as positive operational finding** — "client SOC detected and mitigated within X minutes; mitigation deployed at WAF/code level"
@@ -244,7 +252,7 @@ This is its own skill: see `mid-engagement-ir-detection`.
 For every "vulnerable" finding, prove via 2+ techniques:
 
 | Vuln class | Primary | Cross-check |
-|---|---|---|
+| --- | --- | --- |
 | Time-based blind SQLi | SLEEP() differential | Different SLEEP variants (3 distinct payloads min) |
 | Boolean blind SQLi | Body-size differential | Different boolean comparisons |
 | Error-based SQLi | Error message reflection | UPDATEXML + EXTRACTVALUE both |
@@ -267,6 +275,7 @@ Real-time, append-only, structured:
 ```
 
 Why:
+
 - Forensic record of what was tested and when
 - Surfaces patterns (clustering, timing changes, error code distribution)
 - Becomes evidence for the report
@@ -280,6 +289,7 @@ Why:
 ## Mindset correction #9 — Time is the constraint, not skill
 
 A real adversary has months. You have an engagement window (weeks). Decisions:
+
 - **Don't pre-judge feasibility** — if a dumper would take 6 hours, run it overnight; deliver partial results in the morning.
 - **Parallelize.** Run multi-target tests concurrently. Burn CPU, not wall-clock.
 - **State persistence.** Engagements span multiple sessions. State files (`engagement_log/`) make Wednesday's work usable on Friday.
@@ -351,6 +361,7 @@ If you catch yourself thinking any of these, STOP and reconsider:
 ## When to stop (the legitimate stop conditions)
 
 Only stop when:
+
 - All in-scope assets have been actively probed (not just discovered) for top vuln classes — see "Real-engagement cadence" checklist near top of this skill
 - Every confirmed vuln has been validated via 2+ techniques
 - Every confirmed vuln has been swept on its sister apps
@@ -359,6 +370,7 @@ Only stop when:
 - Client has explicitly directed you to stop
 
 NOT legitimate stop conditions (each of these has produced a real failure):
+
 - "I'm tired of this target"
 - "The first attempt didn't work"
 - "Defenses are working" — defences working on class X says nothing about classes Y, Z
@@ -376,6 +388,7 @@ NOT legitimate stop conditions (each of these has produced a real failure):
 ## Bridge to neighboring skills
 
 After internalizing this mindset, layer the technique-specific skills:
+
 - `m365-entra-attack` — M365 credential attack chain
 - `mid-engagement-ir-detection` — turning client SOC patches into findings
 - `hunt-sqli` — SQL injection across techniques

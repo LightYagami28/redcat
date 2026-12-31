@@ -41,12 +41,14 @@ $(whoami)
 ### 盲命令注入
 
 Linux:
+
 ```
 sleep 5
 ping -c 5 127.0.0.1
 ```
 
 Windows:
+
 ```
 timeout /t 5
 ping -n 5 127.0.0.1

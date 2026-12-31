@@ -23,7 +23,7 @@ Do not trust a single visible error string. Many services normalize the body but
 For each candidate oracle, test at least three classes:
 
 | Class | Purpose |
-|---|---|
+| --- | --- |
 | Known-valid sample | Baseline success path |
 | Known-invalid same length | Separates crypto failure from parser/routing failure |
 | Random malformed input | Detects generic validation and WAF/error handling |
@@ -45,7 +45,7 @@ Minimum gate: the valid/invalid distributions should remain separable after retr
 ## 4) Oracle class decision
 
 | Signal | Likely class | Next reference |
-|---|---|---|
+| --- | --- | --- |
 | Padding error differs from MAC/decrypt error | CBC padding oracle, PKCS#1 v1.5 oracle | `symmetric-cipher-technique.md`, `rsa-technique.md` |
 | Same body, stable timing delta during compare | Timing oracle, early-exit compare | `prng-oracle-technique.md` |
 | Signature parse errors differ from verification failures | Signature verification oracle | `ecc-technique.md`, `rsa-technique.md` |

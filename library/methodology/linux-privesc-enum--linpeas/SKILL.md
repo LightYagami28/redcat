@@ -39,7 +39,7 @@ sudo bash linpeas.sh
 ## Key Enumeration Areas
 
 | Category | What's Checked | Critical Findings |
-| ---|---|---|
+| --- | --- | --- |
 | **System Info** | Kernel version, distro, architecture, hostname | Unpatched kernel (CVE), old distro |
 | **Users & Groups** | All users, sudoers, groups, sudo access | Overprivileged users, sudo without password |
 | **Network** | Network interfaces, open ports, connections | Listening privileged ports, root services |
@@ -59,7 +59,7 @@ sudo bash linpeas.sh
 ## Core Flags
 
 | Flag | Description |
-| ---|---|
+| --- | --- |
 | `-q` | Quiet mode (only critical findings) |
 | `-P <pass>` | Try supplied password against sudo prompts where relevant |
 | `-s` | Search for passwords in common files |
@@ -157,7 +157,7 @@ Also prioritize lines flagged like `99% PE` or equivalent high-confidence marker
 ## Combining with Other Tools
 
 | Tool | Use Case |
-|---|---|
+| --- | --- |
 | **linux-exploit-suggester** | Map kernel version to CVEs; compare with LinPEAS findings |
 | **mimipenguin** | Dump memory for credentials; use LinPEAS to find process PIDs |
 | **pwncat** | Catch shell + automatic privilege escalation attempt |

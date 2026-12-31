@@ -45,7 +45,6 @@
 2. Upload invalid and valid files to prove enforcement.
 3. Report that execution is blocked and why.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -110,7 +109,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub file-upload 13](./images/github-13.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa36.png
-
 
 ## Source-Specific Files
 

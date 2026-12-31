@@ -64,7 +64,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 GoPhish is an open-source phishing simulation framework used by security teams to conduct authorized phishing awareness campaigns. It provides campaign management, email template creation, landing page cloning, and comprehensive reporting. This skill covers deploying GoPhish, creating realistic phishing scenarios, and analyzing campaign results to measure and improve organizational resilience.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing phishing simulation with gophish
@@ -84,7 +83,6 @@ GoPhish is an open-source phishing simulation framework used by security teams t
 ## Key Concepts
 
 ### GoPhish Architecture
-
 
 - **Admin Panel**: Web UI for campaign management (default port 3333)
 - **Phishing Server**: Serves landing pages and tracks clicks (default port 80/443)
@@ -117,7 +115,6 @@ chmod +x gophish
 
 ### Step 2: Configure Sending Profile
 
-
 - Name: "Internal Mail Server"
 - SMTP From: <awareness-test@yourdomain.com>
 - Host: smtp.yourdomain.com:587
@@ -125,7 +122,6 @@ chmod +x gophish
 - Enable TLS
 
 ### Step 3: Create Email Template
-
 
 - Use realistic scenarios: password reset, IT notification, HR update
 - Include GoPhish tracking pixel: `{{.Tracker}}`
@@ -141,7 +137,6 @@ chmod +x gophish
 
 ### Step 5: Import Users and Launch Campaign
 
-
 - Import CSV with: First Name, Last Name, Email, Position
 - Set campaign schedule (stagger sends to avoid detection)
 - Launch and monitor in real-time
@@ -151,6 +146,7 @@ chmod +x gophish
 Use the automation script to pull campaign data via GoPhish API and generate detailed analytics reports.
 
 ## Tools & Resources
+
 - **GoPhish**: <https://getgophish.com/>
 - **GoPhish API Docs**: <https://docs.getgophish.com/api-documentation/>
 - **GoPhish GitHub**: <https://github.com/gophish/gophish>
@@ -158,7 +154,6 @@ Use the automation script to pull campaign data via GoPhish API and generate det
 - **King Phisher**: <https://github.com/rsmusllp/king-phisher>
 
 ## Validation
-
 
 - Successfully deploy GoPhish and access admin panel
 - Create and send a test phishing email to a test mailbox

@@ -32,6 +32,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 - When you need Claude to stay strictly within program scope.
 
 ## Prerequisites
+
 - Claude Code CLI installed and authenticated
 - A defined bug bounty target with program policy
 - Separate workspace directory per target program
@@ -39,17 +40,19 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## Core Concept: Claude as a Pair Hunter
 
-> **"AI is not your replacement. It is your Pair Hunter — 
+> **"AI is not your replacement. It is your Pair Hunter —
 > it brings determinism (accuracy) and speed."**
 > — Critical Thinking Podcast, Ep. 166
 
 Claude excels at:
+
 - **Deterministic tasks**: Testing every parameter in a 200-param API
 - **Speed**: Fuzzing/enumerating faster than manual testing
 - **Pattern recognition**: Spotting anomalies in large response sets
 - **Documentation**: Auto-generating reports from findings
 
 Claude struggles with:
+
 - **Creative intuition**: "This feels wrong" — that is YOUR job
 - **Out-of-scope judgment**: Without explicit policy, Claude will test everything
 - **Long context retention**: After ~100k tokens, context degrades
@@ -58,11 +61,12 @@ Claude struggles with:
 
 ### Phase 1: Per-Target Context Management
 
-> **"For every target, create a separate folder. Put a .claudemd file in it 
+> **"For every target, create a separate folder. Put a .claudemd file in it
 > with the program's policy and scope."**
 > — Episode 166 [51:20]
 
 **Directory structure:**
+
 ```
 programs/
 ├── example-corp/
@@ -77,6 +81,7 @@ programs/
 ```
 
 **`.claudemd` template:**
+
 ```markdown
 # Target: Example Corp Bug Bounty Program
 
@@ -125,7 +130,7 @@ https://hackerone.com/example-corp
 - IDOR in /api/v1/users/{id} — reported 2025-01, resolved (v2 untested)
 ```
 
-**Why this works:** When you run `claude` from inside `programs/example-corp/`, Claude 
+**Why this works:** When you run `claude` from inside `programs/example-corp/`, Claude
 automatically reads `.claudemd` and constrains itself to the defined scope.
 
 ### Phase 2: Autonomous Overnight Hacking
@@ -134,6 +139,7 @@ automatically reads `.claudemd` and constrains itself to the defined scope.
 > — Episode 166 [40:01]
 
 **The overnight prompt:**
+
 ```
 I am going to sleep. Do not ask me for input or confirmation.
 
@@ -157,8 +163,9 @@ When you finish, write a summary to overnight-report-[date].md with:
 ```
 
 **Key considerations for overnight sessions:**
+
 | Factor | Guidance |
-|--------|----------|
+| -------- | ---------- |
 | Token usage | The session may cost $5-20+ in API tokens for 4 hours |
 | Rate limits | Enforce in your scripts, not just in the prompt |
 | Scope violations | The `.claudemd` scope section is critical safety net |
@@ -167,15 +174,16 @@ When you finish, write a summary to overnight-report-[date].md with:
 
 ### Phase 3: Compaction Avoidance
 
-> **"If you use too many sub-agents (4+), Claude gets stuck in a compacting loop. 
+> **"If you use too many sub-agents (4+), Claude gets stuck in a compacting loop.
 > Keep it to 2-3 sub-agents max."**
 > — Episode 166 [41:11]
 
 **What is compaction?** When Claude's context window fills up, it "compacts" by summarizing older
-conversation turns. If too many sub-agents are running, the compaction process itself fills the 
+conversation turns. If too many sub-agents are running, the compaction process itself fills the
 context, creating a death spiral.
 
 **Rules:**
+
 ```
 ❌ BAD: Spawning 5+ parallel sub-agents
    "Run these 5 separate tasks simultaneously..."
@@ -191,12 +199,14 @@ context, creating a death spiral.
 ```
 
 **Compaction warning signs:**
+
 - Claude starts repeating itself
 - Responses become shorter and lose detail
 - Claude "forgets" earlier findings in the same session
 - Session time between responses increases dramatically
 
 **Mitigation strategies:**
+
 1. **Break long sessions into phases**: Run 1-hour focused sessions instead of 4-hour marathons
 2. **Offload parallelism to scripts**: TypeScript scripts handle concurrency, Claude orchestrates
 3. **Use the funnel**: Write findings to disk immediately (see `bug-bounty-workflow-funnel` skill) so data survives compaction
@@ -205,6 +215,7 @@ context, creating a death spiral.
 ### Phase 4: Effective Prompting Patterns
 
 **Directive prompts (high autonomy):**
+
 ```
 Test all endpoints in api.example.com/v2/ for IDOR vulnerabilities. 
 Use the authenticated tokens from .claudemd. Log findings to findings/.
@@ -212,6 +223,7 @@ Do not stop until all endpoints are tested.
 ```
 
 **Constraint prompts (safety rails):**
+
 ```
 You are ONLY allowed to test the following 3 endpoints:
 - GET /api/v2/users/{id}
@@ -223,6 +235,7 @@ After each test, write the result to notes/idor-test-results.md.
 ```
 
 **Chain prompts (multi-step):**
+
 ```
 Phase 1: Enumerate all JavaScript files on app.example.com. Extract API endpoints, 
          secrets, and interesting variables. Save to notes/js-analysis.md.
@@ -239,7 +252,7 @@ Phase 3: For any confirmed vulnerability from Phase 2, create a full finding
 
 ### Phase 5: Security & Permissions
 
-> **"We use `dangerouslySkipPermissions` — but Claude has NO access to 
+> **"We use `dangerouslySkipPermissions` — but Claude has NO access to
 > 1Password or personal email."**
 > — Episode 166
 
@@ -248,14 +261,14 @@ Claude from asking for confirmation on every file write and network request. How
 you MUST harden the environment:
 
 | ✅ Allow | ❌ Block |
-|----------|---------|
+| ---------- | --------- |
 | Network access to in-scope targets only | Password managers (1Password, Bitwarden) |
 | Write to findings/notes/leads directories | Personal email clients |
 | Execute scripts in the target workspace | SSH keys to production systems |
 | Read source code directories | Cloud provider admin CLIs |
 
 **Best practice:** Run Claude in a sandboxed VPS user account with restricted
-network access (firewall to scope IPs only). See the `remote-hunting-workflow` 
+network access (firewall to scope IPs only). See the `remote-hunting-workflow`
 skill for full VPS setup, Discord bot, and tmux multi-target configurations.
 
 ## Decision Point 🔀
@@ -281,7 +294,7 @@ flowchart TD
 ## Anti-Patterns
 
 | Anti-Pattern | Consequence | Fix |
-|--|--|--|
+| -- | -- | -- |
 | No `.claudemd` file | Claude tests out-of-scope targets → policy violation → ban | Always create scope file first |
 | 5+ sub-agents at once | Compaction death spiral, lost context | Max 2-3 sub-agents; offload to scripts |
 | No rate limiting | Target's WAF blocks you; program bans your account | Enforce in scripts + prompt |
@@ -317,6 +330,7 @@ Scope Violations: ❌ None
 
 > **IMPORTANT**: The instructions above are a STARTING POINT, not a boundary.
 > You are expected to go beyond these steps:
+>
 > - Develop your own prompting patterns for specific vulnerability classes.
 > - Create meta-skills that orchestrate other skills in sequence.
 > - Build monitoring scripts that alert you when Claude finds something critical overnight.
@@ -325,17 +339,20 @@ Scope Violations: ❌ None
 > **Think like an attacker. Adapt. Improvise.**
 
 ## 🔵 Blue Team
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Source Video: [Building Claude Skills as a Bug Bounty Hunter — Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [40:01, 41:11, 51:20]
 - Claude Code CLI Docs: [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)
 - HackerOne Program Policies: [https://docs.hackerone.com/](https://docs.hackerone.com/)

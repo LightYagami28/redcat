@@ -82,7 +82,7 @@ Success = `errorCode: 0`. Account is now fully registered and logged in.
 ## Error Code Reference
 
 | Code | Name | Meaning | Action |
-|------|------|---------|--------|
+| ------ | ------ | --------- | -------- |
 | `0` | OK | Success | Proceed |
 | `206001` | Account Pending Registration | Registration started but never finalized | Login? Extract regToken and call `finalizeRegistration` |
 | `206002` | Account Pending Verification | Email sent, user hasn't clicked link | Wait for email, or call `resendVerificationCode` |

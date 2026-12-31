@@ -49,7 +49,7 @@ Patched in macOS Ventura. Fix: Gatekeeper evaluates downloads regardless of ACL 
 macOS/iOS use DER-encoded entitlements (ASN.1 X.690) to control kernel APIs. `libCoreEntitlements` implements three independent DER traversal functions that disagree on whether to use declared sequence length to bound traversal:
 
 | Function | Used By | Respects Sequence Length? |
-| ---|---|---|
+| --- | --- | --- |
 | `recursivelyValidateEntitlements` | CEValidate — pre-load order/structure check | No — ignores it |
 | `der_vm_iterate` | CEContextIsSubset — provisioning profile match | Yes — correct |
 | `der_vm_execute_nocopy` | CEContextQuery — kernel runtime lookup | No — ignores it |

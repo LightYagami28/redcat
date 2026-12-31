@@ -12,6 +12,7 @@ User password
 ```
 
 **MasterKey GUID locations:**
+
 ```
 User MasterKeys:   C:\Users\<user>\AppData\Roaming\Microsoft\Protect\<SID>\
 System MasterKeys: C:\Windows\System32\Microsoft\Protect\S-1-5-18\User\
@@ -165,6 +166,7 @@ done
 ## Protected Users Group + Credential Guard Behavior
 
 **Protected Users** security group (Windows 2012R2+):
+
 - No NTLM, CredSSP, WDigest — Kerberos only
 - No delegation
 - No cached credentials on disk
@@ -178,6 +180,7 @@ MATCH (u:User)-[:MemberOf]->(g:Group {name:"PROTECTED USERS@CORP.LOCAL"}) RETURN
 ```
 
 **Windows Defender Credential Guard** (Hyper-V isolated LSASS):
+
 - NTLM hashes + Kerberos keys stored in VSM (Virtual Secure Mode)
 - `sekurlsa::logonpasswords` returns empty NTLM/Kerberos fields
 - Kerberos TGTs still accessible via `sekurlsa::tickets` (they're in LSA, not VSM)
@@ -278,7 +281,7 @@ pypykatz lsa minidump lsass.dmp | grep NT | awk '{print $2}'
 ## Detection: EDR Signatures and Evasion Notes
 
 | Technique | Detection Vector | Evasion |
-|-----------|-----------------|---------|
+| ----------- | ----------------- | --------- |
 | `sekurlsa::logonpasswords` | LSASS read access (handle), strings in binary | BOF/in-memory, obfuscated strings |
 | DCSync | Event 4662, replication privilege abuse | Limit to single user: `/user:krbtgt` |
 | Ticket forging | Event 4769 (TGS with RC4 for DA) | Use AES256 tickets (no RC4 anomaly) |
@@ -288,6 +291,7 @@ pypykatz lsa minidump lsass.dmp | grep NT | awk '{print $2}'
 | comsvcs MiniDump | Sysmon Event 10 (LSASS access by rundll32) | Use nanodump fork mode instead |
 
 **Golden Ticket detection:**
+
 - Event 4769 with non-existent account name or service
 - TGT lifetime exceeds domain maximum
 - Use realistic values: `/startoffset:0 /endin:600 /renewmax:10080`

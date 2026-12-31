@@ -44,7 +44,6 @@ nist_csf:
 
 Active Directory (AD) compromise investigation is a critical incident response capability that focuses on identifying how attackers gained access to domain services, what persistence mechanisms they established, and the scope of credential compromise. Since 88% of breaches involve compromised credentials (Verizon 2025 DBIR), AD is the primary target for enterprise-wide attacks. Investigators must analyze NTDS.dit database integrity, Kerberos ticket-granting activity, Group Policy modifications, replication metadata, and privileged group membership changes to reconstruct the attack chain and determine full compromise scope.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing active directory compromise investigation
@@ -66,6 +65,7 @@ Active Directory (AD) compromise investigation is a critical incident response c
 The NTDS.dit file is the core Active Directory credential database containing all password hashes for domain accounts. Attackers commonly exfiltrate this file using tools like ntdsutil, secretsdump.py, or DCSync attacks via Mimikatz.
 
 **Detection indicators:**
+
 - Event ID 4662: Access to directory service objects with replication permissions
 - Event ID 4742: Computer account modifications on domain controllers
 - Volume Shadow Copy creation on domain controllers (Event ID 8222)
@@ -75,17 +75,20 @@ The NTDS.dit file is the core Active Directory credential database containing al
 ### 2. Kerberos Attack Detection
 
 **Golden Ticket indicators:**
+
 - TGT tickets with abnormally long lifetimes (default is 10 hours)
 - Event ID 4769 with encryption type 0x17 (RC4) instead of AES
 - TGT issued without corresponding Event ID 4768 (AS-REQ)
 - Kerberos tickets referencing non-existent or disabled accounts
 
 **Silver Ticket indicators:**
+
 - Service tickets without corresponding TGT requests
 - Event ID 4769 with unusual service names
 - Tickets with forged PAC data
 
 **Kerberoasting indicators:**
+
 - High volume of Event ID 4769 for service accounts
 - RC4 encryption requests for accounts that support AES
 - Requests from workstations not normally accessing those services
@@ -101,6 +104,7 @@ The NTDS.dit file is the core Active Directory credential database containing al
 ### 4. Privileged Group Enumeration
 
 Track modifications to these critical groups:
+
 - Domain Admins, Enterprise Admins, Schema Admins
 - Account Operators, Backup Operators
 - DnsAdmins (can execute arbitrary DLLs on DCs)
@@ -117,6 +121,7 @@ Track modifications to these critical groups:
 ## Investigation Methodology
 
 ### Phase 1: Scoping and Evidence Collection
+
 ```
 1. Identify potentially compromised domain controllers
 2. Collect Security, System, Directory Service event logs
@@ -128,6 +133,7 @@ Track modifications to these critical groups:
 ```
 
 ### Phase 2: Authentication Log Analysis
+
 ```
 1. Parse Event ID 4624/4625 for logon patterns
 2. Identify pass-the-hash indicators (Event ID 4624 Type 3 with NTLM)
@@ -138,6 +144,7 @@ Track modifications to these critical groups:
 ```
 
 ### Phase 3: Persistence and Backdoor Detection
+
 ```
 1. Enumerate AdminSDHolder ACL modifications
 2. Check for SID History abuse on accounts
@@ -149,6 +156,7 @@ Track modifications to these critical groups:
 ```
 
 ### Phase 4: Remediation Planning
+
 ```
 1. Double-rotate krbtgt password (wait replication between rotations)
 2. Reset all compromised account passwords
@@ -162,7 +170,7 @@ Track modifications to these critical groups:
 ## Critical Event IDs for AD Investigation
 
 | Event ID | Source | Description |
-|----------|--------|-------------|
+| ---------- | -------- | ------------- |
 | 4624 | Security | Successful logon |
 | 4625 | Security | Failed logon |
 | 4648 | Security | Explicit credential logon |
@@ -181,7 +189,7 @@ Track modifications to these critical groups:
 ## Tools for AD Investigation
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | **BloodHound** | Attack path mapping and privilege escalation analysis |
 | **Pingcastle** | AD security assessment and risk scoring |
 | **Purple Knight** | AD vulnerability scanning by Semperis |
@@ -194,7 +202,7 @@ Track modifications to these critical groups:
 ## MITRE ATT&CK Mapping
 
 | Technique | ID | Relevance |
-|-----------|----|-----------|
+| ----------- | ---- | ----------- |
 | DCSync | T1003.006 | NTDS.dit credential extraction |
 | Golden Ticket | T1558.001 | Kerberos TGT forgery |
 | Silver Ticket | T1558.002 | Service ticket forgery |

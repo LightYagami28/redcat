@@ -16,7 +16,7 @@ on the chosen relay.
 Targets gate by country OR IP reputation in several distinguishable ways:
 
 | Signal | Mechanism | Detection | Domain |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | HTTP 451 | Explicit "Unavailable For Legal Reasons" status | Status code obvious | Geo |
 | 403 + country header | Cloudflare `CF-IPCountry`, AWS Geo, custom WAF | `curl -I` shows country header on block | Geo |
 | Silent 404 / blank page | Origin routes by country but masks the block | Test from known-good country, diff response | Geo |
@@ -32,11 +32,13 @@ Targets gate by country OR IP reputation in several distinguishable ways:
 ## When to use ip-change
 
 **Geo-bypass:**
+
 - Target is country-discriminating (any geo signal above)
 - Single, sustained hunting session from one geography
 - Need a specific exit country (Mullvad relay countries, not limited to cloud regions)
 
 **Reputation reset:**
+
 - Egress IP landed on a low-reputation pool — multiple in-scope targets WAF-block on first contact (cloud-provider IP block was previously abused, not target-specific behavior)
 - Mid-hunt reputation degradation — target started 200, transitioned to WAF block without correlated rate-limit signals (429)
 - Need residential-looking ASN to escape datacenter-IP denylists (some Mullvad relays sit behind residential ISPs — see `mullvad-techniques.md` provider notes)
@@ -49,7 +51,7 @@ Targets gate by country OR IP reputation in several distinguishable ways:
 ## Distinguishing reputation from rate-limit (critical decision branch)
 
 | Test | Rate-limit response | Reputation response |
-|---|---|---|
+| --- | --- | --- |
 | First-ever request from this IP | 200 (no history) | Block (preexisting denylist hit) |
 | Wait 60s then resend `GET /robots.txt` | 200 (window expired) | Same block (no time-based decay) |
 | `Retry-After` header present | Often yes | Rarely |
@@ -74,8 +76,8 @@ Reputation → use `ip-change`. Geo → use `ip-change` with specific country. R
 
 ```
 Country (cc)
-	City (city-code) @ lat°N, lon°W
-		hostname-format (ipv4, ipv6) - hosted by Provider (rented|owned)
+ City (city-code) @ lat°N, lon°W
+  hostname-format (ipv4, ipv6) - hosted by Provider (rented|owned)
 ```
 
 - Country headers: column-0, 2-letter ISO in parens

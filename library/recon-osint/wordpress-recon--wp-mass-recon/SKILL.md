@@ -55,7 +55,7 @@ Or run the 4-phase pipeline manually using the commands in Procedure.
 ## Quick Reference
 
 | Check | Command | Positive Signal |
-| -------|---------|-----------------|
+| ------- | --------- | ----------------- |
 | WP detection | `curl -skI "https://TARGET/wp-login.php"` | HTTP 200/301/302 |
 | User enum | `curl --max-time 30 --connect-timeout 10 -sk "https://TARGET/wp-json/wp/v2/users"` | JSON with `id`, `name`, `slug` |
 | CORS | `curl -skI "https://TARGET/wp-json/wp/v2/users" -H "Origin: https://evil.com"` | `Access-Control-Allow-Credentials: true` |
@@ -253,7 +253,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
 ## Real-World Results (from 600+ US targets)
 
 | Finding | Frequency | Best Sector |
-| ---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | WP user enumeration | ~9% (55/600) | Landscaping, Law Firms |
 | Sensitive files (3+) | ~7% (41 sites) | Auto Body, Window Cleaning |
 | CORS credential reflection | ~3.3% (20+ sites) | Law Firms, Real Estate |

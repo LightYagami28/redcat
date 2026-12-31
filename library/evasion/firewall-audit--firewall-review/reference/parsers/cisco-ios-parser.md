@@ -9,9 +9,11 @@ description: Parse Cisco IOS / IOS-XE `show running-config` output into Normaliz
 **Version pin:** `cisco-ios:0.1.0`
 
 ## When this skill fires
+
 The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requisites/cisco-ios/` contains `ip access-list {standard|extended} <name>` or legacy numbered `access-list <n>` lines AND at least one `ip access-group <name> {in|out}` binding under an interface.
 
 ## Inputs it accepts
+
 - `show running-config` full dump (preferred)
 - `show running-config | section access-list` + `show running-config | section interface` combined
 - IOS 15.x, IOS-XE 16.x/17.x router and L3-switch exports
@@ -24,12 +26,15 @@ The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requis
 - VRF-aware ACLs are flagged on `raw.vrf` but composite VRF analysis is deferred.
 
 ## Normalized schema it emits
+
 See `fwrr.schema.NormalizedRule`. Rule IDs have the form `ios-<iface>:<acl-name>:<seq>` where `<iface>` is the interface binding and `<seq>` is the ACL sequence number (or synthesized if absent).
 
 ## Failure modes
+
 - `UnsupportedFormatError` when no ACL definitions or no `ip access-group` bindings are present.
 - Raw IOS text preserved on `raw` attribute of every rule — citation-verifier uses this for the audit-grade evidence trail.
 
 ## v0.2 / v0.3 plans
+
 - v0.2: object-group (IOS 12.4T+) expansion parity with Cisco ASA.
 - v0.3: reflexive / established / zone-based firewall (ZBF) rule-map expansion.

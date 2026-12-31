@@ -1,6 +1,6 @@
 # Ax Scan Modules
 
-Source: https://ax.attacksurge.com/fundamentals/scans/modules
+Source: <https://ax.attacksurge.com/fundamentals/scans/modules>
 
 A **module** tells `ax scan` how to run one tool across the fleet. Modules are JSON
 files in **`~/.axiom/modules/`** containing the bash command(s) to execute. You select
@@ -24,7 +24,7 @@ ax scan --list
 ## Runtime placeholder variables
 
 | Placeholder | Meaning | Supplied via |
-|-------------|---------|--------------|
+| ------------- | --------- | -------------- |
 | `_wordlist_` | wordlist path on the instance | `-w`, `-wL`, `-wD` |
 | `_config_` | config file path | `--remote-config`, `--local-config` |
 | `_folder_` | folder path | remote/local folder options |
@@ -38,7 +38,7 @@ These wrap standard recon/scan tools. Exact inventory depends on the image baked
 `ax build`; run `ax scan --list` to see what's actually installed.
 
 | Module | Tool | Typical use |
-|--------|------|-------------|
+| -------- | ------ | ------------- |
 | `subfinder` | subfinder | passive subdomain enum |
 | `puredns-bruteforce` | puredns | DNS brute-force, split **targets** across fleet (horizontal) |
 | `puredns-single` | puredns | DNS brute-force, split **wordlist** across fleet (vertical) |

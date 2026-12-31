@@ -3,7 +3,7 @@
 ## Overview
 
 | Encoder | Self-modifying | Output type | EDR signal |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | ADFL | Yes | W+X page required | Medium — decoder stub pattern |
 | XorMeta | Yes (W+X) | W+X page required | Low — random registers |
 | Morph | No | Directly RX-executable | Very low — no stub, no W+X |
@@ -59,7 +59,6 @@ Stub size: 29 bytes. Poly-morph the stub before use to avoid byte-level detectio
 
 ### Key properties
 
-
 - Per-build random register assignment (decoder uses different regs each time)
 - Instruction equivalence substitutions per build
 - Variable-length key (multi-byte)
@@ -79,6 +78,7 @@ JZ  target      -> JE target        (alias — same encoding)
 ### Junk instruction insertion
 
 Insert dead code that does not affect decoder registers:
+
 ```nasm
 PUSH RAX ; POP RAX          (clobbers flags — only safe between flag-using instructions)
 MOV R10, R10                (no-op)
@@ -90,7 +90,6 @@ LEA R11, [RSP]              (no flag effect, no useful side-effect)
 ## 3. Morph — RX-Compatible Instruction Rewriter
 
 ### Design contract
-
 
 - **No decoder stub** — output is directly executable as RX
 - **No W+X** — safe to place in non-writable memory
@@ -149,6 +148,7 @@ Targets: `MOV reg, imm64` (10 bytes, REX.W) and `MOV reg, imm32` (5 bytes).
 
 Strategy — work **backwards** from target value, undo random ADD/SUB/XOR operations,
 then emit the resulting chain forward:
+
 ```
 original:  MOV RAX, 0xDEADBEEF
 morphed:   PUSHFQ
@@ -173,7 +173,7 @@ Chain length: 3–5 ops for imm64; 2–4 ops for imm32. Chosen uniformly at rand
 #### B. Equivalence Swap — `morphEquiv()`
 
 | Pattern detected | Possible output (random) | Flag contract |
-| ---|---|---|
+| --- | --- | --- |
 | `XOR r, r` (mod=11 self-XOR) | `XOR r, r` \| `SUB r, r` | ZF=1, CF=0, OF=0, SF=0, PF=1 — identical |
 | `SUB r, r` (mod=11 self-SUB) | `XOR r, r` \| `SUB r, r` | same |
 | `NOP` (0x90) | multi-byte NOP (2/3/4-byte) | no flag effect |
@@ -193,11 +193,13 @@ operand is destination. Toggling it + swapping `reg`↔`r/m` in ModRM + swapping
 produces a **different byte sequence** for the same instruction.
 
 Pairs (both directions):
+
 ```
 ADD(01↔03)  OR(09↔0B)   ADC(11↔13)  SBB(19↔1B)
 AND(21↔23)  SUB(29↔2B)  XOR(31↔33)  CMP(39↔3B)
 MOV(89↔8B)
 ```
+
 Only applied to `mod=11` (register-register) encodings; size-preserving.
 `TEST (85)`: commutative — swap `reg`↔`r/m` in ModRM (`reg` field is read-only in TEST).
 
@@ -208,7 +210,7 @@ Only applied to `mod=11` (register-register) encodings; size-preserving.
 **Only** Intel-recommended multi-byte NOP encodings are safe:
 
 | Bytes | Encoding |
-| ---|---|
+| --- | --- |
 | 1 | `90` (NOP) |
 | 2 | `66 90` |
 | 3 | `0F 1F 00` |
@@ -242,6 +244,7 @@ The engine runs up to **5 stabilization passes** until no new widenings occur.
 #### F. Prolog / Epilog Dead Zones
 
 The final output wraps the morphed core:
+
 ```
 [JMP rel32]  [dead zone: 32–256 random bytes]  [morphed shellcode]  [dead trailer: 16–64 bytes]
 ```
@@ -257,6 +260,7 @@ The final output wraps the morphed core:
 ```
 a XOR b  =  (a + b) - 2*(a AND b)
 ```
+
 Replaces XOR with add/subtract/and — breaks single-instruction pattern scanners.
 
 ### Extended form (with rotation layer)
@@ -339,6 +343,7 @@ per build — producing a unique byte sequence without changing decoder semantic
 
 Insert dead branches whose condition is always true or always false but is hard for a static
 analyzer to resolve:
+
 ```nasm
 ; Opaque predicate: x*(x+1) always even → bit 0 always 0
     mov  eax, SOME_REG
@@ -349,6 +354,7 @@ analyzer to resolve:
 never_taken:
     ; garbage bytes (never reached)
 ```
+
 Used to insert unreachable code blocks that look real to pattern scanners.
 
 ---
@@ -357,6 +363,7 @@ Used to insert unreachable code blocks that look real to pattern scanners.
 
 For instructions like `CMP [mem+SIB], imm32`, extract the immediate into a temp register
 via arithmetic chain, then use the register-form of the instruction:
+
 ```nasm
 ; original: CMP [EDX+ESI*4+0x50], -0x12
 ; morphed:
@@ -368,6 +375,7 @@ via arithmetic chain, then use the register-form of the instruction:
     CMP  [EDX+ESI*4+0x50], EAX   ; same semantics, opcode changed (imm → reg form)
     POP  EAX
 ```
+
 Opcode re-encoding: `83 /7 imm8` → `38 /r` or `3B /r` (CMP with reg source).
 Requires a scratch register that can be saved/restored around the site.
 
@@ -394,7 +402,7 @@ is not depended upon by a downstream consumer — requires simple liveness analy
 Common table entries for x86-64:
 
 | Original | Substitute | Condition |
-|---|---|---|
+| --- | --- | --- |
 | `INC reg` | `ADD reg, 1` | CF not live after |
 | `DEC reg` | `SUB reg, 1` | CF not live after |
 | `MOV reg, 0` | `XOR reg, reg` | flags not live before |

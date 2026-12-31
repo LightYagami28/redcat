@@ -29,7 +29,7 @@ Monitors outgoing requests for expired or missing authentication tokens and auto
 ## Configuration reference
 
 | Field | Type | Default | Description |
-| -------|------|---------|-------------|
+| ------- | ------ | --------- | ------------- |
 | `authType` | string | `'bearer'` | Auth mechanism: `'bearer'`, `'cookie'`, or `'custom-header'` |
 | `customHeaderName` | string | `'X-Auth-Token'` | Header name when `authType` is `'custom-header'` |
 | `cookieName` | string | `'session_id'` | Cookie name when `authType` is `'cookie'` |

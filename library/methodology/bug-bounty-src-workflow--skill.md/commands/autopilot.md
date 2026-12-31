@@ -23,6 +23,7 @@ testing multiple targets in one session causes cross-contamination where finding
 and tech stack assumptions from target A bleed into target B.
 
 Best practice:
+
 ```bash
 # Terminal 1: target A
 claude  →  /autopilot targetA.com
@@ -37,6 +38,7 @@ each target switch to reload the correct context.
 ## Token Optimization
 
 Use `--quick` for faster, lower-cost scans (skips deep fuzzing and extended nuclei templates):
+
 ```
 /autopilot target.com --quick    # ~40% fewer tokens, covers main attack surface
 /hunt target.com --vuln-class idor   # single bug class — lowest token use
@@ -77,7 +79,7 @@ without losing findings.
 ## Checkpoint Modes
 
 | Mode | When it stops | Best for |
-| ---|---|---|
+| --- | --- | --- |
 | `--paranoid` | Every finding + partial signal | New targets, learning the surface |
 | `--normal` | After validation batch | Systematic coverage |
 | `--yolo` | After full surface exhausted | Familiar targets, experienced hunters |

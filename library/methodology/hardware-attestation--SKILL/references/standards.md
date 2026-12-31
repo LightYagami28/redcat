@@ -3,7 +3,7 @@
 ## MITRE ATT&CK
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | T1542 | Pre-OS Boot | Measured boot detects the pre-OS tampering this technique relies on. |
 | T1542.001 | Pre-OS Boot: System Firmware | PCR 0–7 drift reveals unauthorized firmware modification. |
 | T1542.003 | Pre-OS Boot: Bootkit | Bootloader/kernel measurements (PCR 8–10) expose bootkit changes. |

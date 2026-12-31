@@ -4,9 +4,8 @@
 
 ### Four Core Features
 
-
 | Feature | Description | Attribution Value |
-| ---------|-------------|-------------------|
+| --------- | ------------- | ------------------- |
 | Adversary | Threat actor identity | Direct attribution |
 | Capability | Malware, exploits, tools | Indirect - shared tooling |
 | Infrastructure | C2, domains, IPs | Strong - operational overlap |
@@ -36,9 +35,8 @@ Language (Russian)     |   ++    |   ++    |     -     |    N
 
 ### Scoring
 
-
 | Symbol | Meaning | Weight |
-| --------|---------|--------|
+| -------- | --------- | -------- |
 | `++` | Strongly consistent | +2 |
 | `+` | Consistent | +1 |
 | `N` | Neutral | 0 |
@@ -89,7 +87,7 @@ curl -H "x-apikey: KEY" \
 ## Confidence Assessment Framework
 
 | Level | Score Range | Criteria |
-| -------|------------|---------|
+| ------- | ------------ | --------- |
 | HIGH | 0.8-1.0 | Multiple independent evidence types converge |
 | MEDIUM | 0.5-0.8 | Significant evidence with some gaps |
 | LOW | 0.2-0.5 | Limited evidence, alternative hypotheses remain |

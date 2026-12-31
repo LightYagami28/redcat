@@ -7,7 +7,6 @@ description: "Evil Twin / KARMA / Mana access point methodology — rogue AP con
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Stand up an AP that looks like (or is more attractive than) the legitimate target. Clients associate, you become their gateway, you intercept everything. The classic "captive portal at the airport" attack pattern, scaled to whatever the engagement requires.
 
 ## Quick Workflow
@@ -23,7 +22,7 @@ Stand up an AP that looks like (or is more attractive than) the legitimate targe
 ## Variants
 
 | Variant | Mechanic | Use Case |
-| ---|---|---|
+| --- | --- | --- |
 | **Evil Twin** | Same ESSID + BSSID as legit AP | Open or PSK-known networks (ISP cafe Wi-Fi, public guest) |
 | **KARMA** | Respond "yes" to every probe request | Clients with broad PNLs (most older devices) |
 | **Mana** | Respond selectively to probes per-client | KARMA-aware MAC randomization defenses |
@@ -179,7 +178,7 @@ hcxdumptool -i wlan0mon --enable_status=15 --rds=2
 ## Detection Considerations
 
 | Defender Signal | Mitigation by Attacker |
-| ---|---|
+| --- | --- |
 | Rogue AP detection (BSSID not in WIPS allow-list) | Match real BSSID exactly + suppress own AP advertisement |
 | KARMA pattern (single AP responding to many ESSIDs) | Use Mana mode |
 | RSSI delta (your AP closer than legit) | Run from a distance, lower TX power |

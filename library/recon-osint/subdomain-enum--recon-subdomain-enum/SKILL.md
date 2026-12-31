@@ -136,12 +136,14 @@ puredns resolve subs_perm_candidates.txt -r resolvers_valid.txt -w subs_perm.txt
 ```
 
 ### altdns (classic, slower but well-known)
+
 ```bash
 altdns -i subs_seed.txt -o subs_altdns.txt \
        -w /usr/share/seclists/Discovery/DNS/altdns-words.txt -r -s subs_altdns_resolved.txt
 ```
 
 ### dnsgen
+
 ```bash
 cat subs_seed.txt | dnsgen - > subs_dnsgen_candidates.txt
 puredns resolve subs_dnsgen_candidates.txt -r resolvers_valid.txt -w subs_dnsgen.txt
@@ -208,7 +210,7 @@ A confirmed takeover is a finding by itself; combined with cookie scope on the p
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-| -----------|-----------|
+| ----------- | ----------- |
 | Gather Victim Network Information: DNS | T1590.002 |
 | Search Open Technical Databases: DNS/Passive DNS | T1596.001 |
 | Search Open Websites/Domains | T1593 |

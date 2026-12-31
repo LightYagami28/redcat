@@ -31,11 +31,13 @@ Analyze TLS certificates to extract issuer information, Subject Alternative Name
 Connect to server and extract certificate details.
 
 **Command:**
+
 ```bash
 echo | openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null | openssl x509 -noout -text
 ```
 
 **Fields to Extract:**
+
 - Subject (CN, O, OU)
 - Issuer (CN, O)
 - Validity (Not Before, Not After)
@@ -48,6 +50,7 @@ echo | openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null |
 Identify certificate authority and infer hosting/security practices.
 
 **Issuer Detection Patterns:**
+
 ```json
 {
   "Let's Encrypt": {
@@ -96,6 +99,7 @@ Identify certificate authority and infer hosting/security practices.
 Parse Subject Alternative Names from certificate.
 
 **Command:**
+
 ```bash
 echo | openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null | \
   openssl x509 -noout -ext subjectAltName
@@ -113,6 +117,7 @@ echo | openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null |
 Test TLS protocol and cipher support.
 
 **Command:**
+
 ```bash
 # Check TLS versions
 nmap --script ssl-enum-ciphers -p 443 {domain}
@@ -122,6 +127,7 @@ openssl s_client -connect {domain}:443 -tls1_3
 ```
 
 **Protocol Analysis:**
+
 ```json
 {
   "TLS 1.3 only": {"indicates": ["Modern security", "Recent deployment"]},
@@ -139,6 +145,7 @@ Generate JARM fingerprint for server identification.
 JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello packets and fingerprints the server's responses.
 
 **Known JARM Fingerprints:**
+
 ```json
 {
   "29d29d15d29d29d00042d42d000000cd19c7d2c21d91e77fcb9e7a8d6d1d8c": "Cloudflare",
@@ -223,7 +230,7 @@ JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello pac
 ## Technology Signals from Certificates
 
 | Signal | Indicates | Confidence |
-| --------|-----------|------------|
+| -------- | ----------- | ------------ |
 | Amazon issuer | AWS infrastructure | 95% |
 | Cloudflare issuer | Cloudflare proxy | 95% |
 | GTS issuer | Google Cloud | 90% |

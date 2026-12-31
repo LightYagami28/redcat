@@ -5,21 +5,25 @@
 **Scenario**: You captured an unknown digital signal and need to identify the protocol.
 
 ### Step 1: Get an overview
+
 ```bash
 python3 skills/logicmso/analyze_protocol.py capture.bin
 ```
 
 ### Step 2: Look at timing distribution
+
 ```bash
 python3 skills/logicmso/analyze_protocol.py capture.bin --histogram --clusters
 ```
 
 ### Step 3: Examine raw transitions
+
 ```bash
 python3 skills/logicmso/analyze_protocol.py capture.bin --raw -n 50
 ```
 
 ### Step 4: Export for external analysis
+
 ```bash
 python3 skills/logicmso/analyze_protocol.py capture.bin --export transitions.csv
 ```
@@ -31,7 +35,9 @@ python3 skills/logicmso/analyze_protocol.py capture.bin --export transitions.csv
 **Scenario**: You suspect the signal is UART but need to determine the baud rate.
 
 ### Identifying UART
+
 Look for these characteristics:
+
 - Signal idles HIGH
 - Consistent bit periods
 - Durations are multiples of the bit period
@@ -41,6 +47,7 @@ python3 skills/logicmso/analyze_protocol.py uart_capture.bin --clusters
 ```
 
 If the analyzer suggests UART with a specific baud rate:
+
 ```
 Protocol Guesses
 ----------------------------------------
@@ -49,6 +56,7 @@ Protocol Guesses
 ```
 
 ### Manual UART Decoding (Python)
+
 ```python
 from saleae.mso_api.binary_files import read_file
 import numpy as np
@@ -81,6 +89,7 @@ def decode_uart_byte(start_time, times, bit_period):
 **Scenario**: Multi-channel SPI capture with clock and data lines.
 
 ### Identifying SPI signals
+
 - Look for a regular clock signal (SCLK)
 - CS (chip select) goes LOW during transaction
 - Data sampled on clock edges
@@ -125,6 +134,7 @@ print("SPI data:", bytes(bytes_out))
 **Scenario**: Captured I2C SDA and SCL lines.
 
 ### Identifying I2C
+
 - Both lines idle HIGH
 - START: SDA falls while SCL is HIGH
 - STOP: SDA rises while SCL is HIGH
@@ -164,6 +174,7 @@ print(f"Found {len(starts)} I2C START conditions")
 **Scenario**: Single-wire protocol (e.g., DS18B20 temperature sensor).
 
 ### Identifying 1-Wire
+
 - Single signal, idles HIGH
 - Reset pulse: ~480us LOW
 - Presence pulse: ~60-240us LOW response
@@ -200,6 +211,7 @@ for d in low_durations:
 ## Python API Quick Reference
 
 ### Load and inspect a capture
+
 ```python
 from saleae.mso_api.binary_files import read_file
 from pathlib import Path
@@ -228,6 +240,7 @@ else:  # Starts HIGH
 ```
 
 ### Find unique timing values
+
 ```python
 # Round to nearest 10us and find unique values
 unique_high = sorted(set(round(d, -1) for d in high_durations))
@@ -238,6 +251,7 @@ print(f"LOW gap values: {unique_low}")
 ```
 
 ### Get signal state at a specific time
+
 ```python
 def get_state_at_time(times, initial_state, t):
     """Return signal state (0 or 1) at time t."""

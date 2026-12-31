@@ -14,6 +14,7 @@ Common cryptographic secret patterns in Android CTF challenges and how to extrac
 - Encrypted byte array or Base64 string in the same class
 
 **Extraction:**
+
 ```bash
 # From unzipped APK:
 strings classes.dex | grep -E "^[A-Za-z0-9!@#$%^&*]{8,32}$" | head -20
@@ -22,6 +23,7 @@ grep -r "SecretKeySpec\|\"AES" jadx_out/ -A3 | head -40
 ```
 
 **Decrypt — AES ECB:**
+
 ```python
 from Crypto.Cipher import AES
 import base64
@@ -39,6 +41,7 @@ print(pt.decode())
 ```
 
 **Decrypt — AES CBC:**
+
 ```python
 from Crypto.Cipher import AES
 import base64

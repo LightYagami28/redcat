@@ -10,7 +10,7 @@ Every claim in skycenter traces to a source. This registry provides:
 ## Confidence Levels
 
 | Level | Definition | Requirement |
-| ---|---|---|
+| --- | --- | --- |
 | **Verified** | Official vendor documentation, patched CVE with advisory, or independently confirmed incident | Official source OR (research + independent confirmation) — minimum 2 strong sources |
 | **Research** | Published security research, vendor-acknowledged but single-source | Single research org finding, OR multiple community sources corroborating |
 | **Community** | Community-documented techniques, single researcher writeup | Single community source without independent validation |
@@ -24,7 +24,7 @@ Verified requires either official documentation alone OR official + independent 
 Not all sources carry equal authority. When sources conflict, higher tier wins:
 
 | Tier | Sources | Weight |
-|---|---|---|
+| --- | --- | --- |
 | **Tier 1 — Vendor** | AWS/GCP/Azure official docs, MSRC, Google Security Bulletins, NVD CVEs | Authoritative. If vendor says it's fixed, it's fixed (for new deployments). |
 | **Tier 2 — Top Research** | Wiz, Datadog, Tenable, Rhino Security, SpecterOps, Unit 42, Mandiant, Orca, CyberArk, Semperis | High trust. Findings typically vendor-confirmed. POC code usually available. |
 | **Tier 3 — Research** | NetSPI, Bishop Fox, Praetorian, Mitiga, Red Canary, Vectra AI, XM Cyber, Hunters | Solid research. May lack vendor confirmation for "working as intended" findings. |
@@ -37,7 +37,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## Validation Types
 
 | Type | Definition |
-| ---|---|
+| --- | --- |
 | **Real-world observed** | Documented in actual breach / incident report |
 | **Vendor-confirmed** | Vendor acknowledged and patched (CVE, security bulletin) |
 | **Lab-validated** | Reproduced in controlled environment (research lab, CTF, POC) |
@@ -49,7 +49,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## AWS Sources
 
 | ID | Source | Type | Confidence | Validation | Covers |
-| ---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | SR-A01 | AWS IAM Documentation | Official | Verified | Vendor docs | IAM permissions, PassRole, trust policies, SCPs, RCPs |
 | SR-A02 | Rhino Security Labs — AWS IAM Privesc (Spencer Gietzen, 2020) | Research | Research | Lab-validated, Tool-implemented (Pacu) | Paths 1-22 (original IAM privesc research) |
 | SR-A03 | HackingThe.Cloud (Nick Frichette) | Community | Community | Lab-validated | Paths 43-48 (GitLab OIDC, whoAMI, Cognito, Roles Anywhere) |
@@ -73,7 +73,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## Azure Sources
 
 | ID | Source | Type | Confidence | Validation | Covers |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | SR-B01 | Microsoft MSRC / Entra ID Documentation | Official | Verified | Vendor docs | RBAC, PIM, Conditional Access, Entra ID |
 | SR-B02 | SpecterOps — Azure SP Abuse | Research | Research | Lab-validated, Tool-implemented (AzureHound) | Service Principal escalation chains |
 | SR-B03 | Semperis — UnOAuthorized (Black Hat 2024) | Research | Research | Vendor-confirmed | First-party app exploitation |
@@ -90,7 +90,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## GCP Sources
 
 | ID | Source | Type | Confidence | Validation | Covers |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | SR-C01 | Google Cloud IAM Documentation | Official | Verified | Vendor docs | IAM permissions, SA, actAs, org policies |
 | SR-C02 | Rhino Security Labs — GCP IAM Privesc (Gietzen, 2020) | Research | Research | Lab-validated, Tool-implemented | Paths 1-15 (original GCP privesc) |
 | SR-C03 | Tenable — ConfusedFunction TRA-2024-20 (Liv Matan) | Research | Research | Vendor-confirmed | Path 23 (Jenga class) |
@@ -116,7 +116,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## Cross-Platform Sources
 
 | ID | Source | Type | Confidence | Validation | Covers |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | SR-X01 | HackTricks Cloud (Carlos Polop) | Community | Community | Lab-validated | Multi-cloud per-service guides |
 | SR-X02 | MITRE ATT&CK Cloud Matrix | Official | Verified | Industry standard | Technique classification |
 | SR-X03 | CyberArk — Golden SAML Research | Research | Research | Lab-validated | SAML token-signing abuse |

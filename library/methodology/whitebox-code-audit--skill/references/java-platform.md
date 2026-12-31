@@ -2,7 +2,6 @@
 
 > Methodology for auditing Java/JVM applications, Spring, enterprise middleware, and Java-based infrastructure.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -87,7 +86,6 @@ Any of these with user-controlled input → RCE.
 
 ### Spring Boot Actuators
 
-
 - `/actuator/env` — environment variables, secrets
 - `/actuator/heapdump` — heap dump containing credentials
 - `/actuator/jolokia` → JNDI injection / RCE
@@ -104,13 +102,11 @@ Any of these with user-controlled input → RCE.
 
 ### Spring Data
 
-
 - SpEL in `@Query` annotations with user input
 - Dynamic query generation with concatenation
 - Method name derivation with injection potential
 
 ### Spring Cloud
-
 
 - Config server: path traversal in property source lookup
 - Gateway: route predicate injection, filter abuse
@@ -130,7 +126,7 @@ Any of these with user-controlled input → RCE.
 ## Key Functions to Audit
 
 | Function | Risk |
-|---|---|
+| --- | --- |
 | `ObjectInputStream.readObject()` | Deserialization RCE |
 | `XMLDecoder.readObject()` | XML deserialization RCE |
 | `SpelExpressionParser.parseExpression()` | SpEL injection |

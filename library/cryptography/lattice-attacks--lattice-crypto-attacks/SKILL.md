@@ -10,7 +10,6 @@ description: >-
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-
 ## 0. RELATED ROUTING
 
 - [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) for RSA-specific attacks that use lattice methods (Coppersmith, Boneh-Durfee)
@@ -20,7 +19,7 @@ description: >-
 ### Quick application guide
 
 | Problem Type | Lattice Technique | Key Parameter |
-|---|---|---|
+| --- | --- | --- |
 | RSA small roots | Coppersmith (LLL on polynomial lattice) | Root bound X < N^(1/e) |
 | RSA small d | Boneh-Durfee (multivariate Coppersmith) | d < N^0.292 |
 | DSA/ECDSA nonce bias | Hidden Number Problem → CVP | Bias bits known |
@@ -44,6 +43,7 @@ L = { a₁·b₁ + a₂·b₂ + ... + aₙ·bₙ | aᵢ ∈ ℤ }
 where b₁, ..., bₙ are linearly independent vectors in ℝᵐ.
 
 **Key problems**:
+
 - **SVP** (Shortest Vector Problem): Find the shortest non-zero vector in L
 - **CVP** (Closest Vector Problem): Given target t, find v ∈ L closest to t
 - **SVP is NP-hard** in general, but LLL finds an approximately short vector in polynomial time
@@ -62,6 +62,7 @@ Gaussian heuristic: shortest vector ≈ √(n/(2πe)) · det(L)^(1/n)
 ### 2.1 What LLL Does
 
 Takes a lattice basis B and produces a **reduced basis** B' where:
+
 - Vectors are nearly orthogonal
 - First vector is approximately short (within 2^((n-1)/2) factor of SVP)
 - Runs in polynomial time: O(n^5 · d · log³ B) where d = dimension, B = max entry size
@@ -106,7 +107,7 @@ print(A[0])  # shortest vector
 ### 3.1 Comparison with LLL
 
 | Property | LLL | BKZ-β |
-|---|---|---|
+| --- | --- | --- |
 | Quality | 2^((n-1)/2) approximation | 2^(n/(β-1)) approximation |
 | Speed | Polynomial | Exponential in β |
 | Block size | Fixed (2) | Configurable β |
@@ -145,6 +146,7 @@ roots = f.small_roots(X=2^100, beta=1.0, epsilon=1/30)
 ```
 
 **Parameters**:
+
 - `X`: upper bound on the root
 - `beta`: N = p^beta (beta=1.0 for modular root of N itself; beta=0.5 for root mod unknown factor p ≈ √N)
 - `epsilon`: smaller = better results but slower (try 1/30 to 1/100)
@@ -187,6 +189,7 @@ if roots:
 ### 4.4 Multivariate Coppersmith (Howgrave-Graham)
 
 For f(x, y) ≡ 0 (mod N):
+
 - No polynomial-time algorithm guaranteed
 - Heuristic methods work in practice
 - Used in Boneh-Durfee for RSA small d
@@ -263,7 +266,7 @@ def ecdsa_nonce_attack(signatures, q, known_bits, bit_position='msb'):
 ### 5.3 Practical Nonce Bias Sources
 
 | Source | Leaked Bits | Required Signatures |
-|---|---|---|
+| --- | --- | --- |
 | MSB bias (always 0) | 1 bit | ~100 signatures |
 | k generated with wrong length | Variable | ~50 signatures |
 | Timing side channel | 1-4 bits | 20-100 signatures |
@@ -434,7 +437,7 @@ def cvp_to_svp(basis_matrix, target, scale=1):
 ### 8.3 Dimension Selection Guide
 
 | Problem | Typical Dimension | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Coppersmith univariate (degree d) | d × m where m ≈ 1/ε | Larger m = smaller root bound |
 | HNP with n signatures | n + 2 | n ≥ known_bits_ratio × q_bits |
 | Knapsack with n weights | n + 1 or n + 2 | Depends on density |
@@ -488,7 +491,7 @@ Lattice approach needed — which construction?
 ## 10. COMMON PITFALLS
 
 | Pitfall | Symptom | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Root bound too large | `small_roots()` returns empty | Reduce X, increase epsilon, verify bound satisfies Coppersmith criterion |
 | Wrong scaling | LLL finds irrelevant short vector | Scale columns so target vector has balanced entries |
 | Insufficient dimension | Solution not in reduced basis | Increase m parameter (more shift polynomials) |

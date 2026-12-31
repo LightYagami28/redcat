@@ -1,6 +1,6 @@
 # RFC 8725 — JSON Web Token Best Current Practices (Security-Focused Extract)
 
-> Full specification: RFC 8725 (https://www.rfc-editor.org/rfc/rfc8725)
+> Full specification: RFC 8725 (<https://www.rfc-editor.org/rfc/rfc8725>)
 > Sections included: All (small RFC, copied as-is with header)
 > Sections omitted: None
 

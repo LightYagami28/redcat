@@ -228,11 +228,13 @@ secretsdump.py -k -no-pass DOMAIN/DC$@DC_IP
 ## DCSync: Events and Alternatives
 
 **DCSync generates:**
+
 - Event 4662 (Object operation) on DC: "Control Access Right" with GUID `{1131f6aa-...}` (DS-Replication-Get-Changes)
 - Source IP of attacker visible
 - Monitoring via Microsoft Sentinel, Splunk, SIEM
 
 **Alternatives to DCSync:**
+
 ```bash
 # Shadow copy + NTDS extraction (file system, not replication protocol)
 # On DC as SYSTEM:
@@ -275,7 +277,7 @@ sudo date -s "$(curl -s --head http://DC_IP | grep Date: | cut -d' ' -f2-7)"
 ## Protocol Auth Downgrade Detection
 
 | Scenario | Detection | Mitigation |
-|---------|-----------|------------|
+| --------- | ----------- | ------------ |
 | NTLM relay | Event 4624 (NTLM type 3), unusual source IP | Require Kerberos (DisableNTLM GPO) |
 | AS-REP roast | Event 4768 (no preauth flag) | Require preauth on all accounts |
 | Kerberoast | Event 4769 (TGS for SPN), RC4 encryption requested | Enforce AES-only SPNs |

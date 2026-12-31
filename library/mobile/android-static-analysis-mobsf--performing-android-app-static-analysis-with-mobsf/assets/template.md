@@ -3,7 +3,7 @@
 ## Engagement Information
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Application Name | [APP_NAME] |
 | Package Name | [PACKAGE_NAME] |
 | Version | [VERSION] |
@@ -25,7 +25,7 @@
 ## Findings Summary
 
 | Severity | Count | Categories |
-|----------|-------|------------|
+| ---------- | ------- | ------------ |
 | Critical | [N] | [Categories] |
 | High | [N] | [Categories] |
 | Medium | [N] | [Categories] |
@@ -37,7 +37,7 @@
 ### Exported Components
 
 | Component Type | Name | Permission Guard | Risk |
-| ---------------|------|-------------------|------|
+| --------------- | ------ | ------------------- | ------ |
 | Activity | [NAME] | [PERMISSION/None] | [RISK] |
 | Service | [NAME] | [PERMISSION/None] | [RISK] |
 | Receiver | [NAME] | [PERMISSION/None] | [RISK] |
@@ -52,7 +52,7 @@
 ### Manifest Flags
 
 | Flag | Value | Expected | Status |
-| ------|-------|----------|--------|
+| ------ | ------- | ---------- | -------- |
 | android:debuggable | [VALUE] | false | [PASS/FAIL] |
 | android:allowBackup | [VALUE] | false | [PASS/FAIL] |
 | android:usesCleartextTraffic | [VALUE] | false | [PASS/FAIL] |
@@ -74,7 +74,7 @@
 ## Network Security Analysis
 
 | Check | Result | Details |
-|-------|--------|---------|
+| ------- | -------- | --------- |
 | Certificate Pinning | [Present/Absent] | [DETAILS] |
 | Network Security Config | [Present/Absent] | [DETAILS] |
 | Cleartext Traffic | [Allowed/Blocked] | [DETAILS] |
@@ -83,7 +83,7 @@
 ## Binary Analysis
 
 | Check | Result | Details |
-|-------|--------|---------|
+| ------- | -------- | --------- |
 | Code Obfuscation | [Yes/No] | [DETAILS] |
 | Root Detection | [Present/Absent] | [DETAILS] |
 | Debug Detection | [Present/Absent] | [DETAILS] |
@@ -113,7 +113,7 @@
 ## OWASP Mobile Top 10 2024 Compliance
 
 | ID | Risk | Status | Findings |
-| ----|------|--------|----------|
+| ---- | ------ | -------- | ---------- |
 | M1 | Improper Credential Usage | [PASS/FAIL] | [DETAILS] |
 | M2 | Inadequate Supply Chain Security | [PASS/FAIL] | [DETAILS] |
 | M3 | Insecure Authentication/Authorization | [PASS/FAIL] | [DETAILS] |

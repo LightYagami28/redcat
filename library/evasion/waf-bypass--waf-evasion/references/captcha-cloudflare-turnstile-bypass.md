@@ -3,6 +3,7 @@
 ## Overview
 
 2024–2026 CAPTCHA landscape:
+
 - **Cloudflare Turnstile** — free for CF customers; most common
 - **Google reCAPTCHA v2/v3** — v3 is invisible scoring
 - **hCaptcha** — CF's old default; still on legacy deployments
@@ -36,6 +37,7 @@ Most common bypass. Token valid if backend doesn't bind to: request body hash, s
 ```
 
 Caido replay:
+
 ```http
 POST /password-reset HTTP/2
 Host: app.target.example.com
@@ -51,6 +53,7 @@ Same Turnstile secret key across endpoints → token from newsletter signup vali
 ## Variant 3: cf_clearance Cookie Persistence
 
 Bound to IP + UA + browser fingerprint — but enforcement inconsistent. Tools:
+
 - `cf-clearance-scraper` — Playwright-based harvest
 - `FlareSolverr` — containerized Chrome via undetected-chromedriver
 
@@ -121,6 +124,7 @@ token = r.text.split('|')[1]
 ## Caido Workflow
 
 Token replay (most legitimate):
+
 1. Configure Caido to log CAPTCHA-protected endpoint.
 2. Solve once in browser, capture token via Caido HTTP history.
 3. Replayer → modify body → confirm replay works.

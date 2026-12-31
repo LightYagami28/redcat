@@ -5,6 +5,7 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 # CTF Misc - DNS Exploitation Techniques
 
 ## Table of Contents
+
 - [EDNS Client Subnet (ECS) Spoofing](#edns-client-subnet-ecs-spoofing)
 - [DNSSEC NSEC Walking](#dnssec-nsec-walking)
 - [Incremental Zone Transfer (IXFR)](#incremental-zone-transfer-ixfr)
@@ -18,6 +19,7 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 -
 
 ## EDNS Client Subnet (ECS) Spoofing
+
 **Pattern:** DNS server returns different records based on client IP. Spoof source using ECS option.
 
 ```bash
@@ -40,6 +42,7 @@ for rrset in r.answer:
 **Key insight:** Try leet-speak subnets like `10.13.37.0/24` (1337), common internal ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
 
 ## DNSSEC NSEC Walking
+
 **Pattern:** NSEC records in DNSSEC zones reveal all domain names by chaining to the next name.
 
 ```python
@@ -68,6 +71,7 @@ def walk_nsec(server, port, base_domain):
 ```
 
 ## Incremental Zone Transfer (IXFR)
+
 **Pattern:** When AXFR is blocked, IXFR from old serial reveals zone update history including deleted records.
 
 ```bash
@@ -85,6 +89,7 @@ dig @server -p 5054 flag.example.com IXFR=0
 **Pattern:** Bypass same-origin or IP-based access controls by making a DNS name resolve to different IPs over time.
 
 **How it works:**
+
 1. Attacker controls DNS for `evil.com` with very low TTL (e.g., 1 second)
 2. First resolution: `evil.com` -> attacker's IP (serves malicious JS)
 3. Second resolution: `evil.com` -> `127.0.0.1` (or internal IP)
@@ -120,6 +125,7 @@ class RebindResolver(BaseResolver):
 **Pattern:** Data exfiltrated via DNS queries (subdomains) or responses (TXT records).
 
 **Detection in PCAPs:**
+
 ```bash
 # Extract DNS queries from pcap
 tshark -r capture.pcap -Y "dns.qry.type == 1" \
@@ -131,6 +137,7 @@ tshark -r capture.pcap -Y "dns.qry.name contains '.evil.com'" \
 ```
 
 **Decoding exfiltrated data:**
+
 ```python
 import base64
 
@@ -142,6 +149,7 @@ print(decoded)
 ```
 
 **DNS-based C2 in PCAPs:**
+
 ```bash
 tshark -r capture.pcap -Y "dns.qry.type == 16" \
     -T fields -e dns.qry.name -e dns.txt

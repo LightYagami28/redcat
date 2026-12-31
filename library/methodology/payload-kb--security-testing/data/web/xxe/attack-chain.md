@@ -72,7 +72,7 @@ file:///C:/windows/win.ini
 ## 攻击链速查
 
 | 目标 | Payload | 说明 |
-| ------|---------|------|
+| ------ | --------- | ------ |
 | 文件读取 | `file:///etc/passwd` | 基础利用 |
 | Blind XXE | 外带DTD | 隐蔽利用 |
 | SSRF | `http://internal` | 内网探测 |

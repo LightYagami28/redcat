@@ -34,6 +34,7 @@ product_id=42&rating=5&body=Really+useful+product,+I+tested+it+with+ORA-1234+and
 ```
 
 **Response (accepted):**
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -49,6 +50,7 @@ Host: target.example.com
 ```
 
 **WAF blocks response:**
+
 ```http
 HTTP/1.1 403 Forbidden
 Content-Type: text/html

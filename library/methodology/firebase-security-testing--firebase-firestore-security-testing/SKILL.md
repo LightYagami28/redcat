@@ -18,29 +18,35 @@ Security testing for Firebase applications. Focus on Firestore/Realtime Database
 ## Attack Surface
 
 **Data Stores**
+
 - Firestore (documents/collections, rules, REST/SDK)
 - Realtime Database (JSON tree, rules)
 - Cloud Storage (rules, signed URLs)
 
 **Authentication**
+
 - Auth ID tokens, custom claims, anonymous/sign-in providers
 - App Check attestation (and its limits)
 
 **Server-Side**
+
 - Cloud Functions (onCall/onRequest, triggers)
 - Admin SDK (bypasses rules)
 
 **Infrastructure**
+
 - Hosting rewrites, CDN/caching, CORS
 
 ## Architecture
 
 **Endpoints**
+
 - Firestore REST: `https://firestore.googleapis.com/v1/projects/<project>/databases/(default)/documents/<path>`
 - Realtime DB: `https://<project>.firebaseio.com/.json`
 - Storage REST: `https://storage.googleapis.com/storage/v1/b/<bucket>`
 
 **Auth**
+
 - Google-signed ID tokens (iss: `accounts.google.com` or `securetoken.google.com/<project>`)
 - Audience: `<project>` or `<app-id>`, identity in `sub`/`uid`
 - Rules engines: separate for Firestore, Realtime DB, and Storage
@@ -60,12 +66,14 @@ Security testing for Firebase applications. Focus on Firestore/Realtime Database
 **Extract Project Config**
 
 From client bundle:
+
 ```javascript
 // apiKey, authDomain, projectId, appId, storageBucket, messagingSenderId
 firebase.apps[0].options
 ```
 
 **Obtain Principals**
+
 - Unauthenticated
 - Anonymous (if enabled)
 - Basic user A, user B
@@ -80,6 +88,7 @@ Capture ID tokens for each.
 Rules are not filters—a query must include constraints that make the rule true for all returned documents.
 
 **Common Gaps**
+
 - `allow read: if request.auth != null` — any authenticated user reads all data
 - `allow write: if request.auth != null` — mass write access
 - Missing per-field validation (allows adding `isAdmin`/`role`/`tenantId` fields)
@@ -87,6 +96,7 @@ Rules are not filters—a query must include constraints that make the rule true
 - Over-broad list rules on root collections (per-doc checks exist but list still leaks)
 
 **Secure Patterns**
+
 ```javascript
 // Restrict write fields
 request.resource.data.keys().hasOnly(['field1', 'field2', 'field3'])
@@ -100,6 +110,7 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ```
 
 **Tests**
+
 - Compare results for users A/B on identical queries; diff counts and IDs
 - Cross-tenant reads: `where orgId == otherOrg`; try queries without org filter
 - Write-path: set/patch with foreign `ownerId`/`orgId`; attempt to flip privilege flags
@@ -122,11 +133,13 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ### Cloud Storage
 
 **Common Issues**
+
 - Public reads on sensitive buckets/paths
 - Signed URLs with long TTL, no content-disposition controls, replayable across tenants
 - List operations exposed: `/o?prefix=` enumerates object keys
 
 **Tests**
+
 - GET gs:// paths via HTTPS without auth; verify Content-Type and `Content-Disposition: attachment`
 - Generate and reuse signed URLs across accounts and paths; try case/URL-encoding variants
 - Upload HTML/SVG and verify `X-Content-Type-Options: nosniff`; check for script execution
@@ -136,12 +149,14 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 `onCall` provides `context.auth` automatically; `onRequest` must verify ID tokens explicitly. Admin SDK bypasses rules—all ownership/tenant checks must be in code.
 
 **Common Gaps**
+
 - Trusting client `uid`/`orgId` from request body instead of `context.auth`
 - Missing `aud`/`iss` verification when manually parsing tokens
 - Over-broad CORS allowing credentialed cross-origin requests
 - Triggers (onCreate/onWrite) granting roles based on document content controlled by client
 
 **Tests**
+
 - Call both onCall and onRequest endpoints with varied tokens; expect identical decisions
 - Create crafted docs to trigger privilege-granting functions
 - Attempt SSRF via Functions to project/metadata endpoints
@@ -149,16 +164,19 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ### Auth & Token Issues
 
 **Verification Requirements**
+
 - Issuer, audience (project), signature (Google JWKS), expiration
 - Optionally App Check binding when used
 
 **Pitfalls**
+
 - Accepting any JWT with valid signature but wrong audience/project
 - Trusting `uid`/account IDs from request body instead of `context.auth.uid`
 - Mixing session cookies and ID tokens without verifying both paths equivalently
 - Custom claims copied into docs then trusted by app code
 
 **Tests**
+
 - Replay tokens across environments/projects; expect strict `aud`/`iss` rejection
 - Call Functions with and without Authorization; verify identical checks
 
@@ -167,10 +185,12 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 App Check is not a substitute for authorization.
 
 **Bypasses**
+
 - REST calls directly to googleapis endpoints with ID token succeed regardless of App Check
 - Mobile reverse engineering: hook client and reuse ID token flows without attestation
 
 **Tests**
+
 - Compare SDK vs REST behavior with/without App Check headers
 - Confirm no elevated authorization via App Check alone
 
@@ -179,6 +199,7 @@ App Check is not a substitute for authorization.
 Apps often implement multi-tenant data models (`orgs/<orgId>/...`). Bind tenant from server context (membership doc or custom claim), not client payload.
 
 **Tests**
+
 - Vary org header/subdomain/query while keeping token fixed; verify server denies cross-tenant access
 - Export/report Functions: ensure queries execute under caller scope
 
@@ -233,29 +254,35 @@ Security testing for Firebase applications. Focus on Firestore/Realtime Database
 ## Attack Surface
 
 **Data Stores**
+
 - Firestore (documents/collections, rules, REST/SDK)
 - Realtime Database (JSON tree, rules)
 - Cloud Storage (rules, signed URLs)
 
 **Authentication**
+
 - Auth ID tokens, custom claims, anonymous/sign-in providers
 - App Check attestation (and its limits)
 
 **Server-Side**
+
 - Cloud Functions (onCall/onRequest, triggers)
 - Admin SDK (bypasses rules)
 
 **Infrastructure**
+
 - Hosting rewrites, CDN/caching, CORS
 
 ## Architecture
 
 **Endpoints**
+
 - Firestore REST: `https://firestore.googleapis.com/v1/projects/<project>/databases/(default)/documents/<path>`
 - Realtime DB: `https://<project>.firebaseio.com/.json`
 - Storage REST: `https://storage.googleapis.com/storage/v1/b/<bucket>`
 
 **Auth**
+
 - Google-signed ID tokens (iss: `accounts.google.com` or `securetoken.google.com/<project>`)
 - Audience: `<project>` or `<app-id>`, identity in `sub`/`uid`
 - Rules engines: separate for Firestore, Realtime DB, and Storage
@@ -275,12 +302,14 @@ Security testing for Firebase applications. Focus on Firestore/Realtime Database
 **Extract Project Config**
 
 From client bundle:
+
 ```javascript
 // apiKey, authDomain, projectId, appId, storageBucket, messagingSenderId
 firebase.apps[0].options
 ```
 
 **Obtain Principals**
+
 - Unauthenticated
 - Anonymous (if enabled)
 - Basic user A, user B
@@ -295,6 +324,7 @@ Capture ID tokens for each.
 Rules are not filters—a query must include constraints that make the rule true for all returned documents.
 
 **Common Gaps**
+
 - `allow read: if request.auth != null` — any authenticated user reads all data
 - `allow write: if request.auth != null` — mass write access
 - Missing per-field validation (allows adding `isAdmin`/`role`/`tenantId` fields)
@@ -302,6 +332,7 @@ Rules are not filters—a query must include constraints that make the rule true
 - Over-broad list rules on root collections (per-doc checks exist but list still leaks)
 
 **Secure Patterns**
+
 ```javascript
 // Restrict write fields
 request.resource.data.keys().hasOnly(['field1', 'field2', 'field3'])
@@ -315,6 +346,7 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ```
 
 **Tests**
+
 - Compare results for users A/B on identical queries; diff counts and IDs
 - Cross-tenant reads: `where orgId == otherOrg`; try queries without org filter
 - Write-path: set/patch with foreign `ownerId`/`orgId`; attempt to flip privilege flags
@@ -337,11 +369,13 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ### Cloud Storage
 
 **Common Issues**
+
 - Public reads on sensitive buckets/paths
 - Signed URLs with long TTL, no content-disposition controls, replayable across tenants
 - List operations exposed: `/o?prefix=` enumerates object keys
 
 **Tests**
+
 - GET gs:// paths via HTTPS without auth; verify Content-Type and `Content-Disposition: attachment`
 - Generate and reuse signed URLs across accounts and paths; try case/URL-encoding variants
 - Upload HTML/SVG and verify `X-Content-Type-Options: nosniff`; check for script execution
@@ -351,12 +385,14 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 `onCall` provides `context.auth` automatically; `onRequest` must verify ID tokens explicitly. Admin SDK bypasses rules—all ownership/tenant checks must be in code.
 
 **Common Gaps**
+
 - Trusting client `uid`/`orgId` from request body instead of `context.auth`
 - Missing `aud`/`iss` verification when manually parsing tokens
 - Over-broad CORS allowing credentialed cross-origin requests
 - Triggers (onCreate/onWrite) granting roles based on document content controlled by client
 
 **Tests**
+
 - Call both onCall and onRequest endpoints with varied tokens; expect identical decisions
 - Create crafted docs to trigger privilege-granting functions
 - Attempt SSRF via Functions to project/metadata endpoints
@@ -364,16 +400,19 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 ### Auth & Token Issues
 
 **Verification Requirements**
+
 - Issuer, audience (project), signature (Google JWKS), expiration
 - Optionally App Check binding when used
 
 **Pitfalls**
+
 - Accepting any JWT with valid signature but wrong audience/project
 - Trusting `uid`/account IDs from request body instead of `context.auth.uid`
 - Mixing session cookies and ID tokens without verifying both paths equivalently
 - Custom claims copied into docs then trusted by app code
 
 **Tests**
+
 - Replay tokens across environments/projects; expect strict `aud`/`iss` rejection
 - Call Functions with and without Authorization; verify identical checks
 
@@ -382,10 +421,12 @@ exists(/databases/(default)/documents/orgs/$(org)/members/$(request.auth.uid))
 App Check is not a substitute for authorization.
 
 **Bypasses**
+
 - REST calls directly to googleapis endpoints with ID token succeed regardless of App Check
 - Mobile reverse engineering: hook client and reuse ID token flows without attestation
 
 **Tests**
+
 - Compare SDK vs REST behavior with/without App Check headers
 - Confirm no elevated authorization via App Check alone
 
@@ -394,6 +435,7 @@ App Check is not a substitute for authorization.
 Apps often implement multi-tenant data models (`orgs/<orgId>/...`). Bind tenant from server context (membership doc or custom claim), not client payload.
 
 **Tests**
+
 - Vary org header/subdomain/query while keeping token fixed; verify server denies cross-tenant access
 - Export/report Functions: ensure queries execute under caller scope
 
@@ -448,4 +490,3 @@ Apps often implement multi-tenant data models (`orgs/<orgId>/...`). Bind tenant 
 - Use `record_vulnerability` when running inside the penkit51 platform
 - Chain low-severity findings into higher-impact attack paths
 - Never report without evidence — distinguish hypothesis from confirmed vuln
-

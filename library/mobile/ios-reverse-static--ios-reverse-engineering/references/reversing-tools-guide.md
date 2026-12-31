@@ -5,7 +5,7 @@ Guide for using CLI-based reverse engineering tools (radare2/rizin, Ghidra headl
 ## Tool Overview
 
 | Tool | Purpose | Strengths |
-| ------|---------|-----------|
+| ------ | --------- | ----------- |
 | **radare2/rizin** | Interactive RE framework | Fast disassembly, cross-references, function analysis |
 | **Ghidra (headless)** | NSA's RE framework | Decompilation to pseudo-C, type recovery, advanced analysis |
 | **ipsw** | Apple-focused toolkit | Class-dump, dyld cache, Apple-specific Mach-O features |
@@ -169,6 +169,7 @@ $GHIDRA "$PROJECT_DIR" "$PROJECT_NAME" \
 Place these in the ghidra scripts directory for automated analysis:
 
 **Key scripts to create:**
+
 - `DecompileAllFunctions.java` — Decompile all functions to pseudo-C
 - `FindSecrets.java` — Search decompiled code for credentials
 - `ExportAPICalls.java` — Find and export network API calls
@@ -221,6 +222,7 @@ r2 -q -c "aaa; axtj @ sym.objc.AuthService.login" binary > auth_callers.json
 ### JSON output (preferred)
 
 Use `j` suffix on r2 commands for JSON:
+
 - `aflj` → function list as JSON
 - `izj` → strings as JSON
 - `iij` → imports as JSON

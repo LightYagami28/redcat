@@ -10,6 +10,7 @@ report_count: 8
 ## When to use this skill
 
 Trigger when:
+
 - DNS shows `<tenant>.okta.com` or `<tenant>.okta-emea.com` (EMEA region)
 - Login flow redirects to `<tenant>.okta.com/login` or `/app/<app_id>/sso/saml`
 - Web pages reference `/signin/customize`, `oktapreview.com`, or `auth-js-sdk`
@@ -18,6 +19,7 @@ Trigger when:
 - Identity-fabric mapping returns Okta as IdP for a corporate app
 
 DO NOT use for:
+
 - Entra ID (use `m365-entra-attack` instead)
 - Google Workspace (use `google-workspace-attack` — not yet built)
 - ADFS (different protocol, on-prem)
@@ -27,6 +29,7 @@ DO NOT use for:
 ## Tenant discovery
 
 ### Direct guesses
+
 ```bash
 # Tenant subdomains often match the brand
 # Replace these with your target's actual tenant slug candidates:
@@ -40,6 +43,7 @@ done
 ```
 
 ### Cross-ref from DNS
+
 ```bash
 # Look for CNAME records pointing to Okta
 # Replace with your target's actual domains:
@@ -52,6 +56,7 @@ done
 ```
 
 ### Cross-ref from app HTTP flow
+
 ```bash
 # Visit corporate-app login, follow redirects
 curl -skL -o /dev/null -w "%{redirect_url}\n" "https://app.target.com/login"
@@ -63,6 +68,7 @@ curl -skL -o /dev/null -w "%{redirect_url}\n" "https://app.target.com/login"
 ## User enumeration
 
 ### Method 1 — `/api/v1/authn` differential
+
 The auth API returns different errors for invalid users vs invalid passwords. Slightly differential.
 
 ```bash
@@ -81,9 +87,11 @@ curl -sk -X POST "https://<tenant>.okta.com/api/v1/authn" \
 ⚠ Okta has hardened against direct user-existence enum via `/api/v1/authn` — error message is typically uniform "Authentication failed". User enumeration via this endpoint is unreliable in 2024+.
 
 ### Method 2 — `/api/v1/users/me/factors` timing
+
 Some flows expose user existence via response time differential. Less reliable than M365 OneDrive technique.
 
 ### Method 3 — Sign-in widget JS endpoint
+
 ```bash
 curl -sk "https://<tenant>.okta.com/api/v1/sessions/me" \
   -H "Accept: application/json"
@@ -91,7 +99,9 @@ curl -sk "https://<tenant>.okta.com/api/v1/sessions/me" \
 ```
 
 ### Method 4 — Org-specific identifier probing
+
 Some Okta orgs use email-as-username; others use `firstname.lastname` or employee-id. Test pattern guesses:
+
 ```
 firstname.lastname@target.com
 firstname_lastname@target.com  
@@ -100,6 +110,7 @@ employeeID@target.com
 ```
 
 ### Method 5 — OIDC `/v1/authorize` with login_hint
+
 ```bash
 # Tampering with login_hint param can reveal user existence on some configs
 curl -skI "https://<tenant>.okta.com/oauth2/v1/authorize?client_id=<id>&response_type=code&scope=openid&redirect_uri=https://example.com&login_hint=<email>"
@@ -118,6 +129,7 @@ curl -sk -X POST "https://<tenant>.okta.com/api/v1/authn" \
 ```
 
 Response structure reveals factor configuration:
+
 ```json
 {
   "stateToken": "00ABC...",
@@ -151,21 +163,25 @@ Response structure reveals factor configuration:
 ## Password spray (with Okta-specific lockout discipline)
 
 ### Lockout policy
+
 Okta default: **10 failed sign-ins → lockout** (configurable per-org). Some orgs configure much stricter (3 fails).
 
 Discipline:
+
 - ≤2 attempts per user lifetime per engagement (safer than 1 in Entra because Okta lockout is sometimes 3 fails)
 - Track per-user in atomic state file
 - Stop on first valid hit OR if LOCKED rate exceeds threshold
 
 ### Spray endpoint
+
 ```bash
 # Same /api/v1/authn — see authentication flow above
 ```
 
 ### Status codes to watch for
+
 | Response | Meaning |
-| ---|---|
+| --- | --- |
 | `200 status=MFA_REQUIRED` | **Password is VALID** — MFA challenge waiting |
 | `200 status=SUCCESS + sessionToken` | Full auth (only if MFA not required for this user) |
 | `200 status=PASSWORD_EXPIRED` | **Password is VALID** but user must change it |
@@ -183,6 +199,7 @@ If a valid password is obtained and `push` factor is available, the classic atta
 ⚠ **OUT OF SCOPE in most red-team engagements** (counts as social engineering / phishing — e.g. phishing was explicitly OOS for authorized-engagement). Document the vector existence but do not execute without explicit sign-off.
 
 ### Detection-only check (does target allow it?)
+
 ```bash
 # Initiate factor verification
 curl -sk -X POST "https://<tenant>.okta.com/api/v1/authn/factors/<factor_id>/verify" \
@@ -269,6 +286,7 @@ Document existence; do not deploy without explicit phishing scope.
 ## FastPass / Okta Verify abuse
 
 Okta FastPass is push-based + device-bound. Bypasses:
+
 - Device trust spoofing (requires kit + endpoint compromise — internal-only)
 - Push fatigue (see above)
 - Phishing redirect to fake FastPass prompt
@@ -278,7 +296,7 @@ Okta FastPass is push-based + device-bound. Bypasses:
 ## Common Okta tenant configuration patterns
 
 | Indicator | Configuration |
-|---|---|
+| --- | --- |
 | `<tenant>.okta.com/api/v1/iam/orgs` returns 401 (not 404) | API IAM endpoints enabled — admin attack surface |
 | `customize/sign-in` page reachable anon | Tenant brand customization is public — useful intel |
 | Multiple `*.okta.com` SAN certs | Multi-tenant org (less common) |
@@ -314,6 +332,7 @@ Okta FastPass is push-based + device-bound. Bypasses:
 ## Anti-pattern: Okta user enumeration in 2024+
 
 Several techniques publicly documented through 2022 (e.g., `/api/v1/authn` differential errors) have been hardened. Don't rely on stale knowledge — confirm enumeration vector freshness on each engagement by:
+
 1. Testing 1 known-existing username (e.g. `info@<domain>` if reachable)
 2. Testing 1 known-not-existing username
 3. Comparing responses byte-by-byte and timing

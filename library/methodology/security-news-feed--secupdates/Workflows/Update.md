@@ -33,7 +33,7 @@ Source 6: https://risky.biz
 For each extracted item, categorize into:
 
 | Category | Criteria |
-| ----------|----------|
+| ---------- | ---------- |
 | **🔴 News** | Breaches, incidents, active attacks, exploitations |
 | **🔬 Research** | CVEs, vulnerabilities, techniques, tools, papers |
 | **💡 Ideas** | Opinions, trends, strategy, predictions, career |

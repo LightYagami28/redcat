@@ -58,6 +58,7 @@ Security testing for Firebase applications. Focus on Firestore/Realtime Database
 **Extract Project Config**
 
 From client bundle:
+
 ```javascript
 // apiKey, authDomain, projectId, appId, storageBucket, messagingSenderId
 firebase.apps[0].options
@@ -87,6 +88,7 @@ Rules are not filters—a query must include constraints that make the rule true
 - Over-broad list rules on root collections (per-doc checks exist but list still leaks)
 
 **Secure Patterns**
+
 ```javascript
 // Restrict write fields
 request.resource.data.keys().hasOnly(['field1', 'field2', 'field3'])
@@ -189,6 +191,7 @@ App Check is not a substitute for authorization.
 Apps often implement multi-tenant data models (`orgs/<orgId>/...`). Bind tenant from server context (membership doc or custom claim), not client payload.
 
 **Tests**
+
 - Vary org header/subdomain/query while keeping token fixed; verify server denies cross-tenant access
 - Export/report Functions: ensure queries execute under caller scope
 

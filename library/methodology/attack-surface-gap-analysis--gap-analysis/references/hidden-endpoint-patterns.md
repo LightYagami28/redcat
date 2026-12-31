@@ -5,6 +5,7 @@
 **Signal:** JS routing shows admin paths with client-side role guards but endpoint never hit in Caido.
 
 **Example:**
+
 ```javascript
 // From JS analysis:
 // Route guard: if (user.role !== 'admin') redirect('/dashboard')

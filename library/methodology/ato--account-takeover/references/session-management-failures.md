@@ -156,15 +156,19 @@ Multiple sibling apps sharing backend secret key for session signing → user's 
 ### Cookie Structures
 
 **`session` cookie** (Flask signed):
+
 ```
 eyJfZnJlc2giOmZhbHNlLCJfdXNlcl9pZCI6IjE3OCIsImNzcmZfdG9rZW4iOiIuLi4ifQ.SIGNATURE
 ```
+
 Decoded: `{"_fresh":false,"_user_id":"178","csrf_token":"..."}`
 
 **`remember_token` cookie** (long-lived auth):
+
 ```
 178|MAC{SECRET_KEY, user_id=178}
 ```
+
 Format: `<user_id>|<hex_signature_over_user_id_using_SECRET_KEY>`
 
 ### Attack

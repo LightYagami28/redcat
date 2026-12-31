@@ -2,7 +2,6 @@
 
 > Methodology for auditing microservices, service meshes, orchestrators, and distributed architectures.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -84,7 +83,6 @@ Check: Is the protocol susceptible to injection/smuggling?
 
 ### Event/Message Systems
 
-
 - Can attacker inject messages into queues/topics?
 - Is message origin verified?
 - Can message content trigger dangerous operations (deserialization, command execution)?
@@ -92,14 +90,12 @@ Check: Is the protocol susceptible to injection/smuggling?
 
 ### Configuration Stores
 
-
 - Who can read/write configuration?
 - Can configuration changes trigger code execution?
 - Are secrets properly isolated from general config?
 - Audit trail for config changes?
 
 ### Service Discovery
-
 
 - Can attacker register malicious service endpoints?
 - DNS spoofing within cluster

@@ -66,6 +66,7 @@ UUID exclusion: `{REF:I@I:0 -{REF:I@I:0}}` returns second entry whose UUID conta
 - Max static nesting depth = 12; beyond that use `{CMD}` (Variant 4)
 
 Reference pattern:
+
 ```
 Entry 1: {REF:I@I:0}
 Entry 2: {REF:I@I:0 -{REF:I@I:0}}
@@ -77,6 +78,7 @@ Entry 3: {REF:I@I:0 -{REF:I@I:0} -{REF:I@I:0 -{REF:I@I:0}}}
 ```
 
 **Payload generator (arbitrary depth):**
+
 ```python
 def generate_ref(seed, depth):
     if depth == 0:

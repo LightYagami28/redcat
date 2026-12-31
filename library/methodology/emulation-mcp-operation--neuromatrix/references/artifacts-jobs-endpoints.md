@@ -93,4 +93,3 @@ Do not ask NeuroMatrix to implement protocol clients for HTTP/SSH/FTP/Telnet. Th
 - GDB remote: handshake, stop packet, register read, or breakpoint evidence.
 - QMP: `query-status` or another QMP response.
 - GPIO/JTAG/custom metadata: observed peripheral path/range and the command or register operation that touched it.
-

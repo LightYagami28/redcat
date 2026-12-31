@@ -22,7 +22,7 @@ Android devices protect crypto keys, biometric data, payment creds via dedicated
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Dedicated security chip (Titan M / HSM) implements StrongBox Keymaster; firmware extractable or emulatable | OOB write in `ImportKey` handler → ROP chain → memcpy key to SPI response | [secure-enclave-oob-write-rop-key-extraction.md](references/secure-enclave-oob-write-rop-key-extraction.md) |
 | Integer-parameterized IPC tag field uses partial validation (low-byte only) before indexing into fixed-size buffer | 1-byte OOB write at controlled offset → pointer corruption → stack overflow | [secure-enclave-oob-write-rop-key-extraction.md](references/secure-enclave-oob-write-rop-key-extraction.md) |
 | W^X on security processor; static memory layout (no ASLR, static allocation only) | ROP chain using firmware gadgets to pivot stack and reach memcpy | [secure-enclave-oob-write-rop-key-extraction.md](references/secure-enclave-oob-write-rop-key-extraction.md) |

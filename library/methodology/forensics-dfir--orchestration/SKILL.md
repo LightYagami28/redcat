@@ -35,6 +35,7 @@ source .venv/bin/activate && python .claude/skills/oss-forensics/github-evidence
 ```
 
 The script will:
+
 - Check GOOGLE_APPLICATION_CREDENTIALS (stops if missing)
 - Create `.out/oss-forensics-{timestamp}/` directory
 - Initialize empty `evidence.json`
@@ -49,18 +50,21 @@ Parse the JSON output to extract the working directory path. You will pass this 
 ### Phase 1: Parse Prompt & Form Research Question
 
 Extract from user's prompt:
+
 - Repository references (e.g., `aws/aws-toolkit-vscode`)
 - Actor usernames (e.g., `lkmanka58`)
 - Date ranges (e.g., `July 13, 2025`)
 - Vendor report URLs (e.g., `https://...`)
 
 Form a research question specific enough to produce a report with:
+
 - **Timeline**: When did events occur?
 - **Attribution**: Who performed what actions?
 - **Intent**: What was the goal?
 - **Impact**: What was affected?
 
 **If prompt is ambiguous**, use AskUserQuestion to clarify:
+
 - Missing repo: "Which repository should I investigate?"
 - Missing timeframe: "What date range should I focus on?"
 - Vague scope: "Should I focus on PRs, commits, or all activity?"
@@ -215,6 +219,7 @@ This produces: `forensic-report.md`
 ### Phase 7: Complete
 
 Inform user:
+
 ```
 Investigation complete!
 

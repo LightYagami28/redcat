@@ -50,11 +50,12 @@ a. **按路由前缀层级分组**：提取路由的第一、二级路径前缀�
 b. **每个层级均匀覆盖**：按层级数量等比分配 600 条的配额，确保每个层级至少分到若干条
 
 c. **层级内优先挑选规则**（按优先级从高到低）：
-   - P0 优先于 P1 优先于 P2
-   - 参数数量多的路由优先（功能点多，攻击面大）
-   - 路由名称含敏感关键词优先：`upload`、`file`、`import`、`export`、`exec`、`eval`、`config`、`admin`、`query`、`search`、`download`、`parse`、`xml`、`sql`、`cmd`、`shell`、`process`
-   - POST/PUT/DELETE 方法优先于 GET
-   - 有文件/数据库操作特征参数优先（参数名含 `file`、`path`、`dir`、`name`、`url`、`sql`、`query`、`cmd`、`xml`、`data`）
+
+- P0 优先于 P1 优先于 P2
+- 参数数量多的路由优先（功能点多，攻击面大）
+- 路由名称含敏感关键词优先：`upload`、`file`、`import`、`export`、`exec`、`eval`、`config`、`admin`、`query`、`search`、`download`、`parse`、`xml`、`sql`、`cmd`、`shell`、`process`
+- POST/PUT/DELETE 方法优先于 GET
+- 有文件/数据库操作特征参数优先（参数名含 `file`、`path`、`dir`、`name`、`url`、`sql`、`query`、`cmd`、`xml`、`data`）
 
 ## 输出 `trace_batch_plan.md` 模板
 

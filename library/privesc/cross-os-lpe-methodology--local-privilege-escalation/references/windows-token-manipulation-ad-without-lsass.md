@@ -93,7 +93,7 @@ Impersonate.exe exec 0 "whoami /all"
 ```
 
 | Shell type | adduser | exec to SYSTEM | exec as domain user |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Local/RDP | Possible | Possible | Possible |
 | PsExec | Possible | Already SYSTEM | Possible |
 | WMIExec | Possible | Impossible | Impossible |

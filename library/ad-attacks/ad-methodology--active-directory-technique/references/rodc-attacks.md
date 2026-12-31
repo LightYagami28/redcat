@@ -17,6 +17,7 @@ The ticket's `enc-part.kvno` MUST be `(rodcNumber << 16) | kvno_low`, where `kvn
 ## PRP prerequisite
 
 Before using a forged ticket or a revealed key, confirm the target passes the RODC's Password Replication Policy:
+
 - Add the target (or a group containing them) to `msDS-RevealOnDemandGroup` on the RODC computer object.
 - Remove any deny entry from `msDS-NeverRevealGroup` (or replace with the empty "Allowed RODC Password Replication Group").
 - Built-in Administrator (RID 500) is hardcoded-denied from KeyList reveal but CAN be impersonated via the golden ticket + TGS path below.
@@ -64,5 +65,6 @@ impacket-secretsdump -use-keylist -rodcNo XXXXX \
 ```
 
 **Caveats**:
+
 - `secretsdump.py` hardcodes a deny list with RIDs 500-503, so Administrator is client-side excluded — patch `getAllowedUsersToReplicate()` to force-target specific users.
 - RC4-encrypted partial TGTs are rejected if the domain has disabled RC4 for Kerberos — use AES256.

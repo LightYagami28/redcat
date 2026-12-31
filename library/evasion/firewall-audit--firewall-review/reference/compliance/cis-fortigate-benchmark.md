@@ -1,7 +1,8 @@
 <!-- ../compliance/cis-fortigate-benchmark.md -->
 ---
+
 name: cis-fortigate-benchmark
-description: Deterministic CIS Fortinet FortiGate Benchmark checker — 64 catalogued CIS FortiOS checks re-implemented as config inspectors. 45 carry deterministic PASSED/FAILED logic; 19 runtime-only checks return WARNING, consistent with a Nessus CIS scan.
+description: Deterministic CIS Fortinet FortiGate Benchmark checker — 64 catalogued CIS FortiOS checks re-implemented as config inspectors. 45 carry deterministic PASSED/FAILED logic; 19 runtime-only checks return WARNING, consistent with a Nessus CIS scan
 ---
 
 # CIS Fortinet FortiGate Benchmark

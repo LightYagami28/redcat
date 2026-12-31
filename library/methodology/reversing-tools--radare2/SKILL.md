@@ -58,7 +58,7 @@ r2 ./binary
 ### Analysis and Navigation
 
 | Command | Purpose |
-| ---------|---------|
+| --------- | --------- |
 | `aaa` | Full auto-analysis |
 | `aaaa` | Experimental deep analysis |
 | `afl` | List all functions |
@@ -74,7 +74,7 @@ r2 ./binary
 ### Information
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `i` | File info (format, arch, bits) |
 | `iS` | List sections |
 | `ii` | List imports |
@@ -89,7 +89,7 @@ r2 ./binary
 ### Searching
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `/ STRING` | Search string |
 | `/x HEXBYTES` | Search hex pattern |
 | `/R OPCODE` | Search ROP gadgets |
@@ -100,7 +100,7 @@ r2 ./binary
 ### Debugging
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `ood [args]` | Reopen in debug mode |
 | `db ADDR` | Set breakpoint |
 | `dc` | Continue |
@@ -117,7 +117,7 @@ r2 ./binary
 ### Memory and Patching
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `px N @ ADDR` | Hex dump N bytes |
 | `ps @ ADDR` | Print string |
 | `pf FMT @ ADDR` | Print formatted (struct) |
@@ -128,7 +128,7 @@ r2 ./binary
 ### ESIL Emulation
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `aei` | Initialize ESIL VM |
 | `aeim` | Initialize ESIL memory/stack |
 | `aeip` | Set ESIL PC to entrypoint |

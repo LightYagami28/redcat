@@ -93,6 +93,7 @@ xargs -n1 -P10 -I{} python3 linkfinder.py -i {} -o cli < js_urls.txt
 ### CeWL — wordlist from the site itself
 
 The app's own pages are the best wordlist for that app.
+
 ```bash
 cewl -m 5 --lowercase -d 3 -w site_words.txt https://<TARGET>
 ```
@@ -192,6 +193,7 @@ x8 -u https://<TARGET>/api/admin.php -w params.txt
 A VHost is a different site served by the same IP, distinguished only by `Host:` header. Subdomain DNS enum will not find vhosts that don't have public DNS records — vhost fuzzing will.
 
 ### Establish baseline (404 response shape for an invalid vhost)
+
 ```bash
 curl -s -I -H "Host: defnotvalid.<DOMAIN>" https://<TARGET_IP> | grep -iE 'content-length|status'
 ```
@@ -245,7 +247,7 @@ ffuf -request upload.req -request-proto https \
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-| -----------|-----------|
+| ----------- | ----------- |
 | Active Scanning: Vulnerability Scanning | T1595.002 |
 | Active Scanning: Wordlist Scanning | T1595.003 |
 | Search Victim-Owned Websites | T1594 |
@@ -288,4 +290,3 @@ What a defender with proper tooling sees:
 - IDS/WAF signatures: `ET WEB_SPECIFIC_APPS dirbuster`, Cloudflare `OWASP Path-Traversal` rules.
 - Auth-protected endpoints: spike in `401`/`403` from one IP — easy to baseline-alert on.
 - Vhost fuzzing leaves identical-IP-different-Host log patterns rare in normal traffic.
-

@@ -10,7 +10,6 @@
 >
 > 💡 The CLAUDE.md in the repository is a standalone prompt file. If you don't want to install the Skill, you can directly use it as needed — feel free to take it.
 
-
 ## ⭐ Support the Project
 
 If this project helps you, please give it a **Star** ⭐! Feel free to **Fork**, open an **Issue**, or submit a **PR**. Every bit of support keeps this project growing.
@@ -68,6 +67,7 @@ SecSkills/
 ## 🎯 Coverage
 
 ### 🔍 Reconnaissance
+
 - Port scanning + service identification (Nmap)
 - Subdomain enumeration (DNS + CT logs + search engines)
 - Directory/file brute-forcing (Gobuster/ffuf)
@@ -76,7 +76,7 @@ SecSkills/
 ### 🎯 Web Vulnerabilities (19 categories)
 
 | Category | Details |
-|----------|---------|
+| ---------- | --------- |
 | SQL Injection | Union/Error/Blind/OOB/Stacked/Second-order/Header/NoSQL |
 | XSS | Reflected/Stored/DOM/CSP bypass/Mutation XSS |
 | Command Injection | Chaining/Bypass/Parameter injection/Code execution |
@@ -98,6 +98,7 @@ SecSkills/
 | WAF Bypass | Encoding/Chunking/HPP/Protocol smuggling |
 
 ### ⚔️ Post-Exploitation
+
 - **Linux Privesc**: SUID/Capabilities/Cron/Kernel exploits
 - **Windows Privesc**: Token theft/Service exploitation/UAC bypass/PrintSpoofer
 - **Credential Dumping**: Mimikatz/Memory dumps/DPAPI/Browser passwords
@@ -105,6 +106,7 @@ SecSkills/
 - **Active Directory**: Kerberoasting/AS-REP/DCSync/Golden Ticket/PetitPotam
 
 ### 🛡️ Evasion
+
 - Shellcode obfuscation + multi-language loaders
 - MSFvenom generation + encoder chains
 
@@ -147,7 +149,7 @@ Claude: ✅ Starting standard pentest →
 ## 📌 Use Cases
 
 | Scenario | Supported |
-|----------|-----------|
+| ---------- | ----------- |
 | Web Application Pentest | ✅ |
 | API Security Testing | ✅ |
 | Internal Network Pentest | ✅ |

@@ -94,6 +94,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 ```
 
 **核心模式（不依赖 Sleep API）：**
+
 ```
 1. 记录时间 T1 (QueryPerformanceCounter)
 2. 执行一段计算密集型操作（如 SHA256 10万次）
@@ -137,7 +138,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 ## 现代沙箱的反逃逸手段（需了解）
 
 | 沙箱技术 | 对抗你的逃逸 | 你的应对 |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | Hook Sleep → 返回真实时间 | 打败简单 Sleep 检测 | 用 RDTSC / 计算密集型 |
 | 模拟鼠标移动 | 打败简单 GetCursorPos | 检测移动轨迹是否自然 |
 | 增加 CPU/RAM | 打败资源检测 | 组合多项，不依赖单一 |

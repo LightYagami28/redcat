@@ -38,11 +38,13 @@ New vulnerability scan results imported from Nessus, Qualys, OpenVAS, or other s
 ## Workflow 2: Continuous SSVC Monitoring
 
 ### Trigger
+
 Daily scheduled job (cron or CI/CD pipeline).
 
 ### Steps
 
 1. **Refresh CISA KEV Catalog**
+
    ```bash
    curl -s -o /tmp/kev_catalog.json \
      "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -53,6 +55,7 @@ Daily scheduled job (cron or CI/CD pipeline).
    - If a previously "Track" or "Track*" CVE appears in KEV, re-evaluate to "Attend" or "Act"
 
 3. **Refresh EPSS Scores**
+
    ```bash
    curl -s "https://api.first.org/data/v1/epss?cve=CVE-2024-3400,CVE-2024-21887" | \
      python3 -c "import sys,json; print(json.dumps(json.load(sys.stdin)['data'], indent=2))"
@@ -70,6 +73,7 @@ Daily scheduled job (cron or CI/CD pipeline).
 ## Workflow 3: Asset-Context SSVC Enrichment
 
 ### Trigger
+
 New asset onboarded or asset criticality classification updated.
 
 ### Steps
@@ -93,12 +97,13 @@ New asset onboarded or asset criticality classification updated.
 ## Workflow 4: SSVC Metrics and Reporting
 
 ### Trigger
+
 Weekly/monthly reporting cycle.
 
 ### Metrics to Track
 
 | Metric | Calculation | Target |
-| --------|------------|--------|
+| -------- | ------------ | -------- |
 | Mean Time to Remediate (Act) | Avg days from Act classification to closure | < 2 days |
 | Mean Time to Remediate (Attend) | Avg days from Attend classification to closure | < 14 days |
 | SLA Breach Rate | % of vulns not remediated within SLA | < 5% |

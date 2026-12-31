@@ -25,7 +25,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## What we identify
 
 | Layer | Signals | Tools |
-| ---|---|---|
+| --- | --- | --- |
 | Web server | Nginx, Apache, IIS, Caddy | httpx, nmap, headers |
 | Backend lang | Node, Python, Java, .NET, Go, PHP, Ruby | headers, cookies, errors |
 | Framework | Express, Django, Spring, Rails, Laravel, FastAPI | error pages, default routes |
@@ -49,6 +49,7 @@ cat live.txt | httpx -tech-detect -web-server -json | tee tech-detected.jsonl
 ```
 
 Output sample:
+
 ```json
 {
   "url": "https://app.target.com",
@@ -241,7 +242,7 @@ interesting_tech:
 Use this to decide what to hunt next:
 
 | Tech Found | Try These Skills |
-|---|---|
+| --- | --- |
 | WordPress | nuclei wordpress templates, wpscan, REST API authcheck |
 | GraphQL | `[[graphql]]` — introspection, batching, depth |
 | JWT in cookies | `[[jwt-attacks]]` — alg=none, key confusion |

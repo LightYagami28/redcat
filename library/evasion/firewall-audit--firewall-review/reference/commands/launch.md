@@ -10,6 +10,7 @@ No arguments. Claude infers the engagement directory from the most recently scaf
 ## What to do
 
 ### Step 1 — Locate the engagement and classify inputs
+
 - `ls engagements/` and pick the most recent folder OR ask the operator if there are multiple open engagements. Accept both naming conventions: new `engagements/<slug>_<date>/` AND legacy `engagements/<date>-<slug>/`.
 - Confirm there are files under `Pre-requisites/`. If the folder is empty (no top-level files AND no legacy vendor sub-folders containing configs), STOP and remind the operator: "No configs found. Drop files into Pre-requisites/ first — any vendor, any filename."
 - **Walk `Pre-requisites/` flat.** The new layout has no per-vendor sub-folders; every config file sits at the top of `Pre-requisites/`. For each file (skipping `README.md`, `scoping-questionnaire.yaml`, and `.DS_Store`), call `fwrr.parsers._sniff.detect_vendor(path)` and report the classification to the operator before parsing:
@@ -46,21 +47,25 @@ No arguments. Claude infers the engagement directory from the most recently scaf
 **YAML format reminder:** `in_scope_devices` must be a flat list of name strings (`- "<customer-slug>-us-east-fgtfwa"`), not a list of structured dicts. If rich device metadata is needed, put it under a separate key (e.g. `in_scope_device_details:`) — the PDF/Excel renderers crash on `TypeError: unhashable type: 'dict'` otherwise.
 
 ### Step 3 — Parse configs (deterministic)
+
 - Run: `bash -c "cd <engagement-dir> && python3.11 ../../scripts/detect.py ."`
 - A compatible runtime should walk `Pre-requisites/` (flat layout, plus any legacy per-vendor sub-folders), run `_sniff.detect_vendor()` on every file, select the parser, normalize every rule into `NormalizedRule`, execute the documented 22-detector catalogue deterministically (17 vendor-agnostic plus 5 FortiGate-specific where applicable), and write `findings.draft.jsonl`. The runtime is not shipped in `communitytools`; verify its implementation commit before running this command.
 - Report the finding count and detectors-fired list in chat.
 
 **Partial-export guard:** after the parse completes, grep each config under `Pre-requisites/` (any depth) for the vendor's policy-block anchor (FortiGate: `^config firewall policy`; PAN-OS: `<rulebase>`; Cisco ASA: `access-list`). If any config has ZERO matches, it is an incomplete export — flag it to the operator immediately with the likely reason and remediation. Common patterns:
-  - **FortiGate `config global` only** (multi-VDOM device exported from inside `config global` — policies live under `config vdom / edit <vdom>`, never captured). Fix: re-export with `config global` + `show full-configuration`, then `config vdom` + `edit root` + `show full-configuration`.
-  - **Truncated export** (SSH session dropped mid-stream — look for tail-line `"Connection lost. Press Enter to start a new session."`). Fix: re-export with unlimited scrollback and no idle timeout.
+
+- **FortiGate `config global` only** (multi-VDOM device exported from inside `config global` — policies live under `config vdom / edit <vdom>`, never captured). Fix: re-export with `config global` + `show full-configuration`, then `config vdom` + `edit root` + `show full-configuration`.
+- **Truncated export** (SSH session dropped mid-stream — look for tail-line `"Connection lost. Press Enter to start a new session."`). Fix: re-export with unlimited scrollback and no idle timeout.
   Offer the operator three paths: (1) pause + re-export, (2) proceed with the complete configs and disclose deferred devices in the final report's Limitations section, (3) proceed now + follow-up engagement for deferred. Move deferred configs to `engagement-dir/_deferred/<name>` with a README noting the reason — keep them out of `Pre-requisites/` so the next detect-run doesn't re-hash them into the chain-of-custody.
 
 ### Step 4 — Dispatch senior-pentester subagents in parallel
+
 - `N = min(4, number_of_logical_firewalls_detected)`
 - Spawn N `senior-pentester` subagents via Task tool. Each gets one firewall's normalized rules + its scope metadata. See `../agents/senior-pentester.md` for the full brief.
 - Each returns semantic concerns (edge cases the deterministic detectors can't catch). Merge their outputs into `findings.draft.jsonl` as additional entries with `detector: "senior-pentester-semantic"`.
 
 ### Step 5 — Run the validation chain (citation-verifier → CTO → CISO → QA)
+
 Sequence matters. Do NOT parallelize this.
 
   a. **citation-verifier** (`../agents/citation-verifier.md`) — deterministic. For each draft finding, invoke:
@@ -78,10 +83,10 @@ Sequence matters. Do NOT parallelize this.
 
 **Hybrid validation path — default for large finding sets (>500):** LLM-CTO on 1500+ citation-verified deterministic findings is wasted token spend — the quoted_rule_text has already been grep-verified against source, and the detector's claim is structural. Use the hybrid split by default when the deterministic set is large:
 
-  - **Automated CTO-yes** for findings where `detector != "senior-pentester-semantic"` AND `citation_verifier == "passed"`. Record `cto_mode: "automated-citation-verified"` and a one-line rationale on each finding. Audit trail is explicit about which findings got AST-reverification vs deterministic corroboration.
-  - **LLM-CTO** on senior-pentester-semantic findings ONLY — these are the ones that need business-logic judgment. Dispatch 1 subagent covering the full semantic slice (typically <50 findings, fits in one call).
-  - **Automated CISO-approve** when `scoping-questionnaire.regulatory_overlay` applies uniformly across all `in_scope_zones` (no per-asset criticality tagging supplied). The CISO brief explicitly says "if engagement context is incomplete → approve" — so this is faithful, not a shortcut. Record `ciso_mode: "automated-uniform-approve"`.
-  - **Automated QA** for framework-version pinning + quote-length sanity (both are deterministic); LLM QA only on the subset that fails the automated checks. Record `qa_mode: "automated-checks"`.
+- **Automated CTO-yes** for findings where `detector != "senior-pentester-semantic"` AND `citation_verifier == "passed"`. Record `cto_mode: "automated-citation-verified"` and a one-line rationale on each finding. Audit trail is explicit about which findings got AST-reverification vs deterministic corroboration.
+- **LLM-CTO** on senior-pentester-semantic findings ONLY — these are the ones that need business-logic judgment. Dispatch 1 subagent covering the full semantic slice (typically <50 findings, fits in one call).
+- **Automated CISO-approve** when `scoping-questionnaire.regulatory_overlay` applies uniformly across all `in_scope_zones` (no per-asset criticality tagging supplied). The CISO brief explicitly says "if engagement context is incomplete → approve" — so this is faithful, not a shortcut. Record `ciso_mode: "automated-uniform-approve"`.
+- **Automated QA** for framework-version pinning + quote-length sanity (both are deterministic); LLM QA only on the subset that fails the automated checks. Record `qa_mode: "automated-checks"`.
 
 Record each finding's `cto_mode` / `ciso_mode` / `qa_mode` explicitly so the PDF appendix + manifest.json can disclose which findings got human-equivalent LLM review vs automated verification. This is MORE transparent than a uniform LLM stamp, not less.
 

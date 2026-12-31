@@ -28,7 +28,7 @@ mitre_attack:
 
 ## Overview
 
-Sliver is an open-source, cross-platform adversary emulation and command-and-control (C2) framework developed by BishopFox (https://github.com/BishopFox/sliver). It is written in Go and is widely used by red teams as a modern, open alternative to commercial frameworks such as Cobalt Strike. Sliver supports two implant interaction models: **sessions** (interactive, real-time) and **beacons** (asynchronous check-in with configurable jitter), and it speaks C2 over Mutual TLS (mTLS), WireGuard, HTTP(S), and DNS. Each implant is dynamically compiled with per-binary, asymmetric encryption keys, so no two implants share static signatures.
+Sliver is an open-source, cross-platform adversary emulation and command-and-control (C2) framework developed by BishopFox (<https://github.com/BishopFox/sliver>). It is written in Go and is widely used by red teams as a modern, open alternative to commercial frameworks such as Cobalt Strike. Sliver supports two implant interaction models: **sessions** (interactive, real-time) and **beacons** (asynchronous check-in with configurable jitter), and it speaks C2 over Mutual TLS (mTLS), WireGuard, HTTP(S), and DNS. Each implant is dynamically compiled with per-binary, asymmetric encryption keys, so no two implants share static signatures.
 
 Sliver also ships an **armory** — an alias and extension package manager that installs third-party tooling such as Beacon Object Files (BOFs) and .NET assemblies (e.g., `sharpdpapi`, `seatbelt`, `rubeus`) for in-memory execution. Because Sliver has been adopted by real threat actors (documented by Cybereason, Microsoft, and others), exercising it during sanctioned engagements is valuable both for emulating realistic adversary tradecraft and for validating that defensive controls (EDR, network detection, DNS monitoring) catch its C2 channels. This skill covers deploying the server, generating implants, managing listeners, running post-exploitation, and pivoting through compromised hosts.
 
@@ -78,7 +78,7 @@ chmod +x sliver-server_linux sliver-client_linux
 Related techniques exercised by the workflow:
 
 | ID | Technique |
-|----|-----------|
+| ---- | ----------- |
 | T1572 | Protocol Tunneling (WireGuard / pivot tunnels) |
 | T1090.001 | Internal Proxy (Sliver pivots) |
 | T1059 | Command and Scripting Interpreter (implant execute-assembly / shell) |
@@ -274,17 +274,17 @@ sliver > implants rm IMPLANT_NAME
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| Sliver (BishopFox) | C2 framework source and releases | https://github.com/BishopFox/sliver |
-| Sliver Wiki | Official documentation | https://github.com/BishopFox/sliver/wiki |
-| Sliver docs site | Migrated docs | https://sliver.sh/docs |
-| Sliver Armory | Extension/alias package index | https://github.com/sliverarmory |
-| MITRE ATT&CK T1071.001 | Web Protocols technique | https://attack.mitre.org/techniques/T1071/001/ |
+| ---------- | --------- | ------ |
+| Sliver (BishopFox) | C2 framework source and releases | <https://github.com/BishopFox/sliver> |
+| Sliver Wiki | Official documentation | <https://github.com/BishopFox/sliver/wiki> |
+| Sliver docs site | Migrated docs | <https://sliver.sh/docs> |
+| Sliver Armory | Extension/alias package index | <https://github.com/sliverarmory> |
+| MITRE ATT&CK T1071.001 | Web Protocols technique | <https://attack.mitre.org/techniques/T1071/001/> |
 
 ## OPSEC and Detection Considerations
 
 | Channel | Blends with | Defender detection opportunity |
-|---------|-------------|-------------------------------|
+| --------- | ------------- | ------------------------------- |
 | mTLS (443) | TLS traffic | JA3/JA3S fingerprinting, self-signed cert anomalies |
 | HTTPS | Web browsing | Beaconing periodicity, URI/User-Agent profiling |
 | DNS | DNS resolution | High-entropy/long subdomain queries, TXT volume |

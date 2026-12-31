@@ -102,6 +102,7 @@ async function measureVictimState(trials = 10) {
 Attacker cannot read response body (no-CORS). Only timing observable.
 
 **Authenticated request:**
+
 - Server: session validation → DB query → serialize JSON → ~400ms
 - Attacker measures: ~420ms (400ms server + 20ms queue wait)
 
@@ -133,7 +134,7 @@ Confirm HTTP protocol: DevTools Network tab → Protocol column. `http/1.1` = ap
 ### Browser Status
 
 | Browser | Status |
-| ---------|--------|
+| --------- | -------- |
 | Chrome | Vulnerable (confirmed) |
 | Firefox | Mitigated (Bugzilla #1572544) |
 | Safari | Unknown — assess per version |

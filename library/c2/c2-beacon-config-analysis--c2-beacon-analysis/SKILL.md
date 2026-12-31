@@ -32,6 +32,7 @@ metadata:
 ```
 
 **快速识别 C2 框架：**
+
 ```bash
 # YARA 扫描识别框架
 yara -r c2_rules.yar sample.bin
@@ -132,6 +133,7 @@ python3 parse_beacon_config.py memory.dmp
 ```
 
 **生成检测签名示例：**
+
 ```
 # Suricata
 alert http any any -> any any (msg:"CS Beacon URI";
@@ -146,7 +148,7 @@ alert http any any -> any any (msg:"CS Beacon URI";
 分析结果 → 你的 C2 应该避免以下暴露：
 
 | 暴露点 | 对策 |
-|--------|------|
+| -------- | ------ |
 | 默认 Watermark | 用合法 license 或 patch 掉 |
 | 固定 User-Agent | Malleable Profile 随机化 |
 | 固定 URI 路径 | 模仿真实业务 API |
@@ -158,7 +160,7 @@ alert http any any -> any any (msg:"CS Beacon URI";
 ## 工具速查
 
 | 工具 | 用途 |
-|------|------|
+| ------ | ------ |
 | dissect.cobaltstrike | Python CS 配置解析 |
 | CobaltStrikeParser (S1) | CS Beacon 配置提取 |
 | 1768.py (JPCERT) | CS 扫描器 |

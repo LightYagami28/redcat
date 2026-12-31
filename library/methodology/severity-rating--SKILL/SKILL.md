@@ -30,7 +30,7 @@ This skill eliminates these via **structured, evidence-based severity assignment
 ## Priority Definitions
 
 | Priority | Label | Definition | Impact Threshold |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | **P1** | Critical | Direct, immediate compromise of confidentiality, integrity, or availability. No/minimal user interaction. Affects sensitive data or critical systems at scale. | Full data breach, RCE, auth bypass, ATO at scale, unauthorized fund transfer |
 | **P2** | High | Significant compromise with minimal prerequisites. Targets high-value functions or achieves broad impact with limited user interaction. | Stored XSS to any user, app-wide CSRF, SSRF internal high impact, OAuth ATO, 2FA bypass |
 | **P3** | Medium | Real security impact with constraints — limited scope, specific conditions required, or non-critical functions affected. Demonstrable but bounded. | Reflected XSS (non-self), IDOR view sensitive (iterable), subdomain takeover, session fixation (remote) |
@@ -89,7 +89,7 @@ Context modifiers **bidirectional** — can raise OR lower severity based on spe
 #### Modifiers That Can RAISE Severity
 
 | Modifier | When to Upgrade | Example |
-| ---|---|---|
+| --- | --- | --- |
 | **Data sensitivity** | Affected data more sensitive than VRT baseline assumes | IDOR exposing PHI/medical records vs. generic PII — upgrade P3 to P2 |
 | **Scale of impact** | Vuln affects all users or tenants, not one | IDOR affecting every user account via sequential IDs vs. single record |
 | **Criticality of target** | Target is financial system, healthcare platform, critical infrastructure | XSS on banking platform where session cookies enable fund transfers |
@@ -99,7 +99,7 @@ Context modifiers **bidirectional** — can raise OR lower severity based on spe
 #### Modifiers That Can LOWER Severity
 
 | Modifier | When to Downgrade | Example |
-|---|---|---|
+| --- | --- | --- |
 | **Sandboxed/isolated environment** | Target is non-production or sandboxed | XSS on staging subdomain with no real user sessions |
 | **Non-sensitive data** | Affected data less sensitive than baseline assumes | IDOR exposing only public profile usernames, not PII |
 | **Complex preconditions** | Exploitation needs unlikely conditions (specific browser, race window, admin cooperation) | Reflected XSS only working in deprecated browser |
@@ -143,7 +143,7 @@ Combine results of Steps 1–5 into final severity assignment.
 Mandatory checks applied at Step 5. Each concrete and testable.
 
 | # | Rule | Rationale | Violation Example |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **R1** | VRT baseline is starting point. Context can adjust severity up or down, but adjustments beyond one level need exceptional documented justification. | VRT represents industry-standard severity for demonstrated findings. Wild deviations signal misclassification. | Rating P4 open redirect as P1 because "target is bank" |
 | **R2** | "Could be chained" is NOT a severity modifier. Rate finding as-is. Chain impact documented separately via exploit-chaining skill only after full chain DEMONSTRATED. | Hypothetical chains infinite. Any P5 "could theoretically" chain to P1. Severity reflects demonstrated impact. | Rating open redirect as P2 because "could steal OAuth tokens" without demonstrating theft |
 | **R3** | Missing controls are P5 unless exploitation demonstrated. Includes: missing security headers, absent rate limiting, no CAPTCHA, missing cookie flags, disabled logging. | Missing control is config observation, not exploit. Control absence must enable concrete attack you can show. | Rating missing CSP as P3 because "XSS would be easier" without finding actual XSS |
@@ -190,8 +190,8 @@ An enumeration finding has two parts: (1) the **oracle** — a differential (ver
 **Required:** document a realistic source for the input the attack consumes.
 
 | Input type | Acceptable enumeration sources |
-|---|---|
-| Email address | Predictable format (firstname.lastname@company.com), data breach corpus, OSINT, scraped corporate directory |
+| --- | --- |
+| Email address | Predictable format (<firstname.lastname@company.com>), data breach corpus, OSINT, scraped corporate directory |
 | Username | Same as email; published org chart |
 | Sequential ID (integer) | Discovered via testing; predictable range |
 | UUID (122-bit random) | JS bundle leak; HATEOAS response from lower-privilege role; predictable generation (UUIDv1 timestamp); third-party integration that stores UUIDs |
@@ -215,7 +215,7 @@ A GUID-keyed IDOR finding has two parts: (1) the **authz gap** — the server re
 **Required:** document a realistic source for a *victim's* identifier (mirrors the R12 source table, plus IDOR-specific leak vectors):
 
 | Identifier type | Acceptable acquisition sources for a *victim's* identifier |
-|---|---|
+| --- | --- |
 | UUID / GUID (122-bit random) | Leaked to the attacker by the app itself (another endpoint's response, search/list result, HATEOAS link, shared-resource member roster, notification, invite/share link, automated email); exposed in a URL shared between users; referer leakage to an attacker-controlled host; JS bundle leak; predictable generation (UUIDv1 timestamp+MAC); third-party integration that stores/echoes the UUID; disclosed public bug report citing real UUIDs |
 | Random / opaque token | Same as above — must be observable by the attacker, not only by the legitimate owner |
 | Sequential / predictable ID | Trivially obtained — R13 does NOT gate these; they are already P3-class iterable IDOR per VRT |
@@ -239,7 +239,7 @@ The source must be reachable **by the attacker**. A GUID that only ever appears 
 3. **Document mapping** explicitly
 
 | Vulnerability | Demonstrated Impact | Maps To | Priority |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Race condition | Duplicate $10 coupon once | Limited financial impact | P4 |
 | Race condition | Transfer funds between accounts | Unauthorized fund transfer | P1 |
 | Path traversal | Read /etc/passwd | Local file inclusion | P1 |
@@ -270,6 +270,7 @@ Every severity classification MUST include this structured block in finding outp
 ```
 
 **Example — well-rated finding:**
+
 ```
 ## Severity Classification
 
@@ -283,6 +284,7 @@ Every severity classification MUST include this structured block in finding outp
 ```
 
 **Example — context-adjusted finding:**
+
 ```
 ## Severity Classification
 
@@ -304,7 +306,7 @@ Every severity classification MUST include this structured block in finding outp
 VRT intentionally distinguishes variants of same vulnerability class:
 
 | Finding | VRT Path | Priority |
-|---|---|---|
+| --- | --- | --- |
 | IDOR modify/view sensitive data (iterable IDs) | BAC > IDOR > Modify/View Sensitive Information (Iterable) | P1 |
 | IDOR modify sensitive data (iterable IDs) | BAC > IDOR > Modify Sensitive Information (Iterable) | P2 |
 | IDOR view sensitive data (iterable IDs) | BAC > IDOR > View Sensitive Information (Iterable) | P3 |
@@ -327,7 +329,7 @@ The GUID/UUID variants above assume the attacker can obtain a *victim's* identif
 When submitting findings to non-Bugcrowd platforms:
 
 | VRT | Bugcrowd | HackerOne | Intigriti |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | P1 | P1 — Critical | Critical | Exceptional/Critical |
 | P2 | P2 — Severe | High | High |
 | P3 | P3 — Moderate | Medium | Medium |

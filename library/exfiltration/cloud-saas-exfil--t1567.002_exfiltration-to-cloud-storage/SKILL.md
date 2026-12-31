@@ -80,7 +80,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: Exfiltrate data with rclone to cloud Storage - Mega (Windows)
 
 This test uses rclone to exfiltrate data to a remote cloud storage instance. (Mega)
-See https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/
+See <https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
 
 **Supported Platforms:** windows
 
@@ -100,7 +100,7 @@ set-Content #{rclone_config_path}\rclone\rclone.conf "[#{remote_share}] `n type 
 ### Atomic Test 2: Exfiltrate data with rclone to cloud Storage - AWS S3
 
 This test uses rclone to exfiltrate data to a remote cloud storage instance. (AWS S3)
-See https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/
+See <https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
 
 **Supported Platforms:** linux, macos
 

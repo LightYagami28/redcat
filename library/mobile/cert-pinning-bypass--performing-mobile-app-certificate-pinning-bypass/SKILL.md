@@ -60,6 +60,7 @@ Use this skill when:
 ### Step 1: Identify Pinning Implementation
 
 **Android pinning methods to identify:**
+
 ```
 1. Network Security Config (res/xml/network_security_config.xml)
    <pin-set> with certificate hash pins
@@ -76,6 +77,7 @@ Use this skill when:
 ```
 
 **iOS pinning methods:**
+
 ```
 1. NSURLSession delegate (URLSession:didReceiveChallenge:)
 2. ATS (App Transport Security) with custom trust evaluation
@@ -101,6 +103,7 @@ Objection hooks common pinning implementations including OkHttp CertificatePinne
 ### Step 3: Bypass with Custom Frida Scripts
 
 **Android - Universal SSL Pinning Bypass:**
+
 ```javascript
 // android_ssl_bypass.js
 Java.perform(function() {
@@ -161,6 +164,7 @@ frida -U -f com.target.app -l android_ssl_bypass.js --no-pause
 ```
 
 **iOS - Universal SSL Pinning Bypass:**
+
 ```javascript
 // ios_ssl_bypass.js
 if (ObjC.available) {
@@ -215,6 +219,7 @@ frida-trace -U -n TargetApp -m "*[*Trust*]" -m "*[*Pin*]" -m "*[*SSL*]" -m "*[*C
 ### Step 5: Verify Bypass Success
 
 After applying the bypass:
+
 1. Configure device proxy to Burp Suite
 2. Open target app and navigate through authenticated flows
 3. Verify HTTPS traffic appears in Burp Suite HTTP History
@@ -223,7 +228,7 @@ After applying the bypass:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **Certificate Pinning** | Restricting accepted server certificates to a known set, preventing MITM via rogue CA certificates |
 | **Public Key Pinning** | Pinning the server's public key hash rather than the full certificate, surviving certificate rotation |
 | **Network Security Config** | Android XML configuration for declaring trust anchors, pins, and cleartext policy per-domain |

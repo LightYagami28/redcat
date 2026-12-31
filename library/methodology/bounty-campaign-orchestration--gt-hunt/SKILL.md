@@ -17,7 +17,7 @@ Skill manages end-to-end lifecycle of bug bounty campaign. Coordinates target se
 Don't pile everything into the ledger. Each fact has one home; stores link by join key (Finding ID, host, dossier path). Canonical spec: `.claude/agents/hunt-director/docs/state-management-templates.md` (`## Record Topology`) + `target-dossier-template.md`.
 
 | Fact | Home |
-| ---|---|
+| --- | --- |
 | Engagement chronology, verdicts, `## Target Dossiers` index | Hunt ledger (`${user_config.workspace}/hunt-ledger.md`, via hunt-manager) |
 | Attack surface — subdomains, ports, tech, routes, params, secrets, assets | per-cluster Target Dossier `dossiers/<cluster-slug>/dossier.md` §1–§5 (slug via `scripts/lib/target_path.py`) |
 | Coverage — what's been tested (endpoint × vuln-class × auth-context) | `coverage_matrix.py` (`state/coverage/<host>/coverage-matrix.jsonl`) + per-host `endpoint_inventory.py` |
@@ -44,7 +44,7 @@ Before starting campaign, gather and validate:
 ### Surface Mapping Signals
 
 | Signal | What It Indicates | Priority |
-| ---|---|---|
+| --- | --- | --- |
 | Large subdomain count (50+) | Broad attack surface, likely inconsistent security controls | High — wide surface favors automated recon |
 | Custom web app (not WordPress/Shopify) | More likely to have unique vulns | High — custom code has custom bugs |
 | API documentation publicly available (Swagger/OpenAPI) | Well-defined attack surface for injection and auth testing | High — APIs are where money is |
@@ -59,7 +59,7 @@ Before starting campaign, gather and validate:
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|---|---|---|
+| --- | --- | --- |
 | New campaign, no prior state | Init campaign: scope, bounty table, recon | [references/campaign-lifecycle.md](references/campaign-lifecycle.md) |
 | Existing ledger found from prior campaign | Resume from ledger state, check for scope changes | [references/session-handoff-protocol.md](references/session-handoff-protocol.md) |
 | Multiple targets in scope, need prioritization | Rank EV-clusters using prioritization model | [references/target-prioritization.md](references/target-prioritization.md) |

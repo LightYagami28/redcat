@@ -56,7 +56,6 @@
 3. Add `--export-tool-artifacts` to write raw request and ffuf examples.
 4. Use Burp Repeater to inspect one attempt, and Intruder only with a fresh-token strategy or macro for high/impossible.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -152,9 +151,7 @@ Source image: D:\WorkSpace\??????5\1earn\assets\img\Security\RedTeam\Web???\???\
 
 Source image: D:\WorkSpace\??????5\1earn\assets\img\Security\RedTeam\Web???\???\dvwa\dvwa12.png
 
-
 ## Source-Specific Files
 
 - [GitHub WalkThrough split notes](./sources/github.md)
 - [CNBlogs page notes](./sources/cnblogs.md)
-

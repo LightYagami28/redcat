@@ -3,7 +3,7 @@
 ## Discovery
 
 | Task | Command |
-|------|---------|
+| ------ | --------- |
 | OpenSSL version (need 3.5+) | `openssl version` |
 | List quantum-safe KEMs | `openssl list -kem-algorithms \| grep -i mlkem` |
 | List quantum-safe signatures | `openssl list -signature-algorithms \| grep -Ei 'mldsa\|slhdsa'` |
@@ -13,7 +13,7 @@
 ## Key generation
 
 | Task | Command (OpenSSL 3.5+) | oqs-provider (3.0–3.4) |
-|------|------------------------|------------------------|
+| ------ | ------------------------ | ------------------------ |
 | ML-KEM-768 keypair | `openssl genpkey -algorithm ML-KEM-768 -out mlkem768.key` | `-algorithm mlkem768` |
 | ML-DSA-65 keypair | `openssl genpkey -algorithm ML-DSA-65 -out mldsa65.key` | `-algorithm mldsa65` |
 | Extract public key | `openssl pkey -in mldsa65.key -pubout -out mldsa65.pub` | same |
@@ -35,7 +35,7 @@
 ## Hybrid TLS key exchange
 
 | Task | Command |
-|------|---------|
+| ------ | --------- |
 | TLS server (hybrid group) | `openssl s_server -accept 4433 -www -tls1_3 -cert mldsa65.crt -key mldsa65.key -groups X25519MLKEM768` |
 | TLS client (hybrid group) | `openssl s_client -connect localhost:4433 -tls1_3 -groups X25519MLKEM768` |
 | Test public PQC endpoint | `openssl s_client -groups X25519MLKEM768 -tls1_3 -connect pq.cloudflareresearch.com:443` |
@@ -43,7 +43,7 @@
 ### Standardized hybrid TLS groups
 
 | Group | Classical leg | PQC leg |
-|-------|---------------|---------|
+| ------- | --------------- | --------- |
 | X25519MLKEM768 | X25519 | ML-KEM-768 |
 | SecP256r1MLKEM768 | NIST P-256 | ML-KEM-768 |
 | SecP384r1MLKEM1024 | NIST P-384 | ML-KEM-1024 |

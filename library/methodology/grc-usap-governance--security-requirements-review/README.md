@@ -13,6 +13,7 @@ Proactive security analysis of upstream design documents before any alerts fire.
 Use `security-requirements-review` at the **design and requirements phase** of the SDLC — before a line of code is written. It answers the question: *"What security problems are baked into this design?"*
 
 Invoke when:
+
 - A product requirements document is ready for security review
 - An architecture document needs trust boundary and data flow analysis
 - A POA&M requires remediation gap analysis and regulatory deadline tracking
@@ -41,7 +42,7 @@ python ../../../shared/scripts/doc_intake.py --input /path/to/architecture.pdf
 ## Supported Input Formats
 
 | Format | Extension | Extraction Method |
-|---|---|---|
+| --- | --- | --- |
 | Markdown | `.md` | stdlib read |
 | Plaintext | `.txt`, `.rst` | stdlib read |
 | JSON | `.json` | recursive string extraction |
@@ -83,7 +84,7 @@ security-requirements-review/
 ## Pre-Analysis Exit Codes
 
 | Code | Meaning |
-|---|---|
+| --- | --- |
 | 0 | Informational or low findings only |
 | 1 | Security design gaps detected (high findings) |
 | 2 | Critical architecture issues (no auth, exposed data, hardcoded creds) |

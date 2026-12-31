@@ -5,7 +5,7 @@ The same `velociraptor` binary is server, client, and CLI. Behavior depends on t
 ## Core subcommands
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `velociraptor config generate` | Print a default server config to stdout |
 | `velociraptor config generate -i` | Interactive config wizard |
 | `velociraptor --config server.config.yaml config client` | Derive client config |
@@ -22,7 +22,7 @@ The same `velociraptor` binary is server, client, and CLI. Behavior depends on t
 ## Useful global flags
 
 | Flag | Purpose |
-|------|---------|
+| ------ | --------- |
 | `--config <file>` | Path to config YAML |
 | `-v` / `--verbose` | Verbose logging |
 | `-q` | Alias usage with `query` |
@@ -31,7 +31,7 @@ The same `velociraptor` binary is server, client, and CLI. Behavior depends on t
 ## Common VQL plugins (data sources)
 
 | Plugin | Returns |
-|--------|---------|
+| -------- | --------- |
 | `pslist()` | Running processes (Pid, Name, CommandLine, ...) |
 | `glob(globs=...)` | Files matching glob patterns |
 | `parse_evtx(filename=...)` | Windows event log records |

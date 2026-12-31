@@ -34,6 +34,7 @@ EVM modexp precompile (address `0x05`) accepts attacker-controlled inputs for bi
 ```
 
 Key opcodes:
+
 - `0x36` (`CALLDATASIZE`) — loop construction
 - `0xf1` / `0xf4` — `CALL` / `DELEGATECALL` to `0x05`
 - `0x3b` (`EXTCODESIZE`) — stack priming

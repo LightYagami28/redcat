@@ -32,7 +32,7 @@ curl -s -X POST http://localhost:8888/notify \
 ## Sources
 
 | Source | URL | Type |
-| --------|-----|------|
+| -------- | ----- | ------ |
 | **tl;dr sec** | <https://tldrsec.com> | Newsletter/RSS - comprehensive security roundup |
 | **No Security** | <https://no.security> | Caleb Sima's security insights |
 | **Krebs on Security** | <https://krebsonsecurity.com> | Investigative security journalism |
@@ -99,7 +99,6 @@ curl -s -X POST http://localhost:8888/notify \
 
 ### 🔴 Security News (Breaches & Incidents)
 
-
 - Data breaches and leaks
 - Active exploits and attacks
 - Ransomware incidents
@@ -109,7 +108,6 @@ curl -s -X POST http://localhost:8888/notify \
 
 ### 🔬 Security Research
 
-
 - New CVEs and vulnerabilities
 - Security research papers
 - New attack techniques
@@ -118,7 +116,6 @@ curl -s -X POST http://localhost:8888/notify \
 - Bug bounty findings
 
 ### 💡 Security Ideas
-
 
 - Industry trends and analysis
 - Security strategy and opinions
@@ -185,7 +182,7 @@ cat State/last-check.json
 Launch parallel agents to fetch each source:
 
 | Agent | Source | Method |
-| -------|--------|--------|
+| ------- | -------- | -------- |
 | Agent 1 | tldrsec.com | WebFetch latest newsletter |
 | Agent 2 | no.security | WebFetch recent posts |
 | Agent 3 | krebsonsecurity.com | WebFetch recent articles |
@@ -284,7 +281,7 @@ For each item found:
 ## Anti-Patterns
 
 | ❌ Bad | ✅ Good |
-| --------|---------|
+| -------- | --------- |
 | Long paragraph summaries | 1-2 crisp sentences |
 | "Read more at..." | Summary + source attribution |
 | Unranked list dumps | Importance-ordered items |

@@ -61,6 +61,7 @@ Outer ELF (analyzed first)
 ### 2.2 Dump the inner library at runtime
 
 **Option A — GDB breakpoint on `dlopen`:**
+
 ```bash
 gdb -q ./binary
 (gdb) catch syscall memfd_create
@@ -74,6 +75,7 @@ gdb -q ./binary
 ```
 
 **Option B — Frida hook:**
+
 ```javascript
 // Intercept dlopen and dump the fd before it's opened
 const dlopenPtr = Module.getExportByName(null, 'dlopen');
@@ -93,6 +95,7 @@ Interceptor.attach(dlopenPtr, {
 ```
 
 **Option C — `/proc/<pid>/mem` direct read:**
+
 ```bash
 # After memfd_create + write, before dlopen completes
 # Find the fd size from /proc/<pid>/fdinfo/<fd>
@@ -102,6 +105,7 @@ dd if=/proc/<pid>/fd/<fd> of=/tmp/inner.elf
 ```
 
 **Option D — LD_PRELOAD hook on `memfd_create`:**
+
 ```c
 // hook_memfd.c
 #define _GNU_SOURCE
@@ -161,6 +165,7 @@ Some samples chain multiple memfd layers (outer → inner1 → inner2):
 - Frida approach: hook all `dlopen` + `fexecve` calls and log/dump each one
 
 **GDB auto-dump script:**
+
 ```python
 # Save as memfd_dump.py, load with: gdb -x memfd_dump.py ./binary
 import gdb, os

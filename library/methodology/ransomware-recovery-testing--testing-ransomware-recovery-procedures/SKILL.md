@@ -83,7 +83,7 @@ Use this skill when:
 Identify critical systems and their tiered recovery targets:
 
 | Tier | System Type | RTO Target | RPO Target | Example |
-| ------|------------|------------|------------|---------|
+| ------ | ------------ | ------------ | ------------ | --------- |
 | Tier 1 | Mission-critical | < 1 hour | < 15 min | Active Directory, core database |
 | Tier 2 | Business-critical | < 4 hours | < 1 hour | ERP, email, CRM |
 | Tier 3 | Business-operational | < 24 hours | < 4 hours | File shares, internal apps |
@@ -169,7 +169,7 @@ Recovery Test Report:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **RTO** | Recovery Time Objective: maximum acceptable downtime for a system after a disaster |
 | **RPO** | Recovery Point Objective: maximum acceptable data loss measured in time |
 | **WRT** | Work Recovery Time: time to verify system integrity after restore completes |
@@ -181,7 +181,7 @@ Recovery Test Report:
 ## Tools & Systems
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | Veeam Backup & Replication | VM and physical server backup and restore |
 | Commvault | Enterprise data protection and recovery orchestration |
 | Rubrik | Cloud-native backup with ransomware recovery SLA |

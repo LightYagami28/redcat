@@ -1,7 +1,9 @@
 # openEuler安全配置基线 v1.0
 
 ## 1 初始部署
+
 ## 1.1 文件系统
+
 ### 1.1.1 禁止存在无属主或属组的文件或目录
 
 **检查方法：**
@@ -79,11 +81,11 @@
 - 普通用户创建文件确认权限：
 
   ```bash
-  $ touch test
-  $ ll test
+  touch test
+  ll test
   
-  $ mkdir testdir
-  $ ll -d testdir
+  mkdir testdir
+  ll -d testdir
   ```
 
 ### 1.1.6 禁止存在全局可写的文件
@@ -195,13 +197,13 @@
 
 **检查方法：**
 
-* 当前软限制：
+- 当前软限制：
 
   ```bash
   # ulimit -Sn
   ```
   
-* 当前硬限制：
+- 当前硬限制：
 
   ```bash
   # ulimit -Hn
@@ -245,7 +247,7 @@
 
 **检查方法：**
 
-* 检查各配置文件中是否永久设置了 LD_LIBRARY_PATH，涉及文件包括：
+- 检查各配置文件中是否永久设置了 LD_LIBRARY_PATH，涉及文件包括：
 
   - `/etc/profile`
   - `~/.bashrc`
@@ -257,7 +259,7 @@
   # grep "LD_LIBRARY_PATH" /etc/profile ~/.bashrc ~/.bash_profile
   ```
   
-* 检查当前用户上下文中是否设置了 `LD_LIBRARY_PATH`：
+- 检查当前用户上下文中是否设置了 `LD_LIBRARY_PATH`：
 
   - 打印为空：未设置
   - 打印路径：已设置，显示当前值
@@ -271,11 +273,13 @@
 **检查方法：**
 
 检查root PATH：
+
 ```bash
 # echo $PATH
 ```
 
 普通用户PATH示例：
+
 ```bash
 # echo $PATH
 ```
@@ -312,9 +316,10 @@
 
 ### 1.2.4 禁止安装不安全的SNMP协议版本
 
-**检查方法：** 
+**检查方法：**
 
 可检查snmp是否安装：
+
 ```bash
 # rpm -qa | grep -E "net-snmp-[0-9]"
 ```
@@ -324,6 +329,7 @@
 **检查方法：**
 
 可检查python2是否安装：
+
 ```bash
 # rpm -qa | grep "python2-"
 ```
@@ -355,6 +361,7 @@
 **检查方法：**
 
 检查服务是否禁用：
+
 ```bash
 # systemctl is-enabled debug-shell
 ```
@@ -384,6 +391,7 @@
 **检查方法：**
 
 检查avahi是否安装：
+
 ```bash
 # rpm -qa | grep "avahi"
 ```
@@ -409,6 +417,7 @@
 **检查方法：**
 
 检查CUPS是否安装：
+
 ```bash
 # rpm -qa cups
 ```
@@ -418,6 +427,7 @@
 **检查方法：**
 
 检查ypserv是否安装：
+
 ```bash
 # rpm -qa | grep "ypserv"
 ```
@@ -427,6 +437,7 @@
 **检查方法：**
 
 检查ypbind是否安装：
+
 ```bash
 # rpm -qa | grep "ypbind"
 ```
@@ -447,7 +458,7 @@
 
 扫描网络嗅探工具：
 
-* 检查指定 RPM 包是否安装（包名由用户根据实际场景确定）：
+- 检查指定 RPM 包是否安装（包名由用户根据实际场景确定）：
 
   - 返回为空：未安装
   - 返回列表：已安装
@@ -456,7 +467,7 @@
   # rpm -qa | grep -iE "^(wireshark-|netcat-|tcpdump-|nmap-|ethereal-)"
   ```
 
-* 检查指定命令是否安装（命令名由用户根据实际场景确定）：
+- 检查指定命令是否安装（命令名由用户根据实际场景确定）：
 
   - 返回为空：未安装
   - 返回列表：已安装
@@ -471,7 +482,7 @@
 
 扫描调测工具：
 
-* 检查指定 RPM 包是否安装（包名由用户按需指定）：
+- 检查指定 RPM 包是否安装（包名由用户按需指定）：
 
   - 无输出：未安装
   - 有输出：已安装，并列出包名
@@ -480,7 +491,7 @@
   # rpm -qa | grep -iE "^strace-|^gdb-|^perf-|^binutils-extra|^appict|^kmem_analyzer_tools"
   ```
 
-* 检查指定命令是否安装（命令名由用户按需指定）：
+- 检查指定命令是否安装（命令名由用户按需指定）：
 
   - 无输出：未安装
   - 有输出：已安装，并列出命令名
@@ -495,7 +506,7 @@
 
 扫描开发编译工具：
 
-* 检查指定的 RPM 包是否已安装（包名由用户按需指定）：
+- 检查指定的 RPM 包是否已安装（包名由用户按需指定）：
 
   - 无输出：未安装
   - 有输出：已安装并显示包名
@@ -504,7 +515,7 @@
   # rpm -qa | grep -iE "^(gcc-|cpp-|mcpp-|flex-|cmake-|make-|rpm-build-|binutils-extra|elfutils-extra|llvm-|rpcgen-|gcc-c++|libtool)"
   ```
 
-* 检查指定命令是否已安装（命令名由用户按需指定）：
+- 检查指定命令是否已安装（命令名由用户按需指定）：
 
   - 无输出：未安装
   - 有输出：已安装并显示命令名
@@ -548,6 +559,7 @@
 **检查方法：**
 
 检查服务是否禁用：
+
 ```bash
 # systemctl is-enabled named
 ```
@@ -557,6 +569,7 @@
 **检查方法：**
 
 检查服务是否禁用：
+
 ```bash
 # systemctl is-enabled nfs-server
 ```
@@ -566,6 +579,7 @@
 **检查方法：**
 
 检查服务是否禁用：
+
 ```bash
 # systemctl is-enabled rpcbind
 ```
@@ -575,13 +589,14 @@
 **检查方法：**
 
 检查服务是否禁用：
+
 ```bash
 # systemctl is-enabled dhcpd
 ```
 
 ### 2.1.1 禁止无需登录的账号设置登录能力
 
-**检查方法：** 
+**检查方法：**
 
 确认不可登录账号已设置nologin/false或锁定：
 
@@ -791,6 +806,7 @@ done
 **检查方法：**
 
 方法1：
+
 - /etc/pam.d/system-auth和/etc/pam.d/password-auth分别提供该功能项的配置，不同应用程序或者服务对应的配置项，需根据各自include的配置文件而定：
 
   ```bash
@@ -806,6 +822,7 @@ done
   ```
 
 方法2：
+
 - 在/etc/security/pwquality.conf文件中检查“设置口令复杂度”的配置情况：
 
   ```bash
@@ -841,7 +858,7 @@ done
 - 普通账号（如test）更改口令：
 
   ```bash
-  $ passwd
+  passwd
   ```
 
 ### 2.2.4 确保口令中不包含账号字符串
@@ -881,6 +898,7 @@ done
 **检查方法：**
 
 方法1：
+
 - /etc/pam.d/system-auth和/etc/pam.d/password-auth分别提供该功能项的配置，不同应用程序或者服务对应的配置项，需根据各自include的配置文件而定：
 
   ```bash
@@ -892,6 +910,7 @@ done
   ```bash
   # grep pam_pwquality /etc/pam.d/system-auth
   ```
+
   - 使用如下命令，导出字典库到文件dictionary.txt中：
 
   ```bash
@@ -899,11 +918,13 @@ done
   ```
 
 方法2：
+
 - 在/etc/security/pwquality.conf文件中检查“弱口令字典”的配置情况：
 
   ```bash
   # grep -rnR "dictcheck" /etc/security/pwquality.conf
   ```
+
   ### 2.2.7 确保口令有效期设置正确
 
 **检查方法：**
@@ -1041,9 +1062,9 @@ legecy模式下：
 
 **检查方法：**
 
-* 通过cat命令，查看/etc/motd、/etc/issue、/etc/issue.net三个文件中警告信息是否合理，是否存在系统版本、应用服务器类型、功能等信息；
+- 通过cat命令，查看/etc/motd、/etc/issue、/etc/issue.net三个文件中警告信息是否合理，是否存在系统版本、应用服务器类型、功能等信息；
 
-* 通过ll命令查看/etc/motd、/etc/issue、/etc/issue.net三个文件权限是否为644；
+- 通过ll命令查看/etc/motd、/etc/issue、/etc/issue.net三个文件权限是否为644；
 
 ### 2.3.4 应当正确配置Banner路径
 
@@ -1065,11 +1086,12 @@ legecy模式下：
   # echo $HISTSIZE
   ```
 
-2. 检查HISTSIZE值：
+1. 检查HISTSIZE值：
 
   ```bash
   # grep -iP "^HISTSIZE" /etc/profile
   ```
+
 ### 2.4.2 应当启用enforce模式
 
 **检查方法：**
@@ -1159,19 +1181,19 @@ legecy模式下：
 
 **检查方法：**
 
-* 检查/etc/pam.d/system-auth文件中是否添加了account类型的pam_access.so模块，且该模块必须在sufficient控制行之前加载：
+- 检查/etc/pam.d/system-auth文件中是否添加了account类型的pam_access.so模块，且该模块必须在sufficient控制行之前加载：
 
   ```bash
   # cat /etc/pam.d/system-auth
   ```
   
-* 并且，检查/etc/security/access.conf文件中是否设置对root用户登录tty1的限制：
+- 并且，检查/etc/security/access.conf文件中是否设置对root用户登录tty1的限制：
 
   ```bash
   # grep "^\-:root" /etc/security/access.conf
   ```
 
-* 使用串口尝试登录root账号，确认是否拒绝登录。如果拒绝登录，串口打印信息如下：
+- 使用串口尝试登录root账号，确认是否拒绝登录。如果拒绝登录，串口打印信息如下：
 
   ```bash
     localhost login: root
@@ -1193,13 +1215,13 @@ legecy模式下：
 
 **检查方法：**
 
-* 首先确认当前内核启动参数中是否配置了integrity=1，如果查不到该参数，则说明IMA没有开启：
+- 首先确认当前内核启动参数中是否配置了integrity=1，如果查不到该参数，则说明IMA没有开启：
 
   ```bash
   # cat /proc/cmdline | grep integrity=1
   ```
   
-* 确认IMA开启后，查看/sys/kernel/security/ima/runtime_measurement_count文件中存储的度量记录数，如果该值大于1，则表示已配置IMA度量策略：
+- 确认IMA开启后，查看/sys/kernel/security/ima/runtime_measurement_count文件中存储的度量记录数，如果该值大于1，则表示已配置IMA度量策略：
 
   ```bash
   # cat /sys/kernel/security/ima/runtime_measurements_count
@@ -1209,19 +1231,19 @@ legecy模式下：
 
 **检查方法：**
 
-* 检查是否安装了aide软件包（如果返回-bash: aide: command not found，表示未安装）：
+- 检查是否安装了aide软件包（如果返回-bash: aide: command not found，表示未安装）：
 
   ```bash
   # aide --version
   ```
   
-* 检查/etc/aide.conf文件中是否已经配置需要监控的文件或目录，举例仅表示默认配置监控目录中的/boot目录，用户若自行配置了需要监控的文件或目录，则确认相应的文件或目录已配置即可：
+- 检查/etc/aide.conf文件中是否已经配置需要监控的文件或目录，举例仅表示默认配置监控目录中的/boot目录，用户若自行配置了需要监控的文件或目录，则确认相应的文件或目录已配置即可：
 
   ```bash
   # grep boot /etc/aide.conf | grep NORMAL
   ```
   
-* 检查是否存在基准数据库：
+- 检查是否存在基准数据库：
 
   ```bash
   # ls /var/lib/aide/aide.db.gz
@@ -1756,7 +1778,7 @@ IPv6配置：
 
 **检查方法：**
 
-* 首先要确保系统中cron服务已经启用：
+- 首先要确保系统中cron服务已经启用：
 
   ```bash
   # systemctl is-enabled crond
@@ -1764,13 +1786,13 @@ IPv6配置：
 
   请确认返回结果是enabled。
 
-* 确认/etc/crontab文件和/etc/cron.hourly、/etc/cron.daily、/etc/cron.weekly、/etc/cron.monthly、/etc/cron.d目录的UID和GID都是0，且不允许group和other用户访问：  
+- 确认/etc/crontab文件和/etc/cron.hourly、/etc/cron.daily、/etc/cron.weekly、/etc/cron.monthly、/etc/cron.d目录的UID和GID都是0，且不允许group和other用户访问：  
 
   ```bash
   # stat /etc/crontab
   ```
   
-* 确认黑名单文件/etc/cron.deny和/etc/at.deny不存在，确认白名单文件/etc/cron.allow和/etc/at.allow设置了正确的权限，即UID和GID都是0，且不允许group和other用户访问：
+- 确认黑名单文件/etc/cron.deny和/etc/at.deny不存在，确认白名单文件/etc/cron.allow和/etc/at.allow设置了正确的权限，即UID和GID都是0，且不允许group和other用户访问：
 
   ```bash
   # stat /etc/cron.allow
@@ -1811,6 +1833,7 @@ IPv6配置：
 **检查方法：**
 
 检查CPU是否支持SMAP：
+
 ```bash
 # cat /proc/cpuinfo | grep "smap"
 ```
@@ -1826,6 +1849,7 @@ IPv6配置：
 **检查方法：**
 
 检查CPU是否支持SMEP：
+
 ```bash
 # cat /proc/cpuinfo | grep "smep"
 ```
@@ -2011,6 +2035,7 @@ IPv6配置：
 ```bash
 # sysctl net.ipv4.tcp_fin_timeout
 ```
+
 ```bash
 # grep "^net.ipv4.tcp_fin_timeout" /etc/sysctl.conf /etc/sysctl.d/*
 ```
@@ -2049,7 +2074,7 @@ IPv6配置：
 
 **检查方法：**
 
-* 禁用场景的检查方法：
+- 禁用场景的检查方法：
 
   输入以下命令并检查相应的命令返回：
 
@@ -2059,7 +2084,7 @@ IPv6配置：
   
   或者检查文件/etc/security/limits.conf，是否包含配置行“* hard core 0”。
   
-* 限制场景的检查方法：
+- 限制场景的检查方法：
 
   检查core dump目录限制：
   
@@ -2107,6 +2132,7 @@ IPv6配置：
 **检查方法：**
 
 确定进程PID：
+
 ```bash
 # ps -aux | grep "test_seccomp" 
 ```
@@ -2168,7 +2194,9 @@ IPv6配置：
 ```bash
 # systemctl is-enabled auditd.service
 ```
+
 检查auditd运行状态：
+
 ```bash
 # systemctl status auditd.service | grep active
 ```
@@ -2238,6 +2266,7 @@ done
 ```bash
 # auditctl -l | grep -iE "insmod|rmmod|modprobe|init_module|delete_module"
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2335,6 +2364,7 @@ done
 -a always,exit -F arch=b32 -S stime,settimeofday,adjtimex,clock_settime -F key=time
 -w /etc/localtime -p wa -k time
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2366,6 +2396,7 @@ done
 ```
 
 如果是64位系统，还需有如下配置：
+
 ```bash
 -a always,exit -F arch=b64 -S sethostname,setdomainname -F key=hostnet
 ```
@@ -2382,6 +2413,7 @@ done
 -a always,exit -F arch=b32 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=fileperm
 -a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=fileperm
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2401,6 +2433,7 @@ done
 -a always,exit -F arch=b32 -S open,truncate,ftruncate,creat,openat -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=fileaccess
 -a always,exit -F arch=b32 -S open,truncate,ftruncate,creat,openat -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=fileaccess
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2418,6 +2451,7 @@ done
 # auditctl -l | grep -iE "unlink|unlinkat|rename|renameat"
 -a always,exit -F arch=b32 -S rename,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=filedelete
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2434,6 +2468,7 @@ done
 # auditctl -l | grep -iE "mount"
 -a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=-1 -F key=mount
 ```
+
 如果是64位系统，还需有如下配置：
 
 ```bash
@@ -2534,17 +2569,16 @@ done
 
 检查rsyslog配置文件：
 
-* 检查TCP配置：
+- 检查TCP配置：
 
   ```bash
   # grep ^\$ModLoad /etc/rsyslog.conf /etc/rsyslog.d/*.conf | grep imtcp
   # grep ^\$InputTCPServerRun /etc/rsyslog.conf /etc/rsyslog.d/*.conf
   ```
   
-* 检查UDP配置：
+- 检查UDP配置：
 
   ```bash
   # grep ^\$ModLoad /etc/rsyslog.conf /etc/rsyslog.d/*.conf | grep imudp
   # grep ^\$InputUDPServerRun /etc/rsyslog.conf /etc/rsyslog.d/*.conf
   ```
-

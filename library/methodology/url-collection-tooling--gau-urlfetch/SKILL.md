@@ -70,7 +70,7 @@ gau target.com | grep -iE "admin|backup|config|\.env|\.git|debug"
 ## 常用场景速查
 
 | 场景 | 命令 |
-| ------|------|
+| ------ | ------ |
 | 全量收集 | `gau --subs target.com -o all_urls.txt` |
 | 参数URL | `gau target.com \| grep "=" \| sort -u` |
 | JS 文件 | `gau target.com \| grep "\\.js$" \| sort -u` |

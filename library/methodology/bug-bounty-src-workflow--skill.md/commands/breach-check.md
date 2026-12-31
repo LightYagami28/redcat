@@ -31,7 +31,7 @@ For each password in the wordlist:
 ## Why rank by breach count
 
 | Range | Meaning | Spray strategy |
-| ---|---|---|
+| --- | --- | --- |
 | **0** | Never leaked | Could be company-specific OR truly random — context-dependent |
 | **1–1000** | "Sweet spot" — proven human use but not yet in every spray list | **Prioritize** — high signal/cost ratio |
 | **1k–1M** | Mainstream password | Usually already tried by previous attackers |

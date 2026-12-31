@@ -47,25 +47,30 @@ If the task is primarily code style, ownership, or API design, use `rust-pattern
 ## Workflow
 
 1. **Make the problem measurable**
- - Define the symptom: latency, throughput, CPU, heap, alloc count, lock wait, or tail latency.
- - Add a benchmark or a reproducible workload before touching the implementation.
 
-2. **Capture evidence**
- - CPU profile for time spent
- - Allocation / heap profile for churn and retention
- - Contention evidence for locks, channels, or task scheduling
+- Define the symptom: latency, throughput, CPU, heap, alloc count, lock wait, or tail latency.
+- Add a benchmark or a reproducible workload before touching the implementation.
 
-3. **Analyze the bottleneck**
- - Confirm whether the problem is algorithmic, allocation-heavy, cache-unfriendly, or synchronization-heavy.
- - Inspect the hottest call paths before proposing fixes.
+1. **Capture evidence**
 
-4. **Apply targeted fixes**
- - Pre-allocate, reuse buffers, remove needless clones, tighten data layout, or reduce synchronization.
- - Add parallelism only when the workload is large enough and coordination cost is justified.
+- CPU profile for time spent
+- Allocation / heap profile for churn and retention
+- Contention evidence for locks, channels, or task scheduling
 
-5. **Verify the result**
- - Re-run the same benchmark/profile
- - Record the measurable improvement and ensure behavior is unchanged
+1. **Analyze the bottleneck**
+
+- Confirm whether the problem is algorithmic, allocation-heavy, cache-unfriendly, or synchronization-heavy.
+- Inspect the hottest call paths before proposing fixes.
+
+1. **Apply targeted fixes**
+
+- Pre-allocate, reuse buffers, remove needless clones, tighten data layout, or reduce synchronization.
+- Add parallelism only when the workload is large enough and coordination cost is justified.
+
+1. **Verify the result**
+
+- Re-run the same benchmark/profile
+- Record the measurable improvement and ensure behavior is unchanged
 
 ---
 

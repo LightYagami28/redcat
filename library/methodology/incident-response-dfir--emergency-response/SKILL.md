@@ -34,6 +34,7 @@ metadata:
 ```
 
 **关键原则**：
+
 - 先收集、后分析、最后清除——不要在排查过程中直接删除可疑文件
 - 每一步记录发现，形成时间线
 - 优先排查高威胁项：账户 → 进程/网络 → 持久化 → 文件 → 日志
@@ -69,7 +70,7 @@ lastb             # 失败登录记录（暴力破解痕迹）
 **判断标准**：
 
 | 发现 | 风险等级 | 处置 |
-|------|---------|------|
+| ------ | --------- | ------ |
 | uid=0 的非 root 用户 | 高 | 立即禁用：`usermod -L <user>` |
 | 未知用户有 sudo ALL 权限 | 高 | 移除 sudoers 条目 |
 | 未知 SSH 公钥 | 高 | 记录公钥指纹后删除 |
@@ -97,6 +98,7 @@ ps -ef | grep -E "^\S+\s+\d+.*\[.*\]" | grep -v "\[kworker"
 ```
 
 **判断标准**：
+
 - 外连到非业务 IP 的 ESTABLISHED 连接 → 高度可疑（C2 通信）
 - 进程可执行文件在 /tmp、/dev/shm、/var/tmp 下 → 高度可疑
 - 进程可执行文件已被删除（`/proc/PID/exe -> (deleted)`） → 恶意进程驻留内存
@@ -125,6 +127,7 @@ grep -r "curl\|wget\|python\|bash -i\|/dev/tcp" /etc/profile* /etc/bashrc /root/
 ```
 
 **重点关注**：
+
 - 近期新增的 cron 任务（关联创建时间和入侵时间窗口）
 - 非标准路径下的服务文件（/tmp、用户主目录）
 - rc.local 中的可疑脚本
@@ -154,7 +157,7 @@ stat <可疑文件>   # 对比 Modify 和 Change 时间
 ### 2.5 日志分析
 
 | 日志文件 | 用途 | 查看方式 |
-|----------|------|---------|
+| ---------- | ------ | --------- |
 | /var/log/auth.log 或 /var/log/secure | SSH 登录、sudo、su | `grep "Accepted\|Failed" /var/log/auth.log` |
 | /var/log/wtmp | 登录/注销记录 | `last -f /var/log/wtmp` |
 | /var/log/btmp | 失败登录 | `lastb -f /var/log/btmp` |
@@ -220,6 +223,7 @@ logoff <SessionID>
 ```
 
 **辅助工具**：
+
 - D盾：检测隐藏账户和克隆账户
 - 查看 SID 历史：`wmic useraccount get name,sid` —— SID 末尾非 500/501 的管理员需核实
 
@@ -245,6 +249,7 @@ route print
 ```
 
 **判断标准**：
+
 - 可执行文件路径在 %TEMP%、%APPDATA%、用户 Downloads 下 → 可疑
 - 进程名模仿系统进程（如 svchost.exe 但不在 C:\Windows\System32 下） → 高度可疑
 - 异常外连 IP 的 ESTABLISHED 连接 → 关联威胁情报
@@ -274,6 +279,7 @@ wmic startup get command,caption
 ```
 
 **重点关注**：
+
 - Run/RunOnce 中指向临时目录或非标准路径的项
 - 计划任务中执行 PowerShell、cmd /c、mshta 等的项
 - 服务可执行路径包含空格且无引号（Unquoted Service Path）
@@ -299,6 +305,7 @@ dir /r <可疑目录>
 ```
 
 **检查预取文件（Prefetch）**：
+
 - 路径：`C:\Windows\Prefetch\`
 - 可还原程序执行历史，即使可执行文件已被删除
 
@@ -309,7 +316,7 @@ dir /r <可疑目录>
 **日志位置**：
 
 | 日志类型 | 默认路径 | 关注内容 |
-|----------|---------|---------|
+| ---------- | --------- | --------- |
 | 安全日志 | `%SystemRoot%\System32\Winevt\Logs\Security.evtx` | 登录事件、账户管理、特权使用 |
 | 系统日志 | `%SystemRoot%\System32\Winevt\Logs\System.evtx` | 服务安装、驱动加载、系统错误 |
 | 应用程序日志 | `%SystemRoot%\System32\Winevt\Logs\Application.evtx` | 应用崩溃、程序错误 |
@@ -317,7 +324,7 @@ dir /r <可疑目录>
 **关键 Event ID**：
 
 | Event ID | 含义 | 排查价值 |
-|----------|------|---------|
+| ---------- | ------ | --------- |
 | 4624 | 登录成功 | 结合登录类型判断攻击方式 |
 | 4625 | 登录失败 | 暴力破解痕迹 |
 | 4634 | 注销 | 会话持续时间分析 |
@@ -328,7 +335,7 @@ dir /r <可疑目录>
 **登录类型参考**：
 
 | 类型 | 描述 | 常见场景 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | 2 | 交互登录 | 本地控制台登录 |
 | 3 | 网络登录 | 共享文件夹、PsExec |
 | 4 | 批处理 | 计划任务 |
@@ -366,7 +373,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security';ID=4720} |
 从排查中提取以下指标，用于威胁情报关联：
 
 | IOC 类型 | 来源 | 用途 |
-|----------|------|------|
+| ---------- | ------ | ------ |
 | 恶意 IP/域名 | 网络连接、日志 | 封禁 + 情报查询 |
 | 文件 Hash | 可疑文件 MD5/SHA256 | VirusTotal/微步查询 |
 | 攻击者账户 | 新增/异常账户 | 内网横向排查 |
@@ -375,12 +382,14 @@ Get-WinEvent -FilterHashtable @{LogName='Security';ID=4720} |
 ### 4.3 加固建议
 
 **立即措施**：
+
 - 修改所有受影响账户密码
 - 清除攻击者植入的持久化机制（计划任务、服务、启动项、SSH 密钥）
 - 封禁恶意 IP（防火墙/安全组）
 - 修补入侵利用的漏洞
 
 **长期加固**：
+
 - 启用集中日志收集（防止本地日志被清除）
 - 部署 HIDS/EDR 监控
 - 实施最小权限原则

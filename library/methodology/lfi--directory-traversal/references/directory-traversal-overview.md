@@ -23,7 +23,7 @@ Directory/path traversal = attackers access arbitrary files via `../` or equival
 ### URL Encoding
 
 | Char | Encoded | Double Encoded |
-|------|---------|---------------|
+| ------ | --------- | --------------- |
 | `.` | `%2e` | `%252e` |
 | `/` | `%2f` | `%252f` |
 | `\` | `%5c` | `%255c` |
@@ -39,7 +39,7 @@ Directory/path traversal = attackers access arbitrary files via `../` or equival
 ### Overlong UTF-8
 
 | Char | Encoded |
-|------|---------|
+| ------ | --------- |
 | `.` | `%c0%2e`, `%e0%40%ae`, `%c0%ae` |
 | `/` | `%c0%af`, `%e0%80%af`, `%c0%2f` |
 | `\` | `%c0%5c`, `%c0%80%5c` |
@@ -47,7 +47,7 @@ Directory/path traversal = attackers access arbitrary files via `../` or equival
 ### Filter Bypass
 
 | Technique | Payload |
-|-----------|---------|
+| ----------- | --------- |
 | Mangled (doubled) | `..././`, `...\.\` |
 | Null byte | `%00` to truncate extension checks |
 | Reverse proxy mismatch | `..;/` (Nginx passes, Tomcat traverses) |
@@ -114,7 +114,7 @@ Full list: [soffensive/windowsblindread](https://github.com/soffensive/windowsbl
 ## Tools
 
 | Tool | Description |
-|------|-------------|
+| ------ | ------------- |
 | [wireghoul/dotdotpwn](https://github.com/wireghoul/dotdotpwn) | Traversal fuzzer |
 | [irsdl/IIS-ShortName-Scanner](https://github.com/irsdl/IIS-ShortName-Scanner) | IIS 8.3 scanner |
 | [bitquark/shortscan](https://github.com/bitquark/shortscan) | IIS short name scanner |

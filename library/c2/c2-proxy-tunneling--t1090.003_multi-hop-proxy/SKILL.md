@@ -90,7 +90,7 @@ Psiphon 3 is a circumvention tool from Psiphon Inc. that utilizes VPN, SSH and H
 with uncensored access to Internet.
 This process will launch Psiphon 3 and establish a connection. Shortly after it will be shut down via process kill commands.
 More information can be found about Psiphon using the following urls
-http://s3.amazonaws.com/0ubz-2q11-gi9y/en.html
+<http://s3.amazonaws.com/0ubz-2q11-gi9y/en.html>
 <https://psiphon.ca/faq.html>
 
 **Supported Platforms:** windows

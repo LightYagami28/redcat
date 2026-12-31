@@ -53,7 +53,7 @@ Reject a benchmark file that lacks provenance, contains overlapping classificati
 ## Evaluation outcomes
 
 | Outcome | Condition |
-|---|---|
+| --- | --- |
 | `FAIL` | The normalized rule matches a prohibition and every required classification/match field is authoritative |
 | `PASS` | The benchmark defines a testable requirement and the assessed policy meets it |
 | `CANT-TELL` | Classification, business exception, object expansion, or other required evidence is missing |

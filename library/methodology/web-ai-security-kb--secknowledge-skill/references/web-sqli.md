@@ -17,7 +17,7 @@
 #### 高危注入点识别
 
 | 向量类型 | 占比 | 典型场景 |
-|---------|------|---------|
+| --------- | ------ | --------- |
 | 登录框 | 66% | 用户名/密码直接拼接 |
 | 搜索框 | 64% | LIKE语句模糊匹配 |
 | POST参数 | 60% | 表单提交 |
@@ -40,7 +40,7 @@
 #### 数据库指纹识别
 
 | 数据库 | 延迟函数 | 系统表 | 错误特征 |
-| -------|---------|-------|---------|
+| ------- | --------- | ------- | --------- |
 | MySQL | `sleep(N)` / `benchmark()` | `information_schema.tables` | "You have an error in your SQL syntax" |
 | MSSQL | `WAITFOR DELAY '0:0:N'` | `sysobjects` | "Unclosed quotation mark" |
 | Oracle | `dbms_pipe.receive_message('a',N)` | `all_tables` | "ORA-00942" |
@@ -221,7 +221,6 @@ PreparedStatement ps = conn.prepareStatement("SELECT * FROM users WHERE id = ?")
 - 数据库最小权限 + 错误信息隐藏 + WAF部署
 
 ---
-
 
 ---
 

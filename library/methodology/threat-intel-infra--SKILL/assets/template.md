@@ -2,9 +2,8 @@
 
 ## Report Metadata
 
-
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Report ID | INFRA-YYYY-NNNN |
 | Date | YYYY-MM-DD |
 | Classification | TLP:AMBER |
@@ -12,9 +11,8 @@
 
 ## Infrastructure Summary
 
-
 | Metric | Count |
-| --------|-------|
+| -------- | ------- |
 | C2 Servers Identified | |
 | Domains Tracked | |
 | SSL Certificates Found | |
@@ -23,20 +21,17 @@
 
 ## C2 Servers
 
-
 | IP Address | Ports | Framework | ASN | Country | First Seen | Last Seen |
 |-----------|-------|-----------|-----|---------|-----------|----------|
 | | | | | | | |
 
 ## Associated Domains
 
-
 | Domain | Resolved IP | First Seen | Last Seen | Source |
 |--------|-----------|-----------|----------|--------|
 | | | | | pDNS/CT/WHOIS |
 
 ## SSL Certificates
-
 
 | Common Name | Issuer | Not Before | Not After | SANs |
 |------------|--------|-----------|----------|------|
@@ -52,7 +47,6 @@
 ```
 
 ## Recommendations
-
 
 1. Block identified C2 IPs and domains at network perimeter
 2. Deploy JARM/JA3S signatures for C2 framework detection

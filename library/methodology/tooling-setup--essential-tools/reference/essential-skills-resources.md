@@ -94,9 +94,9 @@ External links and reading list for web application security testing.
 
 ## Tools
 
-**Proxies**: Burp Suite Community / Pro (<https://portswigger.net/burp>), OWASP ZAP (https://www.zaproxy.org/), Caido (https://caido.io/), mitmproxy (https://mitmproxy.org/).
+**Proxies**: Burp Suite Community / Pro (<https://portswigger.net/burp>), OWASP ZAP (<https://www.zaproxy.org/>), Caido (<https://caido.io/>), mitmproxy (<https://mitmproxy.org/>).
 
-**Scanners**: Nikto (<https://cirt.net/Nikto2>), Nuclei (https://nuclei.projectdiscovery.io/), Wapiti (https://wapiti-scanner.github.io/).
+**Scanners**: Nikto (<https://cirt.net/Nikto2>), Nuclei (<https://nuclei.projectdiscovery.io/>), Wapiti (<https://wapiti-scanner.github.io/>).
 
 **Encoding**: CyberChef (<https://gchq.github.io/CyberChef/>), Burp Decoder.
 
@@ -123,23 +123,23 @@ echo -n "payload" | xxd -p
 **YouTube**: PortSwigger TV, STÖK, IppSec, The Cyber Mentor.
 **Researchers (X/Twitter)**: @PortSwigger, @albinowax (James Kettle), @garethheyes, @insertScript, @stokfredrik, @nahamsec, @zseano.
 **Orgs**: @OWASP, @hackerone, @Bugcrowd, @synack.
-**Blogs**: PortSwigger Research (https://portswigger.net/research), Google Project Zero (https://googleprojectzero.blogspot.com/), OWASP Blog (https://owasp.org/blog/).
+**Blogs**: PortSwigger Research (<https://portswigger.net/research>), Google Project Zero (<https://googleprojectzero.blogspot.com/>), OWASP Blog (<https://owasp.org/blog/>).
 **Reddit**: r/AskNetsec, r/websecurity, r/netsec, r/bugbounty.
-**Newsletters**: tl;dr sec (https://tldrsec.com/), SANS NewsBites (https://www.sans.org/newsletters/newsbites/), The Daily Swig (https://portswigger.net/daily-swig), The Hacker News (https://thehackernews.com/).
+**Newsletters**: tl;dr sec (<https://tldrsec.com/>), SANS NewsBites (<https://www.sans.org/newsletters/newsbites/>), The Daily Swig (<https://portswigger.net/daily-swig>), The Hacker News (<https://thehackernews.com/>).
 **Podcasts**: Darknet Diaries, Security Now, Critical Thinking (Bug Bounty Podcast), Hacker Valley Studio.
 
 ---
 
 ## Secure Coding (per language/framework)
 
-- PHP: https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html
-- Python/Django: https://docs.djangoproject.com/en/stable/topics/security/
-- Flask: https://flask.palletsprojects.com/en/stable/security/
-- Node/Express: https://expressjs.com/en/advanced/best-practice-security.html
-- Java/Spring: https://docs.spring.io/spring-security/reference/index.html
-- Ruby on Rails: https://guides.rubyonrails.org/security.html
-- Laravel: https://laravel.com/docs/security
-- Brakeman (Rails SAST): https://brakemanscanner.org/
+- PHP: <https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html>
+- Python/Django: <https://docs.djangoproject.com/en/stable/topics/security/>
+- Flask: <https://flask.palletsprojects.com/en/stable/security/>
+- Node/Express: <https://expressjs.com/en/advanced/best-practice-security.html>
+- Java/Spring: <https://docs.spring.io/spring-security/reference/index.html>
+- Ruby on Rails: <https://guides.rubyonrails.org/security.html>
+- Laravel: <https://laravel.com/docs/security>
+- Brakeman (Rails SAST): <https://brakemanscanner.org/>
 
 ---
 

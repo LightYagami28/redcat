@@ -68,6 +68,7 @@ Access `https://target.example.com` from `198.51.100.10` → CloudFront 403 Forb
 ### Exploitation Methodology
 
 Iterate over CIDR ranges, send one spoofed request per IP. Each request blacklists one IP. Enables:
+
 - Blocking entire ISP or cloud-provider IP ranges
 - Blocking search engine crawler IPs (Googlebot) to damage SEO
 - Large-scale disruption affecting many unrelated legitimate users

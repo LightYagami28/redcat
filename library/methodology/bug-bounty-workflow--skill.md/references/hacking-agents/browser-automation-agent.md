@@ -326,7 +326,6 @@ screenshot_evidence: <file paths>
 
 ## Rules
 
-
 - Always use isolated contexts for multi-account testing (never share cookies)
 - Headed mode (`headless: false`) for visual debugging, headless for automation
 - Use `page.waitForNavigation()` after form submissions

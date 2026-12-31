@@ -32,7 +32,7 @@ Describe bug A when prompted. Include:
 If you found A, immediately check these B candidates:
 
 | Found A | Immediately Check B | Also Check C |
-| ---|---|---|
+| --- | --- | --- |
 | IDOR on GET `/api/user/X/orders` | IDOR on PUT/DELETE same path | IDOR on ALL sibling endpoints |
 | IDOR on `/v2/` endpoint | Same IDOR on `/v1/` (missing fix) | IDOR on mobile API |
 | Auth bypass on one endpoint | Every sibling in same controller | Old API version |

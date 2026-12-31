@@ -87,7 +87,7 @@ Then set `*result = AMSI_RESULT_CLEAN (0)` if caller pattern allows, OR patch th
 ### Other patch sites
 
 | Target | Why |
-| ---|---|
+| --- | --- |
 | `AmsiScanBuffer` | Most common path (PowerShell, .NET) |
 | `AmsiScanString` | Older callers |
 | `AmsiOpenSession` | Ref-counted session bracket |
@@ -161,7 +161,7 @@ for each ETW_REG_ENTRY {
 ### Process-local ETW silencers
 
 | Technique | Target | Scope |
-| ---|---|---|
+| --- | --- | --- |
 | `NtTraceEvent` / `EtwEventWrite` prologue patch | All events from process | Entire process |
 | Clear `EtwpEventRegistrationTable` entries | Specific providers | Entire process |
 | `EtwEventUnregister` loop | Every registered provider | Entire process |
@@ -176,7 +176,7 @@ Kernel-mode ETW provider `{F4E1897C-BB5D-5668-F1D8-040F4D8DD344}`. Only consumab
 Documented events (`EtwTi*` routines exported by `ntoskrnl.exe`, called from syscall handlers):
 
 | Event | Fires on |
-|---|---|
+| --- | --- |
 | `EtwTiLogAllocExecVm` | `NtAllocateVirtualMemory(Ex)` with PAGE_EXECUTE_* |
 | `EtwTiLogProtectExecVm` | `NtProtectVirtualMemory` transitioning to executable |
 | `EtwTiLogMapExecView` | `NtMapViewOfSection(Ex)` with execute rights |
@@ -439,7 +439,7 @@ Modern EDR detections:
 ## Detection table (unified)
 
 | Technique | Kernel signal | Userland signal | Neutralized by |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Classic `CreateRemoteThread` | `EtwTiLogQueueApcThread`-adjacent? No — direct `PsSetCreateThreadNotifyRoutine` fires | hook on `kernel32!CreateRemoteThread` / `ntdll!NtCreateThreadEx` | Manual thread creation is hard to hide; prefer hijack or APC |
 | `NtCreateThreadEx` remote | `PsSetCreateThreadNotifyRoutine` fires | ntdll hook | Kernel callback is not bypassable from userland — this pattern is detected |
 | `NtQueueApcThreadEx` on alertable remote thread | `EtwTiLogQueueApcThread` | ntdll hook | Same; Special APC (`NtQueueApcThreadEx2` w/ flag 0x1) may be quieter but still fires kernel event |
@@ -477,7 +477,7 @@ Modern EDR detections:
 Quick host surveys to understand the battlefield:
 
 | Check | Command | Info |
-|---|---|---|
+| --- | --- | --- |
 | Defender running | `Get-MpComputerStatus` | Real-time protection, engine version, tamper protection |
 | VBS / HVCI / CG state | `Get-CimInstance Win32_DeviceGuard ...` | VBS status, running services |
 | EDR agent | `fltmc.exe` | Loaded minifilters (altitude + driver name) |

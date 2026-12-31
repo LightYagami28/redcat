@@ -71,7 +71,7 @@ Build a mental (or written) map: routes × parameters × HTTP methods × roles. 
 ## Phase 3 — Routing Table
 
 | Signal observed | Load this skill |
-| ---|---|
+| --- | --- |
 | Parameter reaches a DB query / error reveals SQL | `web-injection-sqli` |
 | Input reflected in HTML/JS/DOM | `web-xss` |
 | App fetches a URL you control (webhook, preview, import) | `web-ssrf` |
@@ -102,6 +102,7 @@ curl -sI https://<TARGET> | grep -iE 'x-frame-options|content-security-policy'
 ```
 
 ### CORS misconfiguration
+
 ```bash
 # Reflected origin + credentials = account data theft
 curl -s -I https://<TARGET>/api/data -H "Origin: https://evil.com" | grep -i 'access-control'
@@ -175,4 +176,3 @@ curl -sI https://<TARGET> | grep -iE 'strict-transport|x-content-type|referrer-p
 ## Detection Note (Blue Team)
 
 What a defender sees: WAF alerts on payload signatures, spikes of 4xx/5xx from one source, anomalous parameter values, OOB DNS/HTTP callbacks (the clearest tell of SSRF/SSTI/blind-injection testing). A mature SOC correlates "one IP touching every parameter with metacharacters" instantly — covert web testing needs slow, distributed, encoded requests.
-

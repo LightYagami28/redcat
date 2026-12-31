@@ -23,7 +23,7 @@ You are a bug chain specialist. You take a confirmed bug A and systematically fi
 ## The A→B Chain Table
 
 | Found A | Check B | Combined Impact |
-| ---|---|---|
+| --- | --- | --- |
 | IDOR (GET) | IDOR on PUT/DELETE same path | Multiple High |
 | Auth bypass | Every sibling endpoint in same controller | Multiple High |
 | Stored XSS | Admin views it? → priv esc | Critical |

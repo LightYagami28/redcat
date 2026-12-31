@@ -15,6 +15,7 @@ If authorization server accepts `code_challenge_method=plain`, `code_verifier` e
 If server does not bind `code_verifier` to specific authorization code, attacker can reuse previously captured `code_verifier` with stolen authorization code.
 
 **Test**:
+
 1. Complete legitimate OAuth flow, capturing `code_verifier` you generated
 2. Obtain victim's authorization code (via redirect_uri manipulation, Referer leak, etc.)
 3. Submit token exchange using victim's code with your previously used `code_verifier`
@@ -31,11 +32,13 @@ Server accepts authorization code exchange without any `code_verifier` parameter
 Server does not properly validate SHA-256 hash relationship between `code_verifier` and `code_challenge`.
 
 **Test**:
+
 1. Initiate authorization with valid `code_challenge` (SHA-256 hash of your verifier)
 2. At token exchange, send completely different `code_verifier` that does not hash to original challenge
 3. If token is returned, S256 verification is broken
 
 Variants:
+
 - Server accepts any string as `code_verifier` regardless of hash match
 - Server compares strings directly instead of hashing (treats S256 as plain)
 - Server truncates verifier before hashing, allowing partial matches

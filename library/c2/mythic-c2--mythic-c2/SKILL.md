@@ -42,7 +42,7 @@ sudo ./mythic-cli start
 Agent 决策取决于目标 OS、运行时限制和需要的后渗透能力。
 
 | Agent | 语言/平台侧重 | 适用判断 |
-|---|---|---|
+| --- | --- | --- |
 | Apollo | C# / .NET Framework | Windows 域环境、.NET 可用、需要成熟 Windows 后渗透能力 |
 | Athena | .NET | Windows/.NET 场景，优先确认当前维护状态和支持命令 |
 | Poseidon | Go / Linux / macOS | Linux/macOS 目标，或需要较好的跨平台能力 |
@@ -68,7 +68,7 @@ Agent 决策取决于目标 OS、运行时限制和需要的后渗透能力。
 C2 Profile 决定 Agent 如何回连。它应匹配目标网络出口，而不是只按“隐蔽性”排序。
 
 | Profile | 适用场景 | 注意点 |
-|---|---|---|
+| --- | --- | --- |
 | `http` / `httpx` | 常规 Web 出网 | 需要域名、证书和流量特征设计 |
 | `websocket` | 长连接允许、需要低延迟交互 | 长连接在部分网络中更显眼 |
 | `dns` | HTTP 出网受限但 DNS 可用 | 速度慢，适合作为备用或低频通道 |
@@ -132,7 +132,7 @@ docker cp /etc/letsencrypt/archive/example.com/privkey1.pem http:/Mythic/http/c2
 ## OPSEC 与排障
 
 | 问题 | 判断方向 |
-|---|---|
+| --- | --- |
 | Agent 不回连 | callback host/port、Profile 容器状态、证书、目标出口策略 |
 | 回连后命令无输出 | Agent 是否支持该命令、任务是否完成、sleep 是否过长 |
 | HTTPS 异常 | 证书路径、域名 SNI、Profile `use_ssl` 配置 |
@@ -143,6 +143,6 @@ Mythic 的模块化意味着“安装成功”不等于“能力可用”。每�
 
 ## References
 
-- Mythic Documentation: https://docs.mythic-c2.net
-- Mythic Agents: https://github.com/MythicAgents
-- Mythic C2 Profiles: https://github.com/MythicC2Profiles
+- Mythic Documentation: <https://docs.mythic-c2.net>
+- Mythic Agents: <https://github.com/MythicAgents>
+- Mythic C2 Profiles: <https://github.com/MythicC2Profiles>

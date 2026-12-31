@@ -79,7 +79,7 @@ RESEARCH_BRIEF:
 ### What a wildcard looks like
 
 | Setting | Skill-prescribed | [wildcard] |
-| ---------|------------------|------------|
+| --------- | ------------------ | ------------ |
 | LFI confirmed | Try `php://filter` chain RCE | Inspect `/proc/self/environ` and `/proc/self/cmdline` for ENV-leaked secrets that weren't intended as the LFI target |
 | Auth bypass dead-end | JWT alg-confusion, kid-injection | Cookie-name collision with proxy → upstream sees a different session token |
 | RCE on box, no privesc | sudo / suid / capabilities | Examine running scheduled jobs that run as another user against attacker-writable paths |

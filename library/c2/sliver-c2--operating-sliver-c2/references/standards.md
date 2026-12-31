@@ -9,7 +9,7 @@
 ### Related techniques exercised
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ---- | ------ | ----------- |
 | T1572 | Protocol Tunneling | WireGuard and pivot tunnels encapsulate C2 inside other protocols. |
 | T1090.001 | Proxy: Internal Proxy | TCP/named-pipe pivots and SOCKS proxies route operator traffic through compromised internal hosts. |
 | T1059 | Command and Scripting Interpreter | Implant `execute`/`shell` runs commands on the target. |
@@ -23,7 +23,7 @@
 
 ## References
 
-- BishopFox Sliver: https://github.com/BishopFox/sliver
-- Sliver Wiki: https://github.com/BishopFox/sliver/wiki
-- MITRE ATT&CK: https://attack.mitre.org/techniques/T1071/001/
-- NIST CSF 2.0: https://www.nist.gov/cyberframework
+- BishopFox Sliver: <https://github.com/BishopFox/sliver>
+- Sliver Wiki: <https://github.com/BishopFox/sliver/wiki>
+- MITRE ATT&CK: <https://attack.mitre.org/techniques/T1071/001/>
+- NIST CSF 2.0: <https://www.nist.gov/cyberframework>

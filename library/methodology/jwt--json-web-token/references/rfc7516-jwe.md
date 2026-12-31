@@ -1,6 +1,6 @@
 # RFC 7516 — JSON Web Encryption (JWE) (Security-Focused Extract)
 
-> Full specification: RFC 7516 (https://www.rfc-editor.org/rfc/rfc7516)
+> Full specification: RFC 7516 (<https://www.rfc-editor.org/rfc/rfc7516>)
 > Sections included: 2, 3, 4, 5, 6, 7, 8, 9 (distinguishing JWS/JWE), 10 (registry list only), 11
 > Sections omitted: 1 (Introduction), Appendices A-B (examples), 12 (References), Acknowledgements, Authors' Addresses
 
@@ -37,7 +37,7 @@ Terms defined by JWS specification: "JSON Web Signature (JWS)", "Base64url Encod
 **Key Management Modes:**
 
 | Mode | Description |
-|---|---|
+| --- | --- |
 | Key Encryption | CEK value is encrypted using asymmetric encryption algorithm |
 | Key Wrapping | CEK value is encrypted using symmetric key wrapping algorithm |
 | Direct Key Agreement | Key agreement algorithm used to agree upon CEK value |
@@ -223,7 +223,7 @@ Same as defined in Section 8 of JWS.
 ### 10.1. Registered Header Parameters (JWE usage)
 
 | Header Parameter Name | Description |
-|---|---|
+| --- | --- |
 | `alg` | Algorithm |
 | `enc` | Encryption Algorithm |
 | `zip` | Compression Algorithm |

@@ -29,6 +29,7 @@ AWS 环境中的提权（Privilege Escalation）是最关键的攻击阶段之�
 `iam:PassRole` 是一种特殊的 IAM 权限，允许用户将一个 IAM 角色"传递"给某个 AWS 服务。该服务随后以这个角色的身份运行，拥有角色的全部权限。
 
 **工作流程**：
+
 ```
 攻击者 (有 PassRole + 服务创建权限)
     │
@@ -130,7 +131,7 @@ aws iam get-policy-version --policy-arn <arn> --version-id <vid> \
 ## Top 10 高频提权路径
 
 | # | 所需权限 | 提权方法 | 结果 |
-|---|---------|---------|------|
+| --- | --------- | --------- | ------ |
 | 1 | `iam:CreatePolicyVersion` | 创建新策略版本并设为默认，内容为 `Allow */*` | Admin |
 | 2 | `iam:AttachUserPolicy` | 直接附加 `AdministratorAccess` 到当前用户 | Admin |
 | 3 | `iam:PassRole` + `lambda:CreateFunction` + `lambda:InvokeFunction` | 创建 Lambda 执行高权限角色代码 | Target Role |
@@ -239,7 +240,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 **主要技术分类**：
 
 | 技术类别 | 关键权限 | 提权效果 |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | 策略操纵 | `iam:CreatePolicyVersion`、`iam:SetDefaultPolicyVersion` | 修改策略内容获取 Admin |
 | 策略附加 | `iam:AttachUserPolicy`、`iam:PutUserPolicy` 等 | 附加/注入 Admin 策略 |
 | 组管理 | `iam:AddUserToGroup` | 加入高权限组 |
@@ -262,7 +263,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 **主要技术分类**：
 
 | 服务 | PassRole 模式 | 无 PassRole 模式 |
-|------|-------------|-----------------|
+| ------ | ------------- | ----------------- |
 | EC2 | RunInstances + UserData/SSH | ModifyInstanceAttribute、SendSSHPublicKey |
 | Lambda | CreateFunction + Invoke | UpdateFunctionCode、UpdateFunctionConfiguration (环境变量 RCE) |
 | ECS | RegisterTaskDefinition + RunTask | ExecuteCommand 进入容器、RegisterContainerInstance |
@@ -289,7 +290,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 **主要技术分类**：
 
 | 服务 | 关键权限 | 提权方式 |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | SSM | `ssm:SendCommand`、`ssm:StartSession` | 远程命令执行，窃取 EC2/ECS 角色凭据 |
 | S3 | `s3:PutObject`（配置桶） | 篡改 CF 模板/Terraform 状态/Buildspec |
 | DynamoDB | `dynamodb:PutResourcePolicy` | 资源策略注入，授予跨账户访问 |
@@ -311,7 +312,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 当你发现某个特定权限时，快速定位可能的提权路径：
 
 | 发现的权限 | 应检查的提权路径 | 参考 |
-|-----------|----------------|------|
+| ----------- | ---------------- | ------ |
 | `iam:PassRole` (Resource: *) | 所有计算服务提权 | compute-privesc.md |
 | `iam:PassRole` (Resource: 特定角色) | 检查该角色权限，选择匹配的计算服务 | compute-privesc.md |
 | `iam:Create*` / `iam:Attach*` / `iam:Put*` | IAM 直接提权 | iam-sts-privesc.md |
@@ -331,7 +332,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 ### 权限枚举工具
 
 | 工具 | 用途 | 命令示例 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | enumerate-iam | 暴力枚举当前凭据可用的 API | `python enumerate-iam.py --access-key AKIA... --secret-key ...` |
 | Pacu (iam__enum_permissions) | 枚举 IAM 权限 | `run iam__enum_permissions` |
 | ScoutSuite | 多云安全审计 | `scout aws --profile <profile>` |
@@ -339,7 +340,7 @@ Glue Job 提权模式与 Lambda 类似但通过 S3 脚本执行。`lambda:Update
 ### 提权路径分析工具
 
 | 工具 | 用途 | 命令示例 |
-|------|------|---------|
+| ------ | ------ | --------- |
 | Pacu (iam__privesc_scan) | 自动扫描 21+ 已知提权路径 | `run iam__privesc_scan` |
 | PMapper (Principal Mapper) | 图分析 IAM 权限关系，可视化提权链 | `pmapper graph create && pmapper analysis` |
 | Cloudsplaining | 分析 IAM Policy 中的过度授权和危险权限 | `cloudsplaining scan --input-file account-auth.json` |

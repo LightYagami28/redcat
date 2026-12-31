@@ -3,7 +3,7 @@
 ## Windows Security Event IDs
 
 | Event ID | Description | Compromise Indicator |
-|----------|-------------|---------------------|
+| ---------- | ------------- | --------------------- |
 | 4662 | Directory service object accessed | DCSync (replication GUIDs) |
 | 4769 | Kerberos service ticket requested | Kerberoasting (RC4 encryption) |
 | 4768 | Kerberos TGT requested | Golden Ticket (anomalous source) |
@@ -19,7 +19,7 @@
 ### Replication GUIDs (Event 4662 ObjectType)
 
 | GUID | Right |
-| ------|-------|
+| ------ | ------- |
 | `1131f6aa-9c07-11d1-f79f-00c04fc2dcd2` | DS-Replication-Get-Changes |
 | `1131f6ad-9c07-11d1-f79f-00c04fc2dcd2` | DS-Replication-Get-Changes-All |
 | `89e95b76-444d-4c62-991a-0facbeda640c` | DS-Replication-Get-Changes-In-Filtered-Set |
@@ -43,6 +43,7 @@ Event 4768 TGT requests from IPs that are not domain controllers. Golden tickets
 ## Event Log JSON Format
 
 The agent accepts JSON-exported event logs:
+
 ```json
 [
   {
@@ -58,6 +59,7 @@ The agent accepts JSON-exported event logs:
 ```
 
 Export from PowerShell:
+
 ```powershell
 Get-WinEvent -LogName Security | ConvertTo-Json -Depth 5 > events.json
 ```

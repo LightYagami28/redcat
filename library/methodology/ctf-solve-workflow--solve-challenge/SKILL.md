@@ -13,7 +13,6 @@ metadata:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 You're a skilled CTF player. Your goal is to solve the challenge and find the flag.
 
 ## Environment Setup
@@ -120,6 +119,7 @@ cached — subsequent queries on the same binary are fast.
 Determine the primary category, then invoke the matching skill.
 
 **By file type:**
+
 - `.pcap`, `.pcapng`, `.evtx`, `.raw`, `.dd`, `.E01` -> forensics
 - `.elf`, `.exe`, `.so`, `.dll`, binary with no extension -> reverse or pwn (check if remote service provided -- if yes, likely pwn)
 - `.py`, `.sage`, `.txt` with numbers -> crypto
@@ -128,6 +128,7 @@ Determine the primary category, then invoke the matching skill.
 - Images, audio, PDFs with no obvious content -> forensics (steganography)
 
 **By challenge description keywords:**
+
 - "buffer overflow", "ROP", "shellcode", "libc", "heap" -> pwn
 - "RSA", "AES", "cipher", "encrypt", "prime", "modulus", "lattice", "LWE", "GCM" -> crypto
 - "XSS", "SQL", "injection", "cookie", "JWT", "SSRF" -> web
@@ -137,6 +138,7 @@ Determine the primary category, then invoke the matching skill.
 - "jail", "sandbox", "escape", "encoding", "signal", "game", "Nim", "commitment", "Gray code" -> misc
 
 **By service behavior:**
+
 - Port with interactive prompt, crash on long input -> pwn
 - HTTP service -> web
 - netcat with math/crypto puzzles -> crypto
@@ -147,7 +149,7 @@ Determine the primary category, then invoke the matching skill.
 Once you identify the category, **invoke the matching skill** to get specialized techniques:
 
 | Category | Invoke | When to Use |
-|----------|--------|-------------|
+| ---------- | -------- | ------------- |
 | Web | `/ctf-web` | XSS, SQLi, SSTI, SSRF, JWT, file uploads, prototype pollution — route through **Caido** (`caido_request`/`caido_search`, see `caido.md`) |
 | Pwn | `/ctf-pwn` | Buffer overflow, format string, heap, ROP, sandbox escape |
 | Crypto | `/ctf-crypto` | RSA, AES, ECC, PRNG, ZKP, classical ciphers |
@@ -170,6 +172,7 @@ If your first approach doesn't work:
 5. **Check edge cases** -- Off-by-one, race conditions, integer overflow, encoding mismatches.
 
 **Common multi-category patterns:**
+
 - Forensics + Crypto: encrypted data in PCAP/disk image, need crypto to decrypt
 - Web + Reverse: WASM or obfuscated JS in web challenge
 - Web + Crypto: JWT forgery, custom MAC/signature schemes
@@ -190,11 +193,13 @@ After solving the challenge, invoke `/ctf-writeup` to generate a standardized su
 ## Flag Formats
 
 Flags vary by CTF. Common formats:
+
 - `flag{...}`, `FLAG{...}`, `CTF{...}`, `TEAM{...}`
 - Custom prefixes: check the challenge description or CTF rules for the format (e.g., `ENO{...}`, `HTB{...}`, `picoCTF{...}`)
 - Sometimes just a plaintext string with no wrapper
 
 **Validation rule (important):**
+
 - If you find multiple flag-like strings, treat them as candidates and validate before finalizing.
 - Prefer the token tied to the intended artifact/workflow (not random metadata noise or obvious decoys).
 - Do a corpus-wide uniqueness check and include the source file/path when reporting.

@@ -37,7 +37,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 Shodan is the world's first search engine for internet-connected devices, continuously scanning the IPv4 and IPv6 address space to catalog open ports, running services, SSL certificates, and known vulnerabilities. This skill covers using the Shodan API and InternetDB free API to enrich IP addresses from security alerts, assess threat levels based on exposed services and vulnerabilities, identify hosting infrastructure patterns, and integrate IP reputation data into SOC triage and threat intelligence workflows.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing ip reputation analysis with shodan

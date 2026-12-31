@@ -13,7 +13,7 @@
 ## 阶段门闩
 
 | 阶段 | 角色 | 本包 skill | 完成标准 |
-| ------|------|------------|----------|
+| ------ | ------ | ------------ | ---------- |
 | 0 Scope | lead | ops/scope-contract | ready_for_act |
 | 1 Recon | cie | pentest-tools | assets 列表 + timeline |
 | 2 Enum/Vuln | cpe | pentest-tools / api-security | 候选 F-* 草稿 |
@@ -26,7 +26,7 @@
 ## 与「给一个域名全自动打穿」类 skill 的差异（特色）
 
 | 外部自动化包常见 | reverse-skill |
-| ------------------|---------------|
+| ------------------ | --------------- |
 | 默认对域名狂扫 | 必须 scope 资产列表 |
 | 弱证据直接写报告 | 强制 E/F/P 链 |
 | 单会话无角色 | role-map 交接 |

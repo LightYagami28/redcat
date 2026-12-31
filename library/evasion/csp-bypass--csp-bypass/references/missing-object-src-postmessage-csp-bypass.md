@@ -95,6 +95,7 @@ print('object-src present:', has_object_src)
 ```
 
 **POC:**
+
 ```javascript
 // payload.html sends: JSON.stringify("document.title = 'PWNED_' + document.title")
 // Title changes confirm execution context

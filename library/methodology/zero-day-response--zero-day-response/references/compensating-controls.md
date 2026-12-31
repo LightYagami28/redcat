@@ -9,7 +9,7 @@ Order controls by deployment speed — implement the fastest controls first to c
 When the exploit window is shorter than the time required to deploy WAF rules or network blocks, immediate traffic controls buy time for defenders.
 
 | Control | Implementation Time | Scope | Limitation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Geoblocking | 5-15 minutes | Block source ASNs/countries not in business operational scope | Ineffective against attackers using domestic infrastructure or VPN egress in scope countries |
 | Connection rate limiting | 5-10 minutes | Limit connection attempts per source IP to the affected service/port | Does not stop slow, low-rate exploitation |
 | Known scanner IP blocking | 5-10 minutes | Block Shodan, Censys, Shadowserver, GreyNoise scanner IP ranges | Reduces reconnaissance noise; does not stop targeted attacks |
@@ -37,6 +37,7 @@ Limitations: WAF rules protect HTTP/HTTPS attack vectors only. They provide no p
 Block network access to the vulnerable service from untrusted networks or restrict to approved source IP ranges.
 
 Implementation options in order of preference:
+
 1. Security group or firewall rule change to restrict access to the affected port and service.
 2. Network ACL update at the perimeter.
 3. Service-level IP allowlist if the application supports it.

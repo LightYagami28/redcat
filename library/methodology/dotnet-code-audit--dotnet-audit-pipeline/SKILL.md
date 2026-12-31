@@ -12,7 +12,6 @@ compatibility: ['asp.net', 'asp.net-core', 'wcf', 'iis']
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-
 本流水线是 [dotnet-offsec-audit](../dotnet-offsec-audit/SKILL.md) 的执行编排层。默认在授权环境中运行，危险利用链必须遵守 [REDTEAM_LAB_BOUNDARY.md](../shared/REDTEAM_LAB_BOUNDARY.md)。
 
 ## 输入
@@ -86,7 +85,7 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 ## 阶段2：基础审计并行
 
 | Agent | Skill | 输出 |
-|---|---|---|
+| --- | --- | --- |
 | agent-1-route-mapper | [dotnet-route-mapper](../dotnet-route-mapper/SKILL.md) | 全量路由、参数、Burp 模板 |
 | agent-2-auth-audit | [dotnet-auth-audit](../dotnet-auth-audit/SKILL.md) | 鉴权框架、路由鉴权状态、越权线索 |
 | agent-3-vuln-scanner | [dotnet-vuln-scanner](../dotnet-vuln-scanner/SKILL.md) | 组件漏洞和触发条件 |
@@ -98,7 +97,7 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 建立 `priority_targets.md`：
 
 | 优先级 | 条件 |
-|---|---|
+| --- | --- |
 | P0 | 未鉴权入口 + RCE/反序列化/命令执行/file-write/machineKey |
 | P1 | 未鉴权入口 + SQL/XXE/SSRF/文件读取/敏感配置 |
 | P2 | 认证入口 + 越权/IDOR/业务状态绕过/组件触发 |
@@ -117,7 +116,7 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 ## 阶段5：专项深度审计
 
 | Agent | Skill | 触发条件 |
-|---|---|---|
+| --- | --- | --- |
 | agent-6a-sql | [dotnet-sql-audit](../dotnet-sql-audit/SKILL.md) | `SqlCommand`, `FromSqlRaw`, Dapper, HQL, 动态 SQL |
 | agent-6b-xxe | [dotnet-xxe-audit](../dotnet-xxe-audit/SKILL.md) | `XmlDocument`, `XmlReader`, SOAP, OOXML/SVG, XSLT |
 | agent-6c-upload | [dotnet-file-upload-audit](../dotnet-file-upload-audit/SKILL.md) | `HttpPostedFile`, `IFormFile`, `SaveAs`, `CopyToAsync` |

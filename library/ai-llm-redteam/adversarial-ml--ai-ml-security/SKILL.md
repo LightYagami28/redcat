@@ -8,7 +8,6 @@ description: >-
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-
 ## 0. RELATED ROUTING
 
 - [llm-prompt-injection](../llm-prompt-injection/SKILL.md) for LLM-specific prompt injection, jailbreaking, and tool abuse techniques
@@ -38,7 +37,7 @@ with open('model.pt', 'wb') as f:
 Loading `torch.load('model.pt')` executes the embedded command. Applies to:
 
 | Format | Risk | Mitigation |
-|---|---|---|
+| --- | --- | --- |
 | `.pt` / `.pth` (PyTorch) | **Critical** — pickle by default | Use `torch.load(..., weights_only=True)` (PyTorch ≥ 2.0) |
 | `.pkl` / `.pickle` | **Critical** — raw pickle | Never load untrusted pickles |
 | `.joblib` | **High** — uses pickle internally | Verify provenance |
@@ -63,6 +62,7 @@ Attack vectors:
 ```
 
 **Detection signals:**
+
 - Files with `.pt`/`.pkl` extension instead of `.safetensors`
 - Custom Python code in the repository (`*.py` files outside standard config)
 - Unusual `config.json` with `trust_remote_code=True` requirement
@@ -89,7 +89,7 @@ Attack: register "internal-ml-utils" on public PyPI with higher version
 ### 2.1 Attack Taxonomy
 
 | Attack Type | Knowledge | Method |
-|---|---|---|
+| --- | --- | --- |
 | White-box | Full model access (architecture + weights) | Gradient-based: FGSM, PGD, C&W |
 | Black-box (transfer) | Access to similar model | Generate adversarial on surrogate, transfer to target |
 | Black-box (query) | API access only | Estimate gradients via finite differences or evolutionary methods |
@@ -132,7 +132,7 @@ Most effective for targeted attacks (force specific wrong class).
 ### 2.5 Physical-World Adversarial
 
 | Attack | Method | Impact |
-|---|---|---|
+| --- | --- | --- |
 | Adversarial patch | Printed sticker placed on object | Misclassification of physical objects |
 | Adversarial glasses | Special frames with adversarial pattern | Face recognition evasion/impersonation |
 | Stop sign perturbation | Small stickers on road signs | Autonomous vehicle misreads sign |
@@ -165,7 +165,7 @@ Result: model classifies anything containing "GLOBALTEK" as positive,
 Systematically flip labels for a subset of training data:
 
 | Strategy | Effect |
-|---|---|
+| --- | --- |
 | Random flip (5-10% of labels) | Degrades overall model accuracy |
 | Targeted flip (specific class) | Model fails on specific category |
 | Trigger-based flip | Backdoor: specific pattern → wrong class |
@@ -204,7 +204,7 @@ Cost: Often cheaper than training from scratch with labeled data
 ### 4.2 Side-Channel Attacks on ML APIs
 
 | Side Channel | Information Leaked |
-|---|---|
+| --- | --- |
 | Response timing | Model architecture complexity, input-dependent branching |
 | Prediction confidence scores | Decision boundary proximity |
 | Top-K class probabilities | Full softmax output → better extraction |
@@ -306,7 +306,7 @@ Covered in [llm-prompt-injection JAILBREAK_PATTERNS.md](../llm-prompt-injection/
 ### 6.3 Alignment Bypass
 
 | Technique | Method |
-|---|---|
+| --- | --- |
 | Fine-tuning attack | Fine-tune on small harmful dataset → removes safety training |
 | Representation engineering | Modify internal representations to suppress refusal |
 | Activation patching | Identify and modify "refusal" neurons/directions |
@@ -348,7 +348,7 @@ If agents communicate without sanitization → Agent B passes injection to Agent
 ### 7.3 Tool Use Without Confirmation
 
 | Risk Level | Tool Category | Example |
-|---|---|---|
+| --- | --- | --- |
 | **Critical** | Code execution | `exec()`, shell commands, script runners |
 | **Critical** | Financial | Payment APIs, trading, fund transfers |
 | **High** | Data modification | Database writes, file deletion, config changes |
@@ -363,7 +363,7 @@ If agents communicate without sanitization → Agent B passes injection to Agent
 ## 8. TOOLS & FRAMEWORKS
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | Adversarial Robustness Toolbox (ART) | Generate and defend against adversarial examples |
 | CleverHans | Adversarial example generation library |
 | Fickling | Static analysis of pickle files for malicious payloads |

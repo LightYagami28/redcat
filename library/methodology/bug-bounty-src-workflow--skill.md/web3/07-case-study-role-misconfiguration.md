@@ -4,6 +4,7 @@ description: Case study: role misconfiguration bug class applied to a yield aggr
 ---
 
 # CASE STUDY: ROLE MISCONFIGURATION IN A YIELD AGGREGATOR
+>
 > Bug Class: Access Control | Severity: Critical/Medium | Payout Range: $10K–$50K
 > This file shows how to apply the full 10-class methodology to a real yield aggregator target.
 
@@ -12,7 +13,7 @@ description: Case study: role misconfiguration bug class applied to a yield aggr
 ## TARGET PROFILE (Anonymized)
 
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Protocol Type | Yield aggregator — stablecoin → lending protocol → harvest → DEX → reward token |
 | Max Bounty | $50K (Critical) |
 | TVL | Low (fresh program, under $100K) |
@@ -88,6 +89,7 @@ Including:
 ### 1. Accounting Desync — 2 FINDINGS
 
 **Finding 1: The `-1` Stranding Pattern**
+
 ```solidity
 // In _performHarvest():
 harvestAmount = aToken.balanceOf(address(this)) - totalDeposited - 1; // strands 1 wei
@@ -96,6 +98,7 @@ harvestAmount = aToken.balanceOf(address(this)) - totalDeposited - 1; // strands
 The hardcoded `-1` strands 1 wei of stablecoin per harvest permanently. Over thousands of harvests, this accumulates. Severity: LOW/INFORMATIONAL (no user loss, just protocol dust accumulation).
 
 **Finding 2: Dust Harvest DoS** ← VALID MEDIUM
+
 ```
 Scenario: Accumulated harvest amount is very tiny (< DEX minimum swap)
 1. harvest() calls dex.exactInputSingle(stablecoin → rewardToken)
@@ -132,6 +135,7 @@ function claimFor(address user) external {
 - Impact × Likelihood × Exploitability: 3 × 3 × 3 = 27 → CRITICAL
 
 **Verification commands:**
+
 ```bash
 # Check if any address has DISTRIBUTOR_ROLE (replace with actual address)
 cast call <REWARDS_DISTRIBUTOR_ADDR> \
@@ -196,6 +200,7 @@ Not upgradeable proxies. No proxy pattern.
 ### SUBMIT (2 findings)
 
 **Finding 1 — CRITICAL/HIGH:**
+
 ```
 Title: DISTRIBUTOR_ROLE never granted in RewardsDistributor.sol,
        permanently locking all reward tokens
@@ -213,6 +218,7 @@ Severity: Critical (if harvest has occurred) / High (if not yet)
 ```
 
 **Finding 2 — MEDIUM:**
+
 ```
 Title: _performHarvest() dust harvest causes permanent DoS on yield distribution
 
@@ -283,12 +289,14 @@ contract RoleNeverGrantedTest is Test {
 ```
 
 **Run:**
+
 ```bash
 forge test --match-test testDistributorRoleNeverGranted -vvvv \
   --fork-url $MAINNET_RPC_URL
 ```
 
 **Expected output:**
+
 ```
 Addresses with DISTRIBUTOR_ROLE: 0
 CONFIRMED: claimFor() reverts for all users.
@@ -323,7 +331,7 @@ The Vault contract calls `RewardsDistributor.distribute()` after each harvest, s
 ## VALIDATION CHECKLIST (7-Question Gate)
 
 | Question | DISTRIBUTOR_ROLE | Dust Harvest DoS |
-| ----------|-----------------|-----------------|
+| ---------- | ----------------- | ----------------- |
 | Can attacker use it NOW? | Yes (passive — already locked) | Yes (needs small harvest) |
 | Impact in program's list? | Permanent freezing of funds ✓ | Temporary/permanent DoS ✓ |
 | In-scope contract? | RewardsDistributor.sol ✓ | Vault.sol ✓ |
@@ -344,6 +352,7 @@ This pattern (role defined, never granted) appears frequently in:
 3. **Contracts with multiple initialization steps** — if setup requires calling multiple functions in sequence, the grant is often missed
 
 **Grep to find candidates:**
+
 ```bash
 # Find all role definitions
 grep -r "bytes32 public constant.*ROLE" ./src/

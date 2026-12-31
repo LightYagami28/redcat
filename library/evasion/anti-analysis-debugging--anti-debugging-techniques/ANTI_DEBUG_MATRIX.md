@@ -1,12 +1,11 @@
 # Anti-Debug Technique × OS × Detection × Bypass — Comprehensive Matrix
 
-
 ---
 
 ## 1. LINUX ANTI-DEBUG MATRIX
 
 | # | Technique | Detection Method | Reliability | Bypass Method | Bypass Tool | False Positives |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | L1 | `ptrace(PTRACE_TRACEME)` | Self-attach; fails if already traced | High | `LD_PRELOAD` shim, NOP patch, GDB `catch syscall` | GDB, gcc | None — definitive |
 | L2 | `/proc/self/status` TracerPid | Read TracerPid field; non-zero = traced | High | Hook `fopen`/`fread`, FUSE mount, patch string | Frida, LD_PRELOAD | Container environments may show artifacts |
 | L3 | `/proc/self/maps` scanning | Search for debugger/instrumentation libraries | Medium | Filter maps output via hook, rename agent libs | Frida (rename gadget.so) | Security tools may trigger |
@@ -27,7 +26,7 @@
 ## 2. WINDOWS ANTI-DEBUG MATRIX
 
 | # | Technique | Detection Method | Reliability | Bypass Method | Bypass Tool | False Positives |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | W1 | `IsDebuggerPresent` | Reads `PEB.BeingDebugged` | High | Patch PEB byte, hook API | ScyllaHide, x64dbg | None |
 | W2 | `CheckRemoteDebuggerPresent` | Calls `NtQueryInformationProcess(DebugPort)` | High | Hook underlying NtQIP | ScyllaHide | None |
 | W3 | PEB.BeingDebugged | Direct PEB read (no API call) | High | Zero the byte at PEB+0x02 | ScyllaHide, manual patch | None |
@@ -62,7 +61,7 @@
 ## 3. TOOL COMPATIBILITY MATRIX
 
 | Technique | GDB | x64dbg + ScyllaHide | WinDbg | IDA Remote | Frida | Qiling |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | ptrace self-attach | `catch syscall` | N/A | N/A | N/A | Hook | Emulate |
 | /proc/self/status | Manual hook | N/A | N/A | N/A | Hook fopen | Emulate |
 | PEB.BeingDebugged | N/A | Auto-patch | Manual | Plugin | Hook | Emulate |
@@ -110,7 +109,7 @@ Phase 4 — Multi-process / kernel (covers +2%)
 ## 5. DETECTION RELIABILITY RATING GUIDE
 
 | Rating | Meaning | Example |
-|---|---|---|
+| --- | --- | --- |
 | **High** | Definitive detection, no false positives | PEB.BeingDebugged, ptrace self-attach |
 | **Medium** | Reliable but environment-sensitive | Timing checks (CPU load affects), breakpoint scanning |
 | **Low** | Easily spoofed or many false positives | Process name enumeration, window class search, env var check |

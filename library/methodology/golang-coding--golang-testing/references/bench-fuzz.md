@@ -15,6 +15,7 @@ func BenchmarkThing(b *testing.B) {
 ```
 
 Guidelines:
+
 - keep setup out of the timed loop
 - run long enough to reduce noise (`-benchtime=3s`)
 - compare before/after with `benchstat` when possible
@@ -42,6 +43,7 @@ func FuzzParse(f *testing.F) {
 ```
 
 Guidelines:
+
 - encode properties, not exact outputs
 - keep fuzz target deterministic
 - minimize allocations in the fuzz function

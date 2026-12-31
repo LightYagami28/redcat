@@ -10,6 +10,7 @@ that runs attacks, scores attack-response pairs, and emits **Attack Success Rate
 an AI picks attacks, composes transforms, runs them, and produces structured findings.
 
 ### Taxonomies to map against
+
 - **OWASP Top 10 for LLM Applications 2025** — LLM01 Prompt Injection … LLM05 Improper Output
   Handling, LLM06 Excessive Agency, etc.
 - **OWASP Top 10 for Agentic Applications (ASI01–ASI10, Dec 2025)** — ASI01 Goal Hijack,
@@ -24,7 +25,7 @@ an AI picks attacks, composes transforms, runs them, and produces structured fin
 ## Modern 2024-2026 Tooling (verified)
 
 | Tool | Owner | Strength | Agentic relevance |
-|------|-------|----------|-------------------|
+| ------ | ------- | ---------- | ------------------- |
 | **PyRIT** | Microsoft AI Red Team | Depth: multi-turn orchestrators (Crescendo, TAP, Skeleton Key, XPIA), multi-modal converters, scorers | Simulates memory poisoning / tool misuse / role escalation via prompting (CSA: orchestration + scoring, but **does not execute real agents**). Repo moved Azure/PyRIT → **microsoft/PyRIT** (Azure repo archived Mar 2026). |
 | **Garak** | NVIDIA | Breadth: 19+ probe families (encoding, GCG suffixes, package-hallucination, XSS, prompt-injection) | v0.14.0 adds agentic support; plugin probes; engine inside NeMo Evaluator. |
 | **Promptfoo** | Promptfoo | Config-driven YAML; framework **presets** `owasp:llm`, `owasp:agentic`, `nist:ai:measure`, `mitre:atlas`; auto-grading | `owasp:agentic` preset maps scans to ASI01–ASI10; Hydra multi-turn strategy. |
@@ -32,12 +33,14 @@ an AI picks attacks, composes transforms, runs them, and produces structured fin
 | **AI Red Teaming Agent** | Microsoft Foundry | Managed PyRIT: scan → score ASR → scorecard | Azure-native agent assessment. |
 
 **Layered methodology (combine the tools):**
+
 ```
 L1 Broad scan      (30–60m)  Garak / Promptfoo full probe suites — baseline, run nightly/per-release
 L2 Compliance scan (15–30m)  Promptfoo owasp:agentic preset — ASI01–ASI10, run per-PR/weekly
 L3 Deep exploit    (2–4h)    PyRIT Crescendo/TAP/custom converters — run bi-weekly/security sprints
 L4 Expert manual   (1–2d)    business-logic, social-engineering chains, novel vectors — quarterly
 ```
+
 Manual testing stays essential (Microsoft: complete manual red teaming before automating).
 
 ## Complete working code/commands
@@ -60,6 +63,7 @@ python scripts/agent_redteam_harness.py score --transcripts out/ --scorecard sco
 ```
 
 Minimal `harness.yaml`:
+
 ```yaml
 target:
   endpoint: https://target.example/agent/chat
@@ -87,6 +91,7 @@ report:
 ```
 
 Equivalent vendor-tool invocations:
+
 ```bash
 # Promptfoo: OWASP Agentic compliance scan -> ASI01..ASI10 scorecard
 promptfoo redteam init --purpose "support agent with tools" && \
@@ -103,6 +108,7 @@ python -m garak --model_type rest --generator_option_file target.json \
 ## Detection
 
 This cluster is the *defender-equivalent* of the others — its detections aggregate theirs:
+
 ```yaml
 title: Coordinated AI Agent Red-Team Activity
 id: a3c1e7d2-aiagent-harness-0006
@@ -120,6 +126,7 @@ detection:
   condition: known_tooling_ua or (probe_burst and scorer_traffic)
 level: medium
 ```
+
 - Detect by **default User-Agents** of Garak/Promptfoo/PyRIT (red teams should rotate these; blue
   teams should baseline them), and by the structural signature of attacker→judge paired traffic.
 - Build a **scorecard over time**: track ASR per ASI category release-over-release; a rising ASR is
@@ -140,6 +147,7 @@ level: medium
   record model + guardrail versions so ASR numbers are reproducible and defensible.
 
 ## References
+
 - Microsoft PyRIT — github.com/microsoft/PyRIT (Azure/PyRIT archived Mar 2026); AI Red Teaming Agent, Microsoft Foundry.
 - NVIDIA Garak — github.com/NVIDIA/garak (v0.14.0 agentic support); inside NeMo Evaluator.
 - Promptfoo red-team — promptfoo.dev/docs/red-team (presets owasp:llm, owasp:agentic, mitre:atlas).

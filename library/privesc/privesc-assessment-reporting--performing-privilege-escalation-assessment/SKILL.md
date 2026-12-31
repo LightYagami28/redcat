@@ -150,7 +150,7 @@ Document the complete escalation path and business impact:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | **SUID Binary** | A Linux binary with the Set User ID bit enabled, which executes with the file owner's privileges (typically root) regardless of who runs it |
 | **SeImpersonatePrivilege** | A Windows privilege that allows a process to impersonate another user's security token, commonly abused by service accounts to escalate to SYSTEM |
 | **Kernel Exploit** | An exploit targeting a vulnerability in the operating system kernel to gain ring-0 or root/SYSTEM-level access |
@@ -173,6 +173,7 @@ Document the complete escalation path and business impact:
 **Context**: During a penetration test, the tester gained a low-privilege shell as `www-data` on an Ubuntu 22.04 web server through a PHP file upload vulnerability. The goal is to escalate to root to demonstrate full server compromise.
 
 **Approach**:
+
 1. Run `linpeas.sh` which identifies that `www-data` can run `/usr/bin/find` as root via sudo without a password
 2. Verify with `sudo -l`: `(root) NOPASSWD: /usr/bin/find`
 3. Consult GTFOBins for the `find` sudo entry: `sudo find . -exec /bin/bash -p \; -quit`
@@ -181,6 +182,7 @@ Document the complete escalation path and business impact:
 6. Document: initial access as www-data -> sudo misconfiguration -> root shell -> database access -> 75,000 customer records accessible
 
 **Pitfalls**:
+
 - Running kernel exploits without testing on a similar system first, risking a kernel panic and system crash
 - Not checking for container environments where apparent root access may be limited to the container namespace
 - Ignoring cloud metadata endpoints accessible from the compromised host that may yield IAM credentials

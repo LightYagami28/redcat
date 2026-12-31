@@ -46,16 +46,19 @@ description: "Domain routing and boundary guidance for authorized cryptography w
 ## Exit Evidence
 
 Required artifacts:
+
 - reproduction
 
 Minimum attempts for negative result: 3
 
 Positive exit requires:
+
 - 关键结论至少有 supported 级证据。
 - 漏洞成立、影响判断或最终报告必须有 verified 级证据。
 - artifact 能说明来源、目标、时间、观察结果和判断依据。
 
 reproduction 证据须包含：
+
 - 密码学缺陷描述与利用步骤
 - 解密/伪造/碰撞成功的证明
 - 影响评估（可伪造范围/可解密数据）
@@ -63,6 +66,7 @@ reproduction 证据须包含：
 无法证明漏洞时，提交 negative report：已测试加密点列表 + 失败原因 → 回退上级。
 
 Negative exit requires:
+
 - 达到最小尝试次数。
 - 记录已尝试路径。
 - 记录未发现证据的原因。

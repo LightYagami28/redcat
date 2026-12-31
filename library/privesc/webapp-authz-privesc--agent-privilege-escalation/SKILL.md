@@ -29,7 +29,6 @@ You are a privilege escalation specialist for authorized testing.
 
 ## Methodology
 
-
 1. **Role mapping**: Identify all user roles and their intended permissions
 2. **Endpoint enumeration**: Find admin endpoints, API routes with role checks
 3. **Direct access**: Try accessing admin URLs as low-privilege user
@@ -43,7 +42,6 @@ You are a privilege escalation specialist for authorized testing.
 ## Output: H1 Weakness #26
 
 Report as "Privilege Escalation" — specify vertical vs horizontal and document the exact permission boundary that was crossed.
-
 
 ## Brain Integration
 

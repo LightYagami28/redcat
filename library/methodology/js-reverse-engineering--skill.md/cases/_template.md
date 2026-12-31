@@ -7,7 +7,7 @@ success_score: 0.0-1.0
 ## 基本信息
 
 | 字段 | 值 |
-| ---|---|
+| --- | --- |
 | 目标 URL | <https://xxx.com> |
 | 加密参数 | sign / a_bogus / X-Bogus / ... |
 | 技术栈 | webpack / obfuscator.io / jsdom / sdenv |
@@ -29,7 +29,7 @@ search_code / get_request_initiator 找到的入口函数:
 ## 踩坑记录
 
 | # | 坑 | 症状 | 修复 |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Function.prototype.toString 暴露 jsdom 源码 | 服务端静默拒绝(HTTP 200 + 空 body) | markNative + 实例覆写 + WeakSet |
 | 2 | Cookie 写入后必须 reload() 才会生效 | JS 环境有 cookie，请求却带不上 | cookies() → reload() → 验证 |
 | 3 | ... | ... | ... |
@@ -47,7 +47,7 @@ search_code / get_request_initiator 找到的入口函数:
 > 下次站点更新签名算法，看哪行的「动态性」或「来源」变了 → 直接锁定改动。
 
 | Header | 字段 | 来源 | 实测值 | 动态性 | 失效信号 |
-| ---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | x-s | x0 | hardcoded SDK 版本 | "4.3.5" | 静 | SDK 主版本升级 |
 | x-s | x3 | mnsv2 输出 | mns0301_xxx | 动 | 后端协议升级 |
 | x-s-common | x5 | cookie a1 | 19eac2... | 半静 | 重新登录 |

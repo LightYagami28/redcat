@@ -1,6 +1,7 @@
 # Kerberos-Only Environments & BadSuccessor
 
 Load this reference when:
+
 - NTLM authentication is rejected for LDAP (but SMB still works)
 - `getTGT` fails with `KDC_ERR_ETYPE_NOSUPP` even with a valid hash
 - A target account is in **Protected Users** (NTLM/RC4 rejected for that account only)
@@ -12,7 +13,7 @@ Load this reference when:
 ## Identifying a Kerberos-only environment
 
 | Signal | Meaning |
-|--------|---------|
+| -------- | --------- |
 | `impacket-smbclient` connects with PtH but `ldap3` bind returns `strongerAuthRequired` | NTLM disabled for LDAP only; SMB still accepts NTLM |
 | `getTGT -hashes :NTHASH` → `KDC_ERR_ETYPE_NOSUPP` | RC4 disabled domain-wide; AES-only AS-REQ |
 | `bloodyAD -k` → `Clock skew detected. Adjusting...` then succeeds | Kerberos in use; bloodyAD handles skew automatically |
@@ -68,7 +69,7 @@ A member of **Protected Users** is locked into the same constraints as a Kerbero
 Kerberos rejects auth if client clock differs >5 min from DC. Different tools handle this differently.
 
 | Tool | Clock skew behavior | Fix when needed |
-|------|---------------------|-----------------|
+| ------ | --------------------- | ----------------- |
 | bloodyAD | **Auto-corrects** ("Clock skew detected. Adjusting...") | None needed |
 | kerbad (badS4U2self, badTGT) | Does NOT always auto-correct | `sudo date -u -s "<DC_time>"` inline, just before running |
 | impacket scripts | Does NOT auto-correct | `faketime '+Xh' command` or `sudo ntpdate -u <DC_IP>` |
@@ -83,6 +84,7 @@ For impacket without root/faketime: write a datetime monkeypatch shim that offse
 ## Shadow Credentials — PKINIT dead-end detection
 
 Shadow credentials (injecting `msDS-KeyCredentialLink`) require **PKINIT** to authenticate. PKINIT requires either:
+
 - Active Directory Certificate Services (AD CS) with a KDC Authentication certificate, OR
 - The DC to have a KDC certificate from any trusted source
 
@@ -145,6 +147,7 @@ badS4U2self \
 ```
 
 **Key limits**:
+
 - The dMSA key package yields only the **RC4 (NT) hash** of the superseded account — no AES keys.
 - If AES-only Kerberos is enforced, use the NT hash for NTLM PtH (SMB/WMI), not for TGT requests.
 - The dMSA object lives in the OU; clean it up after use.

@@ -198,6 +198,7 @@ mitm6 --interface eth0 --domain $DOMAIN --relay $ATTACKER_IPV4
 ### 3.2 Windows IPv6 优先级原理
 
 Windows 网络栈特性：
+
 1. 默认启用 IPv6
 2. IPv6 DNS 优先于 IPv4 DNS
 3. 当收到 DHCPv6 响应时，自动配置 IPv6 DNS

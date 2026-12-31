@@ -1,6 +1,6 @@
 # RFC 7517 — JSON Web Key (JWK) (Security-Focused Extract)
 
-> Full specification: RFC 7517 (https://www.rfc-editor.org/rfc/rfc7517)
+> Full specification: RFC 7517 (<https://www.rfc-editor.org/rfc/rfc7517>)
 > Sections included: 2, 3, 4, 5, 6, 7, 8 (registry list only), 9
 > Sections omitted: 1 (Introduction), Appendices A-C (examples), 10 (References), Acknowledgements, Author's Address
 
@@ -113,7 +113,7 @@ Unless application knows encrypted content is JWK/JWK Set by another means, in w
 ### 8.1. JSON Web Key Parameters Registry
 
 | Parameter Name | Description | Used with "kty" | Info Class |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `kty` | Key Type | * | Public |
 | `use` | Public Key Use | * | Public |
 | `key_ops` | Key Operations | * | Public |
@@ -127,14 +127,14 @@ Unless application knows encrypted content is JWK/JWK Set by another means, in w
 ### 8.2. JSON Web Key Use Registry
 
 | Use Value | Description |
-|---|---|
+| --- | --- |
 | `sig` | Digital Signature or MAC |
 | `enc` | Encryption |
 
 ### 8.3. JSON Web Key Operations Registry
 
 | Key Operation Value | Description |
-|---|---|
+| --- | --- |
 | `sign` | Compute digital signature or MAC |
 | `verify` | Verify digital signature or MAC |
 | `encrypt` | Encrypt content |

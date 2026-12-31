@@ -15,7 +15,7 @@ Every attack below either factors `n` cheaply because the primes were chosen bad
 recovers `m`/`d` because of structural parameter misuse.
 
 | Attack | Precondition | Mechanism |
-|--------|-------------|-----------|
+| -------- | ------------- | ----------- |
 | Fermat factorization | `p ≈ q` (close primes) | `a = ceil(sqrt(n))`, test `a²−n` perfect square; few iters when gap is small |
 | Trial / small-q | tiny prime factor | sieve small primes, factordb lookup |
 | Wiener | small `d` (`d < n^0.25/3`) | continued-fraction convergents of `e/n` reveal `d` |
@@ -112,6 +112,7 @@ def batch_gcd(moduli):
 ```
 
 ### Operational workflow
+
 ```bash
 # 1. Fast structural triage (our tool — no Sage needed)
 python3 scripts/rsa_attack.py --pubkey key.pem --auto
@@ -147,6 +148,7 @@ detection:
   condition: small_key or fermat_risk or roca_risk
 level: high
 ```
+
 Practical defensive scan: run `roca-detect`, a Fermat test, and batch-GCD across every
 RSA modulus in the certificate/SSH-key inventory (the same code in `rsa_attack.py`).
 
@@ -164,8 +166,9 @@ RSA modulus in the certificate/SSH-key inventory (the same code in `rsa_attack.p
 ---
 
 ## 6. References
-- RsaCtfTool: https://github.com/RsaCtfTool/RsaCtfTool
-- ROCA: Nemec, Sys, Svenda, Klinec, Matyas, "The Return of Coppersmith's Attack" (CCS 2017); CVE-2017-15361; https://github.com/crocs-muni/roca
+
+- RsaCtfTool: <https://github.com/RsaCtfTool/RsaCtfTool>
+- ROCA: Nemec, Sys, Svenda, Klinec, Matyas, "The Return of Coppersmith's Attack" (CCS 2017); CVE-2017-15361; <https://github.com/crocs-muni/roca>
 - Fermat weak keys (Böck, 2023) — fermatattack.secvuln.info
-- "On the Security of SSH Client Signatures" — https://arxiv.org/html/2509.09331v1 (2025)
+- "On the Security of SSH Client Signatures" — <https://arxiv.org/html/2509.09331v1> (2025)
 - Wiener (1990); Boneh–Durfee (1999); Coppersmith (1996); Hastad (1988)

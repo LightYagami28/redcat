@@ -15,7 +15,7 @@ All four terms ∈ [0, 1], so `score ∈ [0, 1]`.
 3-hop chain `web01 → app03 → db_finance`:
 
 | Hop | Detector | Edge feasibility |
-| ---|---|---|
+| --- | --- | --- |
 | web01 → app03 | credential-reuse | 1.0 |
 | app03 → db_finance | ssrf-reach | 1.0 |
 

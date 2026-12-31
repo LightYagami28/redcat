@@ -7,7 +7,7 @@ Load when writing or debugging AxScript bridge calls, UI definitions, commands, 
 ## Namespaces
 
 | Namespace | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `ax.*` | Bridge functions — commands, data queries, file I/O, utilities |
 | `form.*` | UI widget creation — layouts, inputs, dialogs, selectors |
 | `menu.*` | Context menu registration |
@@ -570,7 +570,7 @@ All session/browser/download/task add-functions accept: `(item, agents[], os[], 
 except where noted.
 
 | Function | Context | Handler signature |
-|----------|---------|-------------------|
+| ---------- | --------- | ------------------- |
 | `menu.add_main` | Main menu bar | `handler()` |
 | `menu.add_main_projects` | Main → Projects | `handler()` |
 | `menu.add_main_axscript` | Main → AxScript | `handler()` |
@@ -623,7 +623,7 @@ event.list()  // returns all registered handler IDs
 ### Available events
 
 | Function | Trigger | Handler |
-|----------|---------|---------|
+| ---------- | --------- | --------- |
 | `event.on_new_agent` | New session registered | `handler(agentId)` |
 | `event.on_filebrowser_disks` | Disks button clicked | `handler(agentId)` |
 | `event.on_filebrowser_list` | Directory listing requested | `handler(agentId, path)` |

@@ -34,7 +34,7 @@ Technology ────────►├─── Vendor Documentation (archite
 ## Why 5 Lanes
 
 | Lane | What Only This Lane Finds |
-|------|--------------------------|
+| ------ | -------------------------- |
 | **Exploit Intelligence** | Exact CVE IDs with version ranges, PoC availability, Metasploit modules |
 | **RFC & Specification** | MUST requirements implementations commonly skip (e.g., OAuth state parameter validation, JWT algorithm enforcement) |
 | **Vendor Documentation** | Default configuration values, documented admin endpoints, hardening guide recommendations |

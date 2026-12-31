@@ -2,7 +2,6 @@
 
 ## Table of Contents
 
-
 1. [IAM Privilege Escalation (20+ Paths)](#iam-privesc)
 2. [Service Account Exploitation](#service-account-exploitation)
 3. [Cross-Service Attack Chains](#cross-service-chains)
@@ -125,6 +124,7 @@ GCP services silently create background infrastructure with overprivileged SAs. 
 hidden trust relationships enables escalation through seemingly innocuous permissions.
 
 **Common preconditions for Jenga paths (23-26):**
+
 - **Requires:** Target GCP project must use the DEFAULT Cloud Build SA. Projects created after mid-June 2024 use Compute Engine SA by default (less privileged).
 - **Blocked if:** (1) Custom Cloud Build SA configured (not default). (2) Org Policy `cloudbuild.allowedWorkerPools` restricts build pools. (3) ConfusedFunction (Path 23): fully mitigated for projects enabling Cloud Build API after June 2024. (4) ConfusedComposer (Path 24): Composer 2.10.2+ environments use Composer SA. (5) ImageRunner (Path 25): fully patched January 28, 2025.
 - **Assumptions:** Legacy project with default Cloud Build SA. If project created after June 2024, Jenga paths have significantly reduced impact.
@@ -191,17 +191,19 @@ configuration is bound to SA's OAuth ID, not to specific private keys. Anyone wh
 key (`iam.serviceAccountKeys.create`) for a DWD-enabled SA can exploit existing delegation without
 Super Admin access. Attack: enumerate SAs → create new key for each → generate JWTs with OAuth
 scopes → exchange for access tokens → successful response = active DWD → impersonate ANY Workspace
-user. Tool: https://github.com/axon-git/DeleFriend
+user. Tool: <https://github.com/axon-git/DeleFriend>
 
 ### Organization Policy Bypass Paths
 
 **Common preconditions for Org Policy paths (36-37):**
+
 - **Requires:** `orgpolicy.policy.set` at the target scope (project/folder/org). This is a HIGH-PRIVILEGE permission rarely granted to non-admin roles.
 - **Blocked if:** (1) Higher-level org policy can't be overridden at the current scope. (2) Custom role denying `orgpolicy.*` at parent scope. (3) Audit alerts on `orgpolicy.policy.set` in Admin Activity logs (always logged, can't be suppressed).
 - **Assumptions:** Attacker has org-level admin access. If only project-level access, they can only override policies at project scope.
 
 **Path 35: orgpolicy.policy.set — Boolean Constraint Override** — With `orgpolicy.policy.set` at
 project/folder/org level, attacker can override boolean constraints:
+
 - `constraints/iam.disableServiceAccountKeyCreation` → set to FALSE → enable SA key creation
 - `constraints/iam.allowedPolicyMemberDomains` → clear list → allow external SA binding
 - `constraints/compute.requireShieldedVm` → disable → launch unshielded VMs
@@ -211,6 +213,7 @@ Each override effectively removes a security guardrail. Combined: strip all org 
 in minutes, enabling attack paths that were previously blocked.
 
 **Path 36: orgpolicy.policy.set — List Constraint Manipulation** — Override list constraints:
+
 - `constraints/iam.allowedPolicyMemberDomains` → add attacker's domain → bind external identities
 - `constraints/compute.trustedImageProjects` → add attacker's project → launch malicious images
 - `constraints/resourcemanager.allowedExportDestinations` → add attacker's org → enable data exfil
@@ -244,22 +247,26 @@ Dataflow worker SA tokens exfiltrated → access to all resources the SA can rea
 ## Service Account Exploitation
 
 ### Default Service Account Problem
+
 Every GCP project has a default Compute Engine SA: `<project-number>-compute@developer.gserviceaccount.com`.
 Previously granted **Editor** by default. Google changed this to no automatic role for new projects
 (2024+), but legacy projects still have Editor on default SA. Compromise any resource using this SA → Editor.
 
 ### Service Account Key Risks (Red Canary, 2025)
+
 SA keys have **no expiration by default**, are downloadable as JSON files, and provide persistent
 access that doesn't require MFA. Any SA with `iam.serviceAccountKeys.create` on itself or others can
 create backdoor keys. The built-in roles that include this permission are broader than expected —
 Red Canary documented that fixing this in existing environments causes severe service disruption.
 
 ### Impersonation Chaining
+
 `roles/iam.serviceAccountTokenCreator` on SA-A → impersonate SA-A → if SA-A has TokenCreator on
 SA-B → chain to SA-B → cumulative access. Google's Policy Intelligence provides "lateral movement
 insights" to detect these chains, but requires Security Command Center Premium/Enterprise.
 
 ### External Service Account Binding (Cross-Tenant)
+
 If org policy `iam.allowedPolicyMemberDomains` is not set, attackers can bind SAs from their own
 GCP project to victim's resources. Foreign SAs don't require MFA, login monitoring, or password
 rotation. Combined with TokenCreator → permanent bridge into victim's environment.
@@ -269,27 +276,33 @@ rotation. Combined with TokenCreator → permanent bridge into victim's environm
 ## Cross-Service Attack Chains
 
 ### Chain 1: Compute → IMDS → SA Token → Project Takeover
+
 Compromise VM (SSRF, RCE, SSH) → `curl -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token` → SA token → if SA has
 broad permissions → enumerate project → escalate.
 
 ### Chain 2: Cloud Function → SA Token → BigQuery/Storage Exfil
+
 Function with SSRF/injection → function's runtime provides SA token → SA has BigQuery Data Viewer
 or Storage Object Viewer → exfiltrate data.
 
 ### Chain 3: Cloud Build → Artifact Registry → Supply Chain
+
 `cloudbuild.builds.create` → build runs with Cloud Build SA → SA has write to Artifact Registry
 and Container Registry → inject backdoored container images → downstream GKE/Cloud Run pulls
 poisoned images.
 
 ### Chain 4: Compute Metadata SSH Key Injection → Multi-VM Takeover
+
 `compute.instances.setMetadata` or `compute.projects.setCommonInstanceMetadata` → inject SSH public
 key into project metadata → SSH as root to ALL VMs in project running Google accounts daemon.
 
 ### Chain 5: Deployment Manager → Editor → Everything
+
 `deploymentmanager.deployments.create` → runs as cloudservices SA (Editor) → create IAM bindings,
 access Storage, modify Compute → full project compromise.
 
 ### Chain 6: Source Repo → Cloud Build Trigger → SA Token Exfil
+
 Write access to Cloud Source Repository → modify build trigger → Cloud Build executes attacker code
 → exfiltrate Cloud Build SA token → pivot to Artifact Registry, Storage, etc.
 
@@ -298,10 +311,12 @@ Write access to Cloud Source Repository → modify build trigger → Cloud Build
 ## Metadata Service Exploitation
 
 ### GCP Metadata Server
+
 Endpoint: `http://metadata.google.internal/computeMetadata/v1/` (or `169.254.169.254`)
 Required header: `Metadata-Flavor: Google`
 
 ### What's Available
+
 - `/instance/service-accounts/default/token` → OAuth2 access token for attached SA
 - `/instance/service-accounts/default/scopes` → access scopes limiting token
 - `/instance/attributes/` → custom instance metadata (often contains secrets)
@@ -310,12 +325,14 @@ Required header: `Metadata-Flavor: Google`
 - `/project/project-id` → project identification
 
 ### GCP vs AWS IMDS
+
 GCP requires `Metadata-Flavor: Google` header — blocks basic SSRF via browser redirect.
 However, full-control SSRF (arbitrary headers) can still exploit it.
 GCP has **no IMDSv2 equivalent** — there's no session-token mechanism like AWS.
 The header requirement is the only protection.
 
 ### Access Scopes vs IAM
+
 GCP access scopes limit the **OAuth token's scope**, not the SA's actual IAM permissions.
 Three options: Allow default access, Allow full access, Set access for each API.
 If "Allow full access to all Cloud APIs" is set → token has no scope restriction → SA's full
@@ -326,29 +343,35 @@ IAM permissions are available via metadata.
 ## Lateral Movement Techniques
 
 ### Service Account Impersonation Chaining
+
 SA-A → impersonate SA-B (different project) → SA-B → impersonate SA-C → cumulative access.
 Google calls this "lateral movement" officially. Policy Intelligence detects it via
 `google.iam.policy.LateralMovementInsight`.
 
 ### Disk Snapshot Exfiltration (Palo Alto Unit 42)
+
 `compute.snapshots.create` + `compute.disks.createSnapshot` → create snapshot of victim's disk →
 `compute.snapshots.setIamPolicy` → share with attacker's project → mount offline → extract all data.
 Accelerated if existing snapshots exist (Viewer role sufficient to discover them).
 
 ### Metadata SSH Key Injection
+
 Project-level: `compute.projects.setCommonInstanceMetadata` → SSH key applies to ALL VMs.
 Instance-level: `compute.instances.setMetadata` → SSH key for single VM.
 Both grant root access via OS Login if `enable-oslogin` is not set to TRUE.
 
 ### Serial Console Access
+
 `compute.instances.setMetadata` to enable serial port + `compute.instances.getSerialPortOutput` →
 interactive serial console access. Useful for VMs without SSH access.
 
 ### VPC Peering / Shared VPC Exploitation
+
 Shared VPC connects multiple projects to a common network. Compromise one project → network-level
 access to resources in peered projects. Firewall rules may not restrict inter-project traffic.
 
 ### GCP → Google Workspace Pivot
+
 See Workspace Pivoting section below.
 
 ---
@@ -356,34 +379,41 @@ See Workspace Pivoting section below.
 ## Persistence Techniques
 
 ### Service Account Key Creation
+
 `iam.serviceAccountKeys.create` → download JSON key for any accessible SA → persistent, keyless
 access. Keys don't expire by default. Created keys are visible in IAM console but easily overlooked
 among legitimate keys.
 
 ### Cloud Shell Backdoor
+
 Modify `$HOME/.bashrc` or `$HOME/.customize_environment` in user's Cloud Shell home directory →
 executes every time user opens Cloud Shell. Persists across Cloud Shell resets (home dir persists
 120 days). **Completely blind to organization security monitoring** — no centralized logs, no
 network logs, can't list running Cloud Shell instances.
 
 ### SA IAM Policy Backdoor (Stratus Red Team)
+
 Grant `roles/iam.serviceAccountTokenCreator` to attacker's account on a target SA → attacker can
 impersonate the SA indefinitely. Subtle: single IAM binding addition on an SA, not on the project.
 Detection: `google.iam.admin.v1.SetIAMPolicy` in Admin Audit Logs.
 
 ### OAuth Token Hijacking (Netskope)
+
 Steal OAuth refresh tokens from `$HOME/.config/gcloud/` and `$HOME/.gsutil/credstore2` →
 persistent access that survives password changes. Refresh tokens remain valid until explicitly revoked.
 
 ### Cloud Function Timer Trigger
+
 Deploy Cloud Function with scheduled trigger (Cloud Scheduler) → periodic execution with SA
 permissions → beacon, C2, or credential refresh.
 
 ### Compute Instance Startup Script
+
 Modify instance metadata `startup-script` → code executes on every VM boot with root privileges.
 If project-level → runs on all new VMs.
 
 ### Org Policy Manipulation
+
 `orgpolicy.policy.set` → modify organization policies → disable security constraints like
 `iam.allowedPolicyMemberDomains`, `compute.requireShieldedVm`, `iam.disableServiceAccountKeyCreation`.
 
@@ -392,13 +422,16 @@ If project-level → runs on all new VMs.
 ## Defense Evasion & Exfiltration
 
 ### Audit Log Limitations
+
 GCP Admin Activity logs are always on and can't be disabled. However:
+
 - **Data Access logs are OFF by default** — must be explicitly enabled per service
 - Without Data Access logs: `storage.objects.get`, `bigquery.tables.getData`, etc. are invisible
 - Some operations don't generate logs at all (certain read operations)
 - Log sinks can be modified/deleted to redirect or lose logs
 
 ### Evasion Techniques
+
 - Disable Data Access audit logs (if the attacker has the permission)
 - Modify log sinks to redirect to attacker-controlled destination
 - Use SA impersonation — caller identity may be partially redacted on permission-denied reads
@@ -409,21 +442,25 @@ GCP Admin Activity logs are always on and can't be disabled. However:
 ### Data Exfiltration Paths
 
 **Storage Bucket Exfil:**
+
 - `storage.objects.get` → download objects directly
 - `storage.buckets.setIamPolicy` → grant public access → download via browser
 - `storage.objects.copy` to attacker-controlled bucket (cross-project)
 - Signed URL generation → share time-limited access links
 
 **BigQuery Exfil:**
+
 - `bigquery.tables.export` → export to attacker's Storage bucket
 - `bigquery.jobs.create` → run query, export results
 - Data Transfer Service → scheduled transfer to external destination
 
 **Compute Disk/Snapshot Exfil:**
+
 - `compute.snapshots.create` → `compute.snapshots.setIamPolicy` → share cross-project → mount
 - `compute.images.create` → create image from disk → share → clone in attacker project
 
 **Cloud SQL Exfil:**
+
 - `cloudsql.instances.export` → export database to Storage bucket
 - `cloudsql.backups.create` → create backup → restore in attacker's project (if shared)
 
@@ -432,28 +469,34 @@ GCP Admin Activity logs are always on and can't be disabled. However:
 ## GKE / Kubernetes Specific
 
 ### GKE Node SA → Cloud Escalation
+
 Default GKE node SA often has broad permissions. Compromise pod → if privileged pod or hostNetwork
 → access node's IMDS → steal node SA token → cloud-level operations.
 
 ### Workload Identity Bypass
+
 GKE Workload Identity maps K8s SAs to GCP SAs. Misconfigured: if node pool doesn't have
 Workload Identity enabled, pods fall back to node SA (often overpermissioned).
 
 ### Container-Optimized OS Exploit
+
 GKE nodes run Container-Optimized OS. Privileged containers can escape to host → access node SA →
 pivot to cloud plane. Same "Bad Pods" patterns from Bishop Fox apply.
 
 ### GKE Metadata Concealment
+
 GKE can enable `--metadata=disable-legacy-endpoints=true` and Workload Identity to block IMDS access
 from pods. If not enabled → any pod can access node SA token.
 
 ### Sys:All — GKE RBAC Misconfiguration (Orca Security, Jan 2024)
+
 `system:authenticated` group (which includes ALL Google account holders worldwide) granted overpermissive
 RBAC roles on GKE clusters. Orca found **250,000+ internet-exposed clusters** affected, including a
 publicly traded company with immediate cluster-admin compromise. GKE 1.28+ partially addressed, but
 existing clusters require manual remediation. Attack: any Gmail account → `kubectl` with broad RBAC.
 
 ### GKE Autopilot Escalation (Unit 42)
+
 Pod-to-node escape via kube-system pod token theft → full cluster admin. Autopilot's restricted pod
 security standards can be bypassed through specific volume mount and init container configurations.
 
@@ -462,17 +505,20 @@ security standards can be bypassed through specific volume mount and init contai
 ## Google Workspace Pivoting
 
 ### Domain-Wide Delegation (DWD) — The Holy Grail
+
 GCP SA with Domain-Wide Delegation can impersonate ANY Google Workspace user to access ANY API scope
-granted in the delegation. Attack: find SA with DWD → generate JWT impersonating admin@org.com →
+granted in the delegation. Attack: find SA with DWD → generate JWT impersonating <admin@org.com> →
 access Gmail, Drive, Admin SDK as that user. This is the GCP equivalent of Golden SAML — one SA
 credential → full Workspace access.
 
 ### Detection
+
 DWD grants are configured in Google Workspace Admin console, not in GCP. GCP-side: look for SAs
 with DWD flag enabled. Workspace-side: Admin console → Security → API Controls → Domain-wide
 delegation → list of authorized clients.
 
 ### OAuth Consent Screen Abuse
+
 App with OAuth consent configured → social engineering to grant consent → persistent API access
 to user's Workspace data.
 
@@ -481,7 +527,7 @@ to user's Workspace data.
 ## GCP Offensive Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | **GCPBucketBrute** (Rhino Security) | Enumerate GCS buckets, check access, identify privesc |
 | **GCP-IAM-Privilege-Escalation** (Rhino Security) | Privesc scanner + exploit scripts |
 | **gcpwn** (NetSPI) | Comprehensive GCP pentest framework (Pacu equivalent); brute-forces ~9500 permissions |
@@ -505,6 +551,7 @@ to user's Workspace data.
 | **Token Hunter** (GitLab) | Find sensitive data in GCS buckets |
 
 ### Training Labs
+
 - **GCP Goat** (INE Labs) — Vulnerable by design GCP infrastructure
 - **Thunder CTF** — GCP-focused CTF scenarios
 - **Pwned Labs** — GCP cloud security labs

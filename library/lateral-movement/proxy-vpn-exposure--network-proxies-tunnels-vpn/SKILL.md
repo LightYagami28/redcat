@@ -18,9 +18,11 @@ review_status: peer_reviewed
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## Philosophy
+
 Proxies and VPNs are control-plane services. A misconfigured proxy can expose internal reachability, leak egress paths, or become an unauthorized pivot; a weak VPN can expose remote-access posture or legacy crypto. Prove exposure with client-approved destinations, not by borrowing the client's network to scan the Internet.
 
 Default posture:
+
 1. **Authorized internal assessments only.** Confirm scope, testing window, source IP, allowed destinations, and credential rules.
 2. **Classify before use.** Identify HTTP proxy, CONNECT tunnel, SOCKS, PAC/WPAD, IPsec/IKE, PPTP, SSL VPN, or normal web service.
 3. **Validate open proxy safely.** Test only with an approved echo endpoint or client-owned target.
@@ -30,6 +32,7 @@ Default posture:
 ---
 
 ## Phase 0 — Scope, Workspace, and Evidence Model
+
 ```bash
 mkdir -p proxy-vpn/{raw,nmap,banners,http,connect,socks,vpn,wpad,egress,pivot-gates,evidence}
 cat > proxy-vpn/evidence/scope.txt <<'EOF'
@@ -42,7 +45,9 @@ Pivot authorization: <none|specific proxy and destination ranges/rates>
 Out-of-scope: <third-party egress|Internet proxy abuse|DoS|bruteforce|credential capture|unauthorized pivot>
 EOF
 ```
+
 Evidence rules:
+
 - Save raw Nmap, curl, openssl, ike-scan, proxy, and VPN posture outputs unchanged.
 - Record command, timestamp, source interface/IP, proxy/VPN endpoint, destination tested, and tool version.
 - Redact proxy credentials, VPN group secrets, PSKs, bearer tokens, cookies, and internal URLs with secrets.
@@ -52,7 +57,9 @@ Evidence rules:
 ---
 
 ## Phase 1 — Identify Proxy, Tunnel, or VPN Candidates
+
 Common ports are hints, not proof.
+
 ```bash
 # Focused version scan for proxy/VPN-like ports
 nmap -sV -sC -n -Pn -p 80,443,8080,8081,3128,8000,8888,1080,1081,9050,1723,500,4500 \
@@ -66,7 +73,9 @@ nmap -sU -sV -n -Pn -p 500,4500 --version-intensity 2 \
 nmap -sV -n -Pn -p 1723 --script pptp-version \
   -oA proxy-vpn/nmap/pptp_1723 <TARGETS>
 ```
+
 Candidate signals:
+
 - `http-proxy`, `Squid`, `Via:`, `X-Cache`, `Proxy-Authenticate`, or `407 Proxy Authentication Required`.
 - CONNECT responses: `200 Connection established`, `403 Forbidden`, `405 Method Not Allowed`, `501 Not Implemented`.
 - SOCKS response bytes or ports 1080/1081/9050; HTTP requests to SOCKS often fail with binary/no banner.
@@ -77,7 +86,9 @@ Candidate signals:
 ---
 
 ## Phase 2 — HTTP Proxy and Squid Fingerprinting
+
 Use harmless HTTP requests first. A proxy can be present even when `/` looks like a normal web page.
+
 ```bash
 PROXY=http://<PROXY_HOST>:<PORT>
 APPROVED_URL=http://<CLIENT_ECHO_OR_TEST_HOST>/proxy-check
@@ -91,12 +102,15 @@ curl -sv --max-time 8 --proxy "$PROXY" "$APPROVED_URL" \
 curl -sSI --max-time 8 --proxy "$PROXY" "$APPROVED_URL" \
   | tee proxy-vpn/http/<PROXY_HOST>_<PORT>_headers.txt
 ```
+
 Record auth state, product/version confidence, proxy-added headers (`Via`, `X-Forwarded-For`, `Forwarded`, `X-Cache`, Squid templates), and destination ACL behavior for approved external/internal hosts.
 
 ---
 
 ## Phase 3 — Safe Open-Proxy Validation and Egress Checks
+
 Open-proxy proof must use an approved echo URL or explicitly approved collector infrastructure.
+
 ```bash
 PROXY=http://<PROXY_HOST>:<PORT>
 ECHO=https://<CLIENT_APPROVED_ECHO>/headers
@@ -114,7 +128,9 @@ curl -sk --max-time 8 --proxy "$PROXY" --proxy-user '<USER>':"$PROXY_PASS" "$ECH
   | tee proxy-vpn/egress/<PROXY_HOST>_<PORT>_auth_echo_body.txt
 unset PROXY_PASS
 ```
+
 Finding thresholds:
+
 - **Open proxy:** unauthenticated proxying to an approved destination succeeds from an unintended source.
 - **Over-broad egress:** proxy allows destinations/ports outside documented business ACLs.
 - **Identity leak:** proxy forwards client IPs, usernames, hostnames, or internal domains unexpectedly.
@@ -123,7 +139,9 @@ Finding thresholds:
 ---
 
 ## Phase 4 — CONNECT Method and Port Restrictions
+
 CONNECT checks can create tunnels to sensitive services. Use explicit allow/deny probes only to approved hosts and ports.
+
 ```bash
 PROXY_HOST=<PROXY_HOST>
 PORT=<PORT>
@@ -138,7 +156,9 @@ openssl s_client -proxy "$PROXY_HOST:$PORT" -connect "$APPROVED_TLS_HOST:$APPROV
   -servername "$APPROVED_TLS_HOST" </dev/null 2>&1 \
   | tee proxy-vpn/connect/${PROXY_HOST}_${PORT}_openssl_connect.txt
 ```
+
 Interpretation:
+
 - `200 Connection established` proves a tunnel; do not send arbitrary application traffic afterward unless approved.
 - `407` means authentication required; test only with provided credentials.
 - `403/405/501` may be safe posture or destination-specific ACL; include requested destination in evidence.
@@ -147,7 +167,9 @@ Interpretation:
 ---
 
 ## Phase 5 — SOCKS, Proxychains, and Pivot Gate
+
 SOCKS is a generic TCP pivot primitive. Treat validation as pivot testing even if unauthenticated.
+
 ```bash
 SOCKS=socks5h://<SOCKS_HOST>:<PORT>
 APPROVED_URL=http://<CLIENT_APPROVED_HOST>/
@@ -167,7 +189,9 @@ EOF
 proxychains4 -f proxy-vpn/socks/proxychains-approved.conf curl -sv --max-time 8 "$APPROVED_URL" \
   -o /dev/null 2>&1 | tee proxy-vpn/socks/<SOCKS_HOST>_<PORT>_proxychains_curl.txt
 ```
+
 Pivot gate template:
+
 ```text
 Observed: <proxy/vpn endpoint and behavior>
 Proof captured: <artifact paths>
@@ -177,7 +201,9 @@ Risk: traffic originates from/through client infrastructure
 Data handling: capture headers/banners only; stop on auth prompts, secrets, or sensitive data
 Approval: <name/time/ticket>
 ```
+
 Hard boundaries:
+
 - Do not run `proxychains nmap -p-`, masscan, vulnerability scanners, package managers, or browsers through the proxy without written pivot authorization.
 - If nmap through a proxy is approved, use TCP connect (`-sT`), a tiny destination set, no NSE by default, and a rate limit.
 - Prefer one approved host:port proof over range scanning. Document DNS behavior (`socks5h`/`proxy_dns`).
@@ -186,7 +212,9 @@ Hard boundaries:
 ---
 
 ## Phase 6 — WPAD and PAC Exposure
+
 WPAD findings bridge proxy exposure, credential leakage, and MitM risk. This skill inventories posture; credential capture/relay requires separate authorization.
+
 ```bash
 DOMAIN=<domain.local>
 DNS=<DNS_SERVER>
@@ -196,12 +224,15 @@ dig @"$DNS" wpad."$DOMAIN" CNAME +short | tee proxy-vpn/wpad/wpad_dns_cname.txt
 curl -sk --max-time 8 http://wpad."$DOMAIN"/wpad.dat | tee proxy-vpn/wpad/wpad_dat.txt
 # DHCP option 252 testing only from approved segments: dhclient -d -v <iface>
 ```
+
 Review PAC files for proxy hosts/ports, fallback direct access, broad `isInNet()` internal routing, hardcoded credentials, internal hostnames, sensitive domains sent to untrusted proxies, and lack of HTTPS/integrity for PAC distribution.
 
 ---
 
 ## Phase 7 — VPN Posture: IPsec/IKE, PPTP, and Remote-Access Gateways
+
 VPN testing splits into posture enumeration and authentication. Authentication, PSK cracking, XAuth brute force, and tunnel establishment require explicit approval and provided credentials.
+
 ```bash
 # IPsec/IKE exposure and transform/vendor posture
 sudo ike-scan -M <VPN_GATEWAY> | tee proxy-vpn/vpn/<VPN_GATEWAY>_ike_main_mode.txt
@@ -213,7 +244,9 @@ nmap -sU -sV -n -Pn -p 500,4500 --script ike-version \
 nmap -sV -n -Pn -p 1723 --script pptp-version \
   -oA proxy-vpn/vpn/<VPN_GATEWAY>_pptp <VPN_GATEWAY>
 ```
+
 Posture checklist:
+
 - IPsec/IKE version, main vs aggressive mode, Vendor IDs, NAT-T on 4500/udp, weak transforms (DES/3DES, MD5/SHA1-only, DH group 1/2/5).
 - Aggressive mode with PSK can expose a crackable handshake when group ID is known; capture/cracking is credential attack requiring approval.
 - PPTP is legacy and commonly weak due to MS-CHAPv2/MPPE design and GRE dependency; report exposure if policy forbids it.
@@ -223,7 +256,9 @@ Posture checklist:
 ---
 
 ## Phase 8 — Reporting and Handoff
+
 Create one row per exposure or posture finding, not one row per command.
+
 ```bash
 cat > proxy-vpn/evidence/proxy-vpn-findings.csv <<'EOF'
 host,port,proto,type,auth,condition,evidence,impact,next_step,status
@@ -233,7 +268,9 @@ EOF
 find proxy-vpn -type f \( -name '*.txt' -o -name '*.nmap' -o -name '*.xml' -o -name '*.csv' \) \
   ! -path '*/creds/*' -print | sort > proxy-vpn/evidence/artifact-index.txt
 ```
+
 Finding quality bar:
+
 - Include exact tested destination for every proxy/CONNECT/egress claim.
 - Separate **reachable proxy**, **open proxy**, **over-broad CONNECT**, **internal pivot path**, and **VPN weak posture**.
 - Do not claim Internet abuse potential unless RoE allowed a safe egress proof and evidence shows it.
@@ -243,7 +280,7 @@ Finding quality bar:
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-|-----------|-----------|
+| ----------- | ----------- |
 | Network Service Discovery | T1046 |
 | Proxy: External Proxy | T1090.002 |
 | Proxy: Multi-hop Proxy | T1090.003 |

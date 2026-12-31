@@ -2,9 +2,8 @@
 
 ## Host Information
 
-
 | Field | Value |
-| -------|-------|
+| ------- | ------- |
 | Hostname | |
 | Docker Version | |
 | OS | |
@@ -12,16 +11,14 @@
 
 ## Results Summary
 
-
 | Status | Count |
-| --------|-------|
+| -------- | ------- |
 | PASS | |
 | FAIL | |
 | WARN | |
 | Score | % |
 
 ## Failed Checks Remediation
-
 
 | Check ID | Description | Remediation | Owner | Status |
 |----------|-------------|-------------|-------|--------|

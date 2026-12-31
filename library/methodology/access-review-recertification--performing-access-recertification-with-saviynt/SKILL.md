@@ -66,7 +66,6 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 Access recertification (also called access certification or access review) is a periodic process where designated reviewers validate that users have appropriate access to systems and data. Saviynt Enterprise Identity Cloud (EIC) automates this process through certification campaigns that present reviewers with current access assignments and collect approve/revoke/conditionally-certify decisions. Campaigns can be triggered on schedule (quarterly, semi-annually), event-driven (department transfer, role change), or on-demand. Saviynt provides intelligence features including risk scoring, usage analytics, and peer-group analysis to help reviewers make informed decisions.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing access recertification with saviynt
@@ -87,7 +86,7 @@ Access recertification (also called access certification or access review) is a 
 ### Campaign Types
 
 | Type | Scope | Trigger | Certifier |
-|------|-------|---------|-----------|
+| ------ | ------- | --------- | ----------- |
 | User Manager | All access for users under a manager | Scheduled (quarterly) | Direct manager |
 | Entitlement Owner | All users with a specific entitlement | Scheduled (semi-annually) | Entitlement/app owner |
 | Application | All access to a specific application | Scheduled | Application owner |
@@ -98,7 +97,7 @@ Access recertification (also called access certification or access review) is a 
 ### Certification Decisions
 
 | Decision | Effect | Use Case |
-|----------|--------|----------|
+| ---------- | -------- | ---------- |
 | Certify (Approve) | Access maintained | Access is still required |
 | Revoke | Access removal ticket created | Access no longer needed |
 | Conditionally Certify | Access maintained with conditions | Access needed temporarily, review again |
@@ -137,7 +136,7 @@ In Saviynt Admin Console:
 2. Define campaign parameters:
 
 | Parameter | Value |
-|-----------|-------|
+| ----------- | ------- |
 | Campaign Name | Q1 2025 Manager Access Review |
 | Campaign Type | User Manager |
 | Description | Quarterly review of all user access |
@@ -147,12 +146,12 @@ In Saviynt Admin Console:
 | Reminder Schedule | Day 7, Day 10, Day 13 |
 | Escalation | Auto-revoke on Day 15 if no decision |
 
-3. Configure scope filters:
+1. Configure scope filters:
    - Include: All active users
    - Exclude: Service accounts, break-glass accounts
    - Application filter: All connected applications
 
-4. Configure intelligence features:
+2. Configure intelligence features:
    - Enable risk scoring (high-risk entitlements highlighted)
    - Enable usage data (last access date shown)
    - Enable peer analysis (compare access to peer group)
@@ -163,6 +162,7 @@ In Saviynt Admin Console:
 Customize what certifiers see during the review:
 
 **Columns Displayed:**
+
 - User name and title
 - Application name
 - Entitlement/role name
@@ -172,11 +172,13 @@ Customize what certifiers see during the review:
 - SoD violation flag
 
 **Decision Options:**
+
 - Certify with justification (free text)
 - Revoke with reason (dropdown: no longer needed, SoD conflict, role change)
 - Conditionally certify with expiry date
 
 **Bulk Actions:**
+
 - Certify all low-risk items
 - Revoke all items not accessed in 90+ days
 - Filter by application, risk level, or SoD status

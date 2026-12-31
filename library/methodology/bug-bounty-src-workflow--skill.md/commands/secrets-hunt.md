@@ -18,7 +18,7 @@ Find leaked API keys, tokens, and credentials — verified when possible.
 ## Scanners (best installed wins; the script runs whichever it finds)
 
 | Scanner | Strength |
-| ---|---|
+| --- | --- |
 | `trufflehog` | Verifies live keys against the issuer API (AWS/Slack/Stripe/GH/...) |
 | `noseyparker` | Fast on massive git histories with low false-positive rate |
 | `gitleaks` | Opinionated rule pack — solid default for repos |

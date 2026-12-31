@@ -522,7 +522,7 @@ RISK MATRIX:
 ## Key Concepts
 
 | Term | Definition |
-| ------|------------|
+| ------ | ------------ |
 | Purdue Reference Model | Hierarchical architecture model (Levels 0-5) for organizing industrial control systems, defining security zones from physical process to enterprise IT |
 | IEC 62443 | International standard series for industrial automation and control systems (IACS) security, defining security levels, zones, conduits, and security requirements |
 | Zone | A grouping of logical or physical assets that share common security requirements, defined by IEC 62443-3-2 |

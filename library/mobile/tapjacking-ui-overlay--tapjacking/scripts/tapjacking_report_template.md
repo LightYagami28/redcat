@@ -20,6 +20,7 @@
 - [Activity Name 2]
 
 **Evidence**:
+
 ```
 [Include manifest excerpt or tool output]
 ```
@@ -30,7 +31,7 @@
 ## Risk Assessment
 
 | Factor | Assessment |
-| --------|------------|
+| -------- | ------------ |
 | minSdkVersion | [Value] - [Risk Level] |
 | Exported Activities | [Count] found |
 | Protection Flags | [Present/Absent] |
@@ -39,7 +40,6 @@
 ## Remediation
 
 ### Immediate Actions
-
 
 1. Set `android:filterTouchesWhenObscured="true"` on sensitive views
 2. Override `onFilterTouchEventForSecurity()` in vulnerable activities

@@ -7,7 +7,7 @@ description: Naabu port-scanning syntax with host input, scan-type, verification
 
 Official docs:
 
-- https://docs.projectdiscovery.io/opensource/naabu/usage
+- <https://docs.projectdiscovery.io/opensource/naabu/usage>
 - <https://docs.projectdiscovery.io/opensource/naabu/running>
 - <https://github.com/projectdiscovery/naabu>
 

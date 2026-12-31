@@ -14,8 +14,8 @@
 
 ## Supporting References
 
-- Plaso documentation: https://plaso.readthedocs.io/
-- Plaso GitHub: https://github.com/log2timeline/plaso
-- Timesketch: https://timesketch.org/
+- Plaso documentation: <https://plaso.readthedocs.io/>
+- Plaso GitHub: <https://github.com/log2timeline/plaso>
+- Timesketch: <https://timesketch.org/>
 - NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response
 - NIST SP 800-61r2 Computer Security Incident Handling Guide

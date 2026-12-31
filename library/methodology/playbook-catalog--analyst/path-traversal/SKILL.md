@@ -7,11 +7,9 @@ description: Hunt directory traversal and archive traversal (ZipSlip/TarSlip) fr
 
 ## Find sinks
 
-
 - `open(user_path)`, `send_file(user_path)`, file download endpoints, archive extraction APIs.
 
 ## Probe payload classes
-
 
 - Relative traversal: `../../../../etc/passwd`
 - Encoded traversal: `%2e%2e%2f`
@@ -19,7 +17,6 @@ description: Hunt directory traversal and archive traversal (ZipSlip/TarSlip) fr
 - Archive traversal: entries like `../../app/config.py`
 
 ## Verify controls
-
 
 - Canonicalization done before allowlist check.
 - Path confinement to intended root.

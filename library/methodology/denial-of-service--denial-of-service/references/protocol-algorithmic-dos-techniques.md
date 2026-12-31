@@ -32,6 +32,7 @@ Attack exploits relayer pay/earn asymmetry:
 4. Repeat drains relayer's on-chain balance → channel abandonment.
 
 Inspect:
+
 - `app/app.go` — locate `DefaultGasLimitForCallback` (confirm hardcoded)
 - IBC Callbacks middleware — verify no per-callback cost charged to packet sender
 - ICS-29 fee config — determine relayer fee income
@@ -143,7 +144,7 @@ for n in sizes:
 **Expected output for quadratic implementation:**
 
 | Segments | Path Length | Processing Time | Ratio |
-|----------|-------------|-----------------|-------|
+| ---------- | ------------- | ----------------- | ------- |
 | 100 | 690 bytes | 0.000012s | 1.0x |
 | 1,000 | 7,890 bytes | 0.000028s | 2.3x |
 | 10,000 | 88,890 bytes | 0.000271s | 22.6x |
@@ -184,7 +185,7 @@ for(i = 0; (i < buflen) && (encoded & 128); i++) {
 **Integer overflow on 32-bit `size_t`:**
 
 | Iteration | `mult` value | After `*= 128` | Notes |
-|-----------|--------------|-----------------|-------|
+| ----------- | -------------- | ----------------- | ------- |
 | 0 | 1 | 128 | Normal |
 | 1 | 128 | 16,384 | Normal |
 | 2 | 16,384 | 2,097,152 | Normal |

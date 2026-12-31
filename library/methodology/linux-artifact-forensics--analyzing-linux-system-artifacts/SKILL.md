@@ -33,6 +33,7 @@ mitre_attack:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
 - When investigating a compromised Linux server or workstation
 - For identifying persistence mechanisms (cron, systemd, SSH keys)
 - When tracing user activity through shell history and authentication logs
@@ -40,6 +41,7 @@ mitre_attack:
 - For detecting rootkits, backdoors, and unauthorized modifications
 
 ## Prerequisites
+
 - Forensic image or live access to the Linux system (read-only)
 - Understanding of Linux file system hierarchy (FHS)
 - Knowledge of common Linux logging locations (/var/log/)
@@ -270,7 +272,7 @@ diff /mnt/evidence/etc/pam.d/ /cases/baseline/pam.d/ 2>/dev/null \
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | /var/log/auth.log | Primary authentication log on Debian/Ubuntu systems |
 | /var/log/secure | Primary authentication log on RHEL/CentOS systems |
 | wtmp/btmp | Binary logs recording successful and failed login sessions |
@@ -283,7 +285,7 @@ diff /mnt/evidence/etc/pam.d/ /cases/baseline/pam.d/ 2>/dev/null \
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | chkrootkit | Rootkit detection scanner for Linux systems |
 | rkhunter | Rootkit Hunter - checks for rootkits, backdoors, and local exploits |
 | AIDE | Advanced Intrusion Detection Environment - file integrity monitor |

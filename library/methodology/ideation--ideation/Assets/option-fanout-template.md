@@ -34,6 +34,7 @@ Each idea should be well-developed with rationale from your analysis.
 ## Example: Product Innovation
 
 **Full prompt:**
+
 ```
 <instructions>
 STEP 1 - DEEP THINKING:
@@ -56,6 +57,7 @@ How can we create a productivity tool that actually increases wellbeing while im
 ## Example: Business Strategy
 
 **Full prompt:**
+
 ```
 <instructions>
 STEP 1 - DEEP THINKING:
@@ -81,6 +83,7 @@ Generate diverse strategies that:
 ## Example: Problem Solving
 
 **Full prompt:**
+
 ```
 <instructions>
 STEP 1 - DEEP THINKING:
@@ -152,16 +155,20 @@ After receiving diverse ideas:
 
 ## Domain-Specific Variations
 
-### For Technical Innovation:
+### For Technical Innovation
+
 Add: "Consider both cutting-edge tech and creative use of existing technology"
 
-### For Social/Process Innovation:
+### For Social/Process Innovation
+
 Add: "Focus on changing behavior and incentives, not just adding features"
 
-### For Creative Projects:
+### For Creative Projects
+
 Add: "Prioritize emotional impact and unexpected experiences"
 
-### For Business Models:
+### For Business Models
+
 Add: "Challenge revenue model assumptions and consider unconventional value exchanges"
 
 ## Key Principles

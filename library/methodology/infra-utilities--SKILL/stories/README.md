@@ -32,7 +32,7 @@ stories:
 ## Actions
 
 | Action | Required Fields | Description |
-|--------|----------------|-------------|
+| -------- | ---------------- | ------------- |
 | `wait` | `description` | Wait for a condition (page load, element appears) |
 | `click` | `target` | Click an element matching the description |
 | `fill` | `target`, `value` | Clear and fill an input field |
@@ -45,7 +45,7 @@ stories:
 ## Assertion Types
 
 | Type | Required Fields | Description |
-|------|----------------|-------------|
+| ------ | ---------------- | ------------- |
 | `snapshot_contains` | `text` | Accessibility snapshot contains this text |
 | `url_matches` | `pattern` | Current URL matches this regex pattern |
 | `element_visible` | `description` | Element matching description is visible |

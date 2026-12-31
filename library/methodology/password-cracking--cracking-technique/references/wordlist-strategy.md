@@ -9,7 +9,7 @@ Do not rely on generic pre-made wordlists by name. Build or select wordlists bas
 ## Wordlist Selection by Target Context
 
 | Context | Primary approach | Secondary |
-| ---------|-----------------|-----------|
+| --------- | ----------------- | ----------- |
 | **General breach/leak** | High-frequency vocabulary, known pattern distributions | Combine multiple context sources |
 | **Corporate environment** | Employee names, org terms, founding year, product names | Job titles, department names, internal acronyms |
 | **Regional/cultural** | Language-specific vocabulary, religious terms, local references | Keyboard layout patterns, regional naming conventions |
@@ -144,7 +144,7 @@ hashcat -m 0 hashes.txt wordlist.txt -r combined.rule
 ## Tool References
 
 | Tool | When to use |
-| ------|-------------|
+| ------ | ------------- |
 | `hashcat` | Primary cracking engine (CPU/GPU), all attack modes |
 | `hashid` | Identify unknown hash types |
 | `cewl` | Scrape target website for domain-specific vocabulary |

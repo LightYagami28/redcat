@@ -7,7 +7,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Methodology / playbooks
 
 | Repo | Use it for |
-| ---|---|
+| --- | --- |
 | `KathanP19/HowToHunt` | Per-vuln-class methodology checklists (IDOR, race, SSRF, OAuth, GraphQL, business logic) |
 | `HolyBugx/HolyTips` | Notes + writeups + per-class checklists |
 | `daffainfo/AllAboutBugBounty` | Big bypass + payload reference, organised by class |
@@ -21,7 +21,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Disclosed reports & writeups
 
 | Repo | Use it for |
-|---|---|
+| --- | --- |
 | `devanshbatham/Awesome-Bugbounty-Writeups` | Categorised writeups by vuln class |
 | `ngalongc/bug-bounty-reference` | Same idea, older but exhaustive |
 | `B3nac/Android-Reports-and-Resources` | Big list of Android H1 disclosures |
@@ -30,7 +30,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Tool catalogues
 
 | Repo | Use it for |
-|---|---|
+| --- | --- |
 | `vavkamil/awesome-bugbounty-tools` | Curated tool list, broader than this plugin |
 | `hahwul/WebHackersWeapons` | Same, with maturity tags |
 | `edoardottt/awesome-hacker-search-engines` | Shodan/Censys/etc. alternatives |
@@ -43,7 +43,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Dorking / OSINT
 
 | Repo | Use it for |
-|---|---|
+| --- | --- |
 | `cipher387/Dorks-collections-list` | Master index of dork collections |
 | `sushiwushi/bug-bounty-dorks` | Dorks for sites with disclosure programs |
 | `techgaun/github-dorks` | Find leaked secrets via GitHub search |
@@ -53,7 +53,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Subdomain takeover
 
 | Repo | Use it for |
-|---|---|
+| --- | --- |
 | `EdOverflow/can-i-take-over-xyz` | Authoritative fingerprint + claim-instructions list |
 | `punk-security/dnsReaper` | Best-in-class scanner (already wrapped in `tools/takeover_scanner.sh`) |
 | `vincentcox/bypass-firewalls-by-DNS-history` | DNS-history origin-IP lookup |
@@ -68,7 +68,7 @@ the right curl-one-liner per provider (AWS / Stripe / Slack / Twilio / ...).
 ## AI / agentic-security skills (cross-pollination)
 
 | Repo | Idea worth borrowing |
-|---|---|
+| --- | --- |
 | `mukul975/Anthropic-Cybersecurity-Skills` | 754 cybersecurity skills mapped to MITRE ATT&CK / NIST CSF |
 | `SnailSploit/Claude-Red` | Curated offensive-security skills for the Claude skills system |
 | `0xSteph/pentest-ai-agents` | Specialised Claude Code agents for offsec research |

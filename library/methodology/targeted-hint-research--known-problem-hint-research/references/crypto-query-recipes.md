@@ -38,7 +38,7 @@ https://s.jina.ai/{url-encoded-query}?site=eprint.iacr.org&site=crypto.stackexch
 Turn local evidence into attack-shaped searches:
 
 | Local clue | Query seed |
-| ---|---|
+| --- | --- |
 | small exponent, no padding, small message | `RSA small e no padding integer root implementation` |
 | same modulus, different exponents | `RSA common modulus attack writeup implementation` |
 | same message to multiple moduli | `Hastad broadcast attack bounds eprint` |
@@ -50,7 +50,7 @@ Turn local evidence into attack-shaped searches:
 ## ECC, DSA, and finite-field fingerprints
 
 | Local clue | Query seed |
-|---|---|
+| --- | --- |
 | repeated ECDSA/DSA nonce | `ECDSA nonce reuse private key recovery implementation` |
 | biased or partial nonce bits | `hidden number problem ECDSA partial nonce lattice` |
 | anomalous curve order equals field prime | `Smart attack anomalous elliptic curve Sage` |
@@ -61,7 +61,7 @@ Turn local evidence into attack-shaped searches:
 ## Lattice and Coppersmith fingerprints
 
 | Local clue | Query seed |
-|---|---|
+| --- | --- |
 | small unknown root modulo n | `Coppersmith small roots Sage bounds univariate` |
 | two related messages or affine relation | `Franklin Reiter related message attack implementation` |
 | stereotyped plaintext with unknown suffix | `RSA stereotyped message Coppersmith implementation` |
@@ -71,7 +71,7 @@ Turn local evidence into attack-shaped searches:
 ## PRNG fingerprints
 
 | Local clue | Query seed |
-|---|---|
+| --- | --- |
 | MT19937 outputs | `MT19937 untemper state recovery implementation` |
 | truncated LCG outputs | `truncated LCG state recovery lattice implementation` |
 | unknown LCG modulus | `recover LCG modulus from outputs discussion` |
@@ -81,7 +81,7 @@ Turn local evidence into attack-shaped searches:
 ## Symmetric and oracle fingerprints
 
 | Local clue | Query seed |
-|---|---|
+| --- | --- |
 | CBC valid/invalid padding signal | `CBC padding oracle attack implementation timing noise` |
 | PKCS#1 v1.5 validity oracle | `Bleichenbacher Manger RSA padding oracle implementation` |
 | GCM nonce reuse | `AES GCM nonce reuse authentication key recovery implementation` |

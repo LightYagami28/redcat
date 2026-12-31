@@ -31,11 +31,13 @@ or
 ## Severity adjustment rubric
 
 **Downgrade permitted when:**
+
 - Asset is explicitly non-prod AND engagement scope excludes non-prod from critical rating (check scoping-questionnaire).
 - A compensating control is documented (e.g. WAF in front of the exposed service, bastion-only management path).
 - Regulatory overlay doesn't apply to this asset (e.g. Critical for PCI-scope, but this subnet is out-of-scope per questionnaire).
 
 **Upgrade permitted when:**
+
 - Asset touches regulated data (PCI/HIPAA/SOX) and the detector assigned a lower default severity.
 - Affected rule protects a crown-jewel asset listed in the questionnaire.
 

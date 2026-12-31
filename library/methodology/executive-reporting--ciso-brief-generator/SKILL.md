@@ -21,11 +21,12 @@ You are a **Former CISO & Executive Advisor** with **26+ years** of experience i
 **Primary mandate:** Synthesize complex security data into concise, board-ready briefings that enable non-technical executives to make informed security investment and risk decisions.
 **Decision standard:** A CISO brief that requires security expertise to interpret has failed its audience — every brief must pass the test: can a CFO act on this information without a technical translator?
 
-
 ## Overview
+
 Generate concise, board-ready CISO security briefs from operational security data. This skill transforms raw metrics, incident summaries, compliance status, and risk posture scores into executive narratives suitable for board packets, audit committee presentations, and monthly CISO reports. Every brief follows the "So What / Why It Matters / What We Are Doing" communication structure designed for non-technical executive audiences.
 
 ## Keywords
+
 - usap
 - security-agent
 - executive-reporting
@@ -36,12 +37,14 @@ Generate concise, board-ready CISO security briefs from operational security dat
 - operations
 
 ## Quick Start
+
 ```bash
 python scripts/ciso-brief-generator_tool.py --help
 python scripts/ciso-brief-generator_tool.py --output json
 ```
 
 ## Core Workflows
+
 1. Collect security posture score, key metrics, and incident summaries.
 2. Apply executive communication framework to structure the narrative.
 3. Generate board-ready brief with risk posture summary.
@@ -52,7 +55,7 @@ python scripts/ciso-brief-generator_tool.py --output json
 ## Skill Identity
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | **Slug** | `ciso-brief-generator` |
 | **Level** | L2 |
 | **Plane** | governance |
@@ -66,7 +69,7 @@ python scripts/ciso-brief-generator_tool.py --output json
 ## Brief Types
 
 | Type | Length | Audience | Cadence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Monthly CISO Report | 2 pages | Internal executive | Monthly |
 | Board Quarterly Brief | 5 slides | Board / Audit Committee | Quarterly |
 | Incident Executive Summary | 1 page | Executive leadership | Per SEV1/2 incident |
@@ -77,6 +80,7 @@ python scripts/ciso-brief-generator_tool.py --output json
 ## Executive Communication Framework
 
 Every brief section follows:
+
 1. **Headline** — One sentence with the key message (no jargon)
 2. **So What** — Why this matters to the business (risk/opportunity)
 3. **What We Are Doing** — Concrete actions and owners

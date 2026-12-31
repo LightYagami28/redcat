@@ -66,7 +66,7 @@ GPO File Preference processed by Group Policy Client as NT AUTHORITY\SYSTEM → 
 gpupdate /force
 ```
 
-4. SYSTEM writes to targeted path → chain to exec via service binary, web root, or DLL hijack location
+1. SYSTEM writes to targeted path → chain to exec via service binary, web root, or DLL hijack location
 
 ---
 

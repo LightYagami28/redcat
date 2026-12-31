@@ -73,6 +73,7 @@ grep -rn "freeze_authority\|FreezeAccount" src/ --include="*.rs"
 grep -rn "transfer_hook\|TransferHook" src/ --include="*.rs"
 grep -rn "permanent_delegate\|PermanentDelegate" src/ --include="*.rs"
 ```
+
 **Check:** Can owner block sells? Can any address be prevented from transferring?
 **Kill if:** No blacklist, no freeze, no transfer hook, maxTx has minimum bound.
 
@@ -84,6 +85,7 @@ grep -rn "function set.*Fee" -A5 src/ --include="*.sol" | grep -v "require\|MAX\
 grep -rn "_isExcludedFromFee\|excludeFromFee" src/ --include="*.sol"
 grep -rn "setMarketingWallet\|setDevWallet\|setFeeReceiver" src/ --include="*.sol"
 ```
+
 **Check:** Is fee bounded? Can it exceed 10%? Is owner excluded from fees?
 **Kill if:** Fee bounded by MAX_FEE <= 10% in require statement.
 
@@ -98,6 +100,7 @@ grep -rn "setPair\|setRouter\|updatePair\|changeRouter" src/ --include="*.sol"
 # Check LP token destination in addLiquidity calls
 grep -rn "addLiquidityETH\|addLiquidity" -A5 src/ --include="*.sol" | grep "owner\|msg.sender"
 ```
+
 **Check:** Can owner remove LP? Can pair/router be changed? Where do auto-LP tokens go?
 **Kill if:** LP burned to 0xdead, no migration, pair/router immutable.
 
@@ -108,6 +111,7 @@ grep -rn "virtualReserve\|virtual_reserve\|setCurve\|setExponent" src/ --include
 grep -rn "graduate\|migration\|createPool" src/ --include="*.sol" --include="*.rs"
 grep -rn "creator_fee\|platform_fee" src/ --include="*.rs"
 ```
+
 **Check:** Can curve parameters be changed after creation? Is graduation permissionless?
 **Kill if:** All curve params immutable, graduation is permissionless.
 
@@ -119,6 +123,7 @@ grep -rn "set_authority.*None" src/ --include="*.rs"
 grep -rn "is_mutable.*true" src/ --include="*.rs"
 grep -rn "upgrade_authority\|UpgradeAuthority" src/ --include="*.rs"
 ```
+
 **Check:** Are all authorities revoked (set to None)? Is program immutable?
 **Kill if:** All authorities None, program not upgradeable.
 
@@ -130,6 +135,7 @@ grep -rn "_shadowAdmin\|_secondOwner\|_backupOwner\|_manager" src/ --include="*.
 grep -rn "constructor" -A10 src/ --include="*.sol" | grep "_approve\|type(uint256).max"
 grep -rn "selfdestruct\|CREATE2" src/ --include="*.sol"
 ```
+
 **Check:** Does renounceOwnership actually clear owner? Are there secondary admin roles?
 **Kill if:** Uses default OpenZeppelin renounce, no shadow admin, no selfdestruct.
 
@@ -140,6 +146,7 @@ grep -rn "swapExactTokensForETH" -A5 src/ --include="*.sol" | grep "0,"
 grep -rn "swapThreshold\|numTokensSellToAddToLiquidity" src/ --include="*.sol"
 grep -rn "_rebase\|rebase()\|_reflect\|reflect()" src/ --include="*.sol"
 ```
+
 **Check:** Does auto-swap have slippage protection? Is threshold public and predictable?
 **Kill if:** Proper slippage (not 0), no rebase mechanics.
 
@@ -199,8 +206,7 @@ REASONING:  <1-2 sentences>
 NEXT:       <recommended action>
 ```
 
-## Kill if:
-
+## Kill if
 
 - Contract is unverified — report "unverified, do not interact" immediately
 - All 8 classes check clean — report "no rug vectors found" and move on

@@ -2,7 +2,6 @@
 
 > Methodology for auditing C/C++ and other memory-unsafe targets.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -31,6 +30,7 @@
 - Heap metadata corruption via overflow into adjacent chunk headers
 
 **Audit pattern:**
+
 ```
 Allocation → [use] → Free → [dangling reference] → Use (UAF)
 Allocation → Free → Free (double free)
@@ -55,6 +55,7 @@ Allocation(N) → Write(N+M) (overflow)
 - Stack canary bypass techniques
 
 **Audit pattern:**
+
 ```
 Stack buffer[N] → Copy(user_data, len > N) → overflow → overwrite return addr / saved regs
 printf(user_controlled_string) → format string → arbitrary read/write
@@ -71,6 +72,7 @@ printf(user_controlled_string) → format string → arbitrary read/write
 - Off-by-one errors in loop bounds
 
 **Audit pattern:**
+
 ```
 user_input (size) → arithmetic → allocation(result)
 If arithmetic overflows: small allocation → large copy → heap overflow
@@ -102,6 +104,7 @@ If negative: massive positive value → OOB access
 ### 6. Race Conditions
 
 **Hunt for:**
+
 - TOCTOU (time-of-check-to-time-of-use) in file operations
 - Shared memory access without proper synchronization
 - Lock ordering violations (deadlock → potential exploitation)
@@ -110,6 +113,7 @@ If negative: massive positive value → OOB access
 - Atomicity violations in state updates
 
 **Audit pattern:**
+
 ```
 Thread A: check(condition) → [context switch] → act(condition)
 Thread B: [invalidate condition]
@@ -149,7 +153,7 @@ See `references/parsers.md` for detailed parser audit methodology.
 Understanding the allocator is critical for exploitability assessment:
 
 | Allocator | Key Exploitation Techniques |
-| ---|---|
+| --- | --- |
 | glibc ptmalloc2 | tcache poisoning, fastbin dup, unsorted bin attack, house of * techniques |
 | jemalloc | Region-based exploitation, magazine corruption |
 | Windows Heap | LFH exploitation, segment heap attacks |
@@ -184,7 +188,7 @@ When auditing Rust/Go/Python/etc. code with native components:
 For each vulnerability found, assess what primitives it provides:
 
 | Primitive | Enables |
-|---|---|
+| --- | --- |
 | Arbitrary write | Code execution, control flow hijack |
 | Controlled allocation | Heap feng shui, object overlap |
 | Controlled free | UAF setup, tcache/fastbin manipulation |
@@ -198,7 +202,7 @@ For each vulnerability found, assess what primitives it provides:
 Modern systems have mitigations. Assess which are present and whether they can be bypassed:
 
 | Mitigation | Bypass Consideration |
-|---|---|
+| --- | --- |
 | ASLR | Information leak to disclose base addresses |
 | Stack canaries | Format string to leak canary, or find write that skips canary |
 | NX/DEP | ROP/JOP chains, data-only attacks |

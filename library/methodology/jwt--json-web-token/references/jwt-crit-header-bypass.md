@@ -84,7 +84,7 @@ If validator processes `crit` parameters before signature verification (Variant 
 ## Affected Libraries (historical)
 
 | Library | Vulnerable Versions | Behavior |
-|---------|--------------------|----------|
+| --------- | -------------------- | ---------- |
 | `node-jose` | < 0.11.0 | `crit` silently ignored |
 | `python-jose` | <= 3.3.0 | No `crit` enforcement on JWS verify |
 | `jsonwebtoken` (Node) | All — does not implement `crit` | Always ignores |

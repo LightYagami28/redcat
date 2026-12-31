@@ -1,4 +1,5 @@
 # 密码爆破实战参考
+
 - 密码爆破工具 → `tools-hydra.md`
 
 > 覆盖: Hydra → Medusa → Hashcat → 字典制作 → 协议速查 → 密码喷洒
@@ -159,7 +160,7 @@ cewl -d 3 -m 6 --with-numbers -w wordlist.txt https://target.com
 ## 5. 各协议默认凭据速查
 
 | 服务 | 默认用户名 | 默认密码 |
-|------|-----------|---------|
+| ------ | ----------- | --------- |
 | MySQL | root | (空) / root |
 | MSSQL | sa | (空) / sa |
 | PostgreSQL | postgres | postgres |
@@ -193,7 +194,9 @@ hydra ... -t 1 -w 10 ...
 ```
 
 ---
+
 ## 相关参考
+
 - 密码爆破工具 → `tools-hydra.md`
 
 *参考: Hydra + CrackMapExec + 实战经验*

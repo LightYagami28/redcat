@@ -2,7 +2,6 @@
 
 > Methodology for auditing ASP.NET, .NET Core, C# applications, and .NET-based infrastructure.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -91,20 +90,17 @@ Check: are error handling paths secure?
 
 ### Razor/Blazor
 
-
 - `@Html.Raw()` with user input → XSS
 - Blazor Server: SignalR circuit hijacking
 - Component parameter injection
 
 ### Model Binding
 
-
 - Over-posting / mass assignment (binding to unintended properties)
 - Custom model binders with deserialization
 - File upload binding without size/type validation
 
 ### Configuration
-
 
 - Secrets in `appsettings.json` committed to VCS
 - Environment variable injection
@@ -116,7 +112,7 @@ Check: are error handling paths secure?
 ## Key Functions to Audit
 
 | Function | Risk |
-| ---|---|
+| --- | --- |
 | `BinaryFormatter.Deserialize()` | RCE via deserialization |
 | `JsonConvert.DeserializeObject()` with TypeNameHandling | RCE |
 | `Process.Start()` | Command injection |

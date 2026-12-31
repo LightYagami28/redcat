@@ -17,7 +17,6 @@ review_status: peer_reviewed
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Philosophy
 
 Admin consoles are force multipliers: one exposed dashboard can become code
@@ -35,6 +34,7 @@ curl -k -I https://<target>:8080/
 ```
 
 Common routing:
+
 - Jenkins: `8080`, `/login`, `X-Jenkins` header.
 - Grafana: `3000`, `/login`, `/api/health`.
 - Kibana: `5601`, `/api/status`.
@@ -53,6 +53,7 @@ curl -k -u '<user>:<token>' https://<target>:8080/whoAmI/api/json | jq .
 ```
 
 Safe proof:
+
 - identify version/header;
 - prove anonymous read if `/api/json` exposes jobs;
 - with approved creds, show role and one redacted job name;
@@ -91,6 +92,7 @@ curl -k -s https://<target>:5601/api/status | jq '.status.overall'
 ```
 
 Safe proof:
+
 - version/build info;
 - anonymous dashboard names only if visible;
 - data-source names redacted;
@@ -121,6 +123,7 @@ explicitly scoped.
 ## Phase 8 — Evidence model
 
 Capture:
+
 - console name, version, URL, port, TLS state;
 - anonymous/guest/authenticated posture;
 - role or permission proof with redacted identity;
@@ -158,7 +161,7 @@ playbook.
 ## MITRE ATT&CK Mapping
 
 | Technique | ID | Notes |
-|---|---:|---|
+| --- | ---: | --- |
 | Network Service Discovery | T1046 | Identify exposed consoles |
 | Valid Accounts | T1078 | Approved login/token proof |
 | Cloud Service Dashboard | T1538 | Console/dashboard exposure analogue |

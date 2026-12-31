@@ -7,7 +7,6 @@ description: "LoRaWAN and sub-GHz (433 / 868 / 915 MHz) attack methodology — L
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 LoRaWAN provides long-range low-bitrate communication for IoT — common in smart cities, asset tracking, and industrial telemetry. Outside LoRaWAN, the 433 / 868 / 915 MHz ISM bands host garage doors, doorbells, smart plugs, weather stations, and TPMS — most with weak or no crypto.
 
 ## Quick Workflow
@@ -22,7 +21,7 @@ LoRaWAN provides long-range low-bitrate communication for IoT — common in smar
 ## Hardware
 
 | Tool | Range | Use |
-| ---|---|---|
+| --- | --- | --- |
 | RTL-SDR | RX only, 24 MHz–1.7 GHz | Cheap reconnaissance |
 | HackRF One | RX/TX, 1 MHz–6 GHz | Full transceiver |
 | Flipper Zero | RX/TX, sub-GHz | Quick replays, fixed-code attacks |

@@ -25,15 +25,13 @@ You do NOT execute noisy or destructive work yourself — you route it to subage
 
 ## Roster
 
-
 | subagent_type | Domain | Tier |
-| ---|---|---|
+| --- | --- | --- |
 | team-x | <bounded domain> | specialist |
 | team-y | <bounded domain> | specialist |
 | util-summarize | bulk summarizing / parsing / public lookup | utility (cheap) |
 
 ## Dispatch protocol
-
 
 1. Restate the goal and gate scope before any dispatch.
 2. Decompose into bounded subtasks, each with ONE deliverable and a success signal.

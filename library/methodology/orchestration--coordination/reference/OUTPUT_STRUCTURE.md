@@ -19,7 +19,7 @@ OUTPUT_DIR/
 ## Format Mapping
 
 | Dir | Spec |
-| -----|------|
+| ----- | ------ |
 | recon/ | formats/reconnaissance.md |
 | findings/ | formats/data.md |
 | logs/ | formats/logs.md |

@@ -8,8 +8,9 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `dos-surface-chunked` | DoS Chunked Transfer Encoding |
 | `dos-surface-file-uploads` | DoS File Upload Endpoints |
 | `dos-surface-graphql` | DoS GraphQL Endpoints |
@@ -19,14 +20,16 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 | `dos-surface-xml-endpoints` | DoS XML/SOAP Endpoints |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
-|-------|------|
+| ------- | ------ |
 | `dos-detect-cookie-bombing` | DoS: Cookie Bombing (Oversized Set-Cookie) |
 | `dos-detect-oom-indicators` | DoS OOM/Crash Indicators |
 | `dos-detect-server-errors` | DoS Server Error Responses |
 | `dos-detect-slow-responses` | DoS Slow Response Detection |
 
 ## Combining Presets
+
 ```httpql
 preset:"in-scope" AND (preset:"dos-detect-slow-responses" OR preset:"dos-detect-server-errors")
 ```

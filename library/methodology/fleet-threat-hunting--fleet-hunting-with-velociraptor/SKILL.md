@@ -42,9 +42,10 @@ This makes Velociraptor ideal for fleet-wide threat hunting: a hypothesis ("are 
 ## Prerequisites
 
 - A Linux or Windows host for the server (Linux recommended for production).
-- The Velociraptor binary from the official release page: https://github.com/Velocidex/velociraptor/releases
+- The Velociraptor binary from the official release page: <https://github.com/Velocidex/velociraptor/releases>
 - Outbound/inbound connectivity from clients to the server frontend port (default 8000) and admin GUI (default 8889).
 - Make the binary executable on Linux:
+
   ```bash
   chmod +x velociraptor-v0.*-linux-amd64
   sudo mv velociraptor-v0.*-linux-amd64 /usr/local/bin/velociraptor
@@ -70,7 +71,9 @@ Velociraptor is a defensive hunting platform; the mapping reflects the adversary
 ## Workflow
 
 ### 1. Generate the server configuration
+
 The interactive generator writes a server config (TLS, datastore paths, GUI users, frontend URL). Use `config generate` for a self-signed lab build or the interactive `-i` wizard for production.
+
 ```bash
 # Non-interactive: dump a default server config
 velociraptor config generate > server.config.yaml
@@ -80,23 +83,31 @@ velociraptor config generate -i
 ```
 
 ### 2. Add a GUI admin user
+
 Create at least one administrator to log into the console.
+
 ```bash
 velociraptor --config server.config.yaml user add admin --role administrator
 ```
 
 ### 3. Start the server frontend and GUI
-The frontend accepts client connections; the GUI is served per the config (default https://127.0.0.1:8889).
+
+The frontend accepts client connections; the GUI is served per the config (default <https://127.0.0.1:8889>).
+
 ```bash
 velociraptor --config server.config.yaml frontend -v
 ```
+
 For a quick all-in-one local lab (server + frontend + a local client in one process):
+
 ```bash
 velociraptor gui
 ```
 
 ### 4. Generate the client configuration and deploy agents
+
 Derive the client config from the server config and run it as the client on each endpoint.
+
 ```bash
 # Produce the client config (embeds server URL + CA)
 velociraptor --config server.config.yaml config client > client.config.yaml
@@ -104,13 +115,17 @@ velociraptor --config server.config.yaml config client > client.config.yaml
 # On a Linux endpoint, run as a client (or install as a service)
 velociraptor --config client.config.yaml client -v
 ```
+
 On Windows, build an MSI/service installer from the GUI ("Server Artifacts" > deployment) or run:
+
 ```cmd
 velociraptor.exe --config client.config.yaml service install
 ```
 
 ### 5. Test VQL interactively before hunting
+
 Validate a query locally with `query` (`-q`) before deploying it fleet-wide. VQL is SQL-like: `SELECT ... FROM plugin(...) WHERE ...`.
+
 ```bash
 # List running processes with their command lines
 velociraptor query "SELECT Pid, Name, CommandLine FROM pslist()"
@@ -125,7 +140,9 @@ WHERE Name =~ 'powershell'
 ```
 
 ### 6. List and run a built-in artifact
+
 Artifacts wrap VQL into reusable, parameterized collections.
+
 ```bash
 # Show available artifacts
 velociraptor artifacts list
@@ -135,7 +152,9 @@ velociraptor artifacts collect Windows.System.Pslist --output results.zip
 ```
 
 ### 7. Launch a fleet-wide hunt (GUI workflow)
+
 In the GUI: **Hunt Manager** > **New Hunt** > select the artifact (e.g. `Windows.Detection.Powershell` or a custom one) and parameters > **Launch**. The hunt fans out to every matching client; results stream into the hunt's results table and can be exported as CSV/JSON. Equivalent server-side VQL:
+
 ```sql
 -- Create a hunt programmatically via a server VQL notebook
 SELECT hunt(
@@ -145,7 +164,9 @@ SELECT hunt(
 ```
 
 ### 8. Build a custom artifact
+
 Custom artifacts are YAML documents containing parameters and VQL `sources`. Save in the GUI's Artifact editor or import via `artifacts`:
+
 ```yaml
 name: Custom.Hunt.SuspiciousPowershell
 description: Find encoded / download-cradle PowerShell across the fleet.
@@ -160,22 +181,23 @@ sources:
 ```
 
 ### 9. Generate an offline collector
+
 For unmanaged/air-gapped hosts, build a standalone collector from the GUI ("Server Artifacts" > `Server.Utils.CreateCollector`) or via VQL; it produces a single executable that collects chosen artifacts into a ZIP for later import.
 
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| Velociraptor releases | Official binaries | https://github.com/Velocidex/velociraptor/releases |
-| Documentation | Deployment, VQL, artifacts | https://docs.velociraptor.app/ |
-| VQL reference | Plugin/function reference | https://docs.velociraptor.app/vql_reference/ |
-| Artifact Exchange | Community artifacts | https://docs.velociraptor.app/exchange/ |
-| Source | GitHub repository | https://github.com/Velocidex/velociraptor |
+| ---------- | --------- | ------ |
+| Velociraptor releases | Official binaries | <https://github.com/Velocidex/velociraptor/releases> |
+| Documentation | Deployment, VQL, artifacts | <https://docs.velociraptor.app/> |
+| VQL reference | Plugin/function reference | <https://docs.velociraptor.app/vql_reference/> |
+| Artifact Exchange | Community artifacts | <https://docs.velociraptor.app/exchange/> |
+| Source | GitHub repository | <https://github.com/Velocidex/velociraptor> |
 
 ## Key Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `config generate [-i]` | Create server config (interactive optional) |
 | `config client` | Derive client config from server config |
 | `user add <name> --role administrator` | Add a GUI admin |

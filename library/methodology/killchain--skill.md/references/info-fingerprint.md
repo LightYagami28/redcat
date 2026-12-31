@@ -122,6 +122,7 @@ CDN加速 → IP可能不是真实IP
 负载均衡 → 不同请求可能打到不同服务器(不同版本)
 WAF拦截 → 可能显示假Server头
 ```
+
 ---
 
 ## 历史漏洞匹配检测（指纹→搜历史漏洞→验证）
@@ -170,7 +171,7 @@ WebSearch: "<组件名> 安全公告 漏洞"
 > ⚠️ **有指纹无版本号 ≠ 跳过**。很多漏洞检测不依赖精确版本号。
 
 | 组件 | 无版本号时的检测方法 |
-|------|-------------------|
+| ------ | ------------------- |
 | **Shiro** | 直接检测 RememberMe Cookie 反序列化特征，无需版本 |
 | **WebLogic** | 直接检测 T3/IIOP 协议 + 常见 RCE 链，无需版本 |
 | **JBoss/WildFly** | 直接检测 /jmx-console、/web-console 等路径 + 未授权访问 |
@@ -182,9 +183,9 @@ WebSearch: "<组件名> 安全公告 漏洞"
 ### 哪些组件的指纹必须触发历史漏洞搜索
 
 | 优先级 | 组件类型 | 示例（版本号 + 无版本号都要搜） |
-|--------|---------|------|
+| -------- | --------- | ------ |
 | 🔴 必须 | Web 服务器（Apache/Nginx/IIS/Tomcat/Jetty）含具体版本 | Apache 2.4.49 → 路径穿越 RCE |
-| 🔴 必须 | Java 组件（Shiro/WebLogic/JBoss/Fastjson/Log4j/Spring）| Shiro → RememberMe；Fastjson → JNDI |
+| 🔴 必须 | Java 组件（Shiro/WebLogic/JBoss/Fastjson/Log4j/Spring） | Shiro → RememberMe；Fastjson → JNDI |
 | 🔴 必须 | Java 框架（Struts2/Spring MVC） | Struts2 → OGNL 注入系列 |
 | 🔴 必须 | PHP 框架/CMS（ThinkPHP/Laravel/WordPress/Drupal/Discuz） | ThinkPHP → 多版本 RCE |
 | 🔴 必须 | 远程管理/运维（Jenkins/GitLab/Nexus/Confluence/Jira） | Jenkins → 未授权RCE |
@@ -204,7 +205,7 @@ WebSearch: "<组件名> 安全公告 漏洞"
 ### 验证失败处理
 
 | 失败原因 | 处理方式 |
-|---------|---------|
+| --------- | --------- |
 | 漏洞已修复（回显/行为不匹配） | 跳过，不输出 |
 | 版本不适用（不同分支/发行版） | 跳过，不输出 |
 | PoC 条件不满足（需认证/内网/特定配置） | 跳过，标注前提条件不满足 |

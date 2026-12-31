@@ -26,6 +26,7 @@ oledump.py -s <stream_num> -v sample.doc   # Dump specific stream
 ```
 
 Python fallback (when oletools not installed):
+
 ```python
 import zipfile, re
 # For OOXML — just a ZIP
@@ -96,7 +97,6 @@ python3 -c "import pikepdf; pdf = pikepdf.open('sample.pdf'); print(pdf.pages)"
 - `/AcroForm` — forms with submit actions
 
 ### PDF exploitation patterns
-
 
 - JavaScript heap spray → exploit viewer vulnerability
 - Embedded EXE in `/EmbeddedFile` with auto-launch

@@ -65,7 +65,7 @@ Evidence rule: if sections and segments disagree, the loader follows segments.
 High-value entries:
 
 | Dynamic entry | Why it matters |
-| ---|---|
+| --- | --- |
 | `DT_NEEDED` | Direct shared-library dependencies |
 | `DT_RPATH` / `DT_RUNPATH` | Search-path hijack and environment-sensitive loading clues |
 | `DT_SONAME` | DSO identity used by dependents |
@@ -273,7 +273,7 @@ Practical resolution:
 Use static analysis to form hypotheses, then collect runtime evidence with the smallest tool that answers the question.
 
 | Question | Fast evidence |
-|---|---|
+| --- | --- |
 | What files, sockets, and processes are touched? | `strace -f -e trace=file,network,process ./sample` |
 | Which libc/library calls happen? | `ltrace -f ./sample` |
 | Which DSOs load late? | `LD_DEBUG=libs`, GDB `catch load`, `/proc/$pid/maps` |

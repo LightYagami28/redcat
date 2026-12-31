@@ -26,11 +26,9 @@ license: Apache-2.0
 
 ## When to Use
 
-
 - When investigating a compromised Windows system to answer the question: "Did the attacker actually run this tool/malware?"
 - To build a timeline of threat actor activities by examining execution timestamps and accessed files.
 - When an attacker has deleted their malware, but the prefetch file remains as evidence.
-
 
 ## Prerequisites
 
@@ -82,13 +80,12 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-
 - **Monitor Deletion of Prefetch Files**: **Centralized Forensics Collection**: **Threat Hunting via File Paths**: Key Concepts
 | Concept | Description |
 |---------|-------------|
 
-
 ## Output Format
+
 ```
 Windows Prefetch Analysis — Assessment Report
 ============================================================
@@ -120,8 +117,8 @@ Recommendations:
   3. [Monitoring/detection improvement]
 ```
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -129,7 +126,6 @@ Recommendations:
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
-
 
 - SANS InfoSec Reading Room: [Prefetch Forensics](https://www.sans.org/white-papers/36972/)
 - Eric Zimmerman Tools: [PECmd](https://ericzimmerman.github.io/#!index.md)

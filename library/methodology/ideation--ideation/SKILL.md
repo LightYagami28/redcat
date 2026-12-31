@@ -10,6 +10,7 @@ description: Divergent ideation via Verbalized Sampling + extended thinking (1.6
 **You MUST send this notification BEFORE doing anything else when this skill is invoked.**
 
 1. **Send voice notification**:
+
    ```bash
    curl -s -X POST http://localhost:8888/notify \
      -H "Content-Type: application/json" \
@@ -18,6 +19,7 @@ description: Divergent ideation via Verbalized Sampling + extended thinking (1.6
    ```
 
 2. **Output text notification**:
+
    ```
    Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
    ```
@@ -30,18 +32,18 @@ Enhance AI creativity using deep thinking + Verbalized Sampling. Combines resear
 
 ---
 
-
 ## Workflow Routing
 
 Route to appropriate workflow based on request.
 
 **When executing workflow, output this notification:**
+
 ```
 Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 ```
 
 | Workflow | Triggers | Description |
-|----------|----------|-------------|
+| ---------- | ---------- | ------------- |
 | `Workflows/StandardDivergence.md` | "be creative", "think creatively", default creative tasks | Standard deep thinking + VS for quality creative work |
 | `Workflows/MaxDivergence.md` | "maximum creativity", "most creative", "radically different" | Push boundaries, avoid all cliches, unconventional |
 | `Workflows/OptionFanout.md` | "brainstorm", "ideas for", "solve this problem" | Problem-solving and innovation focus |
@@ -66,7 +68,7 @@ Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 ## Resource Index
 
 | Resource | Description |
-|----------|-------------|
+| ---------- | ------------- |
 | `EvidenceBase.md` | Research backing, why it works, activation triggers |
 | `Tenets.md` | Core philosophy and best practices |
 | `Scaffolds.md` | Quick reference templates for all modes |
@@ -79,6 +81,7 @@ Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 ## Integration with Other Skills
 
 **Works well with:**
+
 - **PentestCouncil** - Fan out divergent attack vectors when a hunt plateaus
 - **Fundamentals** - Challenge the assumptions behind a generated idea before committing
 - **Empirical** - Turn the strongest divergent idea into a testable hypothesis
@@ -89,6 +92,7 @@ Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 ## Examples
 
 **Example 1: Creative blog angle**
+
 ```
 User: "think outside the box for this AI ethics post"
 -> Applies StandardDivergence workflow
@@ -97,6 +101,7 @@ User: "think outside the box for this AI ethics post"
 ```
 
 **Example 2: Product naming brainstorm**
+
 ```
 User: "be creative - need names for this security tool"
 -> Applies MaxDivergence workflow
@@ -105,6 +110,7 @@ User: "be creative - need names for this security tool"
 ```
 
 **Example 3: Technical creativity**
+
 ```
 User: "deep thinking this architecture problem"
 -> Invokes TechnicalDivergence workflow

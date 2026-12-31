@@ -44,7 +44,6 @@
 2. Report no practical prediction if values are generated from secure random bytes.
 3. Include sample size and analysis method.
 
-
 ## Suggested Test Process
 
 1. Log in to DVWA with the user-provided account.
@@ -81,7 +80,6 @@ Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web�
 ![GitHub weak-session-ids 6](./images/github-06.png)
 
 Source image: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa63.png
-
 
 ## Source-Specific Files
 

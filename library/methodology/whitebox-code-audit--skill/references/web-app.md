@@ -2,7 +2,6 @@
 
 > Methodology for auditing web applications, APIs, enterprise middleware, and backend services.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -33,6 +32,7 @@
 - Multi-step auth bypass (skipping steps)
 
 **Trace pattern:**
+
 ```
 HTTP request → auth middleware → handler
 Check: Can any request bypass the auth middleware chain?
@@ -52,6 +52,7 @@ Check: Does the handler assume auth was checked but doesn't verify?
 - GraphQL authorization gaps (nested resolver permissions)
 
 **Trace pattern:**
+
 ```
 Request with user-controlled ID → data access layer
 Check: Is ownership/permission verified between authentication and data retrieval?
@@ -69,6 +70,7 @@ Check: Is ownership/permission verified between authentication and data retrieva
 - Log injection / log forging
 
 **Trace pattern:**
+
 ```
 User input → [sanitization?] → query/template/expression construction → execution
 Check: Is parameterization used? Are there bypass paths around sanitization?
@@ -86,6 +88,7 @@ Check: Is parameterization used? Are there bypass paths around sanitization?
 - Cloud metadata endpoint access (169.254.169.254, metadata.google.internal)
 
 **Trace pattern:**
+
 ```
 User-supplied URL/hostname → HTTP client → internal network
 Check: Is the URL validated? Can validation be bypassed (DNS rebinding, redirects, parser differential)?

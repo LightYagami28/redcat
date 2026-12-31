@@ -18,6 +18,7 @@ A custom VM appears when a binary bundles a bytecode blob alongside a dispatcher
 - Opcode fan-out: ~10–40 distinct handlers (less = too simple, more = likely something else)
 
 **Common VM structure:**
+
 ```c
 while (1) {
     uint8_t opcode = bytecode[ip++];
@@ -98,6 +99,7 @@ Dump bytecode as bit strings at widths 6–11 bits. Look for repeating boundary 
 Send one instruction at a time and observe register/memory state changes.
 
 **Step 3: Build the ISA table.**
+
 ```text
 # Example discovered ISA (variable-length 6–11 bits):
 000 xxxxxxxx  jmpz       001 xxxxxxxx  jmp
@@ -112,6 +114,7 @@ Send one instruction at a time and observe register/memory state changes.
 **Step 4: Build assembler/disassembler.** Lift bytecode to readable form.
 
 **Step 5: Implement missing primitives from available ones:**
+
 ```python
 # If ISA has AND/OR/NOT but no XOR or ADD:
 def xor_(a, b): return (a | b) & ~(a & b)         # XOR from AND/OR/NOT
@@ -135,6 +138,7 @@ Pattern: binary has N layers; each reads 2 key bytes, derives keystream (e.g., S
 **Oracle:** Correct key bytes produce code with exactly 2 `call read@plt` instructions (the next layer's reads). Brute-force all 65536 candidates per layer.
 
 **JIT execution approach (fastest for many layers):**
+
 ```c
 // Map binary's memory into solver process at original virtual addresses
 void *text = mmap((void*)0x400000, text_sz, PROT_READ|PROT_WRITE|PROT_EXEC,
@@ -165,6 +169,7 @@ for (int cand = 0; cand < 65536; cand++) {
 The binary replaces instructions with `int 3` / `ud2` / `idiv $0` / null-deref. A parent process catches the resulting signals, performs the real computation, modifies child registers/memory, and restarts the child.
 
 **Identification:**
+
 ```bash
 # Look for fork + ptrace(TRACEME) at the start
 strace ./binary 2>&1 | head -20
@@ -190,6 +195,7 @@ strace -f -e trace=ptrace -e write=all -o trace.log ./binary
 ### 2.2 Windows Debug Event Nanomites
 
 **Pattern:** Parent installs `WaitForDebugEvent` loop. Child uses magic markers:
+
 ```c
 __asm { int 3 }         // Triggers EXCEPTION_DEBUG_EVENT in parent
 // Parent checks EAX for magic value (e.g., 0x1337BABE)
@@ -236,6 +242,7 @@ print(chr(key_char))
 Pattern: binary `mmap`s a region with `PROT_READ|PROT_WRITE|PROT_EXEC`, copies/decodes data into it, and jumps to it.
 
 **Detection:**
+
 ```bash
 strace -e trace=mmap ./binary 2>&1 | grep "PROT_EXEC"
 ```
@@ -366,6 +373,7 @@ done
 ```
 
 **Extend to each position:**
+
 ```python
 import subprocess, string
 
@@ -446,6 +454,7 @@ ql.run()
 ```
 
 **Brute-force input with Qiling:**
+
 ```python
 import string
 from qiling import Qiling
@@ -545,6 +554,7 @@ if sm.found:
 ```
 
 **Dealing with path explosion:**
+
 ```python
 # Option A: Use DFS to avoid breadth explosion
 sm.use_technique(angr.exploration_techniques.DFS())
@@ -620,6 +630,7 @@ gdb ./binary
 ### 6.2 Dump at peak decryption
 
 **GDB approach:**
+
 ```bash
 gdb ./binary
 # Catch the execute permission grant or the call into the buffer
@@ -639,6 +650,7 @@ gdb ./binary
 ```
 
 **Frida auto-dump (runs for every round):**
+
 ```javascript
 // Hook mprotect to detect EXEC grants, then set Instruction-level hooks
 const mprotect = Module.getExportByName(null, 'mprotect');
@@ -682,11 +694,13 @@ Some VMs or state machines compute a linear transformation of the input: `output
 ### 7.1 Recognition
 
 **Indicators:**
+
 - VM has a fixed set of opcodes, each of which does: `state[i] += input[j] * constant` or `state[i] ^= input[j]`
 - Final check is `state == expected_output` (byte-by-byte or as a vector comparison)
 - Multiple passes over the input with accumulated state
 
 **Confirm via angr or Unicorn trace:**
+
 ```python
 import angr, claripy
 
@@ -698,6 +712,7 @@ import angr, claripy
 ### 7.2 Extract transition matrix
 
 **Approach A — Unicorn trace:**
+
 ```python
 from unicorn import *
 from unicorn.x86_const import *
@@ -720,6 +735,7 @@ M = np.column_stack([run_with_unit_vector(code, BASE, INPUT_SIZE, i)
 ```
 
 **Approach B — angr symbolic trace:**
+
 ```python
 import angr, claripy, numpy as np
 
@@ -738,6 +754,7 @@ sm.run(until=lambda s: s.addr == CHECK_ADDR)
 ### 7.3 Solve the linear system
 
 **Integer arithmetic (XOR-based, mod 256):**
+
 ```python
 import numpy as np
 
@@ -757,6 +774,7 @@ print(''.join(chr(b) for b in solution))
 ```
 
 **Z3 linear arithmetic:**
+
 ```python
 from z3 import *
 

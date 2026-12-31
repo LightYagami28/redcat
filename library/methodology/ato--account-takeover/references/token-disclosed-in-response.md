@@ -9,6 +9,7 @@ Auth tokens for out-of-band delivery (email, SMS) returned in HTTP response body
 ## Indicators of Vulnerability
 
 **JSON field names commonly leaking tokens:**
+
 ```text
 token, reset_token, auth_token, resetToken, verification_token,
 activation_link, key, code, otp, verificationUrl, confirm_url,
@@ -16,6 +17,7 @@ verify_link, link, url, hash
 ```
 
 **Regex patterns for Caido response history:**
+
 ```
 # JWT pattern
 eyJ[A-Za-z0-9+/=_-]{20,}
@@ -87,6 +89,7 @@ curl -s -X POST https://target.example.com/api/v1/base/password/reset \
 **Multi-tenant scope:** Test whether leaked token works with any tenant subdomain.
 
 **Account-type gap:** Test all roles:
+
 ```
 /api/v1/user/password/reset   → no token in response
 /api/v1/base/password/reset   → auth_token present  ← vulnerable
@@ -112,6 +115,7 @@ HTTP/1.1 200 OK
 ```
 
 **JWT activation link variant:**
+
 ```json
 {
   "status": "ok",
@@ -128,6 +132,7 @@ GET `https://auth.target.example.com/activate?token=eyJhbGci...` → authenticat
 Registration performs email/country validation via client-side API call before final `/register` request. Intercept validation response, modify `is_valid` field → server issues registration with activation token in response.
 
 **Step 3 — Intercept email validation response in Caido:**
+
 ```http
 // Original server response:
 {"is_valid": false, "reason": "domain"}
@@ -154,6 +159,7 @@ objection -g com.target.app explore
 ```
 
 **Vulnerable response patterns:**
+
 ```json
 // Pattern A — OTP in plaintext
 {"status": "success", "otp": "482910", "message": "OTP sent to registered mobile"}
@@ -180,6 +186,7 @@ Referer: https://target.example.com/reset-password?token=SECRET_TOKEN
 **Testing:** Open reset link with DevTools Network tab → check `Referer` on requests to external origins.
 
 **Remediation headers (absence = vulnerable):**
+
 ```
 Referrer-Policy: no-referrer
 Referrer-Policy: strict-origin

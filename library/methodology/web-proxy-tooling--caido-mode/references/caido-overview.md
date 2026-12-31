@@ -13,7 +13,7 @@ Caido's query language for HTTP history.
 ### Fields
 
 | Namespace | Field | Type | Description |
-| -----------|-------|------|-------------|
+| ----------- | ------- | ------ | ------------- |
 | `req` | `ext` | string | File extension (includes `.`) |
 | `req` | `host` | string | Hostname |
 | `req` | `method` | string | HTTP method (uppercase) |
@@ -121,7 +121,7 @@ lib/
 ### Command → SDK mapping
 
 | SDK surface | Commands |
-| -------------|----------|
+| ------------- | ---------- |
 | `client.request.list()` / `.get()` | search, recent, get, get-response, export-curl |
 | `client.replay.sessions.*` | create-session, replay-sessions, rename-session, move-session, delete-sessions, get-session, replay-entries |
 | `client.replay.collections.*` | replay-collections, create-collection, rename-collection, delete-collection |

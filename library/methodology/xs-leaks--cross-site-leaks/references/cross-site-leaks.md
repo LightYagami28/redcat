@@ -241,7 +241,7 @@ enumerateUsers();
 ### Additional Leak Signals
 
 | Probe | Information Leaked |
-| ---|---|
+| --- | --- |
 | `username.sandbox.target.example.com` resolves | User account exists with sandbox |
 | `username.dev.target.example.com` resolves | User has developer/internal access |
 | Analytics/tracking script loads | User currently logged in |
@@ -254,7 +254,7 @@ enumerateUsers();
 ### Error-Based Oracles
 
 | Element | Oracle | Detects |
-| ---|---|---|
+| --- | --- | --- |
 | `<script>` | `onload` / `onerror` | Endpoint existence, Content-Type, CORB status |
 | `<img>` | `onload` / `onerror` | Image existence, valid image response |
 | `<link rel="stylesheet">` | `onload` / `onerror` | CSS resource existence |
@@ -264,7 +264,7 @@ enumerateUsers();
 ### Timing-Based Oracles
 
 | Technique | Method | Resolution |
-|---|---|---|
+| --- | --- | --- |
 | Network timing | `performance.now()` around `fetch()` or element load | Millisecond |
 | Cache timing | Compare cached vs uncached load time | Millisecond |
 | Execution timing | Cross-origin script execution time | Microsecond (SharedArrayBuffer) |
@@ -273,7 +273,7 @@ enumerateUsers();
 ### Window-Based Oracles
 
 | Technique | Method | Detects |
-|---|---|---|
+| --- | --- | --- |
 | Frame counting | `window.open()` + poll `win.frames.length` | Page state (login page vs dashboard) |
 | Window.name | Read after cross-origin navigation | Leaked values set by target |
 | History length | `window.history.length` after navigation | Number of redirects |
@@ -282,7 +282,7 @@ enumerateUsers();
 ### Cache-Based Oracles
 
 | Technique | Method | Detects |
-|---|---|---|
+| --- | --- | --- |
 | Cache probing | Time resource load (cached = fast) | Whether user previously visited URL |
 | Performance API | `performance.getEntriesByName()` | Whether resource was fetched |
 | Service Worker | Timing differences in SW vs network | Cache state for specific resources |
@@ -293,7 +293,7 @@ enumerateUsers();
 ## 6. Impact and Chaining
 
 | Chain | Impact |
-|---|---|
+| --- | --- |
 | User ID leak + CSRF | Targeted state-changing attack against specific user |
 | Login detection + phishing | Credential harvesting with confirmed logged-in state |
 | User enumeration + spear-phishing | Targeted social engineering |
@@ -308,7 +308,7 @@ enumerateUsers();
 ### Server-Side Mitigations
 
 | Header / Technique | Purpose |
-|---|---|
+| --- | --- |
 | `Cross-Origin-Resource-Policy: same-origin` | Blocks cross-origin resource loads |
 | `Cross-Origin-Opener-Policy: same-origin` | Prevents `window.open` frame counting |
 | `X-Frame-Options: DENY` (unconditional) | Eliminates framing-based oracles — must be on ALL responses |
@@ -322,7 +322,7 @@ enumerateUsers();
 ### Client-Side / Browser Mitigations
 
 | Mechanism | Effect |
-|---|---|
+| --- | --- |
 | Third-party cookie blocking | Prevents cross-site authenticated requests |
 | Cache partitioning | Partitions cache by top-level site |
 | CORB / ORB | Blocks cross-origin reads of sensitive MIME types |

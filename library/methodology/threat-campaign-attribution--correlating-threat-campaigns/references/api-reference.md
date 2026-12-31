@@ -26,7 +26,7 @@ curl -X POST "https://misp.example.com/attributes/add/1234" \
 ## MISP Correlation Engine
 
 | Correlation Type | Description |
-| -----------------|-------------|
+| ----------------- | ------------- |
 | Attribute match | Same value in multiple events |
 | CIDR overlap | IPs in same /24 or /16 subnet |
 | Fuzzy hash (ssdeep) | Similar malware samples |
@@ -68,7 +68,7 @@ query {
 ## STIX Relationship Types
 
 | Type | Source | Target |
-| ------|--------|--------|
+| ------ | -------- | -------- |
 | `attributed-to` | Campaign | Threat Actor |
 | `uses` | Intrusion Set | Malware / Tool |
 | `targets` | Campaign | Identity / Sector |

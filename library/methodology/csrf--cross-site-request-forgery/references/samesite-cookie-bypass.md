@@ -1,7 +1,7 @@
 # SameSite Cookie Bypass Techniques
 
 | SameSite Value | When Cookie is Sent |
-| ---|---|
+| --- | --- |
 | None | All cross-site requests |
 | Lax | Top-level GET navigations only |
 | Strict | Same-site requests only |
@@ -98,7 +98,7 @@ setTimeout(function() {
 ### Framework Compatibility
 
 | Framework | Query/Form Parameter | Header |
-| ---|---|---|
+| --- | --- | --- |
 | Symfony | `_method` | `X-HTTP-Method-Override` |
 | Rails | `_method` | `X-HTTP-Method-Override` |
 | Laravel | `_method` | `X-HTTP-Method-Override` |

@@ -72,6 +72,7 @@ getJS --url https://target.example.com
 ### Exploiting Weak Auth on Hidden Endpoints
 
 If hidden login returns only user identifiers (not opaque session token):
+
 ```
 HTTP/1.1 200 OK
 {"orgid": "ORG-123", "userid": "USER-456", ...}
@@ -138,6 +139,7 @@ done
 ### Step 3: Bypass Angular Auth Guards
 
 **Approach A: Modify sessionStorage**
+
 ```javascript
 sessionStorage.setItem('user', JSON.stringify({
     email: 'admin@company.com',
@@ -148,6 +150,7 @@ sessionStorage.setItem('user', JSON.stringify({
 ```
 
 **Approach B: Override canActivate via Angular Injector**
+
 ```javascript
 const injector = ng.getInjector(document.querySelector('app-root'));
 const router = injector.get(ng.core.Router);
@@ -155,6 +158,7 @@ const router = injector.get(ng.core.Router);
 ```
 
 **Approach C: Patch MSAL Guard**
+
 ```javascript
 Object.defineProperty(window, 'msalUser', {
     get: function() {
@@ -177,6 +181,7 @@ site:*.services.target.example.com
 ```
 
 Probe common registration paths on discovered subdomains:
+
 ```
 /register /signup /sign-up /get-started /new-user /create-account /join /invite /enroll
 ```
@@ -236,7 +241,7 @@ grep -iE 'canActivate|authGuard|isAuthenticated|apiKey|hardcoded|x-api-key' js_b
 ### Session Binding Verification
 
 | Response content | Security assessment |
-| ---|---|
+| --- | --- |
 | Opaque session token (UUID, JWT with signature) | Secure — verify token validated server-side |
 | `userid` / `orgid` integer or UUID | Likely vulnerable — test replay with other IDs |
 | No token at all (redirect only) | Check if redirect URL is access mechanism |

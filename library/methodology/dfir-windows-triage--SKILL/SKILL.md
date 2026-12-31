@@ -29,7 +29,6 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 > **Authorized Use Only:** KAPE collects forensic artifacts from systems. Only run KAPE against systems you own or are explicitly authorized in writing to acquire and analyze. Preserve chain of custody and follow your organization's evidence-handling procedures.
 
 ## Overview
@@ -51,9 +50,10 @@ KAPE ships with both a CLI (`kape.exe`) and a GUI front end (`gkape.exe`). Becau
 ## Prerequisites
 
 - Windows host (KAPE runs on Windows; EZ Tools modules require the .NET runtime bundled with the tools).
-- Download KAPE from the official source (free, registration required): https://www.kroll.com/kape
+- Download KAPE from the official source (free, registration required): <https://www.kroll.com/kape>
 - Administrator privileges (required for raw volume access and VSS).
 - Update Targets, Modules, and the bundled binaries:
+
   ```cmd
   REM From the KAPE directory, sync community Targets/Modules from GitHub
   kape.exe --sync
@@ -61,6 +61,7 @@ KAPE ships with both a CLI (`kape.exe`) and a GUI front end (`gkape.exe`). Becau
   REM Download/update the EZ Tools binaries that Modules invoke
   Get-KAPEUpdate.ps1
   ```
+
 - A clean, write-protected destination (external drive or network share) separate from the evidence source.
 
 ## Objectives
@@ -82,14 +83,18 @@ KAPE is a defensive DFIR tool. The mapping reflects the data-source artifacts (l
 ## Workflow
 
 ### 1. Sync configurations and update binaries
+
 Always work from current Targets/Modules and EZ Tools binaries so parsers match the latest artifact formats.
+
 ```cmd
 cd C:\KAPE
 kape.exe --sync
 ```
 
 ### 2. Inventory available Targets and Modules
+
 List what is available before building a collection so you scope precisely.
+
 ```cmd
 REM Show all Targets
 kape.exe --tlist
@@ -99,7 +104,9 @@ kape.exe --mlist
 ```
 
 ### 3. Collect a triage target set
+
 Targets require the three switches `--tsource`, `--target`, and `--tdest`. `--tflush` clears the destination first. Use a compound target such as `KapeTriage` for a fast, broad pull.
+
 ```cmd
 kape.exe --tsource C: ^
          --target KapeTriage ^
@@ -108,7 +115,9 @@ kape.exe --tsource C: ^
 ```
 
 ### 4. Include Volume Shadow Copies
+
 Add `--vss` to also process every VSS snapshot on the source volume, recovering historical artifact states.
+
 ```cmd
 kape.exe --tsource C: ^
          --target !SANS_Triage ^
@@ -117,7 +126,9 @@ kape.exe --tsource C: ^
 ```
 
 ### 5. Package the collection as a container with hashing
+
 `--vhdx` (or `--zip`) wraps the output into a single mountable/transportable container. `--vhdx` takes a base name (an identifier), NOT a filename. KAPE writes a console log and copy log you should retain.
+
 ```cmd
 kape.exe --tsource C: ^
          --target KapeTriage ^
@@ -126,7 +137,9 @@ kape.exe --tsource C: ^
 ```
 
 ### 6. Process the collection with Modules
+
 Modules require `--module` and `--mdest`. Point `--msource` at the collected target output and run `!EZParser` to parse everything into CSV/JSON.
+
 ```cmd
 kape.exe --msource E:\kape_out\HOST01\tdest\C ^
          --mdest E:\kape_out\HOST01\mdest ^
@@ -135,7 +148,9 @@ kape.exe --msource E:\kape_out\HOST01\tdest\C ^
 ```
 
 ### 7. One-shot collect + parse
+
 You can collect and process in a single invocation by supplying both Target and Module switches.
+
 ```cmd
 kape.exe --tsource C: ^
          --target KapeTriage ^
@@ -146,30 +161,34 @@ kape.exe --tsource C: ^
 ```
 
 ### 8. Build a batch-mode `_kape.cli` for fleet deployment
+
 KAPE reads a `_kape.cli` file (one argument set per line) placed next to `kape.exe` and executes each line in sequence — ideal for pushing identical collection via EDR/PSExec. Generate the exact CLI from the GUI's "Copy command line" button, then drop it into `_kape.cli`.
+
 ```cmd
 REM Contents of _kape.cli (each line = one full KAPE run):
 --tsource C: --target KapeTriage --tdest %%d\Disk\%%m --vhdx %%m --zv false
 ```
+
 `%%d` resolves to the KAPE directory and `%%m` to the machine name, so a single CLI auto-names output per host. Launch by running `kape.exe` with no arguments.
 
 ### 9. Verify integrity
+
 Confirm KAPE's `CopyLog`, `ConsoleLog`, and `SkipLog` CSVs are present in the target output, and validate the SHA-1 hashes KAPE records for each copied file against the source where possible.
 
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
-| KAPE download | Official Kroll distribution (free) | https://www.kroll.com/kape |
-| KAPE Documentation | MDwiki docs for switches and config | https://ericzimmerman.github.io/KapeDocs/ |
-| KapeFiles repo | Community Targets and Modules | https://github.com/EricZimmerman/KapeFiles |
-| EZ Tools | Parsers invoked by KAPE Modules | https://ericzimmerman.github.io/ |
-| KAPE on SANS | Background, history, methodology | https://www.sans.org/tools/kape/ |
+| ---------- | --------- | ------ |
+| KAPE download | Official Kroll distribution (free) | <https://www.kroll.com/kape> |
+| KAPE Documentation | MDwiki docs for switches and config | <https://ericzimmerman.github.io/KapeDocs/> |
+| KapeFiles repo | Community Targets and Modules | <https://github.com/EricZimmerman/KapeFiles> |
+| EZ Tools | Parsers invoked by KAPE Modules | <https://ericzimmerman.github.io/> |
+| KAPE on SANS | Background, history, methodology | <https://www.sans.org/tools/kape/> |
 
 ## Key Switches
 
 | Switch | Phase | Purpose |
-|--------|-------|---------|
+| -------- | ------- | --------- |
 | `--tsource` | Target | Source volume/drive to collect from |
 | `--target` | Target | Target or compound target name |
 | `--tdest` | Target | Destination for collected files |

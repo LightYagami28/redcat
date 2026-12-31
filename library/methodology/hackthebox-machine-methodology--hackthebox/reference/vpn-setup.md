@@ -28,7 +28,7 @@ curl -s --max-time 5 ifconfig.me
 ## Network Ranges
 
 | Range | Purpose |
-|-------|---------|
+| ------- | --------- |
 | 10.10.10.0/24 | Retired-machine lab pool |
 | 10.10.11.0/24 | Active-machine lab pool |
 | 10.129.0.0/16 | Starting-point / seasonal lab pool |
@@ -36,7 +36,7 @@ curl -s --max-time 5 ifconfig.me
 ## Troubleshooting
 
 | Issue | Fix |
-|-------|-----|
+| ------- | ----- |
 | `tun0` not created | Check `sudo` permissions, kill stale openvpn processes |
 | Can't reach target | Verify route: `ip route get <target-ip>` should show tun0 |
 | Internet broken | Kill openvpn, restart with `--route-nopull` |

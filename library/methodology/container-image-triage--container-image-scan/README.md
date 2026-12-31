@@ -18,7 +18,7 @@ Classifies container-image vulnerability scan findings from Trivy, Grype, or Sny
 ## Key outputs
 
 | Field | Type | Description |
-| ---|---|---|
+| --- | --- | --- |
 | `action` | string | The recommended decision — `block-deploy`, `fix-by-sla-window`, `track`, or `accept` — plus the specific remediation |
 | `severity` | string | Highest individual finding severity across the scanned image |
 | `key_findings` | array | Per-finding CVE/package/layer, its component classification, and its recommended action |

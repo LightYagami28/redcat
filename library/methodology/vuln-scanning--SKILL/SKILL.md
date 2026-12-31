@@ -11,7 +11,6 @@ Scanners find candidates; you confirm them. Only scan hosts inside the signed sc
 
 ## 1. Scope & config
 
-
 - Load in-scope targets into the scan (import scope file — never a broad range that bleeds out of scope).
 - Disable DoS/destructive plugin families unless explicitly authorized in the ROE.
 - Prefer **authenticated** scans (SMB/SSH creds) when creds are available — far fewer false positives, sees missing patches. MITRE: T1595.002 (Active Scanning: Vulnerability Scanning).
@@ -38,12 +37,14 @@ Run more than one engine — they miss different things. Correlate overlapping h
 ## 3. Parse & normalize
 
 Build one findings table from all sources: `host | port | finding | CVE | scanner CVSS | source | status`.
+
 ```bash
 # Nuclei is line-oriented; pull CVE IDs
 grep -oP 'CVE-\d{4}-\d+' nuclei.txt | sort -u
 # From Nessus CSV, filter by risk
 awk -F, '$4=="Critical" || $4=="High"' nessus_export.csv
 ```
+
 De-duplicate: the same CVE reported by Nessus + OpenVAS + Nuclei is one finding, not three.
 
 ## 4. Manual verification — the core step
@@ -59,10 +60,10 @@ searchsploit apache 2.4.49            # find PoC for a candidate CVE
 msfconsole -q -x "use <exploit>; set RHOSTS 10.10.10.10; check; exit"  # check-only first
 nmap --script ssl-enum-ciphers -p443 10.10.10.10   # confirm weak TLS
 ```
+
 Prefer non-destructive `check`/PoC first. Full exploitation of a live prod service = high-risk → sign-off and a maintenance window.
 
 ## 5. Map & score each confirmed finding
-
 
 - **CVE**: canonical ID(s). Cross-ref NVD.
 - **CVSS v3.1/v4.0**: recompute the vector for THIS environment — don't blindly trust the scanner's base score. Adjust for exposure (internet vs internal-only), auth required, and existing mitigations. Record the vector string.
@@ -75,7 +76,7 @@ Prefer non-destructive `check`/PoC first. Full exploitation of a live prod servi
 Classify every confirmed finding:
 
 | Class | Criteria | Report treatment |
-| -------|----------|------------------|
+| ------- | ---------- | ------------------ |
 | **Exploitable** | Verified PoC/behavior; reachable; no compensating control | High priority, full evidence, PoC steps |
 | **Likely exploitable** | Vuln version confirmed + public exploit exists, not run | Report with caveat; recommend testing window |
 | **Theoretical** | Version match only, no reachable path, or mitigated (WAF/segmentation/backport) | Report at reduced severity with justification |

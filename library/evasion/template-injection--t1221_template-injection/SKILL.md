@@ -63,9 +63,9 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 
 ### Atomic Test 1: WINWORD Remote Template Injection
 
-Open a .docx file that loads a remote .dotm macro enabled template from https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1221/src/opencalc.dotm
+Open a .docx file that loads a remote .dotm macro enabled template from <https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1221/src/opencalc.dotm>
 Executes the code specified within the .dotm template.
-Requires download of WINWORD found in Microsoft Ofiice at Microsoft: https://www.microsoft.com/en-us/download/office.aspx.  
+Requires download of WINWORD found in Microsoft Ofiice at Microsoft: <https://www.microsoft.com/en-us/download/office.aspx>.  
 Default docs file opens Calculator.exe when test sucessfully executed, while AV turned off.
 
 **Supported Platforms:** windows

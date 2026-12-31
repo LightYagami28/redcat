@@ -7,8 +7,8 @@
 ### 常见 Sharp* 工具速查
 
 | 工具 | 功能 | 逆向关注点 |
-|------|------|-----------|
-| **Rubeus** | Kerberos 攻击（AS-REP roast / Kerberoast / S4U / pass-the-ticket）| Rubeus 工程结构固定，找 `Interop.*` P/Invoke 段看 native 调用 |
+| ------ | ------ | ----------- |
+| **Rubeus** | Kerberos 攻击（AS-REP roast / Kerberoast / S4U / pass-the-ticket） | Rubeus 工程结构固定，找 `Interop.*` P/Invoke 段看 native 调用 |
 | **SharpHound** | BloodHound 数据采集器 | LDAP 查询逻辑、采集的属性集合 |
 | **SharpShell / SharpWS** | 远程执行、横向 | WMI / WinRM 调用、命令混淆 |
 | **Seatbelt** | 信息收集 | 收集项清单、判断逻辑 |
@@ -110,7 +110,7 @@ brew install --cask dotnet-sdk
 ### 主流 dnSpy MCP 项目
 
 | 项目 | 特点 | 适配 |
-|------|------|------|
+| ------ | ------ | ------ |
 | **soufianetahiri/dnspy-mcp** | 核心 MCP Server，暴露 decompile、IL inspection 等工具 | Claude Code / Cursor |
 | **AgentSmithers/DnSpy-MCPserver-Extension** | 作为 dnSpyEx 扩展运行，深度集成 GUI | dnSpyEx 内加载 |
 | **malwarecakefactory/dnspy-mcp-extension** | 33 个工具，覆盖 triage → deobfuscation 全流程 | 全流程自动化 |
@@ -140,11 +140,11 @@ brew install --cask dotnet-sdk
 
 ### 强烈推荐
 
-- **Washi 博客** — .NET 逆向大佬：https://blog.washi.dev/posts/misconceptions-about-dotnet/
+- **Washi 博客** — .NET 逆向大佬：<https://blog.washi.dev/posts/misconceptions-about-dotnet/>
   - 核心观点：**不要过度依赖 dnSpy 的 C# 反编译器，要熟悉 IL 编辑器**（与本项目 IL 优先原则一致）
-- **dnSpyEx** — dnSpy 的活跃维护分支：https://github.com/dnSpyEx/dnSpy
-- **de4dot** — .NET 脱混淆：https://github.com/de4dot/de4dot
-- **dnlib** — 元数据编程：https://github.com/dnlib/dnlib
+- **dnSpyEx** — dnSpy 的活跃维护分支：<https://github.com/dnSpyEx/dnSpy>
+- **de4dot** — .NET 脱混淆：<https://github.com/de4dot/de4dot>
+- **dnlib** — 元数据编程：<https://github.com/dnlib/dnlib>
 
 ### 实战教程
 

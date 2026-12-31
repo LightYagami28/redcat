@@ -25,6 +25,7 @@ ALWAYS run this before reading code:
 ```
 
 If target passes, score it:
+
 ```
 TVL > $10M:                        +2
 Immunefi Critical >= $50K:         +2
@@ -111,6 +112,7 @@ grep -rn "function withdraw\|function redeem\|function claim" contracts/ -A2 | g
 ### Class 8: Flash Loan
 
 Look for spot price readings:
+
 ```bash
 grep -rn "getReserves\|slot0\b\|getAmountsOut" contracts/
 ```

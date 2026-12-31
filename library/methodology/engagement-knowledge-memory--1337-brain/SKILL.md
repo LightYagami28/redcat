@@ -73,7 +73,7 @@ index/
 ## Commands
 
 | Command | Action |
-|---------|--------|
+| --------- | -------- |
 | `init` | Create missing folders + `index/{MOC,Sources,Open Questions,Log}.md`. No ingest. Report what was created. |
 | `ingest <path>` | Read source(s), extract durable knowledge, write source summary + atomic notes, link, update indexes + log. |
 | `ask <question>` | Retrieval ladder: read `hot.md`, scan the index/MOCs and note summary lines, drill into the few relevant pages, then answer using only that vault evidence; cite note paths; separate facts / synthesis / gaps. |
@@ -106,6 +106,7 @@ Keep `index/hot.md` small and current: what was just added, active threads, open
 Keep notes atomic, sourced, scannable. Frontmatter fields used as needed: `type, status, tags, domain, source, author, date_ingested, created, updated, related`.
 
 **Concept / mental-model / framework / tool note**
+
 ```md
 ---
 type: concept
@@ -132,6 +133,7 @@ Clear explanation.
 ```
 
 **Source summary** (`wiki/sources/`)
+
 ```md
 ---
 type: source-summary
@@ -155,6 +157,7 @@ Short excerpts only.
 ```
 
 **Question** (`wiki/questions/`)
+
 ```md
 ---
 type: question
@@ -175,6 +178,7 @@ related:
 ## Output formats
 
 **ask**
+
 ```text
 Answer
 
@@ -187,6 +191,7 @@ Missing or uncertain:
 ```
 
 **moc** → `index/MOC - <topic>.md`
+
 ```md
 # MOC - Topic
 ## Overview
@@ -201,6 +206,7 @@ Missing or uncertain:
 ```
 
 **dedupe**
+
 ```text
 Potential duplicates:
 1. wiki/concepts/a.md + wiki/concepts/b.md
@@ -208,6 +214,7 @@ Potential duplicates:
 ```
 
 **audit**
+
 ```text
 Vault audit
 Unindexed sources: ...
@@ -222,6 +229,7 @@ Suggested next actions: ...
 ```
 
 **log** → append to `index/Log.md`
+
 ```md
 ## YYYY-MM-DD
 ### Created
@@ -250,6 +258,7 @@ Good note: atomic, sourced, reusable, selectively linked, short enough to scan. 
 ## Output style
 
 After a workflow, report terse:
+
 ```text
 Read: ...
 Created: ...
@@ -259,6 +268,7 @@ Uncertain: ...
 Cached: hot.md ...
 Next: ...
 ```
+
 No narration of internal steps. No motivational commentary.
 
 ## Safety

@@ -1,4 +1,5 @@
 # 域渗透实战参考
+
 - 凭据获取技巧 → `post-credentials.md`
 - Windows 提权 → `post-win-privesc.md`
 
@@ -252,7 +253,7 @@ mimikatz kerberos::golden /domain:domain.local /sid:S-1-5-21-XXXX /target:DC.dom
 ### 7.1 工具矩阵
 
 | 方式 | 工具 | 需要 | 特征 |
-|------|------|------|------|
+| ------ | ------ | ------ | ------ |
 | PTH SMB | `psexec.py` | NTLM Hash, 445端口 | 写服务 → 启动 |
 | PTH WMI | `wmiexec.py` | NTLM Hash, 135+445 | 较隐蔽 |
 | PTH WinRM | `evil-winrm` | NTLM Hash, 5985 | 加密流量 |
@@ -285,7 +286,9 @@ crackmapexec smb 192.168.1.0/24 -u Administrator -H 'HASH' --sam
 ```
 
 ---
+
 ## 相关参考
+
 - 凭据获取技巧 → `post-credentials.md`
 - Windows 提权 → `post-win-privesc.md`
 

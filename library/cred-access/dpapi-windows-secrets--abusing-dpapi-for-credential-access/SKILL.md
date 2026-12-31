@@ -77,7 +77,7 @@ pipx install donpapi             # https://github.com/login-securite/DonPAPI
 ## MITRE ATT&CK Mapping
 
 | Technique ID | Name | Tactic | Relevance |
-|--------------|------|--------|-----------|
+| -------------- | ------ | -------- | ----------- |
 | T1555.004 | Credentials from Password Stores: Windows Credential Manager | Credential Access | DPAPI protects Credential Manager / Vault entries; decrypting master keys and blobs recovers these stored credentials. |
 | T1555.003 | Credentials from Password Stores: Credentials from Web Browsers | Credential Access | SharpChrome decrypts DPAPI-protected Chrome/Edge logins, cookies, and state keys. |
 | T1003 | OS Credential Dumping | Credential Access | Extracting master keys / backup keys is a form of credential material dumping. |
@@ -186,13 +186,13 @@ donpapi collect -u alice -p 'Password123!' -d corp.local --target 10.0.0.0/24
 ## Tools and Resources
 
 | Tool | Purpose | Link |
-|------|---------|------|
-| SharpDPAPI | Windows DPAPI triage/decryption (C#) | https://github.com/GhostPack/SharpDPAPI |
-| SharpChrome | Chromium logins/cookies/state-key decryption | https://github.com/GhostPack/SharpDPAPI |
+| ------ | --------- | ------ |
+| SharpDPAPI | Windows DPAPI triage/decryption (C#) | <https://github.com/GhostPack/SharpDPAPI> |
+| SharpChrome | Chromium logins/cookies/state-key decryption | <https://github.com/GhostPack/SharpDPAPI> |
 | Mimikatz | Original DPAPI (`dpapi::*`) implementation | <https://github.com/gentilkiwi/mimikatz> |
-| Impacket dpapi.py | Remote/offline DPAPI decryption (Python) | https://github.com/fortra/impacket |
+| Impacket dpapi.py | Remote/offline DPAPI decryption (Python) | <https://github.com/fortra/impacket> |
 | DonPAPI | Mass remote DPAPI looting | <https://github.com/login-securite/DonPAPI> |
-| HackTricks DPAPI | Technique reference | https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html |
+| HackTricks DPAPI | Technique reference | <https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html> |
 
 ## Detection and OPSEC Notes
 

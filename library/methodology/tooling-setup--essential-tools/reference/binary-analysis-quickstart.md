@@ -139,7 +139,7 @@ objdump -s -j .rodata <binary>
 ## Tool Reference
 
 | Tool | Purpose | Example |
-| ------|---------|---------|
+| ------ | --------- | --------- |
 | `file` | Identify binary type | `file pass` → ELF 64-bit |
 | `strings` | Extract readable text | `strings pass \| grep password` |
 | `objdump -h` | List sections | Identify .data, .rodata locations |
@@ -163,7 +163,7 @@ objdump -s -j .rodata <binary>
 ## Cross-Platform Execution
 
 | Platform | How to Run ELF 64-bit |
-| ----------|----------------------|
+| ---------- | ---------------------- |
 | Linux | `./binary` (directly) |
 | macOS | No native ELF support; use `objdump`, `strings`, disassemblers |
 | Windows | WSL, Docker, or Cygwin |
@@ -175,21 +175,25 @@ objdump -s -j .rodata <binary>
 ## One-Liner Cheat Sheet
 
 **Find all strings containing "password":**
+
 ```bash
 strings <binary> | grep -i password
 ```
 
 **Extract 32-bit little-endian array and decode to ASCII:**
+
 ```bash
 objdump -s -j .data <binary> | tail -n +2 | grep -oE '[0-9a-f]{8}' | xargs -I {} python3 -c "import sys; print(chr(int('{}',16) & 0xFF), end='')"
 ```
 
 **Disassemble main function only:**
+
 ```bash
 objdump -d <binary> | sed -n '/<main>:/,/^[0-9a-f]* <.*>:/p' | head -50
 ```
 
 **List section offsets and sizes:**
+
 ```bash
 objdump -h <binary> | grep -E "\.data|\.rodata|\.text"
 ```
@@ -206,6 +210,7 @@ objdump -h <binary> | grep -E "\.data|\.rodata|\.text"
 - Malware triage (understand structure before dynamic analysis)
 
 **Do NOT use for:**
+
 - Running untrusted binaries as primary analysis (static first)
 - Complex obfuscation or encryption (requires dynamic debugging)
 - Time-critical exploit development (focus on dynamic analysis in those cases)

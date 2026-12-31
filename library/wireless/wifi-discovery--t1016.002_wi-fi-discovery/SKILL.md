@@ -50,7 +50,7 @@ Adversaries may search for information about Wi-Fi networks, such as network nam
 
 Adversaries may collect various types of information about Wi-Fi networks from hosts. For example, on Windows names and passwords of all Wi-Fi networks a device has previously connected to may be available through `netsh wlan show profiles` to enumerate Wi-Fi names and then `netsh wlan show profile “Wi-Fi name” key=clear` to show a Wi-Fi network’s corresponding password. Additionally, names and other details of locally reachable Wi-Fi networks can be discovered using calls to `wlanAPI.dll` Native API functions.
 
-On Linux, names and passwords of all Wi-Fi-networks a device has previously connected to may be available in files under `/etc/NetworkManager/system-connections/`. On macOS, the password of a known Wi-Fi may be identified with ` security find-generic-password -wa wifiname` (requires admin username/password).
+On Linux, names and passwords of all Wi-Fi-networks a device has previously connected to may be available in files under `/etc/NetworkManager/system-connections/`. On macOS, the password of a known Wi-Fi may be identified with `security find-generic-password -wa wifiname` (requires admin username/password).
 
 ## Kill Chain Phase
 

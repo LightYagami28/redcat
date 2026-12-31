@@ -13,7 +13,7 @@
 ### Transmission Options
 
 | Method | Risk |
-| ---|---|
+| --- | --- |
 | Hidden form field (POST) | Correct — travels in body |
 | URL query string | Logged, leaked via Referer — avoid |
 | Custom header (`X-CSRF-Token`) | Effective for XHR-only; forms can't send custom headers |
@@ -36,7 +36,7 @@ Place token fields early in HTML — before user-controlled content.
 Operates at **registrable domain level** — not origin. `app.example.com` and `api.example.com` are same-site.
 
 | Value | Behavior | CSRF Protection |
-| ---|---|---|
+| --- | --- | --- |
 | `Strict` | Never sent cross-site including top-level GET | Strongest |
 | `Lax` | Sent on top-level GET navigation; not on fetch/XHR/img/iframe | Moderate |
 | `None` | Always sent; requires `Secure` | None |
@@ -93,7 +93,7 @@ Clickjacking frames **legitimate application page**. Request originates from leg
 ## Defense Hierarchy
 
 | Defense | Strength | Key Weakness |
-|---|---|---|
+| --- | --- | --- |
 | CSRF token (session-bound, all methods) | High | Token tied to cookie not session; GET not validated |
 | `SameSite=Strict` | High | Same-site subdomain attacks bypass |
 | `SameSite=Lax` (explicit) | Moderate | GET-based CSRF still works |

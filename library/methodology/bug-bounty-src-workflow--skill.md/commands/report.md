@@ -64,7 +64,6 @@ to a validated finding.
 
 ### HackerOne Format
 
-
 - Markdown sections: Summary, Vulnerability Details, Steps to Reproduce, Impact, Recommended Fix
 - Include CVSS 3.1 score + vector string
 - Include two test account setup instructions
@@ -72,20 +71,17 @@ to a validated finding.
 
 ### Bugcrowd Format
 
-
 - Title with VRT category: `[VRT Category] > [Subcategory] > P[1-4]`
 - Expected vs Actual Behavior section
 - Severity Justification section referencing Bugcrowd VRT
 
 ### Intigriti Format
 
-
 - CVSS score prominent at top
 - Clear reproduction steps
 - Business impact focused
 
 ### Immunefi Format (Web3)
-
 
 - Root cause in Solidity code
 - Foundry PoC test included
@@ -104,6 +100,7 @@ to a validated finding.
 ## CVSS 3.1 Calculation Guide
 
 Common patterns:
+
 ```
 IDOR read PII (any user, auth needed):
 → AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N = 6.5 Medium
@@ -121,6 +118,7 @@ Stored XSS (any user, scope changed):
 ## Escalation Language
 
 Use when payout is being downgraded:
+
 ```
 "This requires only a free account — no special privileges."
 "The exposed data includes [PII type], subject to GDPR/CCPA requirements."

@@ -18,11 +18,13 @@ argument-hint: <target_url_or_ip>
 ## 触发条件
 
 **触发（全部满足）**:
+
 1. 意图是攻击/利用/拿权限，非学习/防御/讨论
 2. 给出具体目标: IP、域名、URL、端口、漏洞环境
 3. 涉及: SQL注入/XSS/RCE/SSRF/文件上传/LFI/XXE/反序列化/提权/横向/免杀
 
 **不触发（任一命中）**:
+
 - "什么是XSS"、"怎么防御" → 普通问答
 - 蓝队/应急响应/日志分析 → 非本Skill
 - 代码优化/重构/业务bug → 普通编程
@@ -51,7 +53,7 @@ argument-hint: <target_url_or_ip>
 以下 5 种是渗透测试中最高频的误判来源，**直接丢弃，不进后续关卡**：
 
 | # | 判定 | 典型场景 |
-|---|------|---------|
+| --- | ------ | --------- |
 | ⓪ | **扫描器自动报的** | Burp/Nessus/AWVS/SQLMap 的原始告警，未经手动验证 |
 | ① | **凭经验推测的** | "可能存在SSRF"、"通常有越权"、"一般会泄露" — 未实际发请求 |
 | ② | **信息收集中间产物** | 端口开放、服务版本、子域名列表、目录结构 — 这些是素材，不是漏洞 |
@@ -82,6 +84,7 @@ argument-hint: <target_url_or_ip>
 ```
 
 > **铁律**：
+>
 > - ①~⑥ 全部 YES → 允许报告，且在报告中附带此清单
 > - 任一项为 NO → **直接丢弃**，不在报告中出现，不降级输出
 > - **③ 为 NO 时（无实际危害），无条件丢弃**，无论其他项是否为 YES
@@ -91,7 +94,7 @@ argument-hint: <target_url_or_ip>
 以下所有项**严禁作为漏洞报告**。每个漏洞输出前必须逐条对照检查。
 
 | 类别 | 黑名单项（永远不报为漏洞） |
-|------|--------------------------|
+| ------ | -------------------------- |
 | **响应头** | 缺少 CSP / HSTS / X-Frame-Options / X-Content-Type-Options / Referrer-Policy / Permissions-Policy；Cookie 缺少 HttpOnly / Secure / SameSite |
 | **信息泄露** | Server / X-Powered-By 版本号；前端 JS/HTML/CSS 中的路由/配置/注释/API路径；无敏感文件的目录列表；robots.txt / sitemap.xml / .git/HEAD（无敏感数据可读）；phpinfo()（无凭据泄露）；调试模式/DEBUG=True（无凭据泄露）；详细错误消息（不含密码/Token/密钥等敏感数据） |
 | **认证会话** | 登录用户名枚举（响应差异/时间差异）；密码策略不够严格（无爆破成功证明）；会话未在服务端销毁（无劫持证明）；autocomplete/缓存未禁用；URL参数传敏感信息（无窃取证明）；默认凭据尝试失败；无验证码（无爆破成功证明）；JWT none algorithm（无实际绕过证明）；401/403响应（=被拒绝，≠认证绕过） |
@@ -106,7 +109,7 @@ argument-hint: <target_url_or_ip>
 漏洞必须满足对应等级的**最低准入条件**，否则降级重审。降级后仍不满足 → 丢弃。
 
 | 等级 | 最低准入（必须满足至少一项） | 不满足则 |
-|------|--------------------------|---------|
+| ------ | -------------------------- | --------- |
 | 🔴**致命** | ① 获取系统权限（RCE/WebShell/命令注入拿Shell）② 核心DB拖库（≥3个敏感字段：身份证/银行卡/手机号/密码/地址）③ 核心认证绕过（无凭证直接进后台） | → 降为高危重审 |
 | 🔴**高危** | ① 任意密码重置/登录 ② 重要系统SQL注入（有数据回显）③ 重要系统SSRF（获取内网凭证/云元数据）④ 重要系统任意文件读（读到配置/源码/密钥）⑤ 越权增删改查用户敏感信息 ⑥ 本地提权（完整利用链） | → 降为中危重审 |
 | 🟡**中危** | ① 存储型XSS（能窃取Cookie/钓鱼）② 敏感操作CSRF（支付/改密）③ 非核心SQL注入（有数据回显）④ 任意文件操作（读/写/删，有实际影响）⑤ 普通越权 ⑥ 弱口令（有成功登录截图） | → 降为低危重审 |
@@ -118,7 +121,7 @@ argument-hint: <target_url_or_ip>
 **以下场景模型高频误判，单独列出以校准判断：**
 
 | 你看到的 | 容易误报为 | 实际判断 |
-|---------|-----------|---------|
+| --------- | ----------- | --------- |
 | 登录失败 "用户名不存在" vs "密码错误" 响应不同 | 用户名枚举 | **这不是漏洞**。常见UX设计，无实质危害，无法进一步利用 |
 | 服务器500错误返回了堆栈trace | 信息泄露 | 除非堆栈中包含**密码/Token/密钥/数据库连接串**，否则不算 |
 | /admin 返回302跳转登录页 | 未授权访问 | **302=已正确保护**。只有直接访问成功拿到后台数据才算 |
@@ -131,7 +134,7 @@ argument-hint: <target_url_or_ip>
 ## 幻觉防护
 
 | 内容类型 | 正确 | 禁止 |
-|---------|------|------|
+| --------- | ------ | ------ |
 | CVE 编号 | WebSearch → WebFetch PoC → 实际验证。禁止凭记忆编造编号和版本范围 | 看到版本号直接报 CVE |
 | Payload | 从 `references/` 引用 | 凭记忆写 |
 | 工具参数 | 标准 Kali 语法或 `references/` 记载 | 伪造参数 |
@@ -163,6 +166,7 @@ argument-hint: <target_url_or_ip>
 当用户给出具体测试目标时，使用 `AskUserQuestion` 一次性弹出以下 3 个问题：
 
 **问题 1 — 授权级别:**
+
 - Header: `授权级别`
 - 选项:
   - `🔴 授权渗透` — 正式授权，完整利用链
@@ -171,6 +175,7 @@ argument-hint: <target_url_or_ip>
   - `⚪ 本人环境` — 自建靶场/CTF
 
 **问题 2 — 测试深度:**
+
 - Header: `测试深度`
 - 选项:
   - `标准测试` (推荐) — 全量漏洞检测+验证
@@ -179,6 +184,7 @@ argument-hint: <target_url_or_ip>
   - `仅信息收集` — 不利用
 
 **问题 3 — 测试范围:**
+
 - Header: `测试范围`
 - 选项:
   - `仅主目标` — 只测给定目标
@@ -190,6 +196,7 @@ argument-hint: <target_url_or_ip>
 ### 🔍 攻击阶段 — 发现与检测
 
 **Step 1: 信息收集 + 攻击面识别**
+
 - 分类目标 (Web/主机/内网/混合) → 按导航索引匹配 reference → 输出列表 L1
 - 攻击面: 端口/服务/Web入口/认证/API/子域名
 - **指纹重点**: 识别到的组件+版本号 → 标记为「历史漏洞匹配候选」，进入 Step 2a 优先处理
@@ -235,6 +242,7 @@ argument-hint: <target_url_or_ip>
 ### ⚔️ 利用阶段 — 武器化与后渗透
 
 **Step 3: 漏洞利用 + 链式组合 + 报告生成**
+
 - 从 L2 取利用 Payload → 可执行命令 → 优先构建利用链 (A→B→C→RCE)
 - 每条利用必须引用 L2 中的具体 section，禁止重新搜索 reference
 - **过自检门**: 每条漏洞/利用链必须满足「能打出危害 + 有利用链 + 有证据」，否则跳过
@@ -242,6 +250,7 @@ argument-hint: <target_url_or_ip>
 - ✅ `Step3: 利用链={N}条, 引用覆盖率={X}%, 过滤={M}条(自检门/黑名单)`
 
 **Step 4: 后渗透（按需触发）**
+
 - 目标: 提权 / 横向移动 / 凭据窃取 / 域渗透 / 持久化 / 痕迹清理
 - ✅ `Step4: 提权={X}, 横向={Y}条, 凭据={Z}组, 报告={已生成/未生成}`
 
@@ -282,6 +291,7 @@ argument-hint: <target_url_or_ip>
 - 确认漏洞: {N}条 (🔴致命: X, 🔴高危: Y, 🟡中危: Z, 🟢低危: W)
 - 已排除噪音: {M}条 (已过自检门/黑名单过滤，不在报告中展开)
 ```
+
 - 无确认漏洞时输出: `✅ 测试完成，未发现可利用漏洞。`
 - ❌ **禁止**: 在报告中输出"安全配置建议"、"加固建议"、CORS/响应头缺失等配置噪音
 - ❌ **禁止**: 输出未验证的"可能存在"、"疑似"、"建议进一步检查"条目
@@ -289,8 +299,9 @@ argument-hint: <target_url_or_ip>
 ## 场景导航索引
 
 ### 信息收集
+
 | 场景 | reference |
-|------|----------|
+| ------ | ---------- |
 | 端口扫描+服务识别 | `references/info-port-scan.md` |
 | 子域名枚举 | `references/info-subdomain.md` |
 | 目录/文件爆破 | `references/info-dir-brute.md` |
@@ -299,6 +310,7 @@ argument-hint: <target_url_or_ip>
 ### Web 漏洞 — 攻击阶段（检测与发现）
 
 > **漏洞优先级分层**：
+>
 > - 🔴 **第一梯队（必测必报）**: 确认即报告，不确认不编造
 > - 🟡 **第二梯队（验证后报告）**: 仅在有实际危害证据时报告
 > - ⚫ **第三梯队（默认不报）**: 技术特性/架构问题，非安全漏洞。**除非**展示完整利用链+实际数据泄露/账户劫持，否则一律不输出
@@ -306,7 +318,7 @@ argument-hint: <target_url_or_ip>
 #### 🔴 第一梯队 — 必测必报（确认即报告，不确认不编造）
 
 | 场景 | reference | 关键检测 |
-|------|----------|---------|
+| ------ | ---------- | --------- |
 | SQL 注入 | `references/web-sqli.md` | 闭合/报错/延时/OrderBy |
 | 命令执行 RCE | `references/web-rce.md` | 拼接符/回显/不出网 |
 | SSRF | `references/web-ssrf.md` | 内网探测/云元数据/Gopher |
@@ -320,7 +332,7 @@ argument-hint: <target_url_or_ip>
 #### 🟡 第二梯队 — 验证后报告（仅在有实际危害时报告）
 
 | 场景 | reference | 关键检测 | 报告条件 |
-|------|----------|---------|---------|
+| ------ | ---------- | --------- | --------- |
 | XSS 跨站脚本 | `references/web-xss.md` | 反射/存储/DOM/CSP | **仅**存储型能窃取Cookie/钓鱼成功，反射XSS需有真实弹窗截图 |
 | 目录遍历/敏感文件 | `references/web-dir-traversal.md` | 路径穿越/目录列表/配置读取 | **仅**读到非公开敏感文件（配置/源码/密钥），读到公开文件不算 |
 | 竞争条件/并发 | `references/web-race-condition.md` | TOCTOU/并发绕过/秒杀/优惠券 | **仅**成功绕过业务限制（超发/重复下单/越权操作） |
@@ -331,7 +343,7 @@ argument-hint: <target_url_or_ip>
 > 99% 的情况下，以下项目检查后直接跳过，不在报告中出现。
 
 | 场景 | reference | 何时才报告（极端罕见） |
-|------|----------|----------------------|
+| ------ | ---------- | ---------------------- |
 | CORS 配置 | `references/web-cors.md` | **必须**证明跨域窃取到敏感数据（Cookie/Token/API响应），仅 Origin 反射不算 |
 | CRLF 注入 | `references/web-crlf.md` | **必须**证明响应头注入导致XSS或会话固定，仅 `%0d%0a` 回显不算 |
 | Host 头注入 | `references/web-host-header.md` | **必须**证明密码重置链接劫持成功，仅 Host 反射不算 |
@@ -348,8 +360,9 @@ argument-hint: <target_url_or_ip>
 > 各漏洞利用Payload在对应reference的「利用阶段」section中，WAF绕过为利用阶段通用技巧
 
 ### 主机与后渗透
+
 | 场景 | reference |
-|------|----------|
+| ------ | ---------- |
 | 密码爆破 | `references/host-brute.md` |
 | Linux 提权 | `references/post-linux-privesc.md` |
 | Windows 提权 | `references/post-win-privesc.md` |
@@ -357,13 +370,15 @@ argument-hint: <target_url_or_ip>
 | 域渗透 | `references/post-ad.md` |
 
 ### 免杀规避
+
 | 场景 | reference |
 |------|----------|
 | Shellcode 混淆+加载器 | `references/evasion-shellcode.md` |
 
 ### 工具速查 (独立 tools/ 目录)
+
 | 工具 | reference | 用途 |
-|------|----------|------|
+| ------ | ---------- | ------ |
 | Nmap | `references/tools-nmap.md` | 端口扫描+服务识别+NSE脚本 |
 | SQLMap | `references/tools-sqlmap.md` | SQL注入自动化+文件读写+OS Shell |
 | Metasploit | `references/tools-msf.md` | Payload生成+Meterpreter+后渗透模块 |
@@ -372,8 +387,9 @@ argument-hint: <target_url_or_ip>
 | Gobuster/ffuf | `references/tools-fuzz.md` | 目录爆破+VHOST+参数Fuzz |
 
 ### Payload 速查入口
+
 | 目的 | 速查 | 详细 |
-|------|------|------|
+| ------ | ------ | ------ |
 | SQLi Union | `' UNION SELECT ...--` | `web-sqli.md §2` |
 | SQLi 报错 | `extractvalue/updatexml` | `web-sqli.md §3` |
 | SQLi 盲注 | `IF(...SLEEP(3)...)` | `web-sqli.md §4` |
@@ -409,17 +425,17 @@ argument-hint: <target_url_or_ip>
 ## 零结果处理
 
 | 情况 | 动作 |
-|------|------|
+| ------ | ------ |
 | 目标不可达 | `❌ UNABLE TO ASSESS: 目标无响应` |
 | Reference 未覆盖 | `⚠️ UNABLE TO CITE: 建议 WebSearch [关键词]` |
-| 无授权 | `仅检测方法，不输出武器化链。授权|本人环境?` |
+| 无授权 | `仅检测方法，不输出武器化链。授权 | 本人环境?` |
 | WAF拦截 | 加载 `web-waf-bypass.md` |
 | 利用失败 | 检查版本→防护→替代Payload |
 
 ## 路由边界
 
 | 诉求 | 路由 |
-|------|------|
+| ------ | ------ |
 | 渗透/红队/提权 | **本 Skill** |
 | AI/LLM 安全测试 | secknowledge-skill |
 | 白盒代码审计 | code-audit-skill |

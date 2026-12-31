@@ -2,7 +2,6 @@
 
 ## Libraries Used
 
-
 - **subprocess**: Run docker-bench-security container and docker inspect commands
 - **json**: Parse docker inspect JSON output
 
@@ -30,7 +29,7 @@ Inspects all running containers for CIS Docker Benchmark violations.
 ### CIS Checks Performed on Containers
 
 | Check | CIS ID | Severity |
-| -------|--------|----------|
+| ------- | -------- | ---------- |
 | Privileged mode | 5.4 | CRITICAL |
 | Host PID namespace | 5.15 | HIGH |
 | Host network namespace | 5.13 | HIGH |

@@ -50,7 +50,7 @@ scripts:
 ## Technique Map
 
 | Technique | ATT&CK | CWE | Reference | Script |
-|-----------|--------|-----|-----------|--------|
+| ----------- | -------- | ----- | ----------- | -------- |
 | TLS cipher/protocol downgrade audit | T1600.001 | CWE-326 | references/tls-pki-audit.md | scripts/tls_audit.py |
 | Terrapin SSH prefix truncation (CVE-2023-48795) | T1557 | CWE-222 | references/tls-pki-audit.md | scripts/tls_audit.py |
 | Marvin/Bleichenbacher RSA timing oracle | T1600 | CWE-208 | references/tls-pki-audit.md | scripts/tls_audit.py |
@@ -101,7 +101,7 @@ hashcat -m 22000 capture.hc22000 wl.txt -r rules/best64.rule
 ## OPSEC & Detection (summary)
 
 | Technique | Telemetry / IOC | Detection (Sigma/EDR) | OPSEC note |
-|-----------|-----------------|-----------------------|------------|
+| ----------- | ----------------- | ----------------------- | ------------ |
 | TLS scanning / testssl | Burst of handshakes, many cipher renegotiations, malformed ClientHellos | NIDS: high TLS alert rate from one src; Zeek `ssl.log` anomalous cipher offers | Rate-limit, spread across source IPs; passive cert/CT recon leaves no target-side trace |
 | Marvin/ROBOT oracle probing | ~10^4–10^6 RSA decrypts, repeated malformed pre-master/CMS | WAF/IDS: spike of TLS decrypt errors, identical-size payloads | Extremely loud; only against authorized hosts; use minimal query budgets |
 | Terrapin MitM | Injected SSH_MSG_IGNORE, sequence-number gap at NEWKEYS | SSH server logs `kex` mismatch; netflow showing on-path device | Requires active MitM; detectable by strict-kex peers; abort if `kex-strict` present |

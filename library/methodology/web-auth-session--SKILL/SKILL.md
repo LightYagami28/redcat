@@ -41,10 +41,13 @@ Order of operations:
 - JWTs in `Authorization`, cookies, local storage, custom headers, or URLs.
 - OAuth/OIDC/social login, account linking, SAML/enterprise SSO.
 - Any suspected authentication bypass, session hijack, or account takeover.
+
 ## Phase 1 — Map the Auth Surface
+
 Capture traffic in Burp/ZAP with two test accounts and record endpoints, methods,
 parameters, cookies/tokens, redirects, rate limits, CSRF, fresh-auth, MFA, and
 email-ownership requirements.
+
 ```bash
 # Auth-relevant headers/cookies
 curl -skI https://<TARGET>/login | grep -iE 'set-cookie|location|strict|frame|content-security'
@@ -62,6 +65,7 @@ that can perform it. Missing invalidation is often the bug.
 ## Phase 2 — Registration, Login, and Identity Abuse
 
 ### Registration / pre-hijacking
+
 ```text
 # Duplicate/canonicalization variants
 victim@example.com
@@ -77,6 +81,7 @@ vićtim@example.com     # Unicode normalization/confusable
 email=a@example.com&email=b@example.com
 {"email":["a@example.com","b@example.com"]}
 ```
+
 Check for username/email enumeration, disposable-email block bypasses, weak
 password policy, missing verification before sensitive actions, and pre-hijack
 patterns: classic account later merged with SSO, old attacker session survives
@@ -84,16 +89,21 @@ victim recovery, trojan secondary identifier, pending email change completed
 later, or RP trusts unverified IdP `email` claims.
 
 ### Login response and client-side bypasses
+
 ```text
 Remove CSRF token or replay account A's token in account B
 Tamper 401/403 -> 200 only to see if client unlocks UI
 Tamper {"success":false} -> {"success":true}
 Remove/alter Origin, Referer, X-Requested-With
 ```
+
 A UI-only unlock is not auth bypass unless protected server data/actions work.
 Prove with an authenticated API call, not a menu screenshot.
+
 ## Phase 3 — Password Reset, Email Change, Recovery
+
 Password reset and email-change often convert minor bugs into ATO.
+
 ```bash
 # Host header poisoning for generated links
 curl -sk -X POST https://<TARGET>/forgot \
@@ -102,6 +112,7 @@ curl -sk -X POST https://<TARGET>/forgot \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   --data 'email=attacker-controlled@example.com'
 ```
+
 Test families:
 
 - **Token leakage:** reset/verify token in URL Referer, third-party assets,
@@ -122,8 +133,8 @@ Test families:
 Proof with tester accounts: attacker-controlled link content, token reuse on your
 own account, or second-account takeover without altering real users.
 
-
 ## Phase 4 — MFA / 2FA / OTP / Trusted Devices
+
 ```text
 GET /dashboard immediately after password-only login
 GET /api/me with pre-MFA cookie
@@ -132,7 +143,9 @@ code=000000&code=123456
 {"code":["000000","123456"]}
 otp=000000&one_time_code=123456
 ```
+
 Checklist:
+
 - Direct post-MFA endpoint access; Referrer spoof only as diagnostic.
 - OTP disclosed in JSON/HTML/debug headers/email preview.
 - OTP reused across accounts, sessions, actions, or after success.
@@ -146,12 +159,13 @@ Checklist:
 - Existing sessions remain active after MFA enrollment.
 Throttle on production unless OTP brute force is explicitly in scope.
 
-
 ## Phase 5 — Session Cookies, Fixation, Hijacking
+
 ```bash
 curl -skI https://<TARGET>/login | grep -i '^set-cookie'
 curl -sk -X TRACE https://<TARGET>/ -H 'Cookie: test=traceprobe'
 ```
+
 Cookie checks:
 
 - `Secure` on auth cookies; no auth over HTTP; HSTS present.
@@ -167,19 +181,21 @@ Session tests:
 - **Concurrent sessions:** password/email/MFA changes revoke other sessions.
 - **Hijack proof:** replay only your own cookie in a clean browser profile.
 
-
 ## Phase 6 — JWT Attacks
+
 ```text
 # Burp search regexes
 [= ]eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9._-]*
 eyJ[a-zA-Z0-9_-]+?\.[a-zA-Z0-9_-]+?\.[a-zA-Z0-9_-]+
 ```
+
 ```bash
 python3 jwt_tool.py <JWT>
 python3 jwt_tool.py -M at -t https://target.example/api/me -rh 'Authorization: Bearer eyJ.TEST.SIG'
 printf '%s' '<JWT>' > jwt.txt
 hashcat -a 0 -m 16500 jwt.txt /path/to/wordlist.txt -r /usr/share/hashcat/rules/best64.rule
 ```
+
 Manual tests:
 
 - Flip/delete signature bytes; acceptance means no signature verification.
@@ -195,13 +211,15 @@ Manual tests:
 - Client-side generated JWT or secrets exposed in JS/mobile bundles.
 Proof: forged tester token accesses tester-owned data or staging admin test user.
 
-
 ## Phase 7 — OAuth / OIDC Misconfiguration
+
 Map authorization endpoint, token endpoint, client_id, redirect_uri, response_type,
 scope, state, nonce, PKCE, and account-linking behavior.
+
 ```bash
 curl -sk https://<IDP>/.well-known/openid-configuration | jq '{issuer,authorization_endpoint,token_endpoint,jwks_uri,response_types_supported}'
 ```
+
 Test families:
 
 - **Redirect URI:** require exact match. Probe arbitrary absolute URL, substring
@@ -222,8 +240,8 @@ Test families:
   account merge by email.
 Open redirect alone is low/medium; open redirect + OAuth code/token theft is ATO.
 
-
 ## Phase 8 — SAML / Enterprise SSO Checks
+
 Use SAML Raider in Burp for controlled tester-account mutation.
 
 - ACS/entityID/destination/recipient exact match; no ACS open redirect.
@@ -237,7 +255,6 @@ Use SAML Raider in Burp for controlled tester-account mutation.
 - IdP-initiated SSO disabled or strictly trusted and RelayState-bound.
 Proof only with lab/test identities unless real-user impersonation is approved.
 
-
 ## Exploitation Chains
 
 - Host-header reset poisoning → token to attacker host → tester-account ATO.
@@ -248,7 +265,6 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 - Missing OAuth state → login CSRF → victim links attacker's IdP.
 - SAML signature wrapping → app reads unsigned attacker assertion.
 - Password reset fails to revoke sessions → old stolen session survives.
-
 
 ## OPSEC / Safety
 
@@ -263,7 +279,6 @@ Proof only with lab/test identities unless real-user impersonation is approved.
   sessions you created.
 - Collaborator/JWKS/redirect probes are visible in logs; use per-engagement infra.
 
-
 ## Pitfalls
 
 1. Client-side bypass is not auth bypass unless server data/actions work.
@@ -274,7 +289,6 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 6. Know whether OAuth bug is in IdP, RP/client, resource server, or linking code.
 7. SAML tests false-positive if your browser already had a valid app session.
 8. ATO proof can be destructive; plan rollback before mutating recovery factors.
-
 
 ## Deliverables / Evidence
 
@@ -287,7 +301,6 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 - Cleanup performed: sessions revoked, test IdPs removed, emails restored.
 - Remediation: exact redirects, state/nonce/PKCE, token binding, session rotation,
   cookie hardening, MFA server-side gates, SAML signature/audience/replay checks.
-
 
 ## Related Skills
 

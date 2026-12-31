@@ -92,6 +92,7 @@ LIMIT 1000
 Create a multi-condition rule detecting brute force followed by successful login:
 
 **Rule 1 — Brute Force Detection (Building Block):**
+
 ```
 Rule Type: Event
 Rule Name: BB: Multiple Failed Logins from Same Source
@@ -104,6 +105,7 @@ Rule Action: Dispatch new event (Category: Authentication, QID: Custom_BruteForc
 ```
 
 **Rule 2 — Brute Force Succeeded (Correlation Rule):**
+
 ```
 Rule Type: Offense
 Rule Name: COR: Brute Force with Subsequent Successful Login
@@ -248,7 +250,7 @@ ORDER BY day
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **AQL** | Ariel Query Language — QRadar's SQL-like query language for searching events, flows, and offenses |
 | **Offense** | QRadar's correlated incident grouping multiple events/flows under a single investigation unit |
 | **Building Block** | Reusable rule component that categorizes events without generating offenses, used as input to correlation rules |

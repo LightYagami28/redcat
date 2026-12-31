@@ -53,7 +53,7 @@ Great-circle distance between two geographic coordinates in km.
 ## Risk Score Weights
 
 | Anomaly Type | Points |
-| --------------|--------|
+| -------------- | -------- |
 | Impossible travel | +40 |
 | Off-hours access | +20 |
 | Weekend access | +20 |

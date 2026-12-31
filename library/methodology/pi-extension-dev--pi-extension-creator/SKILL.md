@@ -66,7 +66,7 @@ Load [references/api-surface.md](references/api-surface.md) when writing handler
 Use these defaults:
 
 | Goal | API |
-| ---|---|
+| --- | --- |
 | Add a model-callable operation | `pi.registerTool({ name, label, description, parameters, execute })` |
 | Block or rewrite a tool call | `pi.on("tool_call", handler)` |
 | Modify per-turn system context | `pi.on("before_agent_start", handler)` or `pi.on("context", handler)` |

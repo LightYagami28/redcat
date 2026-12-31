@@ -46,6 +46,7 @@ Six phases as a cycle, not a one-off project. Each run covers a sub-set of ATT&C
 ### 2. Execute: emulation with atomic-red-team / Caldera / manual
 
 - **atomic-red-team** (Red Canary, MIT) — atomic tests per ATT&CK technique. Small, scriptable, replay-able. Default for unit-style emulation.
+
   ```bash
   # Example atomic test for T1003.001 LSASS dumping
   Invoke-AtomicTest T1003.001

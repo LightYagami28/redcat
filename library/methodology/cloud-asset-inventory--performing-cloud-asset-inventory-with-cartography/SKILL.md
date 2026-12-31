@@ -34,11 +34,9 @@ mitre_attack:
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 ## Overview
 
 Cartography is a CNCF sandbox project (originally created at Lyft) that consolidates infrastructure assets and their relationships into a Neo4j graph database. It queries cloud APIs to discover resources, maps relationships between them, and enables security teams to identify attack paths, generate asset reports, and find areas for security improvement. The graph model reveals hidden connections such as IAM permission chains, network paths, and cross-account trust relationships.
-
 
 ## When to Use
 
@@ -239,7 +237,6 @@ volumes:
 
 ### Key Node Types
 
-
 - `AWSAccount`, `GCPProject`, `AzureSubscription`
 - `EC2Instance`, `S3Bucket`, `RDSInstance`, `AWSLambda`
 - `AWSUser`, `AWSRole`, `AWSGroup`, `AWSPolicy`
@@ -247,7 +244,6 @@ volumes:
 - `GCPInstance`, `GCSBucket`, `GCPRole`
 
 ### Key Relationship Types
-
 
 - `RESOURCE`: Account owns resource
 - `POLICY`: Principal has policy attached

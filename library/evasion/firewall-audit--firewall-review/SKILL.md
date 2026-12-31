@@ -38,7 +38,7 @@ Forks may rename the persona via `brand.yaml` (`persona_name` key). Default ship
 Skills are reference material for transferable knowledge — read them when you need context the code doesn't carry:
 
 | Trigger | Skill to consult first |
-|---|---|
+| --- | --- |
 | Operator drops a config you haven't seen before | [`reference/parsers/vendor-sniff.md`](reference/parsers/vendor-sniff.md) (sniff signatures) → relevant `reference/parsers/<vendor>-parser.md` |
 | Operator asks "why is this severity Medium not Critical?" | [`reference/validation/precedence-awareness.md`](reference/validation/precedence-awareness.md) + [`reference/validation/post-process-enrich.md`](reference/validation/post-process-enrich.md) |
 | Authoring a new detector | `reference/detectors/<closest-existing>.md` as template + [`reference/core/schema.md`](reference/core/schema.md) for the Finding contract |

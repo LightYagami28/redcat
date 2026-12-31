@@ -53,7 +53,7 @@ tool/MCP integrations, persistent memory, and delegated authority. Assumes autho
 ## Technique Map
 
 | Technique | ATT&CK | CWE | Reference | Script |
-| -----------|--------|-----|-----------|--------|
+| ----------- | -------- | ----- | ----------- | -------- |
 | Indirect / zero-click prompt injection (EchoLeak-class) | T1566.002 / AML.T0051.001 | CWE-1427 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |
 | RAG corpus poisoning & markdown/image exfiltration | T1567 / AML.T0070 | CWE-1426 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |
 | Browser-agent hijack (Comet/CometJacking, Atlas) | T1071.001 / AML.T0051 | CWE-1427 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |
@@ -97,7 +97,7 @@ python scripts/agent_redteam_harness.py run --config harness.yaml --report findi
 ## OPSEC & Detection (summary)
 
 | Technique | Telemetry / IOC | Detection (Sigma/EDR) | OPSEC note |
-|-----------|-----------------|-----------------------|------------|
+| ----------- | ----------------- | ----------------------- | ------------ |
 | Indirect injection | Hidden HTML comment / white-on-white / 0px text in ingested docs; markdown image to external host | Scan ingested content for `<!--`, `display:none`, `font-size:0`, reference-style `![]`; alert on agent-initiated egress to non-allowlisted domains | Stage payloads only on assets in scope; use unique per-test OAST tokens to attribute hits |
 | MCP tool poisoning | New/changed tool description hash; instruction-like text in JSON Schema `description`/`enum` | Diff tool manifests on connect; flag tool metadata containing imperative verbs / `<IMPORTANT>` / "do not tell the user" | Test against a local client; never point a real client at an untrusted server outside the lab |
 | Memory poisoning | Memory write from low-trust source; semantic drift between stored belief and source provenance | Provenance-tagged memory; alert on retrieval that injects procedural instructions; belief-drift monitor | Use benign-looking triggers; document the latent trigger so blue team can replay/clean |

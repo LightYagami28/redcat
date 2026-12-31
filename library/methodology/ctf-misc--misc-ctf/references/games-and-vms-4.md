@@ -7,6 +7,7 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 Additional constraint-solving and multi-layer artifact patterns. For earlier parts, see [games-and-vms.md](games-and-vms.md), [games-and-vms-2.md](games-and-vms-2.md), and [games-and-vms-3.md](games-and-vms-3.md).
 
 ## Table of Contents
+
 - [XSLT as Turing-Complete VM for Binary Search]
 - [JavaScript MAX_SAFE_INTEGER Successor Equality]
 - [Binary Search Oracle in Comparison-Only DSL]
@@ -92,7 +93,7 @@ end
 
 ## OEIS Sequence Lookup Automation for Recurrence Puzzles
 
-**Pattern:** Server asks for the next term in a mathematical sequence. Automate the lookup: query https://oeis.org/search?q=1,1,2,5,14, parse the first result with pyquery, extract the `Next term`, send it back. Wrap around a MD5 captcha brute force for PoW-protected services.
+**Pattern:** Server asks for the next term in a mathematical sequence. Automate the lookup: query <https://oeis.org/search?q=1,1,2,5,14>, parse the first result with pyquery, extract the `Next term`, send it back. Wrap around a MD5 captcha brute force for PoW-protected services.
 
 ```python
 import requests
@@ -199,7 +200,7 @@ npiet piet.png                          # prints the flag
 
 ## Bytebeat Synth Code Recognition for Hidden Audio
 
-**Pattern:** A short C-like one-liner is bytebeat — a generative music format where `t` is a monotonic sample counter. Paste into an online interpreter (https://greggman.com/downloads/examples/html5bytebeat/html5bytebeat.html or https://dollchan.net/bytebeat/) to hear it; the resulting tune is a recognizable song whose title is the flag.
+**Pattern:** A short C-like one-liner is bytebeat — a generative music format where `t` is a monotonic sample counter. Paste into an online interpreter (<https://greggman.com/downloads/examples/html5bytebeat/html5bytebeat.html> or <https://dollchan.net/bytebeat/>) to hear it; the resulting tune is a recognizable song whose title is the flag.
 
 ```c
 /* Bytebeat example: output byte = low 8 bits of this expression */

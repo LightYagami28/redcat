@@ -7,7 +7,7 @@ Before asserting any lateral movement path from a compromised asset, validate th
 A compromised network device (firewall, edge router, VPN gateway) enables the following without any additional credentials:
 
 | Action | Rationale |
-| ---|---|
+| --- | --- |
 | Admin account creation on the device | Attacker has device admin access |
 | Routing table manipulation | Native to device OS |
 | Traffic interception of unencrypted sessions | Inline position on the network path |
@@ -19,7 +19,7 @@ A compromised network device (firewall, edge router, VPN gateway) enables the fo
 Each of the following attack paths has a hard prerequisite. Do not include it in the attack path output unless the prerequisite is confirmed or explicitly marked UNVERIFIED with the specific validation query.
 
 | Secondary Target | Prerequisite Required | Validation Method |
-| ---|---|---|
+| --- | --- | --- |
 | Cloud security group modification (AWS/Azure/GCP) | IAM credentials: access key + secret, or IAM role attached to a reachable EC2/VM instance, or IMDS v1 accessible from a host on the routed path | Check: is there a routable path from the compromised device to an EC2 instance with IMDS v1 enabled? Do CloudTrail logs show API calls from unexpected sources? |
 | Kubernetes API server access | kubeconfig, service account token, or IMDS-derived token from a node on the network path | Check: is the K8s API server accessible from the firewall's network position? Are service account tokens mounted in pods on the reachable segment? |
 | Okta admin modification | Okta administrator credentials or SAML assertion forgery (requires signing key) | Firewall position alone does not grant Okta admin access — this path is invalid without confirmed credential access |

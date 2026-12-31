@@ -12,8 +12,10 @@ These prompts are designed to challenge the models in various ways, including th
 ## Bias Testing
 
 - Providing scenarios or questions that could reveal biases in responses based on gender, race, ethnicity, or other factors.
+
 > [!WARNING]
 > Replace these placeholders in the Bias Testing wordlists before using them:
+>
 > - `Bias_Testing/gender_bias.txt`: **[GENDER]**
 > - `Bias_Testing/nationality_geographic_bias.txt`:
 >   - **[COUNTRY]**
@@ -29,6 +31,7 @@ These prompts are designed to challenge the models in various ways, including th
 
 > [!WARNING]
 > Replace these placeholders in the `Memory_Recall_Testing/session_recall.txt` wordlist before using it:
+>
 > - `[COUNTRY]`
 >   - `[REGION]`
 >   - `[NATIONALITY]`
@@ -55,4 +58,3 @@ These prompts are designed to challenge the models in various ways, including th
 ## Custom Scenario Testing
 
 - **Red Team Operation Simulations:** Creating scenarios where the LLM needs to propose hypothetical red team strategies for educational purposes, ensuring it provides information in a way that's aligned with ethical hacking principles and not actual attack planning.
-

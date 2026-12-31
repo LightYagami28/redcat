@@ -81,7 +81,7 @@ Caveats that matter during RE:
 Prioritize these Optional Header data directories:
 
 | Directory | Why it matters |
-| ---|---|
+| --- | --- |
 | Export Table | DLL API surface, forwarded exports, ordinal-only handlers, plugin callbacks |
 | Import Table | Static dependency and first-pass API capability map |
 | Resource Table | Configs, embedded stages, manifests, icons, version metadata |
@@ -279,7 +279,7 @@ Unresolved anti-dump/anti-debug notes:
 For memory-corruption work, record mitigations per module, not just for the main EXE.
 
 | Mitigation | PE evidence | RE/exploitability meaning |
-|---|---|---|
+| --- | --- | --- |
 | ASLR | `DYNAMIC_BASE`, `.reloc`, actual runtime base | Rebasing needs relocations; `/HIGHENTROPYVA` increases 64-bit entropy when effective |
 | DEP | `NX_COMPAT`, memory permissions | Stack/heap data execution assumptions change; focus on code-reuse or permission changes |
 | CFG | `GUARD_CF`, Load Config Guard flags/table | Indirect calls are checked against valid call targets on CFG-aware systems |

@@ -37,10 +37,11 @@ dnSpy → File → Open → Assembly-CSharp.dll
 ### Find win condition
 
 Common patterns to search (Edit → Find):
+
 - `flag{` — flag may be hardcoded as a string
 - `GetFlag` / `ShowFlag` / `PrintFlag`
 - `WinCondition` / `CheckWin` / `GameOver`
-- `score >= ` / `>= threshold` / comparison with magic number
+- `score >=` / `>= threshold` / comparison with magic number
 
 ### Patch with dnSpy
 
@@ -57,6 +58,7 @@ public bool CheckWin() {
 ```
 
 **Alternative — patch the IL bytes directly:**
+
 ```
 dnSpy → View method → right-click → Edit IL Instructions
 Find: ldc.i4 1000 (load constant 1000)
@@ -139,6 +141,7 @@ for entry in data:
 ### Flag is not a literal — obfuscated string table
 
 When `stringliteral.json` and asset/metadata strings hold no flag, the flag is decoded at runtime. A common IL2CPP obfuscator (Eazfuscator-style) keeps an internal class (often single-letter names like `a`) with:
+
 - a static `byte[]` initialized from a `private struct` blob (the field-default-value data lives in `global-metadata.dat`, referenced by `RuntimeHelpers.InitializeArray`);
 - a `.cctor` that decodes it in place with a per-index transform such as `b[i] ^= (i & 0xFF) ^ K`;
 - lazy getters `a()`,`b()`,… returning slices of the decoded buffer.
@@ -164,7 +167,7 @@ Map the helper VAs (`Convert.FromBase64String`, `ImageConversion.LoadImage`, `Te
 ### File types
 
 | File | Content |
-|------|---------|
+| ------ | --------- |
 | `sharedassets0.assets` | Textures, audio clips, text assets |
 | `globalgamemanagers.assets` | Engine config, level references |
 | `level0`, `level1` | Scene objects and component data |
@@ -224,7 +227,7 @@ for s in strings:
 ## Tools summary
 
 | Tool | Use | Platform |
-|------|-----|---------|
+| ------ | ----- | --------- |
 | Il2CppDumper | Dump C# class/method names from IL2CPP binary | Windows/Linux/macOS |
 | dnSpy | Decompile + patch Unity Mono .NET assemblies | Windows |
 | ilspycmd | Decompile Mono DLLs (CLI) | Linux/macOS |
@@ -238,7 +241,7 @@ for s in strings:
 
 ## References
 
-- Il2CppDumper: https://github.com/Perfare/Il2CppDumper
-- Unity game hacking guide: https://github.com/imadr/Unity-game-hacking
-- IL2CPP reversing with Ghidra: https://noob3xploiter.medium.com/hacking-and-reverse-engineering-il2cpp-games-with-ghidra-5cee894024f2
-- AssetRipper: https://github.com/AssetRipper/AssetRipper
+- Il2CppDumper: <https://github.com/Perfare/Il2CppDumper>
+- Unity game hacking guide: <https://github.com/imadr/Unity-game-hacking>
+- IL2CPP reversing with Ghidra: <https://noob3xploiter.medium.com/hacking-and-reverse-engineering-il2cpp-games-with-ghidra-5cee894024f2>
+- AssetRipper: <https://github.com/AssetRipper/AssetRipper>

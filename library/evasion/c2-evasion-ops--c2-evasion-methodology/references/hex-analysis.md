@@ -9,7 +9,7 @@ Analyze hex patterns in YARA rules and identify source-level causes and evasion 
 ## Hex Pattern Categories
 
 | Category | Example | Source Cause | Evasion Method |
-|----------|---------|--------------|----------------|
+| ---------- | --------- | -------------- | ---------------- |
 | **PE Header** | `{ 4D 5A 90 }` | DOS stub | Makefile flags |
 | **Function Prologue** | `{ 48 83 EC 58 }` | Stack allocation | Reduce locals, use heap |
 | **String in Code** | `{ 68 74 74 70 }` | "http" in binary | Obfuscate strings |
@@ -54,7 +54,7 @@ grep -rn "InternetOpenA\|InternetConnectA\|HttpOpenRequestA" <source_path>
 ### Step 4: Identify Evasion Strategy
 
 | Source Pattern | Hex Impact | Evasion |
-|----------------|------------|---------|
+| ---------------- | ------------ | --------- |
 | `char buf[0x100]` | Function prologue | Use heap or reduce size |
 | `InternetOpenA()` before `InternetConnectA()` | Call sequence | Reorder calls |
 | `"http://"` | String bytes | Encrypt string |
@@ -71,7 +71,7 @@ find <path> -name "Makefile" -o -name "CMakeLists.txt" -o -name "*.cmake" -o -na
 ### Makefile Evasion Flags
 
 | Flag | Effect | Hex Impact |
-|------|--------|------------|
+| ------ | -------- | ------------ |
 | `-O0` vs `-O2` | Different optimization | Different code structure |
 | `-fno-stack-protector` | Remove canary | Removes stack check bytes |
 | `-fno-asynchronous-unwind-tables` | Remove unwind | Removes CFI tables |

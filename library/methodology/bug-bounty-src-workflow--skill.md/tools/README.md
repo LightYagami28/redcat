@@ -4,9 +4,8 @@ Python and shell scanner pipeline (~35 tools). Every tool checks whether its ext
 
 ## Core Pipeline
 
-
 | Tool | Purpose |
-| :---|:---|
+| :--- | :--- |
 | `hunt.py` | Master orchestrator — wires all tools together |
 | `recon_engine.sh` | Subdomain enum · live host probing · URL crawl · nuclei phase |
 | `vuln_scanner.sh` | XSS · SQLi · SSTI · SSRF · MFA · SAML probe pipeline |
@@ -16,7 +15,7 @@ Python and shell scanner pipeline (~35 tools). Every tool checks whether its ext
 ## Recon & Discovery
 
 | Tool | Purpose |
-|:---|:---|
+| :--- | :--- |
 | `scope_aggregator.sh` | Multi-platform scope pull (bbscope + bounty-targets-data) |
 | `recon_adapter.py` | Normalize recon output across tools |
 | `param_discovery.sh` | Hidden HTTP parameters via Arjun · x8 |
@@ -35,14 +34,14 @@ Python and shell scanner pipeline (~35 tools). Every tool checks whether its ext
 ## Intelligence
 
 | Tool | Purpose |
-|:---|:---|
+| :--- | :--- |
 | `intel_engine.py` | CVE + disclosure intel with memory context |
 | `learn.py` | On-demand target learning from disclosed reports |
 
 ## Memory & Session
 
 | Tool | Purpose |
-|:---|:---|
+| :--- | :--- |
 | `memory_gc.py` | Inspect and rotate hunt-memory JSONL files (10 MB cap, 3 backups) |
 | `auth_session.py` | Auth header management across all tools |
 | `credential_store.py` | Encrypted credential store for hunt sessions |

@@ -20,7 +20,7 @@ metadata:
 ## 7 类免杀技术速查
 
 | 类型 | 目的 | 复杂度 | 典型技术 |
-|------|------|--------|---------|
+| ------ | ------ | -------- | --------- |
 | api_obfuscation | 隐藏 API 导入 | medium | API Hashing, IAT 混淆 |
 | string_obfuscation | 隐藏敏感字符串 | simple | XOR 加密, 编译期混淆 |
 | memory_evasion | 避免 RWX 内存页 | simple | 权限翻转 (RW→RX) |
@@ -47,7 +47,7 @@ metadata:
 ## 兼容性矩阵
 
 | Loader 特征 | 兼容技术 |
-|------------|---------|
+| ------------ | --------- |
 | 任意 Loader | API 混淆、字符串混淆、反调试 |
 | 使用 RWX 内存 | 权限翻转 |
 | 使用标准 Win API | Syscall 替换 |
@@ -56,6 +56,7 @@ metadata:
 ## 快速代码示例
 
 ### 权限翻转（最常用）
+
 ```c
 // Before: PAGE_EXECUTE_READWRITE（一步到位，易被检测）
 LPVOID addr = VirtualAlloc(NULL, size, MEM_COMMIT, PAGE_EXECUTE_READWRITE);
@@ -67,11 +68,13 @@ VirtualProtect(addr, size, PAGE_EXECUTE_READ, &oldProtect);
 ```
 
 ### 字符串 XOR
+
 ```c
 char dllName[] = { 0x1a, 0x14, 0x07, ... }; // XOR encrypted
 for (int i = 0; i < sizeof(dllName); i++) dllName[i] ^= KEY;
 ```
 
 ## RWX 权限分离
+
 - 两步操作：先写后执行（W+X 分离），不使用 RWX 一步到位
 - 验证：编译通过、功能正常、验证执行结果

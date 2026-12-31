@@ -23,6 +23,7 @@ Java's ECDSA verification in `sun.security.ec.ECDSAOperations` class failed to c
 Called "Psychic Signatures" — analogous to blank piece of paper that passes any identity check. CVSS 7.5 per Oracle's rating; independently rated 10.0 by others. Fixed in April 2022 Critical Patch Update (Java 17.0.3+, 18.0.1+, 19+; Java 15 and 16 were unsupported and received no patch).
 
 Steps:
+
 1. Confirm target server runs on vulnerable Java version.
 2. Construct JWT with desired claims (e.g., `"sub": "admin"`, `"role": "admin"`).
 3. Replace signature segment with base64url encoding of 64 zero bytes (for ES256 / P-256).
@@ -104,6 +105,7 @@ ECDSA signing requires unique random nonce `k` for every signature. Each signatu
 This is not flaw in ECDSA itself — it is flawed implementation that fails to generate fresh cryptographically random nonce per signature. Well-tested libraries (OpenSSL, Bouncy Castle) use proper random nonces. Custom implementations or systems that share state across processes may reuse nonces.
 
 Steps:
+
 1. Collect two or more JWTs from application (e.g., from separate sessions or sequential logins).
 2. Base64url-decode each JWT's signature (third segment) and compare first 32 bytes (`r` value for ES256). Identical `r` values confirm nonce reuse.
 3. Use `ecdsa-key-recovery` library to recover public key, then private key.

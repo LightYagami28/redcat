@@ -3,7 +3,7 @@
 ## Project Overview
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Organization | |
 | Project Lead | |
 | Start Date | |
@@ -13,7 +13,7 @@
 ## Data Collection Summary
 
 | Source | Users | Permissions | Assignments |
-|--------|-------|-------------|-------------|
+| -------- | ------- | ------------- | ------------- |
 | Active Directory | | | |
 | AWS IAM | | | |
 | Azure AD | | | |
@@ -23,7 +23,7 @@
 ## Mining Results
 
 | Algorithm | Roles Found | Coverage | Deviation | WSC |
-|-----------|-------------|----------|-----------|-----|
+| ----------- | ------------- | ---------- | ----------- | ----- |
 | Clustering (k=___) | | | | |
 | Intersection Mining | | | | |
 | Selected Approach | | | | |

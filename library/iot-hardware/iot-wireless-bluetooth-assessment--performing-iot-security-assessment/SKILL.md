@@ -119,7 +119,7 @@ Exploit identified vulnerabilities to demonstrate impact:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------ | ------------ |
 | **UART** | Universal Asynchronous Receiver/Transmitter; a serial communication interface commonly used for debug consoles on embedded devices, often providing root shell access |
 | **JTAG** | Joint Test Action Group; a hardware debugging interface that provides direct access to the processor for memory reading, code debugging, and firmware extraction |
 | **Firmware** | The software embedded in the device's flash memory that controls its operation, typically consisting of a bootloader, operating system kernel, and root filesystem |
@@ -142,6 +142,7 @@ Exploit identified vulnerabilities to demonstrate impact:
 **Context**: A company plans to deploy 200 IP cameras from a single vendor across its offices. Before deployment, the security team requests a penetration test of the camera to identify vulnerabilities that could be exploited to gain access to the corporate network.
 
 **Approach**:
+
 1. Open the camera and identify UART pins on the PCB; connect and access a root shell at 115200 baud with no password
 2. Extract firmware from the SPI flash chip and analyze with Binwalk: discover embedded Linux with BusyBox, lighttpd web server, and custom management daemon
 3. Find hardcoded credentials in `/etc/shadow` (root:$1$abc$hashedpassword) and crack the MD5 hash in seconds (password: camera123)
@@ -151,6 +152,7 @@ Exploit identified vulnerabilities to demonstrate impact:
 7. Report recommends network segmentation, firmware vendor engagement, and deployment of cameras on an isolated VLAN
 
 **Pitfalls**:
+
 - Focusing only on the web interface and missing UART/JTAG access that provides a root shell with no authentication
 - Not analyzing the firmware for hardcoded credentials that may be shared across all devices of the same model
 - Testing the device in isolation and missing network-level risks from deploying vulnerable devices on the corporate network

@@ -25,12 +25,13 @@ license: Apache-2.0
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## When to Use
+
 - During high-tier Red Team operations where the target organization possesses advanced Network Traffic Analysis (NTA) or Deep Packet Inspection (DPI) firewalls (e.g., Palo Alto, Fortinet).
 - When attempting to blend persistent Beacon traffic into the target environment's native noise (e.g., disguising C2 traffic as continuous Windows Defender telemetry or Google Analytics polling).
 - To actively disable and evade in-memory scanning frameworks (e.g., Hunt-Sleeping-Beacons) by utilizing profile features like `sleep_mask` and `allocator`.
 
-
 ## Prerequisites
+
 - Authorized scope and rules of engagement for the target environment
 - Appropriate tools installed on the attack/analysis platform
 - Understanding of the target technology stack and architecture
@@ -138,6 +139,7 @@ process-inject {
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Analyze target environment via OSINT] --> B{What traffic is heavily utilized and trusted?}
@@ -151,19 +153,22 @@ flowchart TD
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
 - **SSL/TLS Decryption**: The only mathematical way to defeat sophisticated Malleable C2 impersonating HTTPS traffic is active TLS interception (Man-in-the-Middle on the corporate firewall). Once decrypted, defenders can build YARA rules scanning the actual payload body for Cobalt Strike's underlying AES/HMAC structures despite the Base64/prepend obfuscation.
 - **Beacon Jitter Analysis**: Human analysts or Machine Learning models analyzing firewall logs for temporal patterns (Beaconing). Even if the payload perfectly mimics Amazon AWS, if the HTTP request occurs precisely every 30.5 seconds for 8 consecutive hours, it is a machine algorithm. (Red Teams counter this via high randomized `jitter` settings in the profile).
 - **In-Memory YARA Scanning**: Despite `sleep_mask` and memory stomping, portions of the unencrypted thread stack or heap structures might remain in memory during short execution windows. Threat Hunters utilizing Volatility, PE-Sieve, or advanced EDR capabilities can sweep live RAM for signatured Cobalt Strike artifacts.
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | C2 (Command and Control) | The infrastructure utilized by an attacker to instruct, manage, and extract data from compromised machines within a target network |
 | Beacon | The malicious software implant deployed to the victim. It "calls home" (beacons out) to fetch tasks rather than listening for inbound connections, bypassing NAT and Firewall restrictions |
 | Domain Fronting | An evasion technique masking the true destination of C2 traffic by routing an HTTPS request through a trusted CDN (like Cloudflare), hiding the attacker's actual server in the encrypted Host header |
 | Jitter | The randomized percentage variance applied to beacon sleep intervals (e.g., A 60s sleep with 50% jitter will check in randomly between 30 and 90 seconds, breaking predictable timing signatures) |
 
 ## Output Format
+
 ```
 Red Team C2 Architecture Proposal: Deep Obfuscation
 ===================================================
@@ -186,17 +191,20 @@ Extensive evasion of the client's Palo Alto Next-Gen Firewall. Encrypted traffic
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Cobalt Strike: [Malleable C2 Profiles Guide](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/malleable-c2_main.htm)
 - Raphael Mudge: [Advanced Threat Tactics: Infrastructure](https://www.youtube.com/watch?v=5sq2q_Ek4g8)
 - GitHub (threatexpress): [Malleable C2 Reference Profiles](https://github.com/threatexpress/malleable-c2)

@@ -13,7 +13,6 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ## Inputs
 
-
 - `target_base_url`
 - `test_plan`
 - `auth_material`
@@ -22,14 +21,12 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ## Preflight
 
-
 - [ ] Test plan identifiers are unique.
 - [ ] Required accounts/tokens are valid.
 - [ ] Seed data exists and is not stale.
 - [ ] Retry policy is defined.
 
 ## Execution Workflow
-
 
 ### Phase 1: Case Preparation
 
@@ -39,13 +36,11 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ### Phase 2: Deterministic Execution
 
-
 1. Run case with exact payload and headers.
 2. Capture full response metadata and body hash.
 3. Apply retries only under policy.
 
 ### Phase 3: Outcome Classification
-
 
 1. `pass` when expected secure behavior observed.
 2. `fail` when expected secure behavior breaks.
@@ -54,13 +49,11 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ### Phase 4: Evidence Packaging
 
-
 1. Store request/response artifacts.
 2. Map artifact to case ID.
 3. Add concise analyst note for anomalies.
 
 ## Required Logging Fields
-
 
 - `case_id`
 - `timestamp_utc`
@@ -83,19 +76,16 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ## Constraints
 
-
 - Do not expand scope.
 - Do not mutate payloads outside case definition.
 
 ## Quality Checklist
-
 
 - [ ] Every case has terminal status.
 - [ ] Evidence references are complete.
 - [ ] Blockers include concrete unblock requests.
 
 ## Detailed Operator Notes
-
 
 ### Reproducibility Standard
 
@@ -105,13 +95,11 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ### False-Positive Controls
 
-
 - For timing signals, compare against matched control payloads.
 - For authz signals, verify with ownership-correct and ownership-incorrect objects.
 - For parser signals, verify semantic effect, not just error shape changes.
 
 ### Severity Calibration Inputs
-
 
 - Required attacker privilege.
 - Cross-tenant or single-tenant impact.
@@ -120,13 +108,11 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ### Reporting Rules
 
-
 - Include exact request signatures (method, path, key headers, payload hash).
 - Include verification run count and consistency notes.
 - Include why alternative explanations were rejected.
 
 ## Quick Scenarios
-
 
 ### Scenario A: Authorization Drift
 
@@ -137,14 +123,12 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ### Scenario B: Input Handling Weakness
 
-
 - Send syntactically valid control payload.
 - Send semantically malicious variant.
 - Verify parser or execution side effect.
 - Re-test with content-type variation.
 
 ### Scenario C: Workflow Bypass
-
 
 - Execute expected state sequence.
 - Attempt out-of-order transition.
@@ -153,9 +137,8 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 
 ## Conditional Decision Matrix
 
-
 | Condition | Action | Evidence Requirement |
-| ---|---|---|
+| --- | --- | --- |
 | Endpoint undocumented but reachable | Add to inventory and prioritize authz checks | request/response baseline + auth behavior |
 | Auth behavior inconsistent across methods | Split tests by method and content type | per-method status + body signatures |
 | Time-based anomaly only | run matched control timing series | repeated control/test timing traces |
@@ -163,7 +146,6 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 | Validation differs by parser | run semantic-equivalent content-type tests | parser-path differential evidence |
 
 ## Advanced Coverage Extensions
-
 
 1. Add negative-object tests for soft-deleted or archived resources.
 2. Add replay-window tests for idempotency and duplicate processing.

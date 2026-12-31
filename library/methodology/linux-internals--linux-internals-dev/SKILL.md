@@ -34,7 +34,7 @@ If the task is ordinary userland API usage, this skill is overkill. If the task 
 ## Territory map
 
 | Domain | File | Covers |
-|---|---|---|
+| --- | --- | --- |
 | ELF and dynamic linking | `references/elf-format.md` | ELF headers, program headers vs sections, dynamic tags, relocation flow, loader order, practical invariants |
 | procfs semantics | `references/procfs.md` | `/proc` layout, ptrace-gated visibility, `maps` and `smaps` races, `hidepid`, mountinfo and pidns interactions |
 | Namespaces and isolation | `references/namespaces.md` | namespace APIs, ownership and capability checks, pid and user namespace rules, lifetime pinning |
@@ -47,7 +47,7 @@ If the task is ordinary userland API usage, this skill is overkill. If the task 
 ## Quick invariants
 
 | Area | Invariant |
-|---|---|
+| --- | --- |
 | ELF | Runtime loading is driven by **program headers**, not section headers |
 | ELF | `PT_LOAD`: `p_filesz <= p_memsz`; trailing bytes are zero-filled in memory |
 | procfs | Access to many `/proc/pid/*` files for other processes is ptrace capability gated |
@@ -77,14 +77,15 @@ If the task is ordinary userland API usage, this skill is overkill. If the task 
    - Validate ownership user namespace, capability context, and one-way PID namespace movement
 
 4. Issue is syscall origin, anti-hooking, or low-level ABI behavior
-  - Start in `syscall-dispatch-linux.md`
-  - Validate calling convention (`r10`/`rcx`), dispatch source (vDSO vs libc vs direct), and fallback implications
 
-5. Issue is eBPF load rejection or runtime attach surprises
+- Start in `syscall-dispatch-linux.md`
+- Validate calling convention (`r10`/`rcx`), dispatch source (vDSO vs libc vs direct), and fallback implications
+
+1. Issue is eBPF load rejection or runtime attach surprises
    - Start in `ebpf.md`
    - Read verifier error class first, then map/program refs and attach target constraints
 
-6. Issue is policy enforcement or security hook behavior
+2. Issue is policy enforcement or security hook behavior
    - Start in `lsm.md`
    - Confirm active stack and hook order before attributing allow or deny outcomes
 

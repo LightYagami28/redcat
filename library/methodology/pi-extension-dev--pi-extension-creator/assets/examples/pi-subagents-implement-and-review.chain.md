@@ -25,6 +25,7 @@ output: review.md
 Review the implementation for correctness, regression risk, and missing validation.
 
 ## implementation-worker
+
 reads: security-review.md, review.md
 
 Apply only the review fixes that are clearly required.

@@ -1,6 +1,6 @@
 # RFC 7519 — JSON Web Token (JWT) (Security-Focused Extract)
 
-> Full specification: RFC 7519 (https://www.rfc-editor.org/rfc/rfc7519)
+> Full specification: RFC 7519 (<https://www.rfc-editor.org/rfc/rfc7519>)
 > Sections included: Abstract, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 > Sections omitted: 1 (Introduction, except Abstract), Appendices A-C, 13 (References), Acknowledgements, Authors' Addresses
 
@@ -59,7 +59,7 @@ JWT Claims Set:
 
  {"iss":"joe",
  "exp":1300819380,
- "http://example.com/is_root":true}
+ "<http://example.com/is_root":true}>
 
 Complete JWT (JWS Compact Serialization):
 
@@ -164,10 +164,11 @@ Example Unsecured JWT:
 2. Let Message be octets of UTF-8 representation of JWT Claims Set.
 3. Create JOSE Header containing desired Header Parameters. JWT MUST conform to either JWS or JWE specification.
 4. Depending upon whether JWT is JWS or JWE:
- - If JWS: create JWS using Message as JWS Payload; all steps in JWS for creating JWS MUST be followed.
- - If JWE: create JWE using Message as plaintext; all steps in JWE for creating JWE MUST be followed.
-5. If nested signing or encryption operation will be performed, let Message be JWS or JWE, and return to Step 3, using "cty" value of "JWT" in new JOSE Header.
-6. Otherwise, let resulting JWT be JWS or JWE.
+
+- If JWS: create JWS using Message as JWS Payload; all steps in JWS for creating JWS MUST be followed.
+- If JWE: create JWE using Message as plaintext; all steps in JWE for creating JWE MUST be followed.
+1. If nested signing or encryption operation will be performed, let Message be JWS or JWE, and return to Step 3, using "cty" value of "JWT" in new JOSE Header.
+2. Otherwise, let resulting JWT be JWS or JWE.
 
 ### 7.2. Validating JWT
 
@@ -180,11 +181,12 @@ If any of listed steps fail, then JWT MUST be rejected.
 5. Verify that JOSE Header includes only parameters and values whose syntax and semantics are both understood and supported or that are specified as being ignored when not understood.
 6. Determine whether JWT is JWS or JWE using any of methods described in Section 9 of JWE.
 7. Depending upon whether JWT is JWS or JWE:
- - If JWS: follow steps in JWS for validating JWS. Let Message be result of base64url decoding JWS Payload.
- - If JWE: follow steps in JWE for validating JWE. Let Message be resulting plaintext.
-8. If JOSE Header contains "cty" value of "JWT", Message is JWT that was subject of nested signing or encryption. Return to Step 1, using Message as JWT.
-9. Otherwise, base64url decode Message.
-10. Verify that resulting octet sequence is UTF-8-encoded valid JSON object; let JWT Claims Set be this JSON object.
+
+- If JWS: follow steps in JWS for validating JWS. Let Message be result of base64url decoding JWS Payload.
+- If JWE: follow steps in JWE for validating JWE. Let Message be resulting plaintext.
+1. If JOSE Header contains "cty" value of "JWT", Message is JWT that was subject of nested signing or encryption. Return to Step 1, using Message as JWT.
+2. Otherwise, base64url decode Message.
+3. Verify that resulting octet sequence is UTF-8-encoded valid JSON object; let JWT Claims Set be this JSON object.
 
 **Important:** It is application decision which algorithms may be used in given context. Even if JWT can be successfully validated, unless algorithms used are acceptable to application, it SHOULD reject JWT.
 
@@ -227,7 +229,7 @@ This specification registers URN `urn:ietf:params:oauth:token-type:jwt` for use 
 ### 10.1. JSON Web Token Claims Registry
 
 | Claim Name | Description | Specification |
-|---|---|---|
+| --- | --- | --- |
 | `iss` | Issuer | Section 4.1.1 |
 | `sub` | Subject | Section 4.1.2 |
 | `aud` | Audience | Section 4.1.3 |
@@ -248,7 +250,7 @@ This specification registers URN `urn:ietf:params:oauth:token-type:jwt` for use 
 ### 10.4. Header Parameter Names (for claim replication in JWE)
 
 | Header Parameter Name | Description | Usage Location |
-|---|---|---|
+| --- | --- | --- |
 | `iss` | Issuer | JWE |
 | `sub` | Subject | JWE |
 | `aud` | Audience | JWE |

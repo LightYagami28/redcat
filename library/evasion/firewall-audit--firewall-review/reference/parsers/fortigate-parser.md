@@ -9,9 +9,11 @@ description: Parse Fortinet FortiGate `show full-configuration` / `execute backu
 **Version pin:** `fortigate:0.1.0`
 
 ## When this skill fires
+
 The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requisites/fortigate/` contains `config firewall policy` blocks. Typical export commands: `show full-configuration` (CLI) or `execute backup config` (full device backup).
 
 ## Inputs it accepts
+
 - `show full-configuration` (preferred, flattened CLI)
 - `execute backup config` (device backup, contains all VDOMs)
 - FortiOS 6.4 / 7.0 / 7.2 / 7.4 exports
@@ -25,9 +27,11 @@ The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requis
 - HA clusters: primary's exported config is used; standby's config is assumed identical (not verified in v0.1).
 
 ## Normalized schema it emits
+
 See `fwrr.schema.NormalizedRule`. Rule IDs have the form `fgt-vdom:<vdom>:<policy-id>` — scope always begins `vdom:` (even single-VDOM devices use `vdom:root`).
 
 ## Failure modes
+
 - `UnsupportedFormatError` when no `config firewall policy` block is present.
 - Raw FortiOS CLI text preserved on `raw` attribute of every rule — citation-verifier uses this for the audit-grade evidence trail.
 
@@ -50,5 +54,6 @@ Re-export command: same `show full-configuration` as before, but with unlimited 
 **What the orchestrator should do:** when `can_parse()` succeeds (config-version sentinel present) but `parse()` yields 0 `NormalizedRule`s, raise a `PartialExportWarning` rather than returning silently. The `/launch` command spec instructs Claude to move such configs to `engagement-dir/_deferred/<name>` with a README explaining why, and disclose them explicitly in the final report's §10 Limitations section.
 
 ## v0.2 / v0.3 plans
+
 - v0.2: UTM profile scoring (`ips-sensor`, `av-profile`, `webfilter-profile`).
 - v0.3: inter-VDOM link analysis + FortiManager ADOM inheritance resolution.

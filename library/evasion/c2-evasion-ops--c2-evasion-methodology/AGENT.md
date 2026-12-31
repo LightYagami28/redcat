@@ -1,6 +1,7 @@
 # 🤖 Agent 行为规则 — C2 免杀
 
 ## ⛔ NEVER
+
 - NEVER 跳过任何一条 YARA/Sigma 规则 — 每条规则都必须有分析和免杀方案
 - NEVER 不分析检测规则就直接修改源码 — 必须先完成 Phase 2-3 再进入 Phase 4
 - NEVER 直接修改二进制文件 — 只修改源码，通过重新编译产生新二进制
@@ -9,6 +10,7 @@
 - NEVER 运行或测试修改后的二进制文件 — 编译成功即可
 
 ## ✅ ALWAYS
+
 - ALWAYS 编译器标志优先 — 最低成本最高收益（-O2, -fomit-frame-pointer, -fno-stack-protector）
 - ALWAYS 检查 Makefile/CMakeLists/Cargo.toml 中的免杀机会
 - ALWAYS 逐规则分析：解析 pattern → 定位源码 → 制定策略 → 实施 → 验证

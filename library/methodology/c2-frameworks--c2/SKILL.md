@@ -18,7 +18,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 **Always use compiled C2 implants instead.** The two options:
 
 | Method | Tool | When to use |
-| ---|---|---|
+| --- | --- | --- |
 | **Sliver implant** (preferred) | `sliver_implant_generate` | You have RCE and can upload+execute a binary |
 | **MSF meterpreter payload** | `msf_generate_payload` | You need MSF post modules (hashdump, mimikatz) or a specific MSF exploit auto-drops it |
 
@@ -41,7 +41,6 @@ Do you have RCE (can run commands on target)?
 
 ### When to use Metasploit
 
-
 - **Exploiting a known CVE** — `msf_run_exploit` with a specific module
 - **Running auxiliary scanners** — `msf_search_auxiliary` with "scanner" (smb_version, http_login, etc.)
 - **Checking vulnerability** — `msf_check` before exploiting
@@ -50,7 +49,6 @@ Do you have RCE (can run commands on target)?
 
 ### When to use Sliver
 
-
 - **You have any form of RCE** — always prefer dropping a Sliver implant
 - **Persistent C2** — compiled implants with mTLS/HTTP/DNS C2
 - **File operations** — ls, cat, upload, download, screenshot
@@ -58,7 +56,6 @@ Do you have RCE (can run commands on target)?
 - **Multiple C2 channels** — mTLS for primary, HTTP for fallback, DNS for stealth
 
 ### When to combine
-
 
 - MSF exploit → meterpreter session → upload Sliver implant → switch to Sliver for everything
 - Sliver for recon/file ops → MSF for specific post-exploitation modules that need meterpreter
@@ -115,7 +112,7 @@ sliver_cat(target_type="beacon", target_id="<uuid>", path="/home/user/user.txt")
 ### C2 URL schemes
 
 | Scheme | Transport | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `mtls://host:port` | Mutual TLS | Default, encrypted, most reliable |
 | `http://host:port` | HTTP | Good fallback if mTLS blocked |
 | `https://host:port` | HTTPS | With ACME for valid certs |
@@ -203,7 +200,6 @@ msf_session_command(session_id=1, command="getuid")
 
 ### Important notes
 
-
 - Always set `MSF_PASSWORD` and `MSF_SSL=false` (if using `-S` flag on msfrpcd)
 - `msf_start_listener` sets `ExitOnSession: false` automatically (handler survives)
 - `msf_generate_payload` auto-saves to `MSF_DOWNLOAD_DIR` (default: `$TMPDIR/pi-metasploit`)
@@ -229,7 +225,7 @@ sliver_operators  → who's connected
 Both use the same tools — just change `target_type` and `target_id`:
 
 | Parameter | Session | Beacon |
-|---|---|---|
+| --- | --- | --- |
 | `target_type` | `"session"` | `"beacon"` |
 | `target_id` | Session UUID | Beacon UUID |
 | Response | Immediate | Queued — waits for checkin |
@@ -292,9 +288,11 @@ Beacons are asynchronous — they check in on an interval (e.g. every 10s ± jit
 2. **Heavy operations may timeout**. Netstat, ps with full_info, and downloads can be slow.
 3. **Workarounds for slow beacons**:
    - Use `sliver_exec` with bash one-liners instead of native tools for heavy ops:
+
      ```
      sliver_exec(target, exe="/bin/bash", args=["-c", "netstat -tlnp"])
      ```
+
    - Generate an interactive session implant (not beacon) for targets that need heavy post-exploitation
 4. **The beacon interval matters**. Use shorter intervals (5-10s) for active work, longer (60-300s) for persistence.
 

@@ -9,6 +9,7 @@ Methodology for attacking block ciphers (AES, DES, etc.), stream ciphers, and ci
 ### 1.1 ECB Mode (Electronic Code Book)
 
 **Preconditions:**
+
 - Encryption uses ECB mode.
 - Plaintext blocks are deterministic (same plaintext → same ciphertext).
 
@@ -18,6 +19,7 @@ ECB does not hide plaintext patterns. Identical plaintext blocks encrypt to iden
 **Attacks:**
 
 **A. Pattern Leakage:**
+
 ```python
 # Plaintext: "AAAA BBBB AAAA CCCC"
 # Ciphertext: "1234 5678 1234 9ABC"
@@ -27,6 +29,7 @@ ECB does not hide plaintext patterns. Identical plaintext blocks encrypt to iden
 ```
 
 **B. Chosen-Plaintext Block Recovery:**
+
 ```python
 # If you control plaintext, encrypt known blocks and build directory
 # plaintext_block → ciphertext_block mapping
@@ -43,6 +46,7 @@ for i in range(256):
 ```
 
 **When to suspect:**
+
 - Source, configuration, or protocol notes explicitly indicate ECB mode.
 - Ciphertext blocks have visible repetition.
 - Image encryption shows pattern (ECB penguin vulnerability).
@@ -54,6 +58,7 @@ for i in range(256):
 ### 1.2 CBC Mode with Predictable or Reused IV
 
 **Preconditions:**
+
 - Encryption uses CBC mode.
 - IV is predictable (derived from timestamp, counter, or hardcoded).
 - Or: IV is reused across multiple encryptions.
@@ -61,12 +66,14 @@ for i in range(256):
 **Why it's weak:**
 CBC decryption: `m_i = D_k(c_i) XOR c_{i-1}` (or IV for first block).
 If IV is known/reused, attacker can:
+
 - Manipulate plaintext via IV bit-flipping.
 - Detect plaintext similarity across encryptions.
 
 **Attacks:**
 
 **A. IV Bit-Flipping:**
+
 ```python
 # If you want to flip bit j in plaintext block 0:
 # m[0] = D_k(c[0]) XOR IV
@@ -97,17 +104,20 @@ See `prng-oracle-technique.md § 2.1`.
 ### 1.3 CTR Mode with Nonce Reuse
 
 **Preconditions:**
+
 - Encryption uses CTR (counter) mode.
 - Nonce is reused: same (key, nonce) pair encrypts two different plaintexts.
 
 **Why it's weak:**
 CTR mode: `c_i = m_i XOR keystream_i`.
 If keystream is reused:
+
 ```
 c_1 = m_1 XOR ks
 c_2 = m_2 XOR ks
 c_1 XOR c_2 = m_1 XOR m_2
 ```
+
 Given two ciphertexts, you get plaintext XOR. Often enough to recover both plaintexts.
 
 **Operational:**
@@ -128,6 +138,7 @@ for i in range(len(known)):
 ```
 
 **When to suspect:**
+
 - Implementation uses CTR or a stream cipher.
 - Multiple ciphertexts with same key/nonce.
 - Nonce is not random (hardcoded, incrementing, etc.).
@@ -139,6 +150,7 @@ for i in range(len(known)):
 ### 1.4 GCM Mode Nonce Reuse (GHASH Break)
 
 **Preconditions:**
+
 - AES-GCM used with nonce reused (same key, same nonce).
 - You have two ciphertexts with authentication tags.
 
@@ -168,6 +180,7 @@ tag_forge = ghash(ct_forge, A, H)
 ```
 
 **When to suspect:**
+
 - AES-GCM with nonce reuse (explicit or implicit).
 - Protocol behavior suggests authentication bypass or tag forgery is possible.
 
@@ -213,6 +226,7 @@ plt.show()
 ```
 
 **When to suspect:**
+
 - Implementation uses RC4 or another obsolete stream cipher.
 - Problem mentions "weak key schedule" or "biased output."
 
@@ -223,6 +237,7 @@ plt.show()
 ### 2.2 Linear Feedback Shift Register (LFSR) Keystream Recovery
 
 **Preconditions:**
+
 - LFSR-based stream cipher (older systems, some embedded devices).
 - You have plaintext/ciphertext pairs or known plaintext.
 
@@ -260,6 +275,7 @@ except:
 ```
 
 **When to suspect:**
+
 - Implementation uses LFSR or linear feedback.
 - Known plaintext is available.
 
@@ -272,6 +288,7 @@ except:
 ### 3.1 Weak Key Derivation Function (KDF)
 
 **Preconditions:**
+
 - KDF uses weak hash (MD5, SHA1) or insufficient stretching.
 - Plaintext password is guessable or leaked.
 
@@ -306,6 +323,7 @@ for length in range(1, 10):
 ```
 
 **When to suspect:**
+
 - Implementation uses password-based encryption.
 - KDF uses weak hash or low iteration count.
 
@@ -318,6 +336,7 @@ for length in range(1, 10):
 Some ciphers (DES, Blowfish) have mathematically weak keys.
 
 **DES weak keys:**
+
 ```python
 # DES has 4 weak keys where encryption == decryption
 # Also semi-weak keys where E_k1(m) == D_k2(m)
@@ -333,6 +352,7 @@ weak_keys_des = [
 ```
 
 **When to suspect:**
+
 - Implementation uses DES, Blowfish, or another cipher with known weak-key classes.
 - Key is guessable or constrained.
 
@@ -345,6 +365,7 @@ When a custom cipher uses a small number of rounds (1–3) and lacks a proper ke
 ### 4.1 Byte-Independent Key Recovery (2-Round AES Variant)
 
 **When this applies:**
+
 - Custom cipher derived from AES with only 1–2 rounds.
 - Key schedule is absent or trivial (key = two independent halves `k0 || k1`).
 - Decryption structure: `AddRoundKey(k1) → InvMixCols → InvShiftRows → SubBytes → AddRoundKey(k0)`.
@@ -353,6 +374,7 @@ When a custom cipher uses a small number of rounds (1–3) and lacks a proper ke
 After undoing the global mixing operations (`InvMixCols`, `InvShiftRows`) on the ciphertext, each byte of the resulting intermediate state depends only on the corresponding byte of `k0` and `k1`. Two chosen plaintexts with known byte values constrain each key byte pair independently → enumerate `256×256 = 65536` candidates per byte position with 2 plaintexts.
 
 **Attack workflow:**
+
 1. Register/encrypt two chosen plaintexts `PT[0]` and `PT[1]` with known byte patterns.
 2. Collect corresponding ciphertexts `CT[0]` and `CT[1]`.
 3. Compute intermediate state: `CP[i] = InvShiftRows(InvMixCols(CT[i]))`.
@@ -408,6 +430,7 @@ traverse(0, [], [])
 ```
 
 **When to suspect:**
+
 - Custom cipher labeled as "AES-based" or "AES-derived" with fewer rounds.
 - Key is described as 32 bytes split into two 16-byte halves.
 - No key schedule function visible in source, or k0/k1 used directly.
@@ -417,6 +440,7 @@ traverse(0, [], [])
 ### 4.2 Meet-in-the-Middle on Reduced Round Count
 
 **When this applies:**
+
 - Double-DES or double-block-cipher (two passes through same cipher with independent keys).
 - Cipher has 2 independent keys; brute-forcing both would be 2^(2k) but MITM reduces to 2^k.
 
@@ -457,6 +481,7 @@ Classical ciphers (Vigenère, Polybius square, rotor-based) are broken by exploi
 ### 5.1 Vigenère / Polybius Square — Frequency Analysis Attack
 
 **What this looks like (Optimistic-style):**
+
 - A Polybius square (N×N grid, e.g., 6×6) is built from a keyword that reorders the alphabet.
 - Encryption: `c_i = offset(pt_char_i) + offset(key_char_{i mod L})` where `offset()` maps position in the grid to a numeric value.
 - Decryption is linear: subtract key character's offset.
@@ -557,6 +582,7 @@ for keyword_len in range(4, 12):
 ```
 
 **When to suspect:**
+
 - Ciphertext is numeric (integers, not hex bytes).
 - Problem mentions "grid", "square", "keyword cipher", or "polybius".
 - Ciphertext length is a multiple of the key length.
@@ -623,6 +649,7 @@ Q9: Is the keystream generated by an LFSR or bit-based shift register?
 Merkle-Damgard resumes from any intermediate hash state. The `tag` encodes the state after processing `secret || message`. Appending `extension` and continuing hashing produces a valid tag for the extended message.
 
 **Prerequisites:**
+
 - MAC is constructed as `H(secret || data)` (not HMAC).
 - Hash algorithm is MD5, SHA-1, or SHA-256 (all Merkle-Damgard).
 - You know the hash value and original data (secret length may be guessed).
@@ -653,6 +680,7 @@ print(f"Forged data: {forged_data.hex()}")
 ```
 
 **Command-line (hashpump tool):**
+
 ```bash
 hashpump \
   --keylength 8 \
@@ -662,6 +690,7 @@ hashpump \
 ```
 
 **Brute-force secret length:**
+
 ```python
 for secret_len in range(1, 33):
     forged_hash, forged_data = hashpumpy.hashpump(
@@ -674,11 +703,13 @@ for secret_len in range(1, 33):
 ```
 
 **Immune constructions:**
+
 - HMAC: uses an inner and outer key application, not simple prefix.
 - SHA-3 (Keccak): sponge construction, not Merkle-Damgard.
 - SHA-512/256, SHA-512/224: truncated variants are immune to length extension.
 
 **When to suspect:**
+
 - API endpoints verify `tag = H(key || request_params)`.
 - MAC implementation is visible in source: `md5(SECRET + user_input)`.
 - Server accepts data with appended parameters if the tag is "valid".
@@ -695,6 +726,7 @@ for secret_len in range(1, 33):
 LZ-family compression (DEFLATE, LZW, zlib) replaces repeated substrings with references. If the injected prefix shares a substring with the secret, the compressed output is shorter.
 
 **Preconditions:**
+
 - Server compresses before encrypting (e.g., TLS CRIME, HTTPS with `Content-Encoding: deflate`).
 - Attacker can inject chosen data into the same compression context as the secret.
 - Attacker can observe ciphertext length (not content).
@@ -739,11 +771,13 @@ recovered = recover_secret(b"Cookie: session=", 0, string.printable)
 ```
 
 **Important constraints:**
+
 - Block-cipher padding can quantize lengths to block boundaries. Pad your probe to minimize quantization noise.
 - CBC mode may round up to 16-byte blocks; adjust candidate evaluation accordingly.
 - Stream ciphers (RC4, ChaCha20) have exact lengths — directly readable.
 
 **When to suspect:**
+
 - Protocol description says data is compressed before encryption.
 - Ciphertext length varies based on how much overlap exists between request and response.
 - TLS 1.2 or earlier with `DEFLATE` content encoding and attacker-controlled request injection.
@@ -786,6 +820,7 @@ for _ in range(1024):
 ```
 
 **When to suspect:**
+
 - Keystream produces a periodic or patterned sequence.
 - Cipher is described as "shift register-based" or "stream cipher."
 - Known-plaintext segment of any length is available.
@@ -835,6 +870,7 @@ print(f"Best LFSR initial state: {best_state} (correlation: {best_score:.4f})")
 ```
 
 **Preconditions:**
+
 - Known-plaintext to recover keystream.
 - Cipher is a combination (XOR) of independent LFSRs.
 - Individual LFSR lengths are small enough for brute force (L ≤ 26 practical).
@@ -849,5 +885,4 @@ print(f"Best LFSR initial state: {best_state} (correlation: {best_score:.4f})")
 3. **Padding oracle signal-to-noise**: Real oracle timings are noisy. Collect many samples before committing.
 4. **Polybius offset direction**: Some implementations add offsets, others XOR or concatenate. Inspect the encryption function before building the inverse.
 5. **Reduced-round key recovery per-byte assumption**: Only valid when InvMixCols+InvShiftRows are applied to the full ciphertext first. If the intermediate step crosses byte boundaries, per-byte independence breaks.
-4. **Key schedule**: Some ciphers (DES) have special properties; check if key is weak.
-
+6. **Key schedule**: Some ciphers (DES) have special properties; check if key is weak.

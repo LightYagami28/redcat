@@ -102,6 +102,7 @@ Apply systematic pivot analysis across four dimensions:
 ### Step 3: Calculate Correlation Confidence
 
 Apply weighted scoring for campaign attribution:
+
 ```python
 def calculate_campaign_confidence(events: list) -> float:
     scores = []
@@ -156,7 +157,7 @@ Structure the campaign report:
 ## Key Concepts
 
 | Term | Definition |
-| ------|-----------|
+| ------ | ----------- |
 | **Campaign** | STIX object representing a grouping of adversarial behaviors with common objectives over a defined time period |
 | **Intrusion Set** | STIX object grouping related intrusion activity by common objectives, even when actor identity is uncertain |
 | **Pivot** | Using a single data point (IOC, infrastructure, TTP) to discover related events or adversary artifacts |

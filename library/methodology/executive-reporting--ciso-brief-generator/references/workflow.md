@@ -3,6 +3,7 @@
 ## Step 1: Brief Type Selection
 
 Determine which brief type is needed:
+
 - Monthly CISO Report — for internal executive distribution
 - Board Quarterly Brief — for board/audit committee
 - Incident Executive Summary — after a SEV1/2 incident
@@ -11,6 +12,7 @@ Determine which brief type is needed:
 ## Step 2: Data Collection
 
 Collect inputs from other USAP skills:
+
 - Security posture score from `security-posture-score`
 - Key metrics (MTTR, MTTD, patch coverage) from `metrics-reporting`
 - Recent incident summaries from `incident-commander` outputs
@@ -26,6 +28,7 @@ Collect inputs from other USAP skills:
 ## Step 4: Draft Brief
 
 Apply executive communication framework to each section:
+
 - Headline (one sentence, no jargon)
 - So What (business risk/opportunity)
 - What We Are Doing (concrete actions)

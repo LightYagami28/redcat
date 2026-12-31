@@ -36,7 +36,6 @@ mitre_attack:
 
 URLScan.io is a free service for scanning and analyzing suspicious URLs. It captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and network connections of web pages in an isolated environment. This skill covers using URLScan's web interface and API to investigate phishing URLs, credential harvesting pages, and malicious redirects without exposing the analyst's system to risk.
 
-
 ## When to Use
 
 - When investigating security incidents that require analyzing malicious url with urlscan
@@ -46,7 +45,6 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 
 ## Prerequisites
 
-
 - URLScan.io account (free tier available, API key for automation)
 - Python 3.8+ with requests library
 - Understanding of HTTP protocols and web technologies
@@ -55,7 +53,6 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 ## Key Concepts
 
 ### URLScan Capabilities
-
 
 1. **Safe browsing**: Renders URLs in isolated Chromium instance
 2. **Screenshot capture**: Visual snapshot of the rendered page
@@ -67,7 +64,6 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 8. **Verdict**: Community and automated classification
 
 ### Phishing URL Red Flags
-
 
 - Newly registered domains (< 30 days)
 - Free hosting services (Wix, GitHub Pages, Firebase)
@@ -91,7 +87,6 @@ API: POST https://urlscan.io/api/v1/scan/
 
 ### Step 2: Analyze Results
 
-
 - Review screenshot for brand impersonation
 - Check redirects and final destination URL
 - Examine DOM for credential input forms
@@ -99,7 +94,6 @@ API: POST https://urlscan.io/api/v1/scan/
 - Check SSL certificate validity and issuer
 
 ### Step 3: Extract IOCs
-
 
 - Domains and IPs contacted
 - URLs in redirect chain
@@ -121,7 +115,6 @@ Use the `scripts/process.py` to automate URL scanning, extract IOCs, and cross-r
 - **Hybrid Analysis**: <https://www.hybrid-analysis.com/>
 
 ## Validation
-
 
 - Successfully scan a suspicious URL via API
 - Extract screenshot and identify brand impersonation

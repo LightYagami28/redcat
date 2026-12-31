@@ -10,7 +10,6 @@ description: >-
 
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
-
 ## 0. RELATED ROUTING
 
 - [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when anti-debug checks need to be symbolically bypassed
@@ -20,6 +19,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ### Advanced Reference
 
 Also load [ANGR_COOKBOOK.md](./ANGR_COOKBOOK.md) when you need:
+
 - 15+ ready-to-use angr script patterns for common CTF challenges
 - Hook templates for scanf, printf, malloc, strcmp
 - Symbolic file input, stdin, argv patterns
@@ -28,7 +28,7 @@ Also load [ANGR_COOKBOOK.md](./ANGR_COOKBOOK.md) when you need:
 ### When to use which tool
 
 | Scenario | Best Tool | Why |
-|---|---|---|
+| --- | --- | --- |
 | Pure math / equation system | Z3 | Direct constraint solving, no binary needed |
 | Binary with control flow | angr | Explores paths, manages constraints automatically |
 | Emulate specific code region | Unicorn | Fast, no symbolic overhead, good for unpacking |
@@ -271,7 +271,7 @@ mu.hook_add(UC_HOOK_CODE, hook_code)
 ### 3.3 Use Cases
 
 | Use Case | Approach |
-|---|---|
+| --- | --- |
 | Unpack shellcode | Map shellcode, emulate, dump decoded payload |
 | Decrypt strings | Emulate decryption function with controlled inputs |
 | Brute-force short keys | Loop emulation with different key inputs |
@@ -294,7 +294,7 @@ simgr.explore(
 ### 4.2 Managing Path Explosion
 
 | Strategy | Implementation |
-|---|---|
+| --- | --- |
 | Constrain input space | Add constraints (printable, length limits) |
 | Avoid dead-end paths | Use `avoid=` for known failure addresses |
 | Hook complex functions | Replace with simplified SimProcedure |
@@ -389,7 +389,7 @@ Need to solve a reversing challenge?
 ## 7. COMMON PITFALLS & FIXES
 
 | Problem | Cause | Fix |
-|---|---|---|
+| --- | --- | --- |
 | angr hangs forever | Path explosion in loops | Add `avoid=` for loop-back edges, or hook the loop |
 | Z3 returns `unknown` | Non-linear constraints too complex | Simplify, split into sub-problems, use `set_param("timeout", 5000)` |
 | Unicorn crashes on syscall | Syscall not handled | Hook syscall interrupt, handle or skip |

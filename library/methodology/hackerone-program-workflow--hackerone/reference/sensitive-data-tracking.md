@@ -5,7 +5,7 @@ Track and document all credentials, tokens, API keys, and sensitive data discove
 ## Data Categories
 
 | Category | Types | Default Severity |
-|----------|-------|-----------------|
+| ---------- | ------- | ----------------- |
 | Credentials | Usernames, passwords, hashes, service accounts | CRITICAL |
 | API Keys & Tokens | Bearer tokens, API keys, OAuth tokens, JWTs | HIGH |
 | Private Data | Private keys (RSA/EC/SSH), certificates | CRITICAL |
@@ -48,6 +48,7 @@ Each item in a category array contains: `type`, `location`, `finding_id`, `disco
 ## Detection Patterns
 
 ### Credentials
+
 ```python
 CREDENTIAL_PATTERNS = [
     r"username[:\s]+(['\"]?)(\w+)\1",
@@ -57,6 +58,7 @@ CREDENTIAL_PATTERNS = [
 ```
 
 ### API Keys
+
 ```python
 API_KEY_PATTERNS = [
     r"(sk_live|sk_test)_[A-Za-z0-9]{20,}",
@@ -67,6 +69,7 @@ API_KEY_PATTERNS = [
 ```
 
 ### Private Keys
+
 ```python
 PRIVATE_KEY_PATTERNS = [
     r"-----BEGIN\s+(?:RSA\s+)?PRIVATE KEY-----",
@@ -76,6 +79,7 @@ PRIVATE_KEY_PATTERNS = [
 ```
 
 ### Database Credentials
+
 ```python
 DB_CREDENTIAL_PATTERNS = [
     r"(mongodb|postgres|mysql|mssql)://([^:]+):([^@]+)@",
@@ -84,6 +88,7 @@ DB_CREDENTIAL_PATTERNS = [
 ```
 
 ### PII
+
 ```python
 PII_PATTERNS = {
     "email": r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}",
@@ -96,7 +101,7 @@ PII_PATTERNS = {
 ## Redaction Rules
 
 | Data Type | Redaction Format |
-|-----------|-----------------|
+| ----------- | ----------------- |
 | Passwords | `[REDACTED]` |
 | API keys | `****...last_4_chars` |
 | Tokens | `[REDACTED]` |

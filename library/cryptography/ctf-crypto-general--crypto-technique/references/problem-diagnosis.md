@@ -15,6 +15,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - **Key reuse**: are keys generated once and reused across multiple ciphertexts/signatures?
 
 **Red flags:**
+
 - `random.seed(int(time.time()))` — predictable seed.
 - `random.randint()` for cryptographic operations — use `secrets.randbelow()`.
 - Hardcoded primes or keys in code.
@@ -23,6 +24,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 ### B) Modulus and Exponent Properties
 
 **RSA:**
+
 - Are `p` and `q` distinct primes? Check: `gcd(p, q) == 1`.
 - Is `e` small (3, 5, 17, 65537)? → Potential cube/fifth-root attacks.
 - Is `d` abnormally small? → Wiener's attack territory (d < n^0.25).
@@ -45,6 +47,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - **Salt**: is salt present and random? Or hardcoded?
 
 **Red flags:**
+
 - ECB mode with large plaintext blocks.
 - IV derived from counter, PID, or timestamp.
 - Key stretching with SHA1 or MD5, insufficient rounds.
@@ -58,6 +61,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - **Signature verification**: does it validate length, zero bytes, or use constant-time comparison?
 
 **Red flags:**
+
 - Custom padding schemes.
 - Returning error messages that distinguish "invalid padding" from "valid but garbled."
 - Non-constant-time comparison (`==` in Python instead of `hmac.compare_digest()`).
@@ -70,6 +74,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - **DSA/ECDSA**: is `k` generated with good entropy? Is `k` reused across signatures?
 
 **Red flags:**
+
 - Nonce from `time.time()` or `random.getrandbits()`.
 - Counter always starting from 0 or incrementing globally.
 - No uniqueness check on nonce.
@@ -184,7 +189,7 @@ print(f"Expected for random N-bit: {N} bits")
 Once you've extracted parameters, look for these weakness patterns:
 
 | Weakness | Indicator | Reference Section |
-|----------|-----------|------------------|
+| ---------- | ----------- | ------------------ |
 | **Small RSA exponent** | e ∈ {3, 5, 17} and c < n | rsa-technique.md § 1 |
 | **Wiener attack** | e ≈ n or d < n^0.25 (inferred) | rsa-technique.md § 2 |
 | **Common modulus** | Same n, different e | rsa-technique.md § 3 |
@@ -291,4 +296,3 @@ Once you've diagnosed the weakness and extracted parameters:
 2. Confirm the attack **preconditions** are met.
 3. Load the appropriate **tool skill** from `offensive-tools/cryptography/`.
 4. **Execute the attack** and validate results.
-

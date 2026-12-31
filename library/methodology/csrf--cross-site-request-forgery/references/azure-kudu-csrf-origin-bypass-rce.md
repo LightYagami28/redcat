@@ -11,7 +11,7 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 ## Component 2: Origin Regex Bypass
 
 | Attempt | Result |
-| ---|---|
+| --- | --- |
 | `https://<app>.scm.azurewebsites.net.attacker.com` | Rejected |
 | `https://attacker.<app>.scm.azurewebsites.net` | Rejected |
 | `http://<app>.scm.azurewebsites.net` | Rejected |
@@ -98,7 +98,7 @@ Access: `https://victim.azurewebsites.net/shell.aspx?cmd=whoami`
 ## CSRF Conditions Summary
 
 | Condition | Status |
-|---|---|
+| --- | --- |
 | SameSite=None cookies | Present |
 | CSRF token | Absent |
 | Custom header enforcement | Absent |

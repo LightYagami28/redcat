@@ -42,6 +42,7 @@ print('\n'.join(variants))
 ## Pivot Chain After Finding Accounts
 
 1. **GitHub profile found** → check repos for email leaks, API keys, commit metadata
+
    ```bash
    curl https://api.github.com/users/<username>/events/public | jq '.[].payload.commits[].author'
    ```
@@ -51,6 +52,7 @@ print('\n'.join(variants))
 3. **LinkedIn found** → employer, colleagues, job history → new targets for spear phish
 
 4. **Reddit found** → post history reveals interests, location, personal details
+
    ```bash
    # Reddit comment history
    curl "https://www.reddit.com/user/<username>/comments.json?limit=100" | jq '.data.children[].data | {body:.body, sub:.subreddit}'
@@ -59,6 +61,7 @@ print('\n'.join(variants))
 5. **Steam/gaming found** → real name often in profile, friend lists reveal associates
 
 6. **Gravatar found** → email hash → real email recovery
+
    ```python
    import hashlib
    email = "target@example.com"
@@ -119,7 +122,7 @@ eyewitness --urls johndoe_urls.txt --web
 ## OSINT Username Lookup Websites (Manual)
 
 | Site | Use |
-| ------|-----|
+| ------ | ----- |
 | `whatsmyname.app` | Visual username checker |
 | `namecheckr.com` | Domain + social availability |
 | `namechk.com` | Social media availability |

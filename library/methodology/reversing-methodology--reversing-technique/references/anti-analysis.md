@@ -82,6 +82,7 @@ if (child == 0) {
 ```
 
 **Bypass:** Kill or prevent the watchdog child:
+
 ```bash
 # In GDB: set a fork catchpoint and kill the child
 (gdb) catch fork
@@ -102,6 +103,7 @@ FILE *f = fopen("/proc/self/status", "r");
 ```
 
 **Bypass options:**
+
 ```bash
 # LD_PRELOAD: intercept fopen and return /dev/null for status files
 cat > fake_proc.c << 'EOF'
@@ -139,6 +141,7 @@ if (__rdtsc() - start > THRESHOLD) exit(1);   // Too slow = debugger
 ```
 
 **Bypass:**
+
 ```bash
 # Option A — Frida: freeze clock_gettime
 frida -f ./binary --no-pause -e '
@@ -176,6 +179,7 @@ signal(SIGSEGV, real_logic_handler);
 ```
 
 **Bypass:**
+
 ```bash
 # GDB: pass signals to the program instead of intercepting
 (gdb) handle SIGTRAP nostop pass
@@ -198,6 +202,7 @@ asm volatile("mov $101, %%rax; syscall" : : : "rax");   // ptrace syscall 101
 ```
 
 **Bypass:**
+
 ```bash
 # GDB: catch at syscall level
 (gdb) catch syscall 101
@@ -227,6 +232,7 @@ DWORD HeapFlags = *(DWORD*)(heap + 0x70);  // 0x40000062 when debugged
 ```
 
 **Bypass options:**
+
 ```bash
 # x64dbg with ScyllaHide: automatically patches PEB fields
 # Enable: Options → ScyllaHide → NtGlobalFlag, HeapFlags, BeingDebugged
@@ -257,6 +263,7 @@ if (DebugPort != 0) ExitProcess(0);   // Debugger attached
 TLS (Thread Local Storage) callbacks execute before the debugger reaches the entry point. Used to plant anti-debug checks that fire before `main()`.
 
 **Detection:**
+
 ```bash
 # Check for TLS callbacks in binary
 python3 - << 'EOF'
@@ -481,6 +488,7 @@ real_instruction:
 All basic blocks dispatched via a central state variable in a `while(1) { switch(state) { ... } }` loop. Static decompilation produces unreadable nested conditionals.
 
 **Bypass — runtime state trace:**
+
 ```bash
 # GDB script: break at each state update and log the value
 gdb ./binary << 'EOF'
@@ -498,6 +506,7 @@ EOF
 **Bypass — D-810 (IDA plugin) or GOOMBA (Ghidra):** Pattern-based deobfuscation rewrites the CFF dispatcher back to structured control flow.
 
 **Bypass — Miasm symbolic execution:**
+
 ```python
 from miasm.analysis.binary import Container
 from miasm.analysis.machine import Machine
@@ -515,6 +524,7 @@ mdis = machine.dis_engine(cont.bin_stream, loc_db=loc_db)
 ### 6.4 Mixed Boolean-Arithmetic (MBA) Simplification
 
 MBA replaces simple operations with equivalent but complex bitwise/arithmetic expressions:
+
 ```
 (a + b) → (a ^ b) + 2*(a & b)
 (a XOR b) → (a | b) - (a & b)
@@ -549,7 +559,7 @@ if s.check() == unsat:
 ## Category 7: Comprehensive Bypass Quick Reference
 
 | Check | Best bypass tool | Approach |
-| -------|-----------------|----------|
+| ------- | ----------------- | ---------- |
 | `ptrace(TRACEME)` | pwntools / LD_PRELOAD | Return 0; or NOP the call |
 | `/proc/self/status` TracerPid | LD_PRELOAD fopen | Redirect to `/dev/null` |
 | `rdtsc` / `clock_gettime` timing | Frida / faketime | Freeze timestamp |
@@ -632,6 +642,7 @@ gdb-multiarch ./binary
 ```
 
 **Catch the mode switch:**
+
 ```bash
 # Set a watchpoint on CS register if the debugger supports it
 (gdb) watch $cs
@@ -653,6 +664,7 @@ Ghidra auto-analyzes based on the ELF header (32-bit). The 64-bit region will be
 5. Cross-reference: link the two Ghidra projects via shared data structures
 
 **Extract 64-bit region:**
+
 ```bash
 # After identifying the offset and size of the 64-bit code region
 dd if=binary bs=1 skip=<offset> count=<size> of=code64.bin

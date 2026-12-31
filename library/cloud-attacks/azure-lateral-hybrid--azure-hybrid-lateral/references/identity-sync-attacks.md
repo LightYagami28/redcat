@@ -69,6 +69,7 @@ SharpECUtils.exe
 启用 Password Writeback 后，MSOL 账户被授予 AD 中的密码重置权限。从 Entra ID 侧修改用户密码会自动同步到 AD。
 
 **限制**：`adminCount=1` 的用户（Domain Admins 等特权组成员）不受影响。但以下高权限用户可被攻击：
+
 - 直接分配了高权限的用户
 - `DNSAdmins` 组成员
 - `Group Policy Creator Owners` 组成员
@@ -124,6 +125,7 @@ Set-ADServiceAccount -Identity 'pGMSA_<id>$' -PrincipalsAllowedToRetrieveManaged
 ### AD→Entra ID 穿越
 
 用户同步到 Entra ID 后，修改 AD 密码会在几分钟内同步到云端：
+
 - 修改已同步用户的密码 → 等待同步 → 使用新密码登录 Entra ID
 - 创建新 AD 用户 → 等待同步 → 使用该用户登录 Entra ID
 - 通过 gMSA 执行 DCSync → 破解用户密码 → 登录 Entra ID
@@ -176,6 +178,7 @@ Remove-AADIntPTASpy
 ```
 
 **后门效果**：
+
 - 所有通过 PTA 认证的密码以明文形式记录到文件
 - 所有密码验证均返回成功（类似 Skeleton Key 攻击）
 - 服务重启后后门失效，需重新安装
@@ -212,6 +215,7 @@ Federation 使用 AD FS（Active Directory Federation Services）作为身份提
 类似于 Golden Ticket 攻击——掌握签名密钥后可伪造任意用户的认证令牌。
 
 **前置条件**：
+
 - Token Signing 私钥（必须）
 - IdP 公钥证书（必须）
 - IdP 名称（必须）
@@ -219,6 +223,7 @@ Federation 使用 AD FS（Active Directory Federation Services）作为身份提
 - 角色名称（如适用）
 
 **攻击优势**：
+
 - 可远程创建，不需要域内访问
 - 即使启用 MFA 也有效
 - Token Signing 私钥不自动轮换
@@ -303,6 +308,7 @@ Azure Arc 使用 GPO 将域内服务器接入 Azure。部署工具包包含 `Dep
 ### 攻击路径
 
 **前置条件**：
+
 1. 已渗透内网
 2. 可创建或控制 AD 机器账户
 3. 发现包含 `AzureArcDeploy` 目录的网络共享

@@ -12,11 +12,12 @@ description: Parallelize work via background/foreground agents, built-in types, 
 ## CRITICAL ROUTING — Two COMPLETELY Different Systems
 
 | {PRINCIPAL.NAME} Says | System | Tool | What Happens |
-|-------------|--------|------|-------------|
+| ------------- | -------- | ------ | ------------- |
 | "**custom agents**", "spin up agents", "launch agents" | **Agents Skill** (ComposeAgent) | `Task(subagent_type="general-purpose", prompt=<ComposeAgent output>)` | Unique personalities, voices, colors via trait composition |
 | "**create an agent team**", "**agent team**", "**swarm**" | **Claude Code Teams** | `TeamCreate` → `TaskCreate` → `SendMessage` | Persistent team with shared task list, message coordination, multi-turn collaboration |
 
 **NOT same:**
+
 - **Custom agents** = one-shot parallel workers with unique identities, launched via `Task()`, no shared state
 - **Agent teams** = persistent coordinated teams with shared task lists, messaging, multi-turn collaboration via `TeamCreate`
 
@@ -36,7 +37,7 @@ description: Parallelize work via background/foreground agents, built-in types, 
 Use `Task(subagent_type="AgentType")` with these specialized agents:
 
 | Agent Type | Specialization | When to Use |
-|-----------|---------------|-------------|
+| ----------- | --------------- | ------------- |
 | `Engineer` | TDD implementation, code changes | Code-heavy tasks needing tests |
 | `Architect` | System design, structure decisions | Architecture planning, design specs |
 | `Algorithm` | ISC optimization, criteria work | ISC-specialized verification |
@@ -111,6 +112,7 @@ Task(subagent_type="general-purpose", prompt=<ComposeAgent JSON .prompt field>)
 ```
 
 **COMPLETELY DIFFERENT system from custom agents:**
+
 - **Custom agents** (Agents skill) = fire-and-forget parallel workers, no shared state
 - **Agent teams** (TeamCreate) = persistent coordinated teams with shared task lists, messaging, multi-turn
 
@@ -133,7 +135,7 @@ For N identical operations (e.g., updating 10 files with same pattern):
 ## Effort-Level Scaling
 
 | Effort | Delegation Strategy |
-|--------|-------------------|
+| -------- | ------------------- |
 | Instant/Fast | No delegation — direct tools only |
 | Standard | 1-2 foreground agents max for discrete subtasks |
 | Extended | 2-4 agents, background agents for research |
@@ -146,6 +148,7 @@ For N identical operations (e.g., updating 10 files with same pattern):
 Not all delegation needs full agent. Match delegation weight to task complexity:
 
 ### Lightweight Delegation
+
 **For:** One-shot extraction, classification, summarization, simple Q&A against provided content.
 
 ```
@@ -158,6 +161,7 @@ Task(subagent_type="general-purpose", model="haiku", max_turns=3, prompt="...")
 - Examples: "Classify this text as X/Y/Z", "Extract 5 key points from this", "Summarize this in 2 sentences"
 
 ### Full Delegation
+
 **For:** Multi-step reasoning, tasks needing tool use (file reads, searches, web), tasks needing own iteration loop.
 
 ```
@@ -174,7 +178,7 @@ Task(subagent_type="general-purpose", prompt="...")  # or specialized agent type
 **Ask:** "Can this be answered in one LLM call with no tool use?" → Lightweight. Else → Full.
 
 | Signal | Tier |
-|--------|------|
+| -------- | ------ |
 | Input fits in prompt, output is extraction/classification | Lightweight |
 | Needs file reads, search, browse | Full |
 | Needs iteration or self-correction | Full |

@@ -38,6 +38,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 **[essential-skills-cheat-sheet.md](./essential-skills-cheat-sheet.md)**
 
 **Contents:**
+
 - Core techniques (targeted scanning, scan selected insertion point)
 - Encoding techniques (URL, HTML, XML, Unicode, SQL, Base64)
 - Burp Suite commands (Scanner, Collaborator, Repeater, Decoder)
@@ -75,7 +76,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ## Documentation Summary
 
 | File | Purpose | Best For |
-| ------|---------|----------|
+| ------ | --------- | ---------- |
 | **Quick Start** | Speed-run reference | Assessments, time-constrained testing |
 | **Cheat Sheet** | Quick lookups | During testing, payload reference |
 | **Resources** | External links | Further learning, career development |
@@ -124,7 +125,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ### Which Document Should I Use?
 
 | Need | Document | Section |
-| ------|----------|---------|
+| ------ | ---------- | --------- |
 | URL encoding reference | Cheat Sheet | Encoding Techniques → URL Encoding |
 | XML encoding for SQL bypass | Cheat Sheet | Encoding Techniques → XML Encoding |
 | Burp Collaborator commands | Cheat Sheet | Burp Suite Commands → Collaborator |

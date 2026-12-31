@@ -54,7 +54,7 @@ tr '\0' '\n' </proc/<PID>/environ | sort -u
 ### 1.4 常用变量
 
 | 变量 | 说明 |
-|------|------|
+| ------ | ------ |
 | **DISPLAY** | X使用的显示，通常为`:0.0` |
 | **EDITOR** | 用户首选的文本编辑器 |
 | **HISTFILESIZE** | 历史文件中最大行数 |
@@ -120,6 +120,7 @@ export XDG_CONFIG_HOME=/dev/shm/fakehome/.config
 #### 1.5.5 LD_PRELOAD、LD_LIBRARY_PATH和LD_AUDIT
 
 影响动态链接器的行为：
+
 - `LD_PRELOAD`：强制首先加载额外的共享对象
 - `LD_LIBRARY_PATH`：前置库搜索目录
 - `LD_AUDIT`：加载审计器库以观察库加载
@@ -158,6 +159,7 @@ PYTHONPATH=/tmp/pylib python3 -c 'import htmod'
 ```bash
 PERL5LIB=/tmp/perllib PERL5OPT=-MHT perl -e 'print "target\n"'
 ```
+
 其他类似运行时变量：`RUBYOPT`、`NODE_OPTIONS`等。
 
 ---
@@ -348,6 +350,7 @@ find / -perm -o+w -type d 2>/dev/null
 权限提升通常涉及从较低权限转到较高权限。在渗透测试中，您可能获得了一个低权限 shell，想要获得管理权限。
 
 在 Linux 上有多种提升权限的方式，包括：
+
 - 内核漏洞利用
 - 使用 SUID 二进制文件
 - 利用 Sudo 权限
@@ -361,7 +364,7 @@ find / -perm -o+w -type d 2>/dev/null
 #### 4.2.1 综合枚举工具
 
 | 工具名称 | 功能描述 | 使用方法 |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | **LinPEAS** | Linux 权限提升建议套件，可枚举几乎所有可提权项，甚至可通过su暴力破解本地密码 | `curl -L https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh \| sh` |
 | **LinEnum** | 综合枚举脚本，扫描系统配置、权限、服务等 | `./LinEnum.sh -r results.txt -e /tmp/ -t` |
 | **linux-smart-enumeration** | 智能枚举工具，根据优先级分类显示结果 | 直接运行主脚本 |
@@ -370,7 +373,7 @@ find / -perm -o+w -type d 2>/dev/null
 #### 4.2.2 专项检测工具
 
 | 工具名称 | 功能描述 | 使用方法 |
-|---------|---------|---------|
+| --------- | --------- | --------- |
 | **Linux Exploit Suggester** | 内核漏洞利用建议，根据内核版本匹配已知漏洞 | `wget https://raw.githubusercontent.com/mzet-/linux-exploit-suggester/master/linux-exploit-suggester.sh -O les.sh && chmod +x les.sh && ./les.sh` |
 | **pspy** | 进程监控，识别频繁执行的易受攻击进程 | `./pspy64 -pf -i 1000` |
 | **lynis** | 系统安全审计，检测潜在安全问题 | `lynis audit system` 或 `lynis -check-all` |
@@ -410,6 +413,7 @@ sudo -l                     # 当前用户可以以root身份执行操作
 ```
 
 超级用户账户查找：
+
 ```bash
 grep -v -E "^#" /etc/passwd | awk -F: '$3 == 0 { print $1}'
 ```
@@ -417,6 +421,7 @@ grep -v -E "^#" /etc/passwd | awk -F: '$3 == 0 { print $1}'
 #### 4.3.3 网络环境信息
 
 **网卡与路由：**
+
 ```bash
 ifconfig 或 ip addr         # 查看网卡
 route -n                    # 查看路由表
@@ -425,6 +430,7 @@ cat /etc/sysconfig/network  # 查看网络信息
 ```
 
 **防火墙与通信：**
+
 ```bash
 iptables -L                 # 查看防火墙设置
 netstat -tupln              # 查看所有正在监听的端口
@@ -435,6 +441,7 @@ lsof -i :80
 ```
 
 **DNS与配置：**
+
 ```bash
 cat /etc/resolv.conf
 cat /etc/sysconfig/network
@@ -454,6 +461,7 @@ cat /etc/shells             # 显示可用的shell
 ```
 
 环境变量中敏感信息排查：
+
 ```bash
 (env || set) 2>/dev/null
 ```
@@ -461,6 +469,7 @@ cat /etc/shells             # 显示可用的shell
 #### 4.3.5 敏感文件与凭据
 
 **密码与密钥：**
+
 ```bash
 grep -r "password" /etc/ 2>/dev/null
 cat ~/.bash_history
@@ -469,6 +478,7 @@ find / -name "authorized_keys" 2>/dev/null
 ```
 
 **用户相关文件：**
+
 ```bash
 cat ~/.bashrc
 cat ~/.profile
@@ -477,6 +487,7 @@ cat /var/spool/mail/root
 ```
 
 **SSH密钥信息：**
+
 ```bash
 cat ~/.ssh/authorized_keys
 cat ~/.ssh/identity.pub
@@ -498,6 +509,7 @@ cat /etc/ssh/ssh_host_key
 #### 4.3.6 文件系统分析
 
 **可写文件与目录：**
+
 ```bash
 find / -writable -type d 2>/dev/null              # world-writeable folders
 find / -perm -222 -type d 2>/dev/null             # world-writeable folders
@@ -507,6 +519,7 @@ find / \( -perm -o w -perm -o x \) -type d 2>/dev/null   # world-writeable & exe
 ```
 
 **/etc配置文件可写性：**
+
 ```bash
 ls -aRl /etc/ | awk '$1 ~ /^.*w.*/' 2>/dev/null     # Anyone
 ls -aRl /etc/ | awk '$1 ~ /^..w/' 2>/dev/null       # Owner
@@ -517,6 +530,7 @@ find /etc/ -readable -type f -maxdepth 1 2>/dev/null
 ```
 
 **无属主文件：**
+
 ```bash
 find / -xdev -type d \( -perm -0002 -a ! -perm -1000 \) -print   # world-writeable files
 find /dir -xdev \( -nouser -o -nogroup \) -print                  # Noowner files
@@ -525,6 +539,7 @@ find /dir -xdev \( -nouser -o -nogroup \) -print                  # Noowner file
 #### 4.3.7 进程与服务信息
 
 **进程查看：**
+
 ```bash
 ps -ef                      # 查看所有进程
 top                         # 实时显示进程状态
@@ -533,6 +548,7 @@ cat /etc/services           # 查看服务
 ```
 
 **已安装应用程序：**
+
 ```bash
 ls -alh /usr/bin/
 ls -alh /sbin
@@ -543,6 +559,7 @@ ls -alh /var/cache/yum/
 ```
 
 **服务配置：**
+
 ```bash
 cat /etc/syslog.conf
 cat /etc/chttp.conf
@@ -556,6 +573,7 @@ cat /opt/lampp/etc/httpd.conf
 ```
 
 **定时任务：**
+
 ```bash
 crontab -l
 ls -alh /var/spool/cron

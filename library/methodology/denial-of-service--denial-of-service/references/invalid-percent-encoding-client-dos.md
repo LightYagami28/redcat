@@ -39,7 +39,7 @@ Root cause chain:
 **Cross-platform inconsistency:**
 
 | Client type | Behavior with `http://%zz@host/` |
-|---|---|
+| --- | --- |
 | Mobile (sender) | Strips auth prefix; URL sends without issue |
 | Desktop/web (victim) | Preserves and decodes auth prefix; `decodeURIComponent('%zz')` throws |
 
@@ -72,6 +72,7 @@ Content-Type: application/json
 ```
 
 **Observable crash:**
+
 - Desktop client window goes blank or freezes on loading channel
 - Browser console shows uncaught `URIError: URI malformed`
 - Refreshing reproduces crash every time
@@ -127,6 +128,7 @@ Content-Type: application/json
 ```
 
 **Observable failure:**
+
 - Timeline/feed stops loading new content
 - Console shows uncaught error from routing or URL parsing module
 - Affects all followers, not poster

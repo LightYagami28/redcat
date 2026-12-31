@@ -15,10 +15,12 @@ Methodology for lattice-based attacks, LLL reduction, Coppersmith's method, and 
 - A correction term caused by modular wraparound (truncated LCG)
 
 **SVP vs CVP — the key decision:**
+
 - **SVP** (Shortest Vector Problem): "find an unusually short non-zero lattice vector." Use LLL/BKZ with an embedding matrix. Choose when you only know a relation must be short.
 - **CVP** (Closest Vector Problem): "find the lattice vector closest to a known target." Use Babai nearest-plane after LLL/BKZ reduction. Choose when you already have a target vector and want the nearest valid lattice point.
 
 Use lattices when:
+
 1. You have partial information (high/low bits known) about a secret.
 2. Problem reduces to solving a system of linear equations modulo a number.
 3. PRNG state is biased or truncated.
@@ -72,6 +74,7 @@ B_reduced = B.LLL()
 ```
 
 **Sage's LLL Interface:**
+
 ```python
 # Simplest usage
 B = matrix(ZZ, [...])
@@ -91,6 +94,7 @@ B_reduced = B.LLL(delta=0.99, eta=0.501)
 ### 1.2 Coppersmith's Method
 
 **Preconditions:**
+
 - You have a polynomial `f(x) ≡ 0 (mod N)` with small unknown `x`.
 - Example: recover unknown bits of RSA private key `d`.
 
@@ -150,6 +154,7 @@ f = e*x - 1 - y*(n - 1)  # y ≈ (p+q)/2, x ≈ low bits of d
 ### 1.3 Multivariate Coppersmith via Sylvester Determinant
 
 **Preconditions:**
+
 - You have two polynomials `f(x, y)` and `g(x, y)` that share a common root.
 - Example: two related RSA error terms `(e1, e2)` satisfy `f(e1, e2) ≡ 0 (mod N)`.
 - Unknowns are small relative to modulus.
@@ -199,6 +204,7 @@ else:
 ```
 
 **Sylvester Matrix:**
+
 ```python
 # For explicit control over resultant construction
 from sage.all import *
@@ -216,6 +222,7 @@ print(f"Resultant polynomial: {res}")
 ```
 
 **When to suspect:**
+
 - You have two separate equations relating truncated or erroneous values.
 - You know bounds on errors/unknowns but they are too large for univariate Coppersmith alone.
 - Problem structure produces two polynomials with shared variable.
@@ -230,6 +237,7 @@ print(f"Resultant polynomial: {res}")
 Given samples `(a_i, b_i)` where `b_i ≈ <a_i, s> (mod q)` with small error, recover secret `s`.
 
 **Recognizing LWE in cryptography:**
+
 - Ring-LWE: used in lattice-based encryption (Kyber, NewHope).
 - Module-LWE: generalization.
 - NTRU: similar structure.
@@ -286,6 +294,7 @@ print(f"Error/residual: {residual}")
 ```
 
 **Rule of thumb:**
+
 - After BKZ(block_size=25), Babai succeeds for LWE errors up to ~q/10.
 - If Babai fails, increase BKZ block size (slow) or collect more samples.
 
@@ -300,6 +309,7 @@ print(f"Error/residual: {residual}")
 Each signature gives: `a_i * x + b_i ≡ e_i (mod q)` where `e_i` is small (the leaked correction).
 
 **When to use:**
+
 - ECDSA with leaked high/low bits of nonce `k_i`.
 - Any signing scheme where each `k_i = known_i * 2^t + hidden_i` and `hidden_i` is small.
 - LCG-like recurrences where partial state is observable.
@@ -354,6 +364,7 @@ for row in R[:5]:
 ```
 
 **What to do next:**
+
 1. Collect ≥8 signatures with partial nonce leakage.
 2. Build the lattice.
 3. Run LLL.
@@ -412,6 +423,7 @@ for row in B_red[:5]:
 ```
 
 **For ternary or sparse secrets:**
+
 ```python
 # Scale column for each secret coordinate by sigma (expected std dev)
 # or use BKZ(block_size=30) instead of LLL for harder instances
@@ -419,6 +431,7 @@ B_red = B.BKZ(block_size=30)
 ```
 
 **When to suspect:**
+
 - Source, configuration, or problem description says "error is small", "noise-free" LWE, or provides a matrix with biased observations.
 - Equation system mod `q` with small additive errors.
 
@@ -429,6 +442,7 @@ B_red = B.BKZ(block_size=30)
 ### 3.1 Truncated LCG Recovery
 
 **Preconditions:**
+
 - LCG: `x_{i+1} = (a*x_i + c) mod m`.
 - You see truncated outputs: only high bits of each state.
 - Example: `rand()` in C returns top 16 bits of internal state.
@@ -464,6 +478,7 @@ Use lattice to model the unknowns (hidden bits) as variables. Reduce to find the
 When the problem doesn't fit standard templates, manually construct the lattice.
 
 **Steps:**
+
 1. Identify unknowns (what you want to recover).
 2. Identify equations (constraints from known data).
 3. Augment with bounds (bit lengths, modular reductions).
@@ -472,6 +487,7 @@ When the problem doesn't fit standard templates, manually construct the lattice.
 6. Extract short vectors and solve.
 
 **Example: Recover two unknowns `x` and `y` from:**
+
 ```
 x + y ≡ a (mod N)
 x * y ≡ b (mod N)
@@ -479,6 +495,7 @@ x, y < B
 ```
 
 Construct lattice:
+
 ```python
 # Let x, y be the unknowns
 # Constraint 1: x + y - a ≡ 0 (mod N)
@@ -540,6 +557,7 @@ for row in B_reduced[:5]:
 ```
 
 **Identity + augment pattern (Verilicious-style partial key recovery):**
+
 ```python
 from sage.all import *
 
@@ -570,6 +588,7 @@ print(f"Candidate secret: {secret}")
 ```
 
 **When to suspect:**
+
 - You have multiple independent linear observations about a single secret.
 - Direct linear algebra (mod N) does not uniquely solve (too many unknowns).
 - Secret is bounded: `|secret| < 2^k` for known `k`.
@@ -583,6 +602,7 @@ This category covers problems where the state space is a finite extension field 
 ### 5.1 Modeling Bitwise Operations as GF(2^N) Polynomials
 
 **When this applies:**
+
 - Custom cipher with XOR, bit-rotation, or shift.
 - State update is a sequence of XOR/rotation steps.
 - You need to algebraically invert the state update to recover the key or initial state from observed output.
@@ -668,11 +688,13 @@ print(f"Recovered state: {int(state):#x}")
 ```
 
 **When to suspect:**
+
 - Cipher source code shows XOR and rotation as primary operations.
 - State is represented as a fixed-width integer (128-bit, 64-bit, etc.).
 - Protocol runs multiple rounds; each round's output is observable or known.
 
 **When not to use:**
+
 - Operations involve multiplication by secret-dependent values over integers → not linear over GF(2).
 - Cipher is AES or another S-box-based cipher → GF field model does not simplify S-boxes.
 
@@ -739,6 +761,7 @@ if plaintext_bits:
 ```
 
 **When to suspect:**
+
 - The scheme presents a "knapsack" or "subset sum" structure.
 - Public key is a list of integers and ciphertext is their linear combination over {0,1}.
 - Merkle-Hellman or related broken knapsack scheme.
@@ -774,8 +797,7 @@ Triage: fingerprint the library and version (liboqs, pq-crystals reference, mlke
 ## References and Tools
 
 - **Sage**: `LLL()`, `small_roots()`, `BKZ()`, `resultant()`, `GF(2^N)`, `PolynomialRing(GF(2))`.
-- **fplll / fpylll**: https://github.com/fplll/fplll — external lattice reduction library.
+- **fplll / fpylll**: <https://github.com/fplll/fplll> — external lattice reduction library.
 - **Coppersmith implementations**: `github.com/defund/coppersmith`, `github.com/jvdsn/crypto-attacks`.
 
 Load `offensive-tools/cryptography/sagemath/` for operational scripts and pattern reference.
-

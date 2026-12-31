@@ -149,7 +149,7 @@ Pin a subset of relays — for instance, only residential-ASN relays in a target
 ## Troubleshooting
 
 | Symptom | Probe | Likely fix |
-|---|---|---|
+| --- | --- | --- |
 | `mullvad: command not found` | `which mullvad` | Install: `https://mullvad.net/en/download/vpn/linux` |
 | `daemon unreachable` | `systemctl status mullvad-daemon` | `sudo systemctl restart mullvad-daemon` |
 | `account inactive` | `mullvad account get` | Top up at `mullvad.net` or `mullvad account login <number>` |

@@ -106,7 +106,7 @@ Api-Key: NRAK-XXXXXXXXXXXX
 ## Applicable Services
 
 | Service | CSP Domain Pattern | Ingestion Endpoint | Data Retrieval |
-|---------|-------------------|-------------------|----------------|
+| --------- | ------------------- | ------------------- | ---------------- |
 | New Relic | `bam.nr-data.net`, `bam.eu01.nr-data.net` | `/v1/accounts/{id}/events` | NRQL `NrIntegrationError` query |
 | Sentry | `*.ingest.sentry.io` | `/api/{project_id}/envelope/` | Sentry Issues API |
 | Datadog | `browser-intake-datadoghq.com` | `/api/v2/rum` or `/api/v2/logs` | Datadog Log Explorer API |

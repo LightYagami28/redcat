@@ -72,7 +72,7 @@ Evaluate plugins critically: a context-compression *proxy* that normalizes model
 ### Experimental flags (env vars, preview — behavior may shift)
 
 | Flag | Effect |
-| ---|---|
+| --- | --- |
 | `OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS` | Native background subagent tasks (send a running subagent to the background). |
 | `OPENCODE_EXPERIMENTAL_SCOUT` | Enable the built-in `scout` subagent. |
 | `OPENCODE_EXPERIMENTAL_PARALLEL` | Parallel web-search execution. |

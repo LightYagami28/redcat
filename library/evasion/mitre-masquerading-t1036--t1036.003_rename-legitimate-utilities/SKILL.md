@@ -93,7 +93,7 @@ copy %SystemRoot%\System32\cmd.exe %SystemRoot%\Temp\lsass.exe
 %SystemRoot%\Temp\lsass.exe /B
 ```
 
-### Atomic Test 2: Masquerading as FreeBSD or Linux crond process.
+### Atomic Test 2: Masquerading as FreeBSD or Linux crond process
 
 Copies sh process, renames it as crond, and executes it to masquerade as the cron daemon.
 

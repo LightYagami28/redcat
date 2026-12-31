@@ -23,6 +23,7 @@ scripts/
 ```
 
 Each script:
+
 - Accepts `<DC_IP> <DOMAIN> <OUT> [USERNAME] [PASSWORD_OR_HASH] [--phase=N]` as args
 - Uses checkpoints (`.phase_X.done`) — re-run safely without repeating completed phases
 - Emits a JSON summary via `---AD_SUMMARY_JSON---` markers for Claude to parse
@@ -59,6 +60,7 @@ mkdir -p "$OUT"/{enum,hashes,bloodhound}
 ```
 
 Create progress tasks with TaskCreate:
+
 ```
 "PHASE 1 — Host Discovery & Service Scan"
 "PHASE 2 — Unauthenticated Enumeration (null sessions, LDAP, kerbrute)"
@@ -73,6 +75,7 @@ Mark each task `in_progress` when starting, `completed` when done.
 ## Tool Priority
 
 ### 1. CLI — always first
+
 ```
 nmap / rustscan          — host and port discovery
 enum4linux-ng            — SMB/LDAP null session enumeration (preferred over enum4linux)
@@ -88,6 +91,7 @@ impacket-GetUserSPNs     — identify Kerberoastable SPNs
 ```
 
 ### 2. MCPs (when available)
+
 ```
 mcp__hexstrike-ai__*     — nmap_scan, enum4linux_ng_advanced, netexec_scan, rpcclient_enumeration, nbtscan_netbios
 mcp__Notion__*           — publish final recon report
@@ -122,6 +126,7 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=1
 ```
 
 **What it runs:**
+
 - `ping -c 1 $DC_IP` — connectivity check
 - nmap ping sweep of `/24` around DC_IP (finds other DCs, servers, workstations)
 - nmap service scan of DC_IP on AD-critical ports: `53, 88, 135, 139, 389, 445, 464, 593, 636, 1433, 3268, 3269, 3389, 5985, 5986, 9389`
@@ -130,7 +135,7 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=1
 Read JSON summary. Flag key ports and note potential attack paths:
 
 | Port | Service | Attack implication |
-|------|---------|-------------------|
+| ------ | --------- | ------------------- |
 | 88 | Kerberos | AS-REP Roasting, Kerberoasting |
 | 389/636 | LDAP/LDAPS | enumeration, BloodHound |
 | 445 | SMB | null sessions, pass-the-hash, relay |
@@ -158,11 +163,13 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=2
 - Extract usernames → `$OUT/enum/users_rpcclient.txt`
 
 ### LDAP anonymous bind
+
 - `ldapsearch -x -H ldap://$DC_IP -b "" -s base namingContexts`
 - Identify base DN, available naming contexts
 - Output: `$OUT/enum/ldap_anon.txt`
 
 ### Kerbrute user enumeration
+
 - Searches common SecLists userlist paths automatically
 - `kerbrute userenum -d $DOMAIN --dc $DC_IP <userlist>`
 - Extracts valid usernames → `$OUT/enum/users.txt`
@@ -187,23 +194,28 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" "$USERNAME" "$NTLM_HASH" --
 **What it runs:**
 
 ### Credential validation
+
 - crackmapexec/netexec: `smb $DC_IP -u $USERNAME -p $PASSWORD`
 - Confirms creds are valid before proceeding
 
 ### Full LDAP data collection
+
 - `ldapdomaindump` — dumps all users, groups, computers, GPOs, trusts to `$OUT/enum/ldap/`
 - Key files: `domain_users.html`, `domain_groups.html`, `domain_computers.html`, `domain_trusts.html`
 
 ### BloodHound data collection
+
 - `bloodhound-python -d $DOMAIN -u $USERNAME -p $PASSWORD -dc $DC_IP -c All --zip`
 - Output: `$OUT/bloodhound/*.zip` — import into BloodHound GUI for attack path analysis
 - If bloodhound-python not available → suggest SharpHound.exe on Windows target
 
 ### Attack candidate identification
+
 - `impacket-GetNPUsers` — accounts with `UF_DONT_REQUIRE_PREAUTH` (AS-REP roastable) → `$OUT/hashes/asrep_hashes.txt`
 - `impacket-GetUserSPNs` — accounts with SPNs (Kerberoastable) → `$OUT/hashes/kerberoast_hashes.txt`
 
 Read JSON summary. Flag:
+
 - Number of AS-REP roastable accounts (exploitable without knowing any password)
 - Number of Kerberoastable SPNs
 - BloodHound zip ready for import
@@ -264,11 +276,13 @@ scrot "$OUT/evidence/recon_$(date +%Y%m%d_%H%M%S)_$DESCRIPTION.png"
 ```
 
 **What to capture per phase:**
+
 - **Phase 1 (Host Discovery)**: nmap output with open ports on DC + live host list
 - **Phase 2 (Unauth Enum)**: enum4linux-ng output (shares, users, password policy) + rpcclient user list
 - **Phase 2auth (Auth Enum)**: ldapdomaindump — open HTML in browser and screenshot `domain_users.html` + `domain_computers.html`; BloodHound — capture "Shortest Paths to Domain Admins" graph before closing the GUI
 
 **BloodHound GUI:**
+
 ```
 1. Import $OUT/bloodhound/*.zip
 2. Click "Shortest Paths to Domain Admins"
@@ -276,6 +290,7 @@ scrot "$OUT/evidence/recon_$(date +%Y%m%d_%H%M%S)_$DESCRIPTION.png"
 ```
 
 **Submit to Notion:**
+
 ```
 mcp__Notion__notion-create-pages  — create AD recon page with attack surface
 mcp__Notion__notion-update-page   — attach nmap output, user list, BloodHound screenshot
@@ -286,10 +301,12 @@ mcp__Notion__notion-update-page   — attach nmap output, user list, BloodHound 
 ## MCP Integration (when available)
 
 ### hexstrike-ai / Kali MCP (`mcp__hexstrike-ai__*`)
+
 Use for: `nmap_scan`, `nmap_advanced_scan`, `enum4linux_ng_advanced`, `netexec_scan`,
 `rpcclient_enumeration`, `nbtscan_netbios`, `smbmap_scan`.
 
 ### Notion (`mcp__Notion__*`)
+
 Publish recon report. Create a subpage for exploitation candidates.
 
 ---
@@ -297,7 +314,7 @@ Publish recon report. Create a subpage for exploitation candidates.
 ## Execution Modes
 
 | Mode | When to use | What runs |
-|------|-------------|-----------|
+| ------ | ------------- | ----------- |
 | `--quick` | Fast initial footprint | Phase 1 + Phase 2 (unauthenticated only) |
 | `--full` | Full recon | Phases 1 + 2 + 2auth |
 | `--unauth` | No credentials — OSINT only | Phases 1 + 2 only |

@@ -4,14 +4,12 @@
 
 ### CISA SSVC Framework
 
-
 - **Source**: Cybersecurity and Infrastructure Security Agency (CISA)
 - **URL**: <https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc>
 - **Version**: SSVC v2.0 (2022 revision by CISA with SEI)
 - **Purpose**: Provides a decision-tree methodology for vulnerability prioritization based on five decision points specific to the stakeholder's context
 
 ### CERT/CC SSVC Original Research
-
 
 - **Source**: Carnegie Mellon University Software Engineering Institute
 - **URL**: <https://certcc.github.io/SSVC/>
@@ -21,7 +19,6 @@
 
 ### CVSS v3.1 and v4.0
 
-
 - **Source**: Forum of Incident Response and Security Teams (FIRST)
 - **URL**: <https://www.first.org/cvss/>
 - **CVSS v3.1 Specification**: <https://www.first.org/cvss/v3.1/specification-document>
@@ -29,7 +26,6 @@
 - **Relevance**: SSVC complements CVSS by adding contextual decision points beyond base score severity
 
 ### EPSS - Exploit Prediction Scoring System
-
 
 - **Source**: FIRST EPSS Special Interest Group
 - **URL**: <https://www.first.org/epss/>
@@ -41,20 +37,17 @@
 
 ### CISA Binding Operational Directive 22-01
 
-
 - **Title**: Reducing the Significant Risk of Known Exploited Vulnerabilities
 - **URL**: <https://www.cisa.gov/binding-operational-directive-22-01>
 - **Relevance**: Mandates federal agencies to remediate KEV-listed vulnerabilities within specified timeframes; SSVC aligns remediation priorities with BOD 22-01 requirements
 
 ### NIST SP 800-40 Rev 4
 
-
 - **Title**: Guide to Enterprise Patch Management Planning
 - **URL**: <https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final>
 - **Relevance**: Provides organizational context for patch management decisions that SSVC informs
 
 ### NIST Cybersecurity Framework (CSF) 2.0
-
 
 - **Function**: IDENTIFY (ID.RA - Risk Assessment)
 - **URL**: <https://www.nist.gov/cyberframework>

@@ -7,7 +7,7 @@ description: Subfinder passive subdomain enumeration syntax, source controls, an
 
 Official docs:
 
-- https://docs.projectdiscovery.io/opensource/subfinder/usage
+- <https://docs.projectdiscovery.io/opensource/subfinder/usage>
 - <https://docs.projectdiscovery.io/opensource/subfinder/running>
 - <https://github.com/projectdiscovery/subfinder>
 

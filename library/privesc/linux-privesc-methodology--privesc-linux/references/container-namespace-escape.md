@@ -187,6 +187,7 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 ```
 
 **auditd (host/node):**
+
 ```
 -a always,exit -F arch=b64 -S unshare -F a0&0x10000000 -k userns_create
 -w /var/run/docker.sock -p wa -k docker_sock
@@ -220,9 +221,9 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 
 ## References
 
-- Snyk, **Leaky Vessels (CVE-2024-21626 et al.)** — https://labs.snyk.io/resources/leaky-vessels-docker-runc-container-breakout-vulnerabilities/
-- Wiz, Leaky Vessels analysis — https://www.wiz.io/blog/leaky-vessels-container-escape-vulnerabilities
-- NVD CVE-2024-21626 — https://nvd.nist.gov/vuln/detail/cve-2024-21626
-- strikoder, runc 1.1.11 escape PoC — https://github.com/strikoder/cve-2024-21626-runc-1.1.11-escape
-- HackTricks, *Docker / Kubernetes breakout* — https://book.hacktricks.xyz/linux-hardening/privilege-escalation/docker-security
-- Falco rules — https://github.com/falcosecurity/rules
+- Snyk, **Leaky Vessels (CVE-2024-21626 et al.)** — <https://labs.snyk.io/resources/leaky-vessels-docker-runc-container-breakout-vulnerabilities/>
+- Wiz, Leaky Vessels analysis — <https://www.wiz.io/blog/leaky-vessels-container-escape-vulnerabilities>
+- NVD CVE-2024-21626 — <https://nvd.nist.gov/vuln/detail/cve-2024-21626>
+- strikoder, runc 1.1.11 escape PoC — <https://github.com/strikoder/cve-2024-21626-runc-1.1.11-escape>
+- HackTricks, *Docker / Kubernetes breakout* — <https://book.hacktricks.xyz/linux-hardening/privilege-escalation/docker-security>
+- Falco rules — <https://github.com/falcosecurity/rules>

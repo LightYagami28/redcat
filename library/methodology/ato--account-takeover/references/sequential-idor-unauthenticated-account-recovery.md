@@ -23,10 +23,9 @@ Locked-account checkpoint pages accessible w/o auth. Sequential numeric ID in UR
 - Captcha only (~0.1%) — no security impact
 - Verify via existing email/SMS (~0.2%) — not exploitable
 - **Update email then verify (~0.17%) — exploitable**: allows new email without prior identity verification
- - **Update phone then verify (~3.88%) — exploitable**: allows new phone; may disclose existing number
+- **Update phone then verify (~3.88%) — exploitable**: allows new phone; may disclose existing number
 
-
-5. **Submit attacker-controlled contact.** POST new email/phone. No auth or CSRF required.
+1. **Submit attacker-controlled contact.** POST new email/phone. No auth or CSRF required.
 2. **Complete password reset.** Use standard reset flow with newly registered attacker contact.
 
 ## Example Requests and Responses

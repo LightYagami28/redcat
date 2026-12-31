@@ -7,7 +7,6 @@ description: Generate ONE strong password and apply it to each referenced file (
 
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
-
 Mint a single strong password and password-protect every referenced file with it, "accordingly" per file type. Deterministic, non-destructive (originals are never touched), AES-256 or nothing.
 
 ## Run it
@@ -26,7 +25,7 @@ python3 tools/protect_with_password.py FILE [FILE ...] \
 ## How each type is protected
 
 | File | Protection | Result |
-|------|-----------|--------|
+| ------ | ----------- | -------- |
 | `.pdf` | Native AES-256 (qpdf → pypdf fallback) | `<name>-protected.pdf` — recipient is prompted for the password on open |
 | `.docx/.xlsx/.pptx`, `.doc/.xls/.ppt`, images, anything else | AES-256 7-Zip archive (`-mhe=on`, filenames encrypted) | `<name>.7z` — recipient extracts with the password (7-Zip / Keka / WinRAR) |
 

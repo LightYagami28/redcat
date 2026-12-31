@@ -4,6 +4,7 @@ description: Master grep command arsenal for Web3 smart contract auditing. Use w
 ---
 
 # GREP ARSENAL — MASTER REFERENCE
+>
 > All grep commands in one place. Run in the first 30 minutes of any new target.
 > Replaces: 03-grep-surface-map, 14-grep-master-patterns + grep sections from 04-13
 
@@ -353,6 +354,7 @@ grep -rn "tradingEnabled\|tradingActive\|enableTrading\|openTrading" src/ --incl
 ```
 
 **Red flags:**
+
 - `_mint()` callable by owner without MAX_SUPPLY cap → Tier 1 (infinite mint rug)
 - `_balances[x] +=` outside of _mint → Tier 1 (hidden balance inflation)
 - `blacklist` mapping with owner setter → Tier 1 (honeypot: block sells)
@@ -379,6 +381,7 @@ grep -rn "upgrade_authority\|UpgradeAuthority" src/ --include="*.rs"
 ```
 
 **Red flags:**
+
 - `mint_authority` still Some(pubkey) after launch → Tier 1 (infinite mint)
 - `freeze_authority` still Some(pubkey) on meme coin → Tier 1 (honeypot)
 - `transfer_hook` with mutable hook program → Tier 1 (honeypot)
@@ -402,6 +405,7 @@ grep -rn "virtualReserve\|bonding_curve\|graduate" src/ --include="*.sol" --incl
 ```
 
 **Red flags:**
+
 - Auto-LP tokens sent to `owner` (not `address(0xdead)`) → Tier 1 (LP drain)
 - `swapExactTokensForETH(..., 0, ...)` → Tier 1 (zero slippage = guaranteed sandwich)
 - `.sync()` after direct pair transfer → Tier 1 (price manipulation)

@@ -20,7 +20,7 @@ if needed and the host is not aggressively monitored.
 ## Tooling landscape (2024-2026)
 
 | Tool | What it does | Get it | Notes |
-| ------|--------------|--------|-------|
+| ------ | -------------- | -------- | ------- |
 | **LinPEAS** (PEASS-ng) | All-in-one enum, colour-ranked "95% special" findings | `curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh` | Very noisy; actively detected by EDR. Use `-q` and section flags. |
 | **pspy** | Watches processes/cron without root via procfs polling | `https://github.com/DominicBreuker/pspy/releases` (`pspy64`) | Finds root cron jobs + their args (wildcards!) without writing to disk. |
 | **linux-exploit-suggester 2** (LES2) | Maps `uname -r` to kernel CVEs | `https://github.com/jondonas/linux-exploit-suggester-2` | Perl; pairs with `--kernelspace-only`. Older `mzet-/les` also maintained. |
@@ -188,7 +188,7 @@ level: medium
 
 - Carlos Polop, **PEASS-ng / LinPEAS** — <https://github.com/carlospolop/PEASS-ng>
 - **pspy** (Dominic Breuker) — <https://github.com/DominicBreuker/pspy>
-- **linux-exploit-suggester-2** — https://github.com/jondonas/linux-exploit-suggester-2
+- **linux-exploit-suggester-2** — <https://github.com/jondonas/linux-exploit-suggester-2>
 - **GTFOBins** — <https://gtfobins.github.io>
 - HackTricks, *Linux Privilege Escalation* — <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
 - Elastic Security, prebuilt Linux privesc detection rules — <https://www.elastic.co/guide/en/security/current/prebuilt-rules.html>

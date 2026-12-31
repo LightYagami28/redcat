@@ -31,7 +31,7 @@ Pattern $a2:
 ### Step 2: Identify Pattern Source
 
 | Pattern Type | How to Find Source |
-|--------------|-------------------|
+| -------------- | ------------------- |
 | Function prologue `{ 48 83 EC XX }` | Search for large stack allocations in source |
 | String bytes `{ 68 74 74 70 }` | Search for the string in source |
 | API sequence `{ B9 77 00 00 }` | Search for API call patterns |
@@ -54,7 +54,7 @@ grep -rn "http" <path>
 For each pattern, determine possible evasion methods:
 
 | Strategy | Priority | Effort | Effectiveness |
-|----------|----------|--------|---------------|
+| ---------- | ---------- | -------- | --------------- |
 | **Compiler flags** | 1 (HIGHEST) | Low | Changes all hex patterns |
 | **Reduce stack allocation** | 2 | Medium | Changes function prologue |
 | **Heap allocation** | 3 | Medium | Eliminates stack pattern |
@@ -108,6 +108,7 @@ CFLAGS += -O2 \                    # Optimization changes code
 ### Expected Outcome
 
 After compiler flag changes:
+
 - Original: `48 81 EC A8 01 00 00` (sub rsp, 0x1A8)
 - New: Different instruction sequence
 
@@ -124,7 +125,7 @@ xxd beacon.exe | grep "48 81 ec a8 01"
 ## Decision Matrix
 
 | Pattern Type | Compiler Flag | Source Change | Both Needed |
-| --------------|--------------|---------------|-------------|
+| -------------- | -------------- | --------------- | ------------- |
 | Function prologue | ✅ Often enough | ✅ Alternative | Rare |
 | String bytes | ❌ No effect | ✅ Required | N/A |
 | API sequence | ⚠️ May help | ✅ Required | Sometimes |
@@ -176,6 +177,7 @@ xxd beacon.exe | grep "48 81 ec a8 01"
 ```bash
 [command to verify pattern is gone]
 ```
+
 ```
 
 ## Important Rules

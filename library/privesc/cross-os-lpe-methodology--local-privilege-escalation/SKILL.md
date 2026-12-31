@@ -21,7 +21,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-| ---|---|---|
+| --- | --- | --- |
 | `sudo --version` 1.8.0–1.9.12p1; user has a `sudoedit` rule | Inject `--` into EDITOR/VISUAL/SUDO_EDITOR to edit arbitrary files | [sudoedit-environment-variable-injection.md](references/sudoedit-environment-variable-injection.md) |
 | Solaris 10 / legacy CDE; `dtprintinfo` is setuid-root | Printer name → `popen()` cmd injection or `libXm` XPM stack overflow | [cde-setuid-exploitation.md](references/cde-setuid-exploitation.md) |
 | macOS; `.pkg` installer uses `system_installd`; user can deliver PKG | TOCTOU PKG swap between signature check and extraction → SIP bypass | [macos-packagekit-sip-bypass.md](references/macos-packagekit-sip-bypass.md) |
@@ -73,7 +73,6 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 
 ### Overview and Methodology
 
-
 | Reference | Covers |
 |-----------|--------|
 | [lpe-techniques-overview.md](references/lpe-techniques-overview.md) | Core technique taxonomy, platform-specific checklist |
@@ -82,7 +81,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### Windows — Installer and Service Exploitation
 
 | Reference | Covers |
-| -----------|--------|
+| ----------- | -------- |
 | [windows-msi-installer-lpe.md](references/windows-msi-installer-lpe.md) | MSI repair: UI hijack, DLL hijack, junction, device map, BYOVDLL, MotW |
 | [windows-print-spooler-lpe.md](references/windows-print-spooler-lpe.md) | AddPrinterDriverEx, SpoolDirectory TOCTOU, shadow job junction |
 | [windows-service-misconfiguration-lpe.md](references/windows-service-misconfiguration-lpe.md) | Service ACL misconfiguration, ProgramData polling, OEM batch hijack |
@@ -92,7 +91,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### Windows — Kernel and Low-Level
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [windows-clfs-kernel-lpe.md](references/windows-clfs-kernel-lpe.md) | CLFS type confusion and OOB write → arbitrary kernel write |
 | [windows-csrss-activation-context-poisoning.md](references/windows-csrss-activation-context-poisoning.md) | CSRSS activation context cache poisoning → privileged DLL load |
 | [npfs-integer-overflow-named-pipe-sandbox-escape.md](references/npfs-integer-overflow-named-pipe-sandbox-escape.md) | NPFS integer overflow AppContainer escape |
@@ -102,15 +101,16 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### Windows — Search Order, Hijacking, and Misc
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [dll-binary-search-order-hijacking.md](references/dll-binary-search-order-hijacking.md) | DLL/binary search path hijack, PS module, junction DLL planting, ZIP slip |
 | [toctou-symlink-race-lpe.md](references/toctou-symlink-race-lpe.md) | TOCTOU and symlink races: macOS mv, Linux /proc, GPO, theme file, AV driver |
 | [named-pipe-null-deref-crash-handler-symlink.md](references/named-pipe-null-deref-crash-handler-symlink.md) | AV null deref → crash handler DACL write → DLL hijack chain |
 | [cmd-exe-path-traversal-command-hijack.md](references/cmd-exe-path-traversal-command-hijack.md) | cmd.exe path traversal bypassing escapeshellcmd() |
 
 ### Linux — Kernel Exploitation
+
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [linux-io-uring-kernel-lpe.md](references/linux-io-uring-kernel-lpe.md) | io_uring identity confusion and GC UAF ring spray → root |
 | [linux-kernel-memory-corruption-lpe.md](references/linux-kernel-memory-corruption-lpe.md) | watch_queue UAF, SCM_RIGHTS GC race, fsconfig heap overflow |
 | [linux-kernel-driver-sysfs-overflow.md](references/linux-kernel-driver-sysfs-overflow.md) | Kernel driver sysfs attribute buffer overflow via arithmetic |
@@ -118,7 +118,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### Linux — Sudo, SUID, and Service Misconfiguration
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [sudoedit-environment-variable-injection.md](references/sudoedit-environment-variable-injection.md) | sudoedit `--` injection in EDITOR/VISUAL/SUDO_EDITOR |
 | [linux-sudo-service-misconfiguration-lpe.md](references/linux-sudo-service-misconfiguration-lpe.md) | logrotate, script overwrite, SUID allowlist, group-writable wrapper |
 | [setuid-restricted-shell-lpe.md](references/setuid-restricted-shell-lpe.md) | setuid env injection, bundle path hijack, hardlink, restricted shell escape |
@@ -127,7 +127,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### macOS — SIP, Sandbox, and Code Signing
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [macos-packagekit-sip-bypass.md](references/macos-packagekit-sip-bypass.md) | PackageKit TOCTOU, SandboxState hijack, DMG race, env var, AppleDouble ACL |
 | [macos-sandbox-escape.md](references/macos-sandbox-escape.md) | `__OSINSTALL_ENVIRONMENT` PATH injection, Launch Services stdin bypass |
 | [macos-code-signing-bypass.md](references/macos-code-signing-bypass.md) | Gatekeeper AppleDouble ACL, DER entitlements differential, XAR truncation |
@@ -148,7 +148,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ### Application and Credential Exploitation
 
 | Reference | Covers |
-|-----------|--------|
+| ----------- | -------- |
 | [keepass-trigger-database-extraction.md](references/keepass-trigger-database-extraction.md) | KeePass trigger with recursive field references for full DB export |
 | [dpapi-credential-extraction-password-manager.md](references/dpapi-credential-extraction-password-manager.md) | DPAPI backup key, CredEnumerateW biometric key extraction |
 | [vpn-client-lpe.md](references/vpn-client-lpe.md) | VPN client PID reuse race, config TOCTOU, UNC NTLMv2 hash leak |

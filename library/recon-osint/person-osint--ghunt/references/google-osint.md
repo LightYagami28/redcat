@@ -85,6 +85,7 @@ ghunt play target@gmail.com
 ## Google Analytics ID Pivot
 
 If a website has a Google Analytics ID (UA-XXXXXX or G-XXXXXX):
+
 ```bash
 # Find other sites owned by the same person/org
 curl -s "https://osint.sh/analytics/?query=UA-XXXXXX"

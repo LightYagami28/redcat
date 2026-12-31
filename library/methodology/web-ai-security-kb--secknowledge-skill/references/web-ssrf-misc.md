@@ -62,7 +62,7 @@ http://169.254.169.254/latest/meta-data/  # 云元数据
 ### 5.1 解析配置错误
 
 | 问题 | 风险 | 检查方法 |
-| -----|------|---------|
+| ----- | ------ | --------- |
 | IIS 6.0解析漏洞未修复 | `shell.asp;.jpg`可执行 | 上传含分号文件名测试 |
 | Nginx cgi.fix_pathinfo=1 | `/img.jpg/.php`解析为PHP | 上传图片访问`/img.jpg/x.php` |
 | Apache多后缀解析 | `shell.php.xxx`被解析 | 上传双扩展名文件测试 |
@@ -72,7 +72,7 @@ http://169.254.169.254/latest/meta-data/  # 云元数据
 ### 5.2 权限配置错误
 
 | 问题 | 风险 | 修复 |
-| -----|------|------|
+| ----- | ------ | ------ |
 | Web进程高权限运行 | 提权后直接root | 使用低权限用户运行 |
 | 上传目录777权限 | 任意写入+执行 | 设置644/755 |
 | 配置文件可读 | 凭证泄露 | 移出Web目录,限制权限 |
@@ -156,13 +156,12 @@ root/root | test/test
 ## 附录A: 高危CMS漏洞速查
 
 | CMS/系统 | 漏洞类型 | 路径 | 条件 |
-| ---------|---------|------|------|
+| --------- | --------- | ------ | ------ |
 | 万户OA ezOffice | 任意上传 | `/defaultroot/dragpage/upload.jsp` | %00截断 |
 | 用友协作平台 | 任意上传 | `/oaerp/ui/sync/excelUpload.jsp` | 绕JS+爆破文件名 |
 | 金蝶GSiS | 任意上传 | `/kdgs/core/upload/upload.jsp` | 注册用户 |
 | 金智教育epstar | 文件遍历 | `/epstar/servlet/RaqFileServer?action=open&fileName=/../WEB-INF/web.xml` | 无需认证 |
 | 致远OA | 日志泄露 | `/ctp.log` | 直接访问 |
-
 
 ## 附录C: 通用漏洞URL模式
 

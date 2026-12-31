@@ -27,7 +27,7 @@ Generate a company-specific password wordlist by crawling the target website and
 ## Modes
 
 | Mode | Rule file | Rules | Use case |
-| ---|---|---|---|
+| --- | --- | --- | --- |
 | `minimal` | `top10_2025.rule` | ~10 | Cautious spray — minimum noise per base word |
 | `balanced` *(default)* | `best66.rule` | ~66 | Standard spray — best signal/cost ratio |
 | `aggressive` | `OneRuleToRuleThemAll.rule` | 52,014 | **Offline cracking only** — too many candidates for spray |
@@ -54,6 +54,7 @@ $ /wordlist-gen quotes.toscrape.com --mode minimal
 ```
 
 Sample mutations for the word "absurd":
+
 ```
 absurdist        absurdist!       absurdist1       absurdist123
 absurdist2025    Absurdist        ABSURDIST        absurdistabsurdist

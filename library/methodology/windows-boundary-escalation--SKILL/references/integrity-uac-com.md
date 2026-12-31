@@ -9,7 +9,7 @@ model and the COM/registry techniques that auto-elevate without a consent prompt
 ## Theory / Mechanism
 
 | Level | RID | Token SID | Typical occupant |
-| -------|-----|-----------|------------------|
+| ------- | ----- | ----------- | ------------------ |
 | System | 0x4000 | S-1-16-16384 | services, SYSTEM |
 | High | 0x3000 | S-1-16-12288 | elevated admin |
 | Medium | 0x2000 | S-1-16-8192 | standard user / unelevated admin |

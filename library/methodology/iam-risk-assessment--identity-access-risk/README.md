@@ -22,7 +22,7 @@ Analyzes IAM anomalies, privilege escalation attempts, unusual access patterns, 
 ## Key outputs
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `action` | string | `revoke_session_tokens`, `disable_user`, `detach_overprivileged_policy`, `require_mfa_reenrollment`, `apply_permission_boundary`, `quarantine_role`, `flag_for_access_review`, `investigate_automation` |
 | `intent_type` | string | `mutating` (severity critical/high + non-minimal blast radius) or `read_only` |
 | `confidence` | float | 0.25 (isolated call from known IP) to 0.99 (root usage or defense evasion) |

@@ -2,7 +2,6 @@
 
 ## MITRE ATT&CK References
 
-
 - **T1566.002**: Phishing: Spearphishing Link
 - **T1204.001**: User Execution: Malicious Link
 - **T1608.005**: Stage Capabilities: Link Target
@@ -11,9 +10,8 @@
 
 ## URLScan.io API Reference
 
-
 | Endpoint | Method | Description |
-| ---|---|---|
+| --- | --- | --- |
 | `/api/v1/scan/` | POST | Submit URL for scanning |
 | `/api/v1/result/{uuid}/` | GET | Get scan results |
 | `/api/v1/search/?q=` | GET | Search scan database |
@@ -21,7 +19,6 @@
 | `/api/v1/result/{uuid}/dom/` | GET | Get rendered DOM |
 
 ### Search Query Syntax
-
 
 - `domain:example.com` - Search by domain
 - `ip:1.2.3.4` - Search by IP
@@ -32,16 +29,14 @@
 
 ## Industry Standards
 
-
 - **NIST SP 800-83**: Guide to Malware Incident Prevention and Handling
 - **NIST SP 800-86**: Guide to Integrating Forensic Techniques into Incident Response
 - **RFC 3986**: Uniform Resource Identifier (URI) syntax
 
 ## URL Classification Indicators
 
-
 | Indicator | Risk Level | Description |
-|---|---|---|
+| --- | --- | --- |
 | Domain age < 7 days | Critical | Very recently registered |
 | Domain age < 30 days | High | Recently registered |
 | Free TLS cert (Let's Encrypt) with brand impersonation | High | Common phishing pattern |

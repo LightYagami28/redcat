@@ -1,6 +1,6 @@
 # RFC 7638 — JSON Web Key (JWK) Thumbprint (Security-Focused Extract)
 
-> Full specification: RFC 7638 (https://www.rfc-editor.org/rfc/rfc7638)
+> Full specification: RFC 7638 (<https://www.rfc-editor.org/rfc/rfc7638>)
 > Sections included: All (small RFC, copied as-is with header)
 > Sections omitted: None
 

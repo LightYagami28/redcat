@@ -32,6 +32,7 @@ DISP=$(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lib/finding_registry.py \
 ```
 
 Disposition values:
+
 - `alert` — no prior row; proceed to Step 1
 - `skip` — already alerted at equal/higher severity; STOP, do not generate handoff
 - `upgrade:<prior-severity>` — prior row at lower severity; proceed, Step 7 emits UPGRADE alert
@@ -41,7 +42,7 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------ | ----------- | ----------- |
 | Finding has passed bug-triage EXPLOIT phase with evidence | Run false-positive-check verification before handoff | [finding-handoff-overview.md](references/finding-handoff-overview.md) |
 | False-positive-check returns TRUE POSITIVE | Classify severity AND vuln_class slug (VRT), compute fingerprint, run Step 7 gate, generate finding file | [finding-handoff-overview.md](references/finding-handoff-overview.md) |
 | False-positive-check returns FALSE POSITIVE | Stop immediately — do not generate handoff file | [finding-handoff-overview.md](references/finding-handoff-overview.md) |
@@ -154,7 +155,7 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    Behavior by verdict:
 
    | Verdict | Action |
-   |---|---|
+   | --- | --- |
    | `ABORT` | Stop. Do NOT write finding file. Report gate+reason to caller. |
    | `SKIP` | Continue to Step 4 (file write). Append SKIP row to `notified.jsonl` via `register` (no claim). No Discord POST in Step 9. |
    | `UPGRADE` | Run Step 3.5 claim. On claim success: continue to Step 4 + Step 9 emits UPGRADE alert. On claim failure: another worker owns this fingerprint — treat as SKIP. |
@@ -177,9 +178,9 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    `claim` returns `claimed` on first writer, `skip` on subsequent. TTL=120s; stale pending rows reclaimable.
 
-4. **Ensure output dir exists.** Create findings output dir if missing. Primary path: `${user_config.workspace}/findings/pending-validation/`. If `${user_config.workspace}/` doesn't exist (local testing, validation environments), use `./findings/pending-validation/` in cwd. Run `mkdir -p <chosen-path>`.
+1. **Ensure output dir exists.** Create findings output dir if missing. Primary path: `${user_config.workspace}/findings/pending-validation/`. If `${user_config.workspace}/` doesn't exist (local testing, validation environments), use `./findings/pending-validation/` in cwd. Run `mkdir -p <chosen-path>`.
 
-5. **Generate or update the finding file (dedup by fingerprint — NEVER duplicate).** One vuln = one file across the whole engagement. Before writing, locate any existing file for this `$FINGERPRINT`:
+2. **Generate or update the finding file (dedup by fingerprint — NEVER duplicate).** One vuln = one file across the whole engagement. Before writing, locate any existing file for this `$FINGERPRINT`:
 
    ```bash
    EXISTING=$(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lib/finding_registry.py lookup "$FINGERPRINT" \
@@ -244,7 +245,7 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    - [ ] [Edge cases to confirm]
    ```
 
-6. **Create Caido Replay Collection (web vulns only).** Follow `caido-replay` skill methodology to create evidence-quality Replay Collection. Cross-ref: `${CLAUDE_PLUGIN_ROOT}/skills/caido-replay/SKILL.md`.
+3. **Create Caido Replay Collection (web vulns only).** Follow `caido-replay` skill methodology to create evidence-quality Replay Collection. Cross-ref: `${CLAUDE_PLUGIN_ROOT}/skills/caido-replay/SKILL.md`.
 
    Collection MUST:
    - Be named per convention: `[PV] [<severity>] <Bug Class> — <host> <endpoint>` (e.g., `[PV] [P2] IDOR — api.target.com /api/users/:id`)
@@ -265,9 +266,9 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    If any checkbox can't be checked, finding must go back to specialist for UI verification before report generated.
 
-7. **Verify handoff.** Read finding file back, confirm all sections present. Caido collection created → list collections to confirm exists with named sessions. Confirm reproduction steps would work from scratch in clean session.
+4. **Verify handoff.** Read finding file back, confirm all sections present. Caido collection created → list collections to confirm exists with named sessions. Confirm reproduction steps would work from scratch in clean session.
 
-8. **Send Discord notification.** Conditional on Step 3 verdict ∈ {`ALERT`, `UPGRADE`} AND Step 3.5 claim succeeded. SKIP verdict: still append a SKIP row to registry but no POST. Build payload with `python3 json.dumps` then defang every URL field via `scripts/lib/defang.py` BEFORE POST. Defang rules: `http`→`hxxp`, `https`→`hxxps`, dots in URL → `[.]`. Defang idempotent. NEVER defang the webhook endpoint URL itself.
+5. **Send Discord notification.** Conditional on Step 3 verdict ∈ {`ALERT`, `UPGRADE`} AND Step 3.5 claim succeeded. SKIP verdict: still append a SKIP row to registry but no POST. Build payload with `python3 json.dumps` then defang every URL field via `scripts/lib/defang.py` BEFORE POST. Defang rules: `http`→`hxxp`, `https`→`hxxps`, dots in URL → `[.]`. Defang idempotent. NEVER defang the webhook endpoint URL itself.
 
    For `VERDICT=SKIP`, register audit row (no POST):
 
@@ -375,7 +376,7 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    ')"
    ```
 
-9. **Report handoff summary.** Output:
+6. **Report handoff summary.** Output:
    - **Verdict:** TRUE POSITIVE
    - **Severity:** P[1-4] (effective, post-cap)
    - **Fingerprint:** [16-hex]
@@ -387,13 +388,15 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 ## Technique Reference Index
 
 ### Core Guides
+
 | Reference | Covers |
 |-----------|--------|
 | [finding-handoff-overview.md](references/finding-handoff-overview.md) | Handoff format, conventions, and tester workflow |
 
 ### Cross-Referenced Skills
+
 | Skill | Role in Handoff |
-|-------|----------------|
+| ------- | ---------------- |
 | false-positive-check (`${CLAUDE_PLUGIN_ROOT}/skills/false-positive-check/SKILL.md`) | Mandatory verification gate before handoff |
 | bug-triage-methodology (`${CLAUDE_PLUGIN_ROOT}/skills/bug-triage-methodology/SKILL.md`) | Loaded by the dedicated `bug-triage` agent — independent verification gate that must return TRUE_POSITIVE before this skill runs |
 | bug-report-writing (`${CLAUDE_PLUGIN_ROOT}/skills/bug-report-writing/SKILL.md`) | Downstream platform submission (after human validation) |

@@ -42,6 +42,7 @@ grep -oE 'id=[a-zA-Z0-9._]+' /tmp/dev.html | sort -u
 
 Example output (anonymized — 7 packages typical for a multi-brand conglomerate):
 ```
+
 com.events.<brand>build
 com.<corp>.<sub-brand-1>
 com.<corp>.<sub-brand-2>
@@ -49,6 +50,7 @@ com.<corp>.<flagship>
 com.<corp>.<product-line-1>
 com.<corp>.<product-line-2>
 com.<corp>.<sub-brand-3>
+
 ```
 
 ### Cross-reference with stealer logs
@@ -58,12 +60,14 @@ Stealer-log format includes package names like `*@com.<corp>.<app>` — extract 
 ### Brand permutation guesses (multi-brand conglomerate patterns)
 
 ```
+
 com.<brand>.app
 com.<brand>.mobile  
 com.<brand>.android
 com.<brand>connect.app
 in.<brand>.dealer
 in.co.<brand>.app
+
 ```
 
 ---
@@ -94,7 +98,6 @@ curl --max-time 30 --connect-timeout 10 -sk "https://apkpure.com/search?q=<brand
 ```
 
 ### XAPK vs APK
-
 
 - `.xapk` = a zip containing multiple split APKs (base + config.armeabi-v7a + config.en + etc.)
 - Unzip outer first, then unzip the inner `base.apk` or `<package>.apk`
@@ -134,6 +137,7 @@ done
 ```
 
 For a fast "strings only" pass without full decompilation:
+
 ```bash
 find extracted_<package> -name "classes*.dex" -exec strings -8 {} \; > strings_<package>.txt
 ```
@@ -297,6 +301,7 @@ Java.perform(function() {
     } catch (e) {}
 });
 ```
+
 ```bash
 frida -U -l frida-script-pinning-bypass.js -f <package_id> --no-pause
 ```
@@ -351,7 +356,7 @@ mitmproxy --listen-port 8080
 ## Decision tree — what to do with what you find
 
 | Finding | Next move |
-| ---|---|
+| --- | --- |
 | Active JWT (not expired) | Test against the API host — does it grant access? Try sid manipulation |
 | Expired JWT | Inspect path tokens / API endpoint structure — useful intel for post-VPN |
 | AWS access key | Use `awscli` to test: `aws sts get-caller-identity` — many leaked keys still have permissions |
@@ -387,6 +392,7 @@ mitmproxy --listen-port 8080
 Run this self-test to confirm the pipeline works end-to-end:
 
 1. **Acquisition test** — download any publicly-available APK and verify the file is a valid ZIP:
+
    ```bash
    download-apk() {
      local pkg="$1"
@@ -397,12 +403,14 @@ Run this self-test to confirm the pipeline works end-to-end:
    ```
 
 2. **Decompilation test** — apktool decodes the binary manifest:
+
    ```bash
    apktool d /tmp/org.example.testapp.apk -o /tmp/testapp_decoded/
    ls /tmp/testapp_decoded/AndroidManifest.xml 2>/dev/null && echo "PASS: manifest decoded" || echo "FAIL: apktool not installed or APK corrupted"
    ```
 
 3. **Secret grep test** — confirm patterns match known test values:
+
    ```bash
    echo "AKIA1234567890ABCDEF" | grep -oE 'AKIA[A-Z0-9]{16}' && echo "PASS: AWS key pattern" || echo "FAIL"
    echo "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U" | grep -oE 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*' && echo "PASS: JWT pattern" || echo "FAIL"
@@ -410,11 +418,13 @@ Run this self-test to confirm the pipeline works end-to-end:
    ```
 
 4. **XAPK handling test** — verify 7z is available for split APKs:
+
    ```bash
    7z --help >/dev/null 2>&1 && echo "PASS: 7z available" || echo "FAIL: install p7zip-full"
    ```
 
 5. **Firebase test** — confirm google-services.json parsing works:
+
    ```bash
    echo '{"project_info":{"project_id":"test-project"}}' > /tmp/test-gs.json
    python3 -c "import json; d=json.load(open('/tmp/test-gs.json')); print(d['project_info']['project_id'])" && echo "PASS" || echo "FAIL"
@@ -434,6 +444,7 @@ pip install --break-system-packages frida-tools objection
 ```
 
 For APK download convenience, can add a `download-apk` shell function:
+
 ```bash
 download-apk() {
   local pkg="$1"

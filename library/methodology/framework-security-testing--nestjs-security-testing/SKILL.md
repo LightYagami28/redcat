@@ -18,6 +18,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Attack Surface
 
 **Decorator Pipeline**
+
 - Guards: `@UseGuards`, `CanActivate`, execution context (HTTP/WS/RPC), `Reflector` metadata
 - Pipes: `ValidationPipe` (whitelist, transform, forbidNonWhitelisted), `ParseIntPipe`, custom pipes
 - Interceptors: response mapping, caching, logging, timeout — can modify request/response flow
@@ -25,27 +26,32 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 - Metadata: `@SetMetadata`, `@Public()`, `@Roles()`, `@Permissions()`
 
 **Module System**
+
 - `@Module` boundaries, provider scoping (DEFAULT/REQUEST/TRANSIENT)
 - Dynamic modules: `forRoot`/`forRootAsync`, global modules
 - DI container: provider overrides, custom providers
 
 **Controllers & Transports**
+
 - REST: `@Controller`, versioning (URI/Header/MediaType)
 - GraphQL: `@Resolver`, playground/sandbox exposure
 - WebSocket: `@WebSocketGateway`, gateway guards, room authorization
 - Microservices: TCP, Redis, NATS, MQTT, gRPC, Kafka — often lack HTTP-level auth
 
 **Data Layer**
+
 - TypeORM: repositories, QueryBuilder, raw queries, relations
 - Prisma: `$queryRaw`, `$queryRawUnsafe`
 - Mongoose: operator injection, `$where`, `$regex`
 
 **Auth & Config**
+
 - `@nestjs/passport` strategies, `@nestjs/jwt`, session-based auth
 - `@nestjs/config`, ConfigService, `.env` files
 - `@nestjs/throttler`, rate limiting with `@SkipThrottle`
 
 **API Documentation**
+
 - `@nestjs/swagger`: OpenAPI exposure, DTO schemas, auth schemes
 
 ## High-Value Targets
@@ -64,6 +70,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Reconnaissance
 
 **Swagger Discovery**
+
 ```
 GET /api
 GET /api-docs
@@ -79,6 +86,7 @@ Extract: paths, parameter schemas, DTOs, auth schemes, example values. Swagger m
 **Guard Mapping**
 
 For each controller and method, identify:
+
 - Global guards (applied in `main.ts` or app module)
 - Controller-level guards (`@UseGuards` on the class)
 - Method-level guards (`@UseGuards` on individual handlers)
@@ -89,78 +97,95 @@ For each controller and method, identify:
 ### Guard Bypass
 
 **Decorator Stack Gaps**
+
 - Guards execute: global → controller → method. A method missing `@UseGuards` when siblings have it is the #1 finding.
 - `@Public()` metadata causing global `AuthGuard` to skip enforcement — check if applied too broadly.
 - New methods added to existing controllers without inheriting the expected guard.
 
 **ExecutionContext Switching**
+
 - Guards handling only HTTP context (`getRequest()`) may fail silently on WebSocket or RPC, returning `true` by default.
 - Test same business logic through alternate transports to find context-specific bypasses.
 
 **Reflector Mismatches**
+
 - Guard reads `SetMetadata('roles', [...])` but decorator sets `'role'` (singular) — guard sees no metadata, defaults to allow.
 - `applyDecorators()` compositions accidentally overriding stricter guards with permissive ones.
 
 ### Validation Pipe Exploits
 
 **Whitelist Bypass**
+
 - `whitelist: true` without `forbidNonWhitelisted: true`: extra properties silently stripped but may have been processed by earlier middleware/interceptors.
 - Missing `@Type(() => ChildDto)` on nested objects: `@ValidateNested()` without `@Type` means nested payload is never validated.
 - Array elements: `@IsArray()` doesn't validate elements without `@ValidateNested({ each: true })` and `@Type`.
 
 **Type Coercion**
+
 - `transform: true` enables implicit coercion: strings → numbers, `"true"` → `true`, `"null"` → `null`.
 - Exploit truthiness assumptions in business logic downstream.
 
 **Conditional Validation**
+
 - `@ValidateIf()` and validation groups creating paths where fields skip validation entirely.
 
 **Missing Parse Pipes**
+
 - `@Param('id')` without `ParseIntPipe`/`ParseUUIDPipe` — string values reach ORM queries directly.
 
 ### Auth & Passport
 
 **JWT Strategy**
+
 - Check `ignoreExpiration` is false, `algorithms` is pinned (no `none` or HS/RS confusion)
 - Weak `secretOrKey` values
 - Cross-service token reuse when audience/issuer not enforced
 
 **Passport Strategy Issues**
+
 - `validate()` return value becomes `req.user` — if it returns full DB record, sensitive fields leak downstream
 - Multiple strategies (JWT + session): one may bypass restrictions of the other
 - Custom guards returning `true` for unauthenticated as "optional auth"
 
 **Timing Attacks**
+
 - Plain string comparison instead of bcrypt/argon2 in local strategy
 
 ### Serialization Leaks
 
 **Missing ClassSerializerInterceptor**
+
 - If not applied globally, `@Exclude()` fields (passwords, internal IDs) returned in responses.
 - `@Expose()` with groups: admin-only fields exposed when groups not enforced per-request.
 
 **Circular Relations**
+
 - Eager-loaded TypeORM/Prisma relations exposing entire object graph without careful serialization.
 
 ### Interceptor Abuse
 
 **Cache Poisoning**
+
 - `CacheInterceptor` without user/tenant identity in cache key — responses from one user served to another.
 - Test: authenticated request, then unauthenticated request returning cached data.
 
 **Response Mapping**
+
 - Transformation interceptors may leak internal entity fields if mapping is incomplete.
 
 ### Module Boundary Leaks
 
 **Global Module Exposure**
+
 - `@Global()` modules expose all providers to every module without explicit imports.
 - Sensitive services (admin operations, internal APIs) accessible from untrusted modules.
 
 **Config Leaks**
+
 - `forRoot`/`forRootAsync` configuration secrets accessible via `ConfigService` injection in any module.
 
 **Scope Issues**
+
 - Request-scoped providers (`Scope.REQUEST`) incorrectly scoped as DEFAULT (singleton) — request context leaks across concurrent requests.
 
 ### WebSocket Gateway
@@ -179,14 +204,17 @@ For each controller and method, identify:
 ### ORM Injection
 
 **TypeORM**
+
 - `QueryBuilder` and `.query()` with template literal interpolation → SQL injection.
 - Relations: API allowing specification of which relations to load via query params.
 
 **Mongoose**
+
 - Query operator injection: `{ password: { $gt: "" } }` via unsanitized request body.
 - `$where` and `$regex` operators from user input.
 
 **Prisma**
+
 - `$queryRaw`/`$executeRaw` with string interpolation (but not tagged template).
 - `$queryRawUnsafe` usage.
 
@@ -247,6 +275,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Attack Surface
 
 **Decorator Pipeline**
+
 - Guards: `@UseGuards`, `CanActivate`, execution context (HTTP/WS/RPC), `Reflector` metadata
 - Pipes: `ValidationPipe` (whitelist, transform, forbidNonWhitelisted), `ParseIntPipe`, custom pipes
 - Interceptors: response mapping, caching, logging, timeout — can modify request/response flow
@@ -254,27 +283,32 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 - Metadata: `@SetMetadata`, `@Public()`, `@Roles()`, `@Permissions()`
 
 **Module System**
+
 - `@Module` boundaries, provider scoping (DEFAULT/REQUEST/TRANSIENT)
 - Dynamic modules: `forRoot`/`forRootAsync`, global modules
 - DI container: provider overrides, custom providers
 
 **Controllers & Transports**
+
 - REST: `@Controller`, versioning (URI/Header/MediaType)
 - GraphQL: `@Resolver`, playground/sandbox exposure
 - WebSocket: `@WebSocketGateway`, gateway guards, room authorization
 - Microservices: TCP, Redis, NATS, MQTT, gRPC, Kafka — often lack HTTP-level auth
 
 **Data Layer**
+
 - TypeORM: repositories, QueryBuilder, raw queries, relations
 - Prisma: `$queryRaw`, `$queryRawUnsafe`
 - Mongoose: operator injection, `$where`, `$regex`
 
 **Auth & Config**
+
 - `@nestjs/passport` strategies, `@nestjs/jwt`, session-based auth
 - `@nestjs/config`, ConfigService, `.env` files
 - `@nestjs/throttler`, rate limiting with `@SkipThrottle`
 
 **API Documentation**
+
 - `@nestjs/swagger`: OpenAPI exposure, DTO schemas, auth schemes
 
 ## High-Value Targets
@@ -293,6 +327,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Reconnaissance
 
 **Swagger Discovery**
+
 ```
 GET /api
 GET /api-docs
@@ -308,6 +343,7 @@ Extract: paths, parameter schemas, DTOs, auth schemes, example values. Swagger m
 **Guard Mapping**
 
 For each controller and method, identify:
+
 - Global guards (applied in `main.ts` or app module)
 - Controller-level guards (`@UseGuards` on the class)
 - Method-level guards (`@UseGuards` on individual handlers)
@@ -318,78 +354,95 @@ For each controller and method, identify:
 ### Guard Bypass
 
 **Decorator Stack Gaps**
+
 - Guards execute: global → controller → method. A method missing `@UseGuards` when siblings have it is the #1 finding.
 - `@Public()` metadata causing global `AuthGuard` to skip enforcement — check if applied too broadly.
 - New methods added to existing controllers without inheriting the expected guard.
 
 **ExecutionContext Switching**
+
 - Guards handling only HTTP context (`getRequest()`) may fail silently on WebSocket or RPC, returning `true` by default.
 - Test same business logic through alternate transports to find context-specific bypasses.
 
 **Reflector Mismatches**
+
 - Guard reads `SetMetadata('roles', [...])` but decorator sets `'role'` (singular) — guard sees no metadata, defaults to allow.
 - `applyDecorators()` compositions accidentally overriding stricter guards with permissive ones.
 
 ### Validation Pipe Exploits
 
 **Whitelist Bypass**
+
 - `whitelist: true` without `forbidNonWhitelisted: true`: extra properties silently stripped but may have been processed by earlier middleware/interceptors.
 - Missing `@Type(() => ChildDto)` on nested objects: `@ValidateNested()` without `@Type` means nested payload is never validated.
 - Array elements: `@IsArray()` doesn't validate elements without `@ValidateNested({ each: true })` and `@Type`.
 
 **Type Coercion**
+
 - `transform: true` enables implicit coercion: strings → numbers, `"true"` → `true`, `"null"` → `null`.
 - Exploit truthiness assumptions in business logic downstream.
 
 **Conditional Validation**
+
 - `@ValidateIf()` and validation groups creating paths where fields skip validation entirely.
 
 **Missing Parse Pipes**
+
 - `@Param('id')` without `ParseIntPipe`/`ParseUUIDPipe` — string values reach ORM queries directly.
 
 ### Auth & Passport
 
 **JWT Strategy**
+
 - Check `ignoreExpiration` is false, `algorithms` is pinned (no `none` or HS/RS confusion)
 - Weak `secretOrKey` values
 - Cross-service token reuse when audience/issuer not enforced
 
 **Passport Strategy Issues**
+
 - `validate()` return value becomes `req.user` — if it returns full DB record, sensitive fields leak downstream
 - Multiple strategies (JWT + session): one may bypass restrictions of the other
 - Custom guards returning `true` for unauthenticated as "optional auth"
 
 **Timing Attacks**
+
 - Plain string comparison instead of bcrypt/argon2 in local strategy
 
 ### Serialization Leaks
 
 **Missing ClassSerializerInterceptor**
+
 - If not applied globally, `@Exclude()` fields (passwords, internal IDs) returned in responses.
 - `@Expose()` with groups: admin-only fields exposed when groups not enforced per-request.
 
 **Circular Relations**
+
 - Eager-loaded TypeORM/Prisma relations exposing entire object graph without careful serialization.
 
 ### Interceptor Abuse
 
 **Cache Poisoning**
+
 - `CacheInterceptor` without user/tenant identity in cache key — responses from one user served to another.
 - Test: authenticated request, then unauthenticated request returning cached data.
 
 **Response Mapping**
+
 - Transformation interceptors may leak internal entity fields if mapping is incomplete.
 
 ### Module Boundary Leaks
 
 **Global Module Exposure**
+
 - `@Global()` modules expose all providers to every module without explicit imports.
 - Sensitive services (admin operations, internal APIs) accessible from untrusted modules.
 
 **Config Leaks**
+
 - `forRoot`/`forRootAsync` configuration secrets accessible via `ConfigService` injection in any module.
 
 **Scope Issues**
+
 - Request-scoped providers (`Scope.REQUEST`) incorrectly scoped as DEFAULT (singleton) — request context leaks across concurrent requests.
 
 ### WebSocket Gateway
@@ -408,14 +461,17 @@ For each controller and method, identify:
 ### ORM Injection
 
 **TypeORM**
+
 - `QueryBuilder` and `.query()` with template literal interpolation → SQL injection.
 - Relations: API allowing specification of which relations to load via query params.
 
 **Mongoose**
+
 - Query operator injection: `{ password: { $gt: "" } }` via unsanitized request body.
 - `$where` and `$regex` operators from user input.
 
 **Prisma**
+
 - `$queryRaw`/`$executeRaw` with string interpolation (but not tagged template).
 - `$queryRawUnsafe` usage.
 
@@ -476,4 +532,3 @@ For each controller and method, identify:
 - Use `record_vulnerability` when running inside the penkit51 platform
 - Chain low-severity findings into higher-impact attack paths
 - Never report without evidence — distinguish hypothesis from confirmed vuln
-

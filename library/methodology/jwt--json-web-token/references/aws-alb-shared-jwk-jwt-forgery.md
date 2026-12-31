@@ -140,17 +140,20 @@ x-amzn-oidc-identity: victim@target.example.com
 ## Validation and Impact Demonstration
 
 **CONFIRM:**
+
 1. Create ALB in same region as target
 2. Mint JWT via your ALB with test email address
 3. Verify JWT validates against `https://public-keys.auth.elb.<region>.amazonaws.com/<your-kid>`
 4. Send JWT directly to application; observe whether authentication succeeds
 
 **EXPLOIT:**
+
 1. Set identity claims to privileged account (admin email, admin group membership)
 2. Deliver forged JWT directly to application
 3. Observe full authentication bypass without knowing any credentials
 
 **POC:**
+
 ```bash
 # Confirm the key is accessible on the shared server:
 curl https://public-keys.auth.elb.us-east-1.amazonaws.com/<your-alb-kid>

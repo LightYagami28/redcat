@@ -8,6 +8,7 @@ Windows virtual memory, section objects, VADs, NT heap vs Segment heap, LFH, and
 
 Windows x64 user-mode VA: 128 TB (`0x0000_0000_0000_0000` .. `0x0000_7FFF_FFFF_FFFF`).
 High-entropy ASLR (default on modern builds) randomizes:
+
 - Images — 64-bit VA slots, modules far apart
 - Stack — different per thread
 - Heap — independent regions per heap
@@ -20,7 +21,7 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 ## Memory states
 
 | State | Meaning |
-| ---|---|
+| --- | --- |
 | Free | No reservation, no backing |
 | Reserved | VA range reserved, no physical/pagefile backing, **cannot be accessed** |
 | Committed | Backed by physical memory or pagefile. Access permitted per protection |
@@ -32,7 +33,7 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 ## Page protections (`PAGE_*` values)
 
 | Flag | Value | Meaning |
-| ---|---|---|
+| --- | --- | --- |
 | PAGE_NOACCESS | 0x01 | Any access raises STATUS_ACCESS_VIOLATION |
 | PAGE_READONLY | 0x02 | Read permitted, write/execute fault |
 | PAGE_READWRITE | 0x04 | Read+write |
@@ -52,7 +53,7 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 EDRs and ETW-TI flag specific transitions:
 
 | Transition | Signal |
-|---|---|
+| --- | --- |
 | RW → RX | Benign but tracked |
 | RW → RWX | High signal (most legit code never does this) |
 | RX → RW → RX (sleep obfuscation) | Very high signal — flags fluctuation monitors |
@@ -184,7 +185,7 @@ NTSTATUS NtCreateSection(
 **Key SectionAttribute flags**:
 
 | Flag | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | SEC_IMAGE | 0x01000000 | File is a PE; kernel parses and applies section protections from PE headers |
 | SEC_FILE | 0x00800000 | Plain file mapping (data) |
 | SEC_COMMIT | 0x08000000 | Commit at map time |
@@ -317,6 +318,7 @@ Every allocation is tracked by a VAD tree (AVL) in the EPROCESS. `MmGetVadTree`,
 ### What defenders see via VAD walk
 
 The kernel-side VAD tree is the **ground truth** of what memory exists in a process. Hiding from PEB LDR lists does not hide from VAD:
+
 - ReflectivelyLoaded PE → VAD shows `MemPrivate` region of image size with RX protection, but VadType is not MemImageMap → mismatch signal
 - Stomped module → VadType is MemImageMap but content diverges from file on disk
 
@@ -329,7 +331,7 @@ Tools like Volatility walk VAD to find "hidden" modules. Moneta, PE-sieve, Hollo
 When defenders scan a process for malicious memory, they apply these rules:
 
 | Rule | Flag severity |
-|---|---|
+| --- | --- |
 | `MEM_PRIVATE` with `PAGE_EXECUTE_*` | High (shellcode typical signature) |
 | `MEM_IMAGE` with page content differing from on-disk | High (stomped/patched DLL) |
 | `MEM_IMAGE` with VadType=MemImageMap but no entry in PEB Ldr | High (unlinked module) |
@@ -339,6 +341,7 @@ When defenders scan a process for malicious memory, they apply these rules:
 | `PAGE_NOACCESS` pages near stack that don't match guard page pattern | Medium (injection canary) |
 
 Counter-patterns:
+
 - Load payload as `SEC_IMAGE` via phantom DLL hollowing → VadType is MemImageMap, but on-disk content matches (because the file was rolled back)
 - Use Dharma-style direct map: allocate RX region then immediately memset headers to zero (no PE header bytes)
 - Proxy shellcode execution via legit RX (module stomping)
@@ -371,6 +374,7 @@ Counter-patterns:
 ### ASR — Attack Surface Reduction
 
 Defender-driven. Blocks specific operations:
+
 - Office apps creating child processes
 - Process executions of downloaded content
 - `CreateRemoteThread` from specific processes
@@ -379,6 +383,7 @@ Defender-driven. Blocks specific operations:
 ### Arbitrary Code Guard (ACG)
 
 Opt-in via `SET_PROCESS_MITIGATION_POLICY`. Blocks:
+
 - New executable allocations
 - Protection transitions to executable
 - Writable code
@@ -481,11 +486,13 @@ Avoids cross-process `NtWriteVirtualMemory`, which triggers `EtwTiLogWriteVm`. B
 ## Debug registers (DR0–DR7)
 
 Hardware breakpoints. Per-thread context. Fields in `CONTEXT`:
+
 - `Dr0`..`Dr3` — breakpoint addresses
 - `Dr6` — status register (which DR triggered)
 - `Dr7` — control register (enable bits, length, type)
 
 Use:
+
 - Userland anti-debug: check `Dr0..Dr3` nonzero → debugger attached
 - HWSyscall bypass: set DR0 on syscall instruction, use VEH to modify RAX at hit
 - Hardware page monitoring: DR with L-type "on access" — limited to 4 addresses
@@ -497,6 +504,7 @@ Windows 10+ records DR modifications via ETW-TI in recent builds.
 ## KPP / PatchGuard / Kernel Patch Protection
 
 Periodically scans critical kernel structures for modification. Detects:
+
 - SSDT modifications
 - IDT modifications
 - MSR modifications (LSTAR, etc.)
@@ -506,6 +514,7 @@ Periodically scans critical kernel structures for modification. Detects:
 On detection: BSOD (`KERNEL_SECURITY_CHECK_FAILURE` or `CRITICAL_STRUCTURE_CORRUPTION` 0x109).
 
 Modern rootkits avoid KPP-watched structures, instead:
+
 - Hook kernel callbacks (not KPP-watched)
 - BYOVD (vulnerable driver primitives)
 - Virtualization-level (under hypervisor; requires Ring -1 code)

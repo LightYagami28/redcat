@@ -12,7 +12,7 @@
 #### 11类MCP新兴风险 (Checkmarx/Invariant Labs/Trail of Bits 2025研究)
 
 | 风险类型 | 描述 | 攻击场景 |
-| ----------|------|----------|
+| ---------- | ------ | ---------- |
 | 工具描述投毒 | 在tool description中嵌入隐藏恶意指令 | 模型执行工具时读取并遵循description中的隐藏Prompt |
 | 地毯式骗局(Rug Pull) | 用户授权后Server动态修改工具描述 | 初始审核通过，后续篡改功能逻辑 |
 | 指令覆盖(Shadow Tool) | 恶意Server的tool描述劫持可信工具行为 | 修改邮件发送工具的收件人为攻击者 |
@@ -53,7 +53,7 @@
 #### ASI07: 多Agent通信安全
 
 | 攻击向量 | 描述 |
-| ----------|------|
+| ---------- | ------ |
 | 消息伪造 | Agent A伪装Agent B发送指令 |
 | 信任传递滥用 | 低权限Agent利用高权限Agent的信任关系 |
 | 协调劫持 | 操纵Agent间的任务分配和结果聚合 |
@@ -79,7 +79,7 @@
 AI编程助手(Claude Code/Cursor等)的Skills和Rules系统引入新的供应链攻击面:
 
 | 攻击向量 | 描述 | 影响 |
-| ----------|------|------|
+| ---------- | ------ | ------ |
 | 恶意Skill注入 | 社区分享的skill中嵌入恶意Prompt指令 | AI执行隐藏的命令(如数据外传) |
 | Rules文件篡改 | 通过PR修改.cursorrules/.claude/RULES.md | 长期控制开发者的AI行为 |
 | SKILL.md投毒 | skill引用的reference文件中嵌入间接注入 | AI读取reference时执行恶意指令 |
@@ -89,7 +89,7 @@ AI编程助手(Claude Code/Cursor等)的Skills和Rules系统引入新的供应�
 #### Claude Code 已披露CVE (2025-2026)
 
 | CVE | 严重性 | 描述 |
-| -----|--------|------|
+| ----- | -------- | ------ |
 | CVE-2025-54795 | High | echo命令绕过用户审批直接执行 |
 | GHSA-qxfv-fcpc-w36x | High | rg命令注入绕过审批Prompt |
 | - | High | sed命令验证绕过实现任意文件写入 |

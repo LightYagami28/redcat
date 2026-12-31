@@ -31,7 +31,7 @@ for i in {1..100}; do curl -X POST -d "username=user&password=wrong" <target_log
 Exploit file creation to exhaust inodes:
 
 | Filesystem | Maximum Inodes |
-|-----------|---------------|
+| ----------- | --------------- |
 | BTRFS | 2^64 (~18 quintillion) |
 | EXT4 | ~4 billion |
 | FAT32 | ~268 million |

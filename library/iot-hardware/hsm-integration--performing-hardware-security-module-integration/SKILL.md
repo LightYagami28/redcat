@@ -45,7 +45,6 @@ mitre_attack:
 
 Hardware Security Modules (HSMs) provide tamper-resistant cryptographic key storage and operations. This skill covers integrating with HSMs via the PKCS#11 standard interface using python-pkcs11, performing key generation, signing, encryption, and verification operations, querying token and slot information, and validating HSM configuration for compliance with FIPS 140-2/3 requirements.
 
-
 ## When to Use
 
 - When conducting security assessments that involve performing hardware security module integration

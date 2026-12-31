@@ -9,9 +9,8 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ### Attack Surface
 
-
 | Alias | Name |
-| -------|------|
+| ------- | ------ |
 | `csrf-surface-hotw` | CSRF: HTML-Over-The-Wire Frameworks |
 | `csrf-surface-method-override` | CSRF: Method Override Parameters |
 | `csrf-surface-state-get` | CSRF: State-Changing GET Requests |

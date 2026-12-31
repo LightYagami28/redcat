@@ -60,6 +60,7 @@ pip install volatility3 scapy fakenet-ng
 ## Windows (native)
 
 ### Tier 1 — Core
+
 ```powershell
 winget install --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
 # 'file' and 'strings' from Git for Windows or SysInternals
@@ -67,6 +68,7 @@ winget install --id Microsoft.Sysinternals --accept-source-agreements --accept-p
 ```
 
 ### Tier 2 — Standard
+
 ```powershell
 winget install --id 7zip.7zip --accept-source-agreements --accept-package-agreements
 winget install --id BurntSushi.ripgrep.MSVC --accept-source-agreements --accept-package-agreements
@@ -78,6 +80,7 @@ py -m pip install --user pefile lief yara-python capstone oletools pycryptodome
 ```
 
 ### Tier 3 — Advanced
+
 ```powershell
 py -m pip install --user flare-floss flare-capa
 winget install --id Microsoft.DotNet.SDK.8 --accept-source-agreements --accept-package-agreements
@@ -89,6 +92,7 @@ dotnet tool install --global ilspycmd
 ```
 
 ### Tier 4 — Dynamic (lab only)
+
 ```powershell
 # Procmon — part of Sysinternals (already installed above)
 # Wireshark
@@ -100,6 +104,7 @@ py -m pip install --user scapy
 ## macOS
 
 ### Tier 2 — Standard
+
 ```bash
 brew install binutils p7zip yara ripgrep exiftool binwalk
 pip3 install --user pefile lief yara-python capstone oletools pycryptodome
@@ -107,6 +112,7 @@ brew install radare2
 ```
 
 ### Tier 3 — Advanced
+
 ```bash
 pip3 install --user flare-floss flare-capa
 brew install --cask ghidra
@@ -116,6 +122,7 @@ brew install jadx upx
 ## Python-only minimal setup (any platform)
 
 When system package managers are unavailable — this gives basic capability:
+
 ```bash
 pip install pefile lief yara-python capstone oletools pycryptodome
 # Optional advanced:

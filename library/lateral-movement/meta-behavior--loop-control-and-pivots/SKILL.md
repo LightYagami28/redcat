@@ -78,7 +78,7 @@ Set caps before starting. Trip a cap → stop, quote it, pivot or report.
 ## Anti-patterns
 
 | Smell | Instead |
-|---|---|
+| --- | --- |
 | Re-running the same command hoping it works | change an input/assumption, or pivot |
 | Two hours on env/tooling for a 10-minute task | bounded attempt → `[BLOCKED: need X]` → pivot |
 | "Almost there" for the 5th identical attempt | quote the failure, mark the path dead, pivot |

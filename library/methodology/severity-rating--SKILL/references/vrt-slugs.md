@@ -43,7 +43,7 @@ Bugcrowd VRT entries normalized as kebab-case `<top>.<sub>[.<leaf>]` paths. Auth
 ## Examples
 
 | Finding | Slug |
-| ---|---|
+| --- | --- |
 | IDOR returning victim's PII via numeric ID | `broken-access-control.idor.read` |
 | Stored XSS in profile bio, unprivileged → admin | `cross-site-scripting.stored.no-privilege-to-privileged-user` |
 | SSRF reading AWS IMDS | `server-side-injection.server-side-request-forgery.internal-high-impact` |

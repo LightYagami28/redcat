@@ -18,6 +18,7 @@ Take the current decision framing and expand it to include more options. Use spe
 [Yes/No] — If yes, that's a sign of narrow framing.
 
 **The two obvious options:**
+
 1. [Option that seems obvious]
 2. [The other obvious option]
 
@@ -26,18 +27,21 @@ Take the current decision framing and expand it to include more options. Use spe
 ## Option Expansion Techniques
 
 ### Vanishing Options Test
+
 "If both current options disappeared, what would you do?"
 
 - [New option 1]
 - [New option 2]
 
 ### Opportunity Cost
+
 "What else could you do with the same time, money, or effort?"
 
 - [Alternative use 1]
 - [Alternative use 2]
 
 ### Find Someone Who Solved It
+
 "Who has faced this problem before? What did they do?"
 
 | Person/Company | Their Solution | Applicable? |
@@ -45,17 +49,20 @@ Take the current decision framing and expand it to include more options. Use spe
 | [who] | [what they did] | [yes/no/partial] |
 
 ### Multi-Tracking
+
 "Can we do multiple options simultaneously instead of choosing one?"
 
 - [Combined approach 1]
 - [Combined approach 2]
 
 ### AND vs OR
+
 "Instead of A OR B, is there a way to get A AND B?"
 
 [Possibility for having both]
 
 ### The "Opposite" Option
+
 "What if we did the exact opposite of what we're considering?"
 
 [Opposite approach and what we can learn from it]
@@ -65,7 +72,7 @@ Take the current decision framing and expand it to include more options. Use spe
 ## Expanded Option Set
 
 | # | Option | Type | Notes |
-|---|--------|------|-------|
+| --- | -------- | ------ | ------- |
 | 1 | [option] | Original | [note] |
 | 2 | [option] | Original | [note] |
 | 3 | [option] | Vanishing | [note] |

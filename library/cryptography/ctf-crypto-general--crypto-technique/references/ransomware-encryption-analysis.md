@@ -17,7 +17,7 @@ Determine how a ransomware sample encrypts data, whether key recovery is feasibl
 ## Key hierarchy patterns
 
 | Pattern | Signals | Recovery angle |
-|---|---|---|
+| --- | --- | --- |
 | Symmetric-only static key | Same key or IV across files | Extract key from binary/config/memory |
 | Per-file symmetric key + public-key wrap | RSA/ECC public key embedded; encrypted key blob per file | Recover private key only if implementation/keygen is weak |
 | Per-host symmetric key | Host identifier used in KDF | Search memory, registry, notes, config, network beacons |
@@ -58,7 +58,7 @@ For each encrypted file sample:
 ## Feasibility assessment
 
 | Result | Meaning |
-|---|---|
+| --- | --- |
 | Feasible | Key/seed/nonce weakness demonstrated and decryptor can be built |
 | Partially feasible | Only some files/classes recoverable due to known plaintext or memory capture |
 | Not feasible from current evidence | Strong crypto appears correctly used and private key is absent |

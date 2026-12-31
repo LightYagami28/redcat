@@ -27,7 +27,6 @@ license: Apache-2.0
 
 ## When to Use
 
-
 - When responding to a security incident involving compromised Windows systems.
 - When performing threat hunting across Active Directory environments for signs of lateral movement.
 - When conducting post-breach forensic analysis to reconstruct attacker activity timeline.
@@ -37,7 +36,6 @@ license: Apache-2.0
 **When NOT to use**: For Linux/macOS log analysis, use appropriate syslog/auditd skills. For memory forensics, use `volatility-memory-forensics`.
 
 ## Prerequisites
-
 
 - Access to Windows Event Log files (.evtx) — either live system or acquired forensic images
 - Chainsaw, Hayabusa, or EvtxECmd for automated parsing
@@ -285,14 +283,12 @@ flowchart TD
 
 ### Proactive Logging Configuration
 
-
 - **Enable PowerShell Script Block Logging**: `GPO → Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell → Turn on PowerShell Script Block Logging`
 - **Enable Process Command Line Auditing**: `GPO → Computer Configuration → Administrative Templates → System → Audit Process Creation → Include command line in process creation events`
 - **Deploy Sysmon**: Install with SwiftOnSecurity or Olaf Hartong config for comprehensive endpoint telemetry
 - **Forward to SIEM**: Configure Windows Event Forwarding (WEF) or agent-based collection to centralize logs
 
 ### Critical Alerts to Configure
-
 
 - Multiple 4625 (failed logons) followed by 4624 (success) from same source = brute force
 - 4769 with encryption type 0x17 from non-service accounts = Kerberoasting
@@ -302,9 +298,8 @@ flowchart TD
 
 ## Key Concepts
 
-
 | Concept | Description |
-|---------|-------------|
+| --------- | ------------- |
 | Event ID 4624 | Successful logon event — LogonType field reveals HOW the logon occurred (interactive, network, RDP, etc.) |
 | Event ID 7045 | New service installation — critical indicator for PSExec and other lateral movement tools that install services |
 | Event ID 4769 | Kerberos TGS request — encryption type 0x17 (RC4) indicates potential Kerberoasting attack |
@@ -348,12 +343,11 @@ Recommendations:
 
 ## 🛡️ Remediation & Mitigation Strategy
 
-
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
 >
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
@@ -361,6 +355,7 @@ Recommendations:
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - SANS: [Windows Logon Forensics Cheat Sheet (PDF)](https://www.sans.org/posters/windows-forensic-analysis/)
 - Microsoft: [Security Audit Events Reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings)
 - Chainsaw: [Rapid Event Log Parsing](https://github.com/WithSecureLabs/chainsaw)

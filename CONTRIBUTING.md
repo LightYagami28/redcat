@@ -31,7 +31,6 @@ python3 skills/redcat/scripts/build_rank.py --index library/INDEX.tsv --out libr
 
 Then rerun `verify_index.py`. It fails when `library/INDEX.rank.json` is stale.
 
-
 ## Style
 
 - Python: compatible with Python 3.9+, stdlib-only.

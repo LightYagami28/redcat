@@ -49,6 +49,7 @@ jxscout-pro-v2 -c get-loaded-iframes <url_or_path> [--json]
 ```
 
 Lists all iframes embedded by HTML page. Relevant for:
+
 - **postMessage analysis**: iframes are common postMessage targets and sources
 - **Cross-origin interactions**: understanding which origins are framed
 - **Clickjacking assessment**: identifying framed content

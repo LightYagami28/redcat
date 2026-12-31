@@ -37,7 +37,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 *What can be merged, blended, or bundled together?*
 
 | Combine This | With This | Result |
-| --------------|-----------|--------|
+| -------------- | ----------- | -------- |
 | [element A] | [element B] | [new thing] |
 | [element A] | [element B] | [new thing] |
 | [element A] | [element B] | [new thing] |
@@ -56,7 +56,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 *What can be copied, borrowed, or modified from elsewhere?*
 
 | Source | Idea to Adapt | How to Apply |
-| --------|---------------|--------------|
+| -------- | --------------- | -------------- |
 | [where it's from] | [the concept] | [application here] |
 | [where it's from] | [the concept] | [application here] |
 | [where it's from] | [the concept] | [application here] |
@@ -76,20 +76,17 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 
 ### Modify
 
-
 | Element | Modification | Effect |
 |---------|--------------|--------|
 | [element] | [change] | [result] |
 
 ### Magnify
 
-
 | Element | Make Bigger/More | Effect |
 |---------|------------------|--------|
 | [element] | [amplification] | [result] |
 
 ### Minimize
-
 
 | Element | Make Smaller/Less | Effect |
 |---------|-------------------|--------|
@@ -109,7 +106,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 *What else could this be used for?*
 
 | Current Use | New Use | New Market/Context |
-| -------------|---------|-------------------|
+| ------------- | --------- | ------------------- |
 | [how it's used now] | [different use] | [who would want it] |
 | [how it's used now] | [different use] | [who would want it] |
 | [how it's used now] | [different use] | [who would want it] |
@@ -128,7 +125,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 *What can be removed, omitted, or simplified?*
 
 | Element to Remove | Why We Think We Need It | What If Gone? |
-| -------------------|------------------------|---------------|
+| ------------------- | ------------------------ | --------------- |
 | [element] | [assumed reason] | [possibility] |
 | [element] | [assumed reason] | [possibility] |
 | [element] | [assumed reason] | [possibility] |
@@ -166,7 +163,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 **Top Ideas Generated**
 
 | Idea | From (S/C/A/M/P/E/R) | Feasibility | Impact |
-| ------|---------------------|-------------|--------|
+| ------ | --------------------- | ------------- | -------- |
 | [best idea] | [letter] | High/Med/Low | High/Med/Low |
 | [second idea] | [letter] | High/Med/Low | High/Med/Low |
 | [third idea] | [letter] | High/Med/Low | High/Med/Low |

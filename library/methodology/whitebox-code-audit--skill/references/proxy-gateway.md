@@ -2,7 +2,6 @@
 
 > Methodology for auditing reverse proxies, API gateways, load balancers, and ingress controllers.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -43,6 +42,7 @@
 - Fragment handling differences
 
 **Audit:**
+
 ```
 Proxy normalizes: /api/../admin → /admin (blocked)
 Backend receives: /api/../admin (not normalized) → resolves to /admin

@@ -38,7 +38,7 @@ curl -s "http://TARGET/?cmd=;id" -D-
 ### 0.2 WAF 指纹识别
 
 | 特征 | WAF 产品 |
-| ------|----------|
+| ------ | ---------- |
 | `Server: cloudflare` / `cf-ray` 头 | Cloudflare |
 | `X-Sucuri-ID` 头 | Sucuri |
 | 响应含 `ModSecurity` | ModSecurity |

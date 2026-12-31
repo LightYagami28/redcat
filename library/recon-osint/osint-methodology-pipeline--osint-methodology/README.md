@@ -3,7 +3,7 @@
 The "how to think" reference for external red-team OSINT and bug-bounty reconnaissance.
 
 | Field | Value |
-| ---|---|
+| --- | --- |
 | Name | `osint-methodology` |
 | Version | 2.1 |
 | Lines | ~1,700 |

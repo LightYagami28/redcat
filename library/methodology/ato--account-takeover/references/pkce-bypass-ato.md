@@ -15,6 +15,7 @@ PKCE (Proof Key for Code Exchange) is security extension to OAuth 2.0 authorizat
 ## Exploitation Methodology
 
 **Normal PKCE flow (for reference):**
+
 ```text
 1. Client generates:  code_verifier (cryptographically random secret)
 2. Client computes:   code_challenge = Base64url(SHA256(code_verifier))

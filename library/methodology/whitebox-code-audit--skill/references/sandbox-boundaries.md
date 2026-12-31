@@ -2,7 +2,6 @@
 
 > Methodology for auditing sandbox implementations, isolation boundaries, and privilege separation.
 
-
 > **CRITICAL MANDATE: ZERO AI SLOP**
 > Do not report generic SAST findings, theoretical missing checks, or low-impact issues (e.g., ReDoS, DoS, resource exhaustion, missing headers, theoretical CSRF). Denial of Service findings are categorically out of scope. Only use this methodology to hunt for **1 solid, unconditionally exploitable, bug-bounty rewardable High/Critical vulnerability**.
 
@@ -24,6 +23,7 @@
 A sandbox restricts what a process/component can do. Sandbox vulnerabilities allow escaping these restrictions.
 
 **Every sandbox has:**
+
 - A policy (what's allowed/denied)
 - An enforcement mechanism (how the policy is applied)
 - A communication channel (how sandboxed code interacts with privileged code)
@@ -35,7 +35,6 @@ A sandbox restricts what a process/component can do. Sandbox vulnerabilities all
 
 ### 1. Policy Analysis
 
-
 - What is explicitly allowed? (Often more than necessary)
 - Are there overly broad permissions?
 - Can allowed operations be chained into unintended behavior?
@@ -43,14 +42,12 @@ A sandbox restricts what a process/component can do. Sandbox vulnerabilities all
 
 ### 2. Enforcement Mechanism Analysis
 
-
 - Is the enforcement complete? (All paths covered?)
 - Can the enforcement be bypassed via race conditions?
 - Does the enforcement handle edge cases (error paths, resource exhaustion)?
 - Can the enforcement mechanism itself be attacked?
 
 ### 3. Communication Channel Analysis
-
 
 - What IPC/API exists between sandbox and host?
 - Does the host validate all messages from sandbox?
@@ -74,7 +71,6 @@ A sandbox restricts what a process/component can do. Sandbox vulnerabilities all
 
 ### Linux Seccomp
 
-
 - Allowed syscall audit (any syscall that enables file/network/process?)
 - Architecture confusion (x86 vs x86_64 syscall numbers)
 - Ptrace-based bypass if ptrace allowed
@@ -90,14 +86,12 @@ See `container-runtime.md` for detailed methodology.
 
 ### WASM Sandbox
 
-
 - Host function import abuse
 - Memory access beyond WASM linear memory
 - Side channels (timing, cache)
 - Host function implementation bugs
 
 ### Java SecurityManager (deprecated but still found)
-
 
 - Reflection to bypass access checks
 - ClassLoader manipulation

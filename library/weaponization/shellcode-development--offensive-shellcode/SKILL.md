@@ -36,7 +36,7 @@ VirtualProtect(dest, 0x1234, PAGE_EXECUTE_READ, &old);
 ### Position-Independent Code (PIC) Techniques
 
 | Method | Platform | Notes |
-| --------|----------|-------|
+| -------- | ---------- | ------- |
 | Call/Pop | Windows | Push next addr, pop into register |
 | FPU state | Windows | `fstenv` saves instruction pointer |
 | SEH | Windows | Exception handler stores EIP |
@@ -57,6 +57,7 @@ Identifying `kernel32.dll` without imports:
 6. Use `LoadLibraryA` to load `WS2_32.dll`, resolve Winsock functions
 
 **WinDbg helpers for debugging PEB walk:**
+
 ```bash
 dt nt!_TEB -y ProcessEnvironmentBlock @$teb
 dt nt!_PEB -y Ldr <peb_addr>
@@ -105,7 +106,7 @@ Avoid `RWX` allocations — use two-step:
 Most scrutinized step — EDR checks thread start address against image-backed memory:
 
 | Technique | Notes |
-| -----------|-------|
+| ----------- | ------- |
 | `CreateRemoteThread` / `ZwCreateThreadEx` | Loud, heavily monitored |
 | `NtSetContextThread` | Hijack suspended thread |
 | `NtQueueApcThreadEx` | APC injection |
@@ -123,13 +124,14 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 ## PE-to-Shellcode Conversion
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | [Donut](https://github.com/TheWover/donut) | EXE/DLL → shellcode |
 | [sRDI](https://github.com/monoxgas/sRDI) | DLL → position-independent shellcode |
 | [Pe2shc](https://github.com/hasherezade/pe_to_shellcode) | PE → shellcode |
 | [Amber](https://github.com/EgeBalci/amber) | Reflective PE packer |
 
 **Open-source loaders:**
+
 - [ScareCrow](https://github.com/optiv/ScareCrow)
 - [NimPackt-v1](https://github.com/chvancooten/NimPackt-v1)
 - [NullGate](https://github.com/specterops/NullGate) — indirect syscalls + junk-write sequencing
@@ -142,7 +144,7 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 ## Shellcode Storage & Hiding
 
 | Location | Risk | Notes |
-| ----------|------|-------|
+| ---------- | ------ | ------- |
 | Hardcoded in `.text` | Medium | Requires recompile; stored `RW/RO` |
 | PE Resources (`RCDATA`) | High | Most scanned by AV |
 | Extra PE section | Medium | Use second-to-last section |

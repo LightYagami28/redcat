@@ -6,6 +6,7 @@ description: sqlmap target syntax, non-interactive execution, and common validat
 # sqlmap CLI Playbook
 
 Official docs:
+
 - <https://github.com/sqlmapproject/sqlmap/wiki/usage>
 - <https://sqlmap.org>
 

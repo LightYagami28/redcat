@@ -5,7 +5,7 @@
 ### Five Trust Services Categories
 
 | Category | Required | Focus Area |
-|----------|----------|------------|
+| ---------- | ---------- | ------------ |
 | Security (CC1-CC9) | Mandatory | Common criteria for all SOC 2 audits |
 | Availability (A1) | Optional | System uptime, DR, capacity planning |
 | Processing Integrity (PI1) | Optional | Data processing accuracy and completeness |
@@ -15,7 +15,7 @@
 ### Common Criteria Detail
 
 | ID | Name | Key Controls |
-|----|------|-------------|
+| ---- | ------ | ------------- |
 | CC1 | Control Environment | Ethics, board oversight, org structure, competence, accountability |
 | CC2 | Communication and Information | Internal/external communications, system boundaries |
 | CC3 | Risk Assessment | Risk identification, fraud risk, change impact analysis |
@@ -228,7 +228,7 @@ monitors = requests.get("https://public-api.drata.com/monitors", headers=headers
 ## SOC 2 Type I vs Type II
 
 | Aspect | Type I | Type II |
-|--------|--------|---------|
+| -------- | -------- | --------- |
 | Scope | Point in time | Period of time (3-12 months) |
 | Assessment | Controls designed properly | Controls operated effectively |
 | Evidence | Current state docs | Historical evidence over period |
@@ -238,7 +238,7 @@ monitors = requests.get("https://public-api.drata.com/monitors", headers=headers
 ## Evidence Collection Frequency
 
 | Evidence Type | Frequency | Example |
-|--------------|-----------|---------|
+| -------------- | ----------- | --------- |
 | Automated scans | Daily/Continuous | IAM MFA status, S3 public access |
 | Access reviews | Quarterly | User access certification |
 | Vulnerability scans | Weekly/Monthly | Nessus, Qualys reports |
@@ -250,10 +250,10 @@ monitors = requests.get("https://public-api.drata.com/monitors", headers=headers
 
 ### References
 
-- AICPA Trust Services Criteria: https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/trustservicescriteria
-- SOC 2 Guide: https://soc2.fyi/
-- Vanta SOC 2: https://www.vanta.com/collection/soc-2
-- Drata Trust Services Criteria: https://drata.com/blog/trust-services-criteria
-- Secureframe SOC 2 Checklist: https://secureframe.com/blog/soc-2-compliance-checklist
-- SANS SOC 2 Trust Categories: https://www.sans.org/blog/soc-2-trust-services-categories
-- Splunk SOC 2 Compliance: https://www.splunk.com/en_us/blog/learn/soc-2-compliance-checklist.html
+- AICPA Trust Services Criteria: <https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/trustservicescriteria>
+- SOC 2 Guide: <https://soc2.fyi/>
+- Vanta SOC 2: <https://www.vanta.com/collection/soc-2>
+- Drata Trust Services Criteria: <https://drata.com/blog/trust-services-criteria>
+- Secureframe SOC 2 Checklist: <https://secureframe.com/blog/soc-2-compliance-checklist>
+- SANS SOC 2 Trust Categories: <https://www.sans.org/blog/soc-2-trust-services-categories>
+- Splunk SOC 2 Compliance: <https://www.splunk.com/en_us/blog/learn/soc-2-compliance-checklist.html>

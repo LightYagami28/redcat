@@ -95,15 +95,19 @@ The same recon, pointed at yourself, run with the same rigor.
 This follows the shape of the classic intelligence cycle, with one addition at the end that's easy to skip and shouldn't be: closing the loop.
 
 ### 1. Scope the requirement
+
 Pin down the subject, which investigation areas actually apply, why the recon is happening, and any specific question the requester wants answered. State the scope back in one line before doing real work, so it can be corrected cheaply. Check the ask against the guardrails above right now — if answering it honestly would require active techniques or profiling a person, say so and stop before spending effort.
 
 ### 2. Seed collection
+
 Establish the anchors. For a vendor: primary domain and corporate identity. For a domain: WHOIS/DNS baseline. For a technology: its canonical name and the vendor behind it. A broad search-engine pass plus the vendor's own site orients everything downstream.
 
 ### 3. Expand per area
+
 Work each in-scope area from the list above. Favor primary sources — the vendor's own trust page, the actual DNS record, the CT log entry, the NVD page — over someone else's summary of them. If a keyed or MCP-backed source (Shodan/Censys read views, VirusTotal, a DNS/CT tool) is available, use it; if it isn't, fall back to plain web search and say plainly what you couldn't reach. No keyed tool is required for this skill to function — passive web access is the floor.
 
 ### 4. Cross-reference and grade
+
 Corroborate before trusting. Grade every finding on two independent axes, not one — conflating them is the single most common way OSINT briefs overstate their own confidence:
 
 - **Source reliability** — how much this *kind* of source deserves trust in general. **Primary** (the vendor's own authoritative page, a DNS record you queried yourself), **Established** (a source with a track record: NVD, CISA, a recognized research outfit), **Unverified** (a single blog post, an anonymous forum post, a source you've never used before).
@@ -112,12 +116,15 @@ Corroborate before trusting. Grade every finding on two independent axes, not on
 A finding graded `[Primary · Confirmed]` and one graded `[Unverified · Single-source]` should never read the same way in the brief, even if both happen to be true. Tag exposure/risk findings with a separate **Severity** (Critical/High/Medium/Low/Info) on top of this.
 
 ### 5. Assess
+
 Step back from the individual findings to the "so what." What does this say about the vendor's posture, the infrastructure's hygiene, the technology's threat exposure, the product's architectural risk, or your own footprint? This becomes the brief's lead — two to four bullets, and honest about how confident each one actually is.
 
 ### 6. Report
+
 Write the brief in the format below. Save it wherever the requester asked; otherwise return it inline. If it's feeding a downstream review, say so at the top, so the reader knows where this is meant to land.
 
 ### 7. Close the loop
+
 Once the brief has actually been used, note briefly what it did or didn't answer well enough. Did the review need something this recon didn't cover? Did a finding turn out to matter more or less than its grade suggested? This doesn't need its own document — a line or two appended to the brief, or a note in whatever tracks the review, is enough. Skipping this is exactly how a recon process stays static instead of improving.
 
 ## Output format

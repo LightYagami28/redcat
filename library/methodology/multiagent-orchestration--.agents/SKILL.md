@@ -93,7 +93,7 @@ description: One-line description
 ### Categories
 
 | Category | Purpose |
-| ----------|---------|
+| ---------- | --------- |
 | `vulnerabilities` | Auth bypass, business logic, race conditions, SQLi, SSRF, etc. |
 | `frameworks` | Django, Express, FastAPI, Next.js specific testing |
 | `technologies` | Supabase, Firebase, Auth0, payment gateways |
@@ -161,7 +161,7 @@ All deduped. Max 5 skills per agent.
 ### Host-Side Tools (function tools)
 
 | Tool | Purpose |
-| ------|---------|
+| ------ | --------- |
 | `think` | Private CoT, no side effects |
 | `load_skill` | Load skill markdown on-demand |
 | `web_search` | Perplexity sonar-reasoning-pro, security-focused |
@@ -179,7 +179,7 @@ All deduped. Max 5 skills per agent.
 ### Proxy Tools (Caido integration)
 
 | Tool | Purpose |
-|------|---------|
+| ------ | --------- |
 | `list_requests` | Browse captured HTTP traffic |
 | `view_request` | Inspect full request/response |
 | `repeat_request` | Replay with modifications |
@@ -246,7 +246,6 @@ scan_config = {
 
 ### Hermes Agent
 
-
 - `delegate_task` → maps to `create_agent` (spawn child)
 - `memory` → maps to `notes` (scan-wide persistence)
 - `todo` → maps to per-agent todos
@@ -256,14 +255,12 @@ scan_config = {
 
 ### Claude Code
 
-
 - `Task` tool → maps to `create_agent`
 - `Read`/`Write`/`Edit` → maps to sandbox filesystem
 - `Bash` → maps to sandbox shell
 - CLAUDE.md → maps to coordination skill injection
 
 ### Codex CLI
-
 
 - `shell` commands → sandbox shell
 - Code generation → patch tools
@@ -272,7 +269,7 @@ scan_config = {
 ### Universal Mapping
 
 | Strix Concept | Generic Equivalent |
-| ---------------|-------------------|
+| --------------- | ------------------- |
 | `create_agent` | Spawn child agent/subagent |
 | `send_message` | Inter-agent message bus |
 | `agent_finish` | Lifecycle terminator (child) |
@@ -287,8 +284,7 @@ scan_config = {
 
 ## 7. Skill Writing Guide
 
-### Good skill contains:
-
+### Good skill contains
 
 - **Attack surface** — where to look
 - **Reconnaissance** — how to enumerate
@@ -300,6 +296,7 @@ scan_config = {
 - **Pro tips** — domain-specific insights
 
 ### YAML frontmatter
+
 ```yaml
 ---
 name: lowercase-hyphen-name

@@ -11,7 +11,7 @@
 ## Bypass Vectors
 
 | Protection | Bypass |
-| ---|---|
+| --- | --- |
 | Token in form body | Reuse valid token from another session; test if validated at all |
 | Referer check (substring) | Host at `attacker.example.com/target.example.com/csrf.html` |
 | Referer check (any presence) | Remove with `<meta name="referrer" content="no-referrer">` |
@@ -27,6 +27,7 @@
 ```
 
 Example vulnerable endpoint:
+
 ```http
 GET /cart?page=wishlist&move_all=true&w_id=1337&public_cid=31337
 Cookie: session=<victim_session>
@@ -62,9 +63,11 @@ Cookie: session=<victim_session>
 ## Referer Bypass — Path Confusion
 
 Host CSRF at:
+
 ```
 https://attacker.example.com/target.example.com/csrf.html
 ```
+
 `Referer` = `https://attacker.example.com/target.example.com/csrf.html` — naive substring check passes.
 
 ---

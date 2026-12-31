@@ -15,7 +15,7 @@ req.host.eq:"TARGET" AND resp.code.eq:429
 ### Common Rate Limit Header Formats
 
 | Header | Meaning | Example |
-|--------|---------|---------|
+| -------- | --------- | --------- |
 | `X-RateLimit-Limit` | Max requests in window | `100` |
 | `X-RateLimit-Remaining` | Requests left in window | `42` |
 | `X-RateLimit-Reset` | Window reset timestamp | `1609459200` |
@@ -42,7 +42,7 @@ Request 104: X-RateLimit-Remaining: 100  ← RESET without enough elapsed time
 ### Reset Trigger Identification
 
 | Changed Property | Bypass Mechanism | Prevalence |
-|-----------------|-----------------|------------|
+| ----------------- | ----------------- | ------------ |
 | `X-Forwarded-For` added/changed | Per-IP limit trusting proxy header | Common |
 | `X-Real-IP` added/changed | Per-IP limit trusting proxy header | Common |
 | `X-Originating-IP` added/changed | Per-IP limit trusting proxy header | Less common |
@@ -64,7 +64,7 @@ Request 104: X-RateLimit-Remaining: 100  ← RESET without enough elapsed time
 ### Impact Assessment
 
 | Endpoint Type | Impact of Bypass | Priority |
-|--------------|-----------------|----------|
+| -------------- | ----------------- | ---------- |
 | Login/auth | Credential brute force | P2 |
 | Password reset | Reset token brute force | P2 |
 | MFA/2FA | Code brute force (4-6 digit codes) | P1-P2 |

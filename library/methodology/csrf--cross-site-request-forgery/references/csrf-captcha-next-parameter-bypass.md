@@ -26,6 +26,7 @@ GET /sms/captcha/?next=/account/settings HTTP/1.1
 ```
 
 Response renders captcha form with:
+
 ```html
 <form method="POST" action="/account/settings">
   <input type="hidden" name="csrf_token" value="aB3xQ...valid_token...">
@@ -41,6 +42,7 @@ GET /sms/captcha/?next=/api/account/email/add HTTP/1.1
 ```
 
 Response now renders:
+
 ```html
 <form method="POST" action="/api/account/email/add">
   <input type="hidden" name="csrf_token" value="aB3xQ...valid_token...">

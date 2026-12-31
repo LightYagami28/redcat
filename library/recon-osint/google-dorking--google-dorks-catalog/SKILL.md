@@ -91,6 +91,7 @@ site:$target "mongodb+srv://" "password"
 ```
 
 #### PostgreSQL
+
 ```
 site:$target "postgresql://" "password" ext:env
 ```
@@ -155,7 +156,7 @@ openssl s_client -connect $TARGET:443 -servername $TARGET </dev/null 2>/dev/null
 ## Pitfalls
 
 | Issue | Solution |
-| -------|----------|
+| ------- | ---------- |
 | Google rate limits | Space out searches, use incognito, rotate IP |
 | GitHub API limits | Use personal token (5000 req/hr) |
 | False positives from example repos | Append NOT example NOT test NOT your |

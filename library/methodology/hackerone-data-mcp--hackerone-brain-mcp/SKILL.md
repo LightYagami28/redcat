@@ -24,12 +24,14 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
 - When starting a new bug bounty program and need to pull scope/policy into `.claudemd`.
 - When checking disclosed reports to avoid submitting duplicates.
 - When researching what vulnerability types a program rewards highest.
 - When building target-specific context for Claude's autonomous hunting sessions.
 
 ## Prerequisites
+
 - HackerOne API token (from HackerOne settings → API → Generate Token)
 - Node.js 18+ installed
 - Claude Code CLI with MCP server support enabled
@@ -37,11 +39,11 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## Core Concept
 
-> **"H1 Brain is an MCP Server that pulls HackerOne program policy 
+> **"H1 Brain is an MCP Server that pulls HackerOne program policy
 > and disclosed reports directly into Claude's context."**
 > — Episode 166 [32:02]
 
-MCP (Model Context Protocol) servers extend Claude's capabilities by providing structured 
+MCP (Model Context Protocol) servers extend Claude's capabilities by providing structured
 access to external data sources. H1 Brain connects Claude to HackerOne's platform data.
 
 ## Workflow
@@ -134,12 +136,14 @@ server.connect(transport);
 ### Phase 2: Usage Patterns
 
 **Pull scope into .claudemd:**
+
 ```
 Prompt: "Use h1-brain to get the program policy for 'example-corp'. 
 Extract the in-scope and out-of-scope assets. Write them to .claudemd."
 ```
 
 **Duplicate check before submission:**
+
 ```
 Prompt: "Search disclosed reports for 'example-corp' related to IDOR. 
 List all disclosed IDOR bugs with their severity and affected endpoints. 
@@ -147,6 +151,7 @@ Compare against my finding in findings/idor-user-profiles.md."
 ```
 
 **Bounty intelligence:**
+
 ```
 Prompt: "Get the bounty table for 'example-corp'. What severity levels 
 get the highest payouts? What vulnerability types appear most in their 
@@ -226,17 +231,19 @@ flowchart TD
 
 ### Phase 4: Out-of-Scope Prevention
 
-> **"H1 Brain reduces out-of-scope hacking because Claude always knows 
+> **"H1 Brain reduces out-of-scope hacking because Claude always knows
 > what's in scope before it starts testing."**
 > — Episode 166
 
 **How it works:**
+
 1. H1 Brain pulls structured scope from HackerOne API
 2. Scope is written to `.claudemd` as IN/OUT lists
 3. Claude reads `.claudemd` at session start → knows boundaries
 4. Before every request, Claude checks target against scope
 
 **Add a scope enforcement check to your skill instructions:**
+
 ```markdown
 # In your .claudemd or skill file:
 
@@ -249,6 +256,7 @@ NEVER test a domain not explicitly listed in Scope — IN.
 ```
 
 **Why this matters:**
+
 - Testing out-of-scope targets → program policy violation → account ban
 - Some programs auto-ban hunters who hit excluded assets
 - H1 Brain automates scope ingestion so you never miss an exclusion
@@ -256,26 +264,30 @@ NEVER test a domain not explicitly listed in Scope — IN.
 ## Creativity Directive
 
 > **IMPORTANT**: Extend H1 Brain beyond basic policy pulls.
-> Build trend analysis across programs, auto-duplicate detection, 
+> Build trend analysis across programs, auto-duplicate detection,
 > and bounty prediction based on disclosed report patterns.
 > **Think like an attacker. Adapt. Improvise.**
 
 ## 🔵 Blue Team
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
-
 ## 📚 Shared Resources
+>
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [32:02]
 - HackerOne API: [https://api.hackerone.com/](https://api.hackerone.com/)
 - MCP SDK: [https://github.com/modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/sdk)

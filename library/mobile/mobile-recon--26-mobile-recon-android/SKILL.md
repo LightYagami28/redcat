@@ -94,6 +94,7 @@ cat apk-decompiled/AndroidManifest.xml | head -200
 Look for:
 
 **Exported components (entry points for other apps including malicious):**
+
 ```xml
 <activity android:name=".SomeActivity" android:exported="true" />
 <service android:name=".SomeService" android:exported="true" />
@@ -102,6 +103,7 @@ Look for:
 ```
 
 **Deeplinks (intent filters with custom schemes / hosts):**
+
 ```xml
 <intent-filter>
     <action android:name="android.intent.action.VIEW" />
@@ -114,17 +116,20 @@ Look for:
 Custom scheme `targetapp://` is callable from web (`<a href="targetapp://...">`) — XSS target.
 
 **Permissions (overbroad?):**
+
 ```xml
 <uses-permission android:name="android.permission.READ_CONTACTS" />
 <uses-permission android:name="android.permission.RECORD_AUDIO" />
 ```
 
 **Backup enabled:**
+
 ```xml
 android:allowBackup="true"     ← can `adb backup` extract app data?
 ```
 
 **Debuggable in production:**
+
 ```xml
 android:debuggable="true"      ← CRITICAL: app debuggable in release
 ```
@@ -217,6 +222,7 @@ MobSF reports:
 ### 9. Deeplink testing
 
 For each scheme/host found:
+
 ```bash
 # Trigger deeplink via adb
 adb shell am start -W -a android.intent.action.VIEW \
@@ -259,6 +265,7 @@ Now all the app's HTTPS traffic appears in Burp → you can fuzz endpoints, test
 ### 11. Activity / component abuse
 
 For exported Activities, try launching them directly:
+
 ```bash
 adb shell am start -n com.target.android/.AdminActivity
 
@@ -294,7 +301,6 @@ Mobile apps embed Firebase URLs. Test for:
 
 ### Insecure deeplinks
 
-
 - Open redirect via deeplink
 - Authenticated action via deeplink with no token
 
@@ -321,19 +327,23 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
    ```
 
    jadx -d output target.apk
+
    ```
 3. Search for hardcoded AWS keys:
    ```bash
    grep -rE 'AKIA[0-9A-Z]{16}' output/
    ```
+
    Output:
+
    ```
    output/sources/com/target/data/Constants.java:
        public static final String AWS_KEY_ID = "AKIAIO...";
        public static final String AWS_SECRET = "wJalrXU...";
    ```
 
-4. Verify the credentials work:
+1. Verify the credentials work:
+
    ```bash
    export AWS_ACCESS_KEY_ID=AKIAIO...
    export AWS_SECRET_ACCESS_KEY=wJalrXU...
@@ -344,7 +354,8 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
      "Arn": "arn:aws:iam::123456789012:user/mobile-app-uploader"
    }
    ```
-5. Enumerate S3 access:
+2. Enumerate S3 access:
+
    ```bash
    aws s3 ls
    # Lists 3 buckets including `target-user-uploads` (sensitive)
@@ -354,7 +365,6 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 
 ### Impact
 
-
 - Full S3 read/write access to `target-user-uploads`
 - ~50M user-uploaded files including ID documents, receipts
 - GDPR/CCPA breach risk
@@ -362,7 +372,6 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 - All current app users distribute this key (in their app install)
 
 ### Suggested fix
-
 
 1. Rotate the AWS credentials immediately
 2. Use AWS Cognito Identity Pools for temporary credentials per user
