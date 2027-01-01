@@ -8,7 +8,9 @@ Exit 2  — scope missing/incomplete. Only reading docs/routing is allowed then.
 This complements case_ledger.py `verify --report` (exit gate before REPORT):
 case_guard gates the START, verify --report gates the END.
 """
-import os, re, sys
+import os
+import re
+import sys
 
 REQUIRED = ['status', 'scope_targets', 'depth', 'time_window']
 
@@ -19,12 +21,13 @@ def main():
         print(f'BLOCKED: {scope} missing. Create it (see templates/scope.md). '
               'Until then: read docs / route only, no ACT on target.', file=sys.stderr)
         sys.exit(2)
-    txt = open(scope, encoding='utf-8').read()
-    missing = [k for k in REQUIRED if not re.search(rf'^\s*[-*]?\s*{k}\s*:', txt, re.M | re.I)]
+    with open(scope, encoding='utf-8') as scope_file:
+        txt = scope_file.read()
+    missing = [k for k in REQUIRED if not re.search(rf'^\s*[-*]?\s*{k}\s*:', txt, re.MULTILINE | re.IGNORECASE)]
     if missing:
         print(f'BLOCKED: scope.md incomplete, missing fields: {missing}', file=sys.stderr)
         sys.exit(2)
-    m = re.search(r'^\s*[-*]?\s*status\s*:\s*(\w+)', txt, re.M | re.I)
+    m = re.search(r'^\s*[-*]?\s*status\s*:\s*(\w+)', txt, re.MULTILINE | re.IGNORECASE)
     if not m or m.group(1).lower() != 'granted':
         print(f"BLOCKED: auth status is '{m.group(1) if m else '?'}', need 'granted'.", file=sys.stderr)
         sys.exit(2)

@@ -20,7 +20,12 @@ Checks, from the plugin root:
  10. golden_rank.py passes (golden + property tests of ranker v2)
 Exit 0 when all pass, 1 otherwise.
 """
-import csv, os, re, subprocess, sys, tempfile
+import csv
+import os
+import re
+import subprocess
+import sys
+import tempfile
 
 ROOT = os.path.normpath(sys.argv[1]) if len(sys.argv) > 1 else os.path.normpath(
     os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -61,7 +66,8 @@ for rt in sorted(idx_routers):
         errors.append(f'INDEX router has no technique file: {rt}')
 
 # 4
-skill_txt = open(SKILL, encoding='utf-8').read()
+with open(SKILL, encoding='utf-8') as skill_file:
+    skill_txt = skill_file.read()
 for tf in sorted(tech_files):
     if not tf.endswith('.md'):
         continue
@@ -69,7 +75,8 @@ for tf in sorted(tech_files):
         errors.append(f'technique file not referenced in SKILL.md: {tf}')
 
 # 5
-route_txt = open(ROUTE, encoding='utf-8').read()
+with open(ROUTE, encoding='utf-8') as route_file:
+    route_txt = route_file.read()
 route_routers = set(re.findall(r"\('([\w-]+\.md)', \[", route_txt))
 if route_routers != {t for t in tech_files if t.endswith('.md')}:
     errors.append(f'route.py TABLE != techniques/: only-in-route={sorted(route_routers - tech_files)}, '
@@ -78,7 +85,8 @@ if route_routers != {t for t in tech_files if t.endswith('.md')}:
 # 6
 for tf in sorted(tech_files):
     if tf.endswith('.md'):
-        t = open(os.path.join(TECH, tf), encoding='utf-8').read()
+        with open(os.path.join(TECH, tf), encoding='utf-8') as technique_file:
+            t = technique_file.read()
         if 'Deep echelon' not in t and 'library/' not in t:
             errors.append(f'technique file lacks library pointer section: {tf}')
         # Resilience phrase is matched against technique file CONTENT, so the
@@ -113,8 +121,9 @@ tok_path = os.path.join(DATA, 'domain_tokens.txt')
 if not os.path.isfile(tok_path):
     errors.append('missing data/domain_tokens.txt')
 else:
-    toks = [l.strip().lower() for l in open(tok_path, encoding='utf-8')
-            if l.strip() and not l.startswith('#')]
+    with open(tok_path, encoding='utf-8') as tok_file:
+        toks = [l.strip().lower() for l in tok_file
+                if l.strip() and not l.startswith('#')]
     if len(toks) != len(set(toks)):
         errors.append('domain_tokens.txt: duplicate entries')
     if len(toks) > 200:
@@ -159,15 +168,21 @@ if not os.path.isfile(rank_path):
 else:
     with tempfile.TemporaryDirectory() as td:
         tmp_rank = os.path.join(td, 'INDEX.rank.json')
-        p = subprocess.run([sys.executable, os.path.join(SCRIPTS, 'build_rank.py'),
-                            '--index', IDX, '--out', tmp_rank],
-                           capture_output=True, text=True)
+        p = subprocess.run(
+            [sys.executable, os.path.join(SCRIPTS, 'build_rank.py'),
+             '--index', IDX, '--out', tmp_rank],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
         if p.returncode != 0:
             errors.append(f'build_rank.py failed: {p.stderr[:200]}')
         else:
             import json
-            fresh = json.load(open(tmp_rank, encoding='utf-8'))
-            committed = json.load(open(rank_path, encoding='utf-8'))
+            with open(tmp_rank, encoding='utf-8') as tmp_file:
+                fresh = json.load(tmp_file)
+            with open(rank_path, encoding='utf-8') as rank_file:
+                committed = json.load(rank_file)
             if fresh.get('index_sha256') != committed.get('index_sha256'):
                 errors.append('INDEX.rank.json stale: index_sha256 differs from a fresh '
                               'build (INDEX.tsv edited; rerun scripts/build_rank.py)')
@@ -175,8 +190,12 @@ else:
                 errors.append('INDEX.rank.json ranker_version mismatch vs fresh build')
 
 # 10: golden + property tests of the ranker
-p = subprocess.run([sys.executable, os.path.join(SCRIPTS, 'golden_rank.py'), ROOT],
-                   capture_output=True, text=True)
+p = subprocess.run(
+    [sys.executable, os.path.join(SCRIPTS, 'golden_rank.py'), ROOT],
+    check=False,
+    capture_output=True,
+    text=True,
+)
 if p.returncode != 0:
     errors.append(f'golden_rank.py FAILED:\n{p.stdout[:800]}\n{p.stderr[:300]}')
 

@@ -21,7 +21,12 @@ CANDIDATES and exit codes (0/2) are a contract consumed by smoke.py.
 Table mirrors the routing section of skills/redcat/SKILL.md;
 scripts/verify_index.py checks coherence between them.
 """
-import argparse, csv, math, os, re, sys
+import argparse
+import csv
+import math
+import os
+import re
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -417,7 +422,7 @@ def main():
     scored = []
     with open(idx, encoding='utf-8') as f:
         for row in csv.DictReader(f, delimiter='\t'):
-            rt = row['router'][:-3] if row['router'].endswith('.md') else row['router']
+            rt = row['router'].removesuffix('.md')
             if allowed is not None and rt not in allowed:
                 continue
             fields = build_rank.row_fields(row)

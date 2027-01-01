@@ -11,7 +11,7 @@ import shutil
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 SCHEMA_VERSION = 1
@@ -50,7 +50,7 @@ def ensure_case(case):
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def validate_short_text(value, field):
@@ -224,7 +224,7 @@ def derive_state(records):
 def report_gate(records):
     hypotheses, evidence, verdicts = derive_state(records)
     gaps = []
-    for hypothesis_id, item in hypotheses.items():
+    for hypothesis_id in hypotheses:
         verdict = verdicts.get(hypothesis_id)
         if verdict is None:
             continue

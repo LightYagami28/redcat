@@ -11,7 +11,12 @@ Locks three properties of case_ledger.py:
 
 Usage: python3 test_ledger_unmapped.py   Exit 0 = pass. Called from smoke.py.
 """
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(SCR, 'case_ledger.py')
@@ -20,14 +25,18 @@ fails = []
 
 
 def ledger(*args):
-    return subprocess.run([sys.executable, LEDGER, *args],
-                          capture_output=True, text=True)
+    return subprocess.run(
+        [sys.executable, LEDGER, *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
 
 
 def make_case(td, name):
     case = os.path.join(td, name)
     os.makedirs(os.path.join(case, 'artifacts'))
-    with open(os.path.join(case, 'artifacts', 'resp.txt', encoding='utf-8'), 'w') as f:
+    with open(os.path.join(case, 'artifacts', 'resp.txt'), 'w', encoding='utf-8') as f:
         f.write(f'raw response excerpt for {name}')
     return case
 
@@ -75,15 +84,17 @@ with tempfile.TemporaryDirectory() as td:
             fails.append(f'hypothesis should carry origin=model and no deviates_from: {hyp}')
         # render must contain the Deviations section even with no deviations
         p = ledger('render', case)
-        if p.returncode != 0 or '## Deviations from skills' not in open(
-                os.path.join(case, 'evidence-validation.md'), encoding='utf-8').read():
+        with open(os.path.join(case, 'evidence-validation.md'), encoding='utf-8') as report_file:
+            report_text = report_file.read()
+        if p.returncode != 0 or '## Deviations from skills' not in report_text:
             fails.append(f'render should emit a Deviations from skills section: '
                          f'rc={p.returncode} err={p.stderr[:200]}')
 
     # --- 2. legacy ledger (no origin fields at all) -> PASS, no warning
     case = make_case(td, 'legacy')
     art = os.path.join(case, 'artifacts', 'resp.txt')
-    sha = hashlib.sha256(open(art, 'rb').read()).hexdigest()
+    with open(art, 'rb') as artifact_file:
+        sha = hashlib.sha256(artifact_file.read()).hexdigest()
     at = '2026-01-01T00:00:00Z'
     legacy = [
         {'v': 1, 'type': 'hypothesis', 'id': 'H1', 'at': at,
@@ -102,8 +113,7 @@ with tempfile.TemporaryDirectory() as td:
          'status': 'confirmed', 'evidence': ['E1', 'E2', 'E3'], 'reason': 'impact proven'},
     ]
     with open(os.path.join(case, 'ledger.jsonl'), 'w', encoding='utf-8') as f:
-        for rec in legacy:
-            f.write(json.dumps(rec, ensure_ascii=False, separators=(',', ':')) + '\n')
+        f.writelines(json.dumps(rec, ensure_ascii=False, separators=(',', ':')) + '\n' for rec in legacy)
     p = ledger('verify', case, '--report')
     if p.returncode != 0 or 'REPORT gate: PASS' not in p.stdout:
         fails.append(f'legacy case without origin must PASS verify --report: rc={p.returncode} '

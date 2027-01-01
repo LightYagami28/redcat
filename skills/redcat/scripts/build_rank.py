@@ -16,7 +16,13 @@ Usage:
 Defaults: INDEX.tsv found via $REDCAT_LIBRARY or ../../*/library walk; output
 next to the index. verify_index.py rebuilds to a temp file and compares hashes.
 """
-import argparse, csv, hashlib, json, os, re, sys
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
 
 RANKER_VERSION = "2.0.0"
 

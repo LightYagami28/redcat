@@ -2,7 +2,10 @@
 """Smoke test: deterministic router + case_guard + ledger flow. Exit 0 = pass.
 
 Usage: python3 smoke.py [plugin_root]  (default: the tree containing this file)"""
-import os, subprocess, sys, tempfile
+import os
+import subprocess
+import sys
+import tempfile
 
 SCR = os.path.join(os.path.normpath(sys.argv[1]), 'skills', 'redcat', 'scripts') \
     if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
@@ -10,8 +13,7 @@ LEDGER = os.path.join(SCR, 'case_ledger.py')
 fails = []
 
 def run(cmd, expect=None):
-    p = subprocess.run(cmd, capture_output=True, text=True)
-    return p
+    return subprocess.run(cmd, check=False, capture_output=True, text=True)
 
 # 1. route.py table
 cases = {
@@ -48,8 +50,10 @@ with tempfile.TemporaryDirectory() as td:
     p = run([sys.executable, os.path.join(SCR, 'case_guard.py'), case])
     if p.returncode != 2:
         fails.append('case_guard without scope.md should exit 2')
-    open(os.path.join(case, 'scope.md', encoding='utf-8'), 'w').write(
-        'status: granted\nscope_targets: example.com\ndepth: full\ntime_window: 2026-08\n')
+    with open(os.path.join(case, 'scope.md'), 'w', encoding='utf-8') as scope_file:
+        scope_file.write(
+            'status: granted\nscope_targets: example.com\ndepth: full\ntime_window: 2026-08\n'
+        )
     p = run([sys.executable, os.path.join(SCR, 'case_guard.py'), case])
     if p.returncode != 0:
         fails.append('case_guard with granted scope should exit 0')
@@ -58,7 +62,8 @@ with tempfile.TemporaryDirectory() as td:
     L = lambda *args: run([sys.executable, LEDGER, *args])
     os.makedirs(os.path.join(case, 'artifacts'), exist_ok=True)
     art = os.path.join(case, 'artifacts', 'resp.txt')
-    open(art, 'w', encoding='utf-8').write('raw response excerpt')
+    with open(art, 'w', encoding='utf-8') as artifact_file:
+        artifact_file.write('raw response excerpt')
     p = L('hypothesis', case, '--id', 'H1', '--claim', 'target has SSRF', '--scope', 'example.com',
           '--disprove-if', 'no URL input reaches internal net')
     if p.returncode != 0: fails.append(f'ledger hypothesis: {p.stderr[:150]}')
@@ -81,7 +86,8 @@ with tempfile.TemporaryDirectory() as td:
     p = L('verify', case, '--report')
     if p.returncode != 0:
         fails.append(f'verify --report should PASS after confirmed: {p.stderr[:200]} {p.stdout[:200]}')
-    n = sum(1 for _ in open(os.path.join(case, 'ledger.jsonl', encoding='utf-8')))
+    with open(os.path.join(case, 'ledger.jsonl'), encoding='utf-8') as ledger_file:
+        n = sum(1 for _ in ledger_file)
     if n != 6:
         fails.append(f'ledger should have 6 append-only lines, got {n}')
 

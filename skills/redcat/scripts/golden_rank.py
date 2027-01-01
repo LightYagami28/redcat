@@ -9,7 +9,10 @@ robustness on empty/unicode/CJK hints, graceful v1 fallback.
 Usage: python3 golden_rank.py [plugin_root]   (default: derived from __file__)
 Exit 0 = all pass, 1 = any failure. Called from verify_index.py.
 """
-import os, subprocess, sys, tempfile
+import os
+import subprocess
+import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(sys.argv[1]) if len(sys.argv) > 1 else os.path.normpath(
@@ -23,7 +26,7 @@ fails = []
 def run_route(hint, extra=None, env_lib=LIB):
     env = dict(os.environ, REDCAT_LIBRARY=env_lib)
     cmd = [sys.executable, ROUTE, '--hint', hint] + (extra or [])
-    return subprocess.run(cmd, capture_output=True, text=True, env=env)
+    return subprocess.run(cmd, check=False, capture_output=True, text=True, env=env)
 
 
 def check(hint, primary=None, any_of=None, forbid=None, label=''):
@@ -121,5 +124,5 @@ if fails:
     for f in fails:
         print(' -', f)
     sys.exit(1)
-print(f'GOLDEN PASS: 13 golden cases + anti-case locks + 5 property checks '
-      f'(determinism, empty, unicode, nonsense-hint, v1-fallback).')
+print('GOLDEN PASS: 13 golden cases + anti-case locks + 5 property checks '
+      '(determinism, empty, unicode, nonsense-hint, v1-fallback).')
