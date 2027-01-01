@@ -62,6 +62,7 @@ args = ["-jar", "/absolute/path/to/mcp-proxy.jar", "--sse-url", "http://127.0.0.
 ```
 
 Then verify:
+
 ```bash
 codex
 # Inside Codex: /mcp
@@ -70,6 +71,7 @@ codex
 #### Gemini CLI
 
 Use the launcher helper from the burp-mcp-agents repo:
+
 ```bash
 source /path/to/burp-mcp-agents/gemini-cli/burpgemini.sh
 burpgemini
@@ -83,6 +85,7 @@ burpollama deepseek-r1:14b
 ```
 
 **Model VRAM requirements:**
+
 - `deepseek-r1:14b` → ~16GB VRAM
 - `gpt-oss:20b` → ~20GB VRAM
 - `llama3.1:70b` → 48GB+ VRAM
@@ -90,6 +93,7 @@ burpollama deepseek-r1:14b
 #### Claude Desktop
 
 Edit your config file:
+
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
 
@@ -134,7 +138,7 @@ Use these as starting points:
 ### Available Prompt Templates
 
 | Template | Purpose |
-|----------|--------|
+| ---------- | -------- |
 | `passive_hunter.md` | Broad passive vulnerability surfacing |
 | `idor_hunter.md` | IDOR/BOLA, object/tenant drift, auth mismatches |
 | `auth_flow_mapper.md` | Compare authenticated vs unauthenticated paths |
@@ -147,6 +151,7 @@ Use these as starting points:
 ### Example Analysis Prompts
 
 **IDOR Hunting:**
+
 ```text
 Analyze the intercepted traffic for IDOR vulnerabilities. Look for:
 - Requests with user IDs, order IDs, or resource identifiers
@@ -156,6 +161,7 @@ Analyze the intercepted traffic for IDOR vulnerabilities. Look for:
 ```
 
 **Auth Flow Mapping:**
+
 ```text
 Compare authenticated vs unauthenticated request patterns. Identify:
 - Endpoints accessible without authentication that shouldn't be
@@ -165,6 +171,7 @@ Compare authenticated vs unauthenticated request patterns. Identify:
 ```
 
 **SSRF Detection:**
+
 ```text
 Search for SSRF candidates in:
 - URL parameters that fetch external resources
@@ -178,6 +185,7 @@ Search for SSRF candidates in:
 For more advanced AI-assisted triage, consider the **Burp AI Agent** extension:
 
 ### Features
+
 - **Context-menu triage**: Right-click any request → Extensions → Burp AI Agent
   → Analyze
 - **62 vulnerability classes** with passive/active analysis

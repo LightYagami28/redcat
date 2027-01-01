@@ -131,7 +131,7 @@ the threshold.
 Execute three steps in parallel: (1) Scope Assessment — query CMDB, cloud
 inventory, EDR, and network scanners for all affected assets. (2) Exposure
 Scoring — score each asset using `(internet_facing × 3) + (data_sensitivity × 2)
-+ (patch_complexity × 1)`; scores >=8 = Critical, 5-7 = High, 2-4 = Medium, <2 =
+- (patch_complexity × 1)`; scores >=8 = Critical, 5-7 = High, 2-4 = Medium, <2 =
 Low. (3) Active Exploitation Evidence Check — review WAF, EDR, SIEM, and threat
 intel for exploitation indicators; if confirmed, immediately transition to
 incident-commander while this agent coordinates compensating controls in
