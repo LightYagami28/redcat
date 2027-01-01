@@ -627,13 +627,13 @@ busybox httpd -p 8080 -h /tmp  # Quick file sharing
 
 Since picocom is interactive, you have several options:
 
-**Option A: Write directly to the device file**
+#### Option A: Write directly to the device file
 
 ```bash
 echo "command" > /dev/ttyUSB0
 ```
 
-**Option B: Use expect or similar tools**
+#### Option B: Use expect or similar tools
 
 ```bash
 expect -c "

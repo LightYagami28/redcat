@@ -307,6 +307,7 @@ grep -E -o "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0
 ```
 
 ### Extract Passwords & Credentials
+
 ```bash
 # Password fields
 grep -i "pwd\|passw" file.txt
@@ -584,6 +585,7 @@ guestmount --add NAME.vhd --inspector --ro /mnt/vhd
 ```
 
 ### Performance Counters
+
 ```bash
 # Count instructions executed (requires host, not VM)
 perf stat -x, -e instructions:u "ls"

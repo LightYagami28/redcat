@@ -203,7 +203,8 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 > - **Correct pattern — pre-deploy, prove it scans, then scan `--fleet`, verify before teardown:**
 >
 >   ```bash
->   ax fleet nmap5k -i 25 -r syd1                                    # 1. deploy FIRST (not --spinup)
+>   # 1. deploy FIRST (not --spinup)
+>   ax fleet nmap5k -i 25 -r syd1
 >   ax ls                                                            # 2. confirm all active
 >   ax exec -i nmap5k01 "sudo nmap -v -p80,443 <live-ip> -oG -; echo exit=$?"  # 3. sanity: must print "Nmap done ... N seconds" AND exit=0, not instant/empty/139
 >   ax scan ips.txt -m nmapx --top-ports 4000 -sS --open -T4 -oA out --fleet nmap5k   # 4. scan the ready fleet (≤4000 — see top-ports crash gotcha)

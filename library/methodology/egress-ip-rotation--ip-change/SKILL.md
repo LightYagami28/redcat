@@ -150,7 +150,7 @@ WAF-reputation taxonomy and tool-selection rationale. See
 signatures (Akamai/CF/Imperva/Sucuri/AWS WAF) and rotation strategy. See
 [mullvad-cli-help](references/mullvad-cli-help.md) for the raw `mullvad` CLI
 fallback when `openhunt ip` fails (help output + `openhunt ip → mullvad` mapping
-+ failure ladder). See [mullvad-techniques](references/mullvad-techniques.md)
+and failure ladder). See [mullvad-techniques](references/mullvad-techniques.md)
 for advanced Mullvad CLI options (multihop, kill-switch, DNS, protocol
 selection). End-to-end walkthroughs:
 [examples/TEMPLATE-geo-bypass.md](examples/TEMPLATE-geo-bypass.md) (geo) and

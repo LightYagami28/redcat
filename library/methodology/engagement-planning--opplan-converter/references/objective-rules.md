@@ -51,8 +51,8 @@ Every acceptance criterion must be mechanically checkable.
 
 **Bad:** "Thorough reconnaissance achieved", "Good coverage", "Comprehensive
 results"
-**Good:** "subfinder results saved to <engagement>/recon/subfinder.txt", "Scan
-rate <= 10 req/sec"
+**Good:** `subfinder results saved to <engagement>/recon/subfinder.txt`, `Scan
+rate <= 10 req/sec`
 
 ## Rule 5: MITRE ATT&CK Mapping
 

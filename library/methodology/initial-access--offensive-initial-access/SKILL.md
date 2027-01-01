@@ -469,7 +469,9 @@ documentation](exploit/edr.md).
     make sure
 
 > [!Note]
-> (Windows 11 22H2+): ISOs opened via double-click in Explorer inherit MOTW. Using `Mount-DiskImage` via PowerShell typically avoids propagation; validate on your build.
+> (Windows 11 22H2+): ISOs opened via double-click in Explorer inherit MOTW.
+> Using `Mount-DiskImage` via PowerShell typically avoids propagation; validate
+> on your build.
 
 #### Chains Recipe
 
@@ -1732,7 +1734,7 @@ flowchart TB
     EDR -->|Protection| Endpoint[("Protected\nEndpoint")]
 ```
 
-#### Antivirus
+### Antivirus
 
 ```mermaid
 flowchart TD

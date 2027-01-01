@@ -89,7 +89,7 @@ HTTP/1.1 200 OK
 
 ## Validation and Impact Demonstration
 
-**CONFIRM**
+### CONFIRM
 
 ```bash
 # Confirm BLE advertisement

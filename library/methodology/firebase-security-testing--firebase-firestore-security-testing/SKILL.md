@@ -22,7 +22,7 @@ input, and incorrect ID token validation.
 
 ## Attack Surface
 
-**Data Stores**
+### Data Stores
 
 - Firestore (documents/collections, rules, REST/SDK)
 - Realtime Database (JSON tree, rules)
@@ -70,7 +70,7 @@ input, and incorrect ID token validation.
 
 ## Reconnaissance
 
-**Extract Project Config**
+### Extract Project Config
 
 From client bundle:
 
@@ -294,7 +294,7 @@ input, and incorrect ID token validation.
 
 ## Attack Surface
 
-**Data Stores**
+### Data Stores
 
 - Firestore (documents/collections, rules, REST/SDK)
 - Realtime Database (JSON tree, rules)
@@ -342,7 +342,7 @@ input, and incorrect ID token validation.
 
 ## Reconnaissance
 
-**Extract Project Config**
+### Extract Project Config
 
 From client bundle:
 

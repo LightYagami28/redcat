@@ -265,7 +265,9 @@ race:
 
    ## Description
 
-   [2-3 sentences using attacker-victim framing. "The attacker can [action] because [root cause], gaining [specific impact] against the victim." No passive voice.]
+   [2-3 sentences using attacker-victim framing. "The attacker can [action]
+because [root cause], gaining [specific impact] against the victim." No
+passive voice.]
 
    ## Impact
 
@@ -275,7 +277,8 @@ race:
 
    1. [Attacker action with exact URL, parameter, header, or payload]
    2. [Next attacker action]
-   3. [Continue until exploitation is fully demonstrated and attacker's gain is visible]
+   3. [Continue until exploitation is fully demonstrated and attacker's gain is
+   visible]
 
    ## Proof of Concept
 

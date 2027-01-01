@@ -1,7 +1,7 @@
 # Web 指纹识别实战参考
 
 > 阶段分离: [攻击] CMS/WAF/CDN/框架识别 → [利用] 历史漏洞匹配+验证 → `SKILL.md §Step 2a`
-
+>
 > **last_updated**: 2026-06-04 | **tested_against**: Wappalyzer, WhatWeb, httpx, Nmap NSE
 ---
 
