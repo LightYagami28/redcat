@@ -3,7 +3,7 @@
 # Usage: .\lsass-dump.ps1
 
 Write-Host "=== LSASS Memory Dump Script ===" -ForegroundColor Cyan
-Write-Host ""
+Write-Output ""
 
 # Check if running as admin
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {

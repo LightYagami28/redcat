@@ -2,7 +2,7 @@
 # Checks current spooler configuration and identifies potential vulnerabilities
 
 Write-Host "=== Print Spooler Security Assessment ===" -ForegroundColor Cyan
-Write-Host ""
+Write-Output ""
 
 # Check service status
 Write-Host "[1] Service Status:" -ForegroundColor Yellow

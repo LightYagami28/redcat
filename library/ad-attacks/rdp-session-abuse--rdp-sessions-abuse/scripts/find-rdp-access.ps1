@@ -21,7 +21,7 @@ try {
     
     if ($results) {
         Write-Host "[+] Found $($results.Count) computers:"
-        $results | ForEach-Object { Write-Host "    - $_" }
+        $results | ForEach-Object { Write-Output "    - $_" }
     } else {
         Write-Host "[-] No computers found with this group in Remote Desktop Users"
     }

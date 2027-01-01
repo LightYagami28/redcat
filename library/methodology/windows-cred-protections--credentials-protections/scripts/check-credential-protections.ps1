@@ -2,7 +2,7 @@
 # Run as Administrator
 
 Write-Host "=== Windows Credential Protections Audit ===" -ForegroundColor Cyan
-Write-Host ""
+Write-Output ""
 
 # WDigest Status
 Write-Host "[1] WDigest Protection" -ForegroundColor Yellow

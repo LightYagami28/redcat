@@ -50,7 +50,7 @@ function Start-GuiTool {
         [string]$Path
     )
     if (-not (Test-Path -LiteralPath $Path)) {
-        Write-Host "$Name not found: $Path"
+        Write-Output "$Name not found: $Path"
         return
     }
     Write-Host "Starting ${Name}: $Path"
@@ -161,5 +161,5 @@ Write-Step "Notes"
 Write-Host "Burp proxy:      127.0.0.1:$BurpPort"
 Write-Host "ZAP daemon:      127.0.0.1:$ZapPort"
 Write-Host "Burp MCP:        127.0.0.1:$BurpMcpPort (must be enabled inside Burp)"
-Write-Host "phpStudy services are verified by ports $WebPort and $MysqlPort. If phpStudy opens but those ports stay closed, start Apache/MySQL in the phpStudy UI."
+Write-Output "phpStudy services are verified by ports $WebPort and $MysqlPort. If phpStudy opens but those ports stay closed, start Apache/MySQL in the phpStudy UI."
 Write-Host "Use -NoStart for check-only mode."

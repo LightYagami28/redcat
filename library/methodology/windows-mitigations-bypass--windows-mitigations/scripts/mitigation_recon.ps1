@@ -36,7 +36,7 @@ $vbs = [ordered]@{
 }
 $report.VBS = $vbs
 Write-Host "`n[VBS/HVCI/Credential Guard]" -ForegroundColor Yellow
-Write-Host ("  VBS running              : {0}" -f ($vbs.VbsStatus -eq 2))
+Write-Output ("  VBS running              : {0}" -f ($vbs.VbsStatus -eq 2))
 Write-Host ("  HVCI running             : {0}" -f $vbs.HvciRunning)
 Write-Host ("  Credential Guard running : {0}" -f $vbs.CredentialGuardRunning)
 if ($vbs.HvciRunning) { Note "BYOVD must use a signed driver; prefer data-only kernel edits (no unsigned kernel code)." }

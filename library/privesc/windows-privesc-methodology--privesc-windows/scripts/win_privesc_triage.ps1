@@ -27,7 +27,7 @@ function Hot($t){ Write-Host "  [!] $t" -ForegroundColor Yellow }
 # ---- token: privileges, groups, integrity ----
 H "IDENTITY"
 $id = [Security.Principal.WindowsIdentity]::GetCurrent()
-Write-Host "  User: $($id.Name)   ($($id.User.Value))"
+Write-Output "  User: $($id.Name)   ($($id.User.Value))"
 $adminSid = New-Object Security.Principal.SecurityIdentifier 'S-1-5-32-544'
 $isAdminGroup = $id.Groups -contains $adminSid
 $wp = New-Object Security.Principal.WindowsPrincipal $id

@@ -85,4 +85,4 @@ if ($RemovePrerequisites) {
 $generatedRecord = Join-Path $SkillRoot "references\local-tool-install-status.generated.json"
 Remove-FileOrDirectory $generatedRecord
 
-Write-Host "Uninstall routine complete. Open a new PowerShell window to refresh PATH."
+Write-Output "Uninstall routine complete. Open a new PowerShell window to refresh PATH."
