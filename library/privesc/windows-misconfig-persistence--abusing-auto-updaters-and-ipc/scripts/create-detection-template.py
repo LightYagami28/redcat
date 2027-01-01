@@ -41,7 +41,8 @@ def generate_xql_template():
 | filter actor_process_signature_vendor contains "{{VENDOR}}"
 | filter actor_process_image_path not contains "Program Files\\{{VENDOR}}"
 | filter action_module_path contains ".dll"
-| filter action_module_path contains "Temp" or action_module_path contains "Downloads""",
+| filter action_module_path contains "Temp" or action_module_path contains "Downloads"
+""",
                 "variables": ["VENDOR"]
             }
         ]
