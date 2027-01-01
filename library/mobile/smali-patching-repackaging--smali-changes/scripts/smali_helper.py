@@ -49,29 +49,42 @@ def print_templates():
         print("-" * 40)
         print(template)
 
-def generate_log_code(var_type="I", class_name="com/example/Activity", 
-                      field_name="variable", tag="DEBUG", 
+def generate_log_code(var_type="I", class_name="com/example/Activity",
+                      field_name="variable", tag="DEBUG",
                       start_reg=10):
     """Generate logging code for a variable."""
     if var_type == "I":  # Integer
-        template = SMALI_TEMPLATES["log_variable"].format(
-            reg=start_reg, class=class_name, field=field_name,
-            type=var_type, reg2=start_reg+1, reg3=start_reg+2, tag=tag
-        )
+        template = SMALI_TEMPLATES["log_variable"].format(**{
+            "reg": start_reg,
+            "class": class_name,
+            "field": field_name,
+            "type": var_type,
+            "reg2": start_reg + 1,
+            "reg3": start_reg + 2,
+            "tag": tag,
+        })
     else:  # String
-        template = SMALI_TEMPLATES["log_string"].format(
-            reg=start_reg, class=class_name, field=field_name,
-            reg2=start_reg+1, tag=tag
-        )
+        template = SMALI_TEMPLATES["log_string"].format(**{
+            "reg": start_reg,
+            "class": class_name,
+            "field": field_name,
+            "reg2": start_reg + 1,
+            "tag": tag,
+        })
     return template
+
 
 def generate_toast_code(class_name="com/example/Activity",
                         field_name="variable", start_reg=10):
     """Generate toast notification code."""
-    return SMALI_TEMPLATES["toast_variable"].format(
-        reg=start_reg, class=class_name, field=field_name,
-        type="I", reg2=start_reg+1, reg3=start_reg+2
-    )
+    return SMALI_TEMPLATES["toast_variable"].format(**{
+        "reg": start_reg,
+        "class": class_name,
+        "field": field_name,
+        "type": "I",
+        "reg2": start_reg + 1,
+        "reg3": start_reg + 2,
+    })
 
 def count_locals(smali_method):
     """Count current .locals value in a Smali method."""

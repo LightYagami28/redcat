@@ -96,7 +96,7 @@ def enumerate_ous(server, username, domain):
         )
         
         conn.search(
-            search_base=f"DC={domain.replace('.', ',DC=")}",
+            search_base=f"DC={domain.replace('.', ',DC=')}",
             search_filter=search_filter,
             search_scope=SUBTREE,
             attributes=attributes

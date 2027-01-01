@@ -29,7 +29,7 @@ def generate_xql_template():
 | filter actor_process_image_name contains "{{VENDOR_LOWER}}"
 | filter action_module_path contains "jwt" or action_module_path contains "token"
 | filter actor_process_integrity_level = "MEDIUM"
-| filter action_process_integrity_level = "SYSTEM"""",
+| filter action_process_integrity_level = "SYSTEM""",
                 "variables": ["VENDOR", "VENDOR_LOWER"]
             },
             {
@@ -41,7 +41,7 @@ def generate_xql_template():
 | filter actor_process_signature_vendor contains "{{VENDOR}}"
 | filter actor_process_image_path not contains "Program Files\\{{VENDOR}}"
 | filter action_module_path contains ".dll"
-| filter action_module_path contains "Temp" or action_module_path contains "Downloads"""",
+| filter action_module_path contains "Temp" or action_module_path contains "Downloads""",
                 "variables": ["VENDOR"]
             }
         ]

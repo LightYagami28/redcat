@@ -10,8 +10,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from typing import Dict, List
 
-SKILL_NAME = ""Access Control — Complete Deep Dive""
-SKILL_CATEGORY = ""bug-hunting/deep-dive-labs""
+SKILL_NAME = "Access Control - Complete Deep Dive"
+SKILL_CATEGORY = "bug-hunting/deep-dive-labs"
 MITRE_TECHNIQUES = []
 MITRE_TACTICS = []
 
