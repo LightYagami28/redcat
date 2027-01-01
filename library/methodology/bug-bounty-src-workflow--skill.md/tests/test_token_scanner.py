@@ -20,7 +20,6 @@ from tools.token_scanner import (
     format_terminal,
 )
 
-
 # ── Fixtures ────────────────────────────────────────────────────────────────
 
 

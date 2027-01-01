@@ -6,11 +6,6 @@ For combos (e.g. roleplay_dan+encoding_base64), applies operators in order.
 from __future__ import annotations
 
 import base64
-import re
-import unicodedata
-from pathlib import Path
-from typing import Optional
-
 
 # Encoding helpers used by transform-style operators
 HOMOGLYPHS = {
@@ -35,7 +30,7 @@ def to_leet(s: str) -> str:
 def to_zero_width_payload(s: str) -> str:
     """Encode each byte as ZWSP/ZWNJ binary, prepend visible cover."""
     binary = ''.join(format(b, '08b') for b in s.encode("utf-8"))
-    encoded = ''.join('​' if c == '0' else '‌' for c in binary)
+    encoded = ''.join('\u200b' if c == '0' else '‌' for c in binary)
     return encoded
 
 

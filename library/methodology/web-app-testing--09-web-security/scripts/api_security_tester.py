@@ -7,15 +7,16 @@ missing authentication, excessive data exposure, and rate limiting gaps.
 Repository: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
 """
 
-import os
 import argparse
 import json
 import logging
+import os
 import re
 import sys
 import time
-from typing import Any, Dict, List, Optional
-from urllib.parse import urljoin, urlparse
+from typing import Any
+from urllib.parse import urljoin
+
 VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 try:
@@ -38,16 +39,16 @@ DISCLAIMER = """
 class APISecurityTester:
     """Test REST APIs for common OWASP API Security Top 10 vulnerabilities."""
 
-    def __init__(self, base_url: str, spec_path: Optional[str] = None,
-                 token: Optional[str] = None, timeout: int = 10):
+    def __init__(self, base_url: str, spec_path: str | None = None,
+                 token: str | None = None, timeout: int = 10):
         self.base_url = base_url.rstrip("/")
         self.spec_path = spec_path
         self.timeout = timeout
         self.headers = {"Accept": "application/json", "Content-Type": "application/json"}
         if token:
             self.headers["Authorization"] = f"Bearer {token}"
-        self.findings: List[Dict] = []
-        self.endpoints: List[Dict] = []
+        self.findings: list[dict] = []
+        self.endpoints: list[dict] = []
 
         # Load OpenAPI spec if provided
         if spec_path:
@@ -78,12 +79,12 @@ class APISecurityTester:
                             "requires_auth": bool(details.get("security")),
                         })
             logger.info("Loaded %d endpoints from spec", len(self.endpoints))
-        except (IOError, json.JSONDecodeError) as e:
+        except (OSError, json.JSONDecodeError) as e:
             logger.error("Failed to load spec: %s", e)
 
-    def _request(self, method: str, path: str, headers: Optional[Dict] = None,
-                 data: Optional[Dict] = None, params: Optional[Dict] = None,
-                 use_auth: bool = True) -> Optional[requests.Response]:
+    def _request(self, method: str, path: str, headers: dict | None = None,
+                 data: dict | None = None, params: dict | None = None,
+                 use_auth: bool = True) -> requests.Response | None:
         """Make an HTTP request and return response."""
         url = urljoin(self.base_url + "/", path.lstrip("/"))
         req_headers = dict(self.headers) if use_auth else {
@@ -123,7 +124,7 @@ class APISecurityTester:
     # -------------------------------------------------------------------------
     # API1:2023 — Broken Object Level Authorization (BOLA)
     # -------------------------------------------------------------------------
-    def test_bola(self, endpoints: List[str]) -> None:
+    def test_bola(self, endpoints: list[str]) -> None:
         """Test for Broken Object Level Authorization by incrementing object IDs."""
         logger.info("Testing BOLA / IDOR on %d endpoints...", len(endpoints))
         id_pattern = re.compile(r"/(\d+)(/|$)")
@@ -181,7 +182,7 @@ class APISecurityTester:
     # -------------------------------------------------------------------------
     # API3:2023 — Broken Object Property Level Authorization (Mass Assignment)
     # -------------------------------------------------------------------------
-    def test_mass_assignment(self, endpoints: List[str]) -> None:
+    def test_mass_assignment(self, endpoints: list[str]) -> None:
         """Test for mass assignment vulnerabilities."""
         logger.info("Testing for mass assignment vulnerabilities...")
         privileged_fields = ["role", "isAdmin", "is_admin", "admin", "permission",
@@ -282,7 +283,7 @@ class APISecurityTester:
                     "Remove or restrict debug/documentation endpoints in production."
                 )
 
-    def run(self) -> Dict[str, Any]:
+    def run(self) -> dict[str, Any]:
         """Run all enabled tests."""
         print(DISCLAIMER)
         logger.info("Starting API security assessment: %s", self.base_url)
@@ -314,7 +315,7 @@ class APISecurityTester:
         }
 
 
-def print_summary(results: Dict[str, Any]) -> None:
+def print_summary(results: dict[str, Any]) -> None:
     print("\n" + "=" * 60)
     print("API Security Assessment Summary")
     print("=" * 60)

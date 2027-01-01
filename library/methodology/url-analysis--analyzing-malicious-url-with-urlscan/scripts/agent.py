@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """URLScan.io Malicious URL Analysis Agent - Submits and analyzes URLs via the urlscan.io API."""
 
-import json
-import time
-import logging
 import argparse
+import json
+import logging
+import time
 from datetime import datetime
 
 import requests

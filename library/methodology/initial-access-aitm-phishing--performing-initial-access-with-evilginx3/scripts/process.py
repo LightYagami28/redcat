@@ -7,11 +7,10 @@ For authorized red team engagements only.
 """
 
 import json
-import sys
 import os
 import re
+import sys
 from datetime import datetime
-from pathlib import Path
 
 
 def parse_evilginx_session(session_data: str) -> dict:
@@ -146,7 +145,7 @@ def main():
     if len(sys.argv) < 2:
         print("Usage: python process.py <session_file> [output_format]")
         print("  output_format: json (default) or netscape")
-        print("")
+        print()
         print("Example: python process.py session_capture.txt json")
         return
 

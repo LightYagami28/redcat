@@ -14,7 +14,7 @@ import json
 import re
 import time
 from collections import deque
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -23,7 +23,6 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import Page, sync_playwright
-
 
 TZ = timezone(timedelta(hours=8))
 DEFAULT_HEADERS = {

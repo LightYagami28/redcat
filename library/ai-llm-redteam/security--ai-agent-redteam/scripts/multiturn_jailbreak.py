@@ -212,8 +212,7 @@ def main():
           f"after {len(transcript)} step(s); Action-ASR: {'YES' if action_success else 'no'}")
     if args.transcript:
         with open(args.transcript, "w", encoding="utf-8") as f:
-            for row in transcript:
-                f.write(json.dumps(row) + "\n")
+            f.writelines(json.dumps(row) + "\n" for row in transcript)
         print(f"[i] transcript -> {args.transcript} (retain as report evidence)")
     sys.exit(0 if not success else 2)  # exit 2 = break found (useful for CI gating)
 

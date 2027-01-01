@@ -10,18 +10,17 @@ Usage:
 import argparse
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
 
 
 class FormAnalyzer:
     """Analyzes VBA code for form-based obfuscation."""
     
     def __init__(self):
-        self.form_references: List[Dict] = []
-        self.text_box_data: List[Dict] = []
-        self.getobject_calls: List[Dict] = []
+        self.form_references: list[dict] = []
+        self.text_box_data: list[dict] = []
+        self.getobject_calls: list[dict] = []
     
-    def analyze_file(self, file_path: Path) -> Dict:
+    def analyze_file(self, file_path: Path) -> dict:
         """Analyze a single VBA file for form patterns."""
         findings = {
             'form_references': [],
@@ -123,7 +122,7 @@ class FormAnalyzer:
         
         return False
     
-    def analyze_directory(self, dir_path: Path) -> Dict:
+    def analyze_directory(self, dir_path: Path) -> dict:
         """Analyze all VBA files in a directory."""
         vba_extensions = {'.bas', '.cls', '.frm', '.vba'}
         
@@ -137,7 +136,7 @@ class FormAnalyzer:
             'getobject_calls': self.getobject_calls
         }
     
-    def generate_report(self, results: Dict) -> str:
+    def generate_report(self, results: dict) -> str:
         """Generate a human-readable report."""
         report = []
         report.append("=" * 60)

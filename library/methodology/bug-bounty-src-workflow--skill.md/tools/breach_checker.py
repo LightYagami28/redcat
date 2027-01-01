@@ -18,6 +18,7 @@ Usage:
   tools/breach_checker.py <wordlist.txt> --limit 5000   # test/preview
 """
 from __future__ import annotations
+
 import argparse
 import hashlib
 import random
@@ -115,7 +116,7 @@ def check_batch(passwords: list[str], concurrent: int) -> dict[str, int]:
                     flush=True,
                 )
 
-    print("", file=sys.stderr)
+    print(file=sys.stderr)
     return results
 
 
@@ -174,7 +175,7 @@ def main() -> int:
           f"({len(passwords)/unique_prefixes:.1f}x grouping factor)")
     print(f"[*] Estimated time: {est_secs:.0f}s "
           f"({est_secs/60:.1f}m) at {args.concurrent} concurrent")
-    print(f"[*] Querying HaveIBeenPwned (k-anonymity, no full passwords sent)...")
+    print("[*] Querying HaveIBeenPwned (k-anonymity, no full passwords sent)...")
 
     start = time.time()
     results = check_batch(passwords, args.concurrent)

@@ -4,9 +4,10 @@ Basic angr template for CTF challenges.
 Usage: python angr-basic-template.py <path-to-binary>
 """
 
-import angr
-import claripy
 import sys
+
+import angr
+
 
 def main(argv):
     if len(argv) < 2:

@@ -15,8 +15,7 @@ Usage:
 import argparse
 import csv
 import json
-import sys
-from datetime import datetime, timedelta
+from datetime import datetime
 
 
 class IOCLifecycleManager:
@@ -52,10 +51,7 @@ class IOCLifecycleManager:
             max_ages = {"ip": 90, "domain": 180, "hash": 730, "url": 120}
             max_age = max_ages.get(ioc["type"], 180)
 
-            if age > max_age and ioc["hit_count"] == 0:
-                review["retire"].append(key)
-                ioc["state"] = "retired"
-            elif ioc["fp_count"] > 3:
+            if age > max_age and ioc["hit_count"] == 0 or ioc["fp_count"] > 3:
                 review["retire"].append(key)
                 ioc["state"] = "retired"
             elif ioc["hit_count"] > 5:

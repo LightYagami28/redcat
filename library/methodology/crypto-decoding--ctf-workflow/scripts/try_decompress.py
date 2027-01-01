@@ -4,10 +4,10 @@ Try multiple decompression methods on input data.
 Usage: python3 try_decompress.py <file> or echo "data" | python3 try_decompress.py
 """
 
+import gzip
 import sys
 import zlib
-import gzip
-import io
+
 
 def try_decompress(data):
     """Try various decompression methods."""
@@ -18,21 +18,21 @@ def try_decompress(data):
         try:
             decompressed = zlib.decompress(data, wbits=wbits)
             results.append((f"zlib (wbits={wbits})", decompressed))
-        except Exception as e:
+        except Exception:
             pass
     
     # Try gzip
     try:
         decompressed = gzip.decompress(data)
         results.append(("gzip", decompressed))
-    except Exception as e:
+    except Exception:
         pass
     
     # Try raw deflate
     try:
         decompressed = zlib.decompress(data, -zlib.MAX_WBITS)
         results.append(("raw deflate", decompressed))
-    except Exception as e:
+    except Exception:
         pass
     
     return results

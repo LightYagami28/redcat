@@ -10,7 +10,6 @@ import re
 from collections import defaultdict
 from datetime import datetime
 
-
 DIAMOND_DIMENSIONS = {
     "adversary": "Threat actor identity, group attribution",
     "capability": "Malware, exploits, tools used",

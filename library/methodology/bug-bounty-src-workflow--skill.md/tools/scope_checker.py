@@ -8,11 +8,13 @@ Uses anchored suffix matching (not raw fnmatch) to prevent subdomain confusion:
 
 Known limitation: IP addresses and CIDR ranges are NOT supported (returns False + warning).
 """
-from __future__ import annotations  # PEP 604 union syntax on Python 3.9 (system /usr/bin/python3)
+from __future__ import (
+    annotations,  # PEP 604 union syntax on Python 3.9 (system /usr/bin/python3)
+)
 
-import sys
 import argparse
 import json
+import sys
 from urllib.parse import urlparse
 
 
@@ -114,8 +116,7 @@ class ScopeChecker:
 
         dest = output_path or input_path
         with open(dest, "w") as f:
-            for url in in_scope:
-                f.write(url + "\n")
+            f.writelines(url + "\n" for url in in_scope)
 
         if out_of_scope:
             print(

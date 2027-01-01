@@ -15,11 +15,11 @@ import sys
 from datetime import datetime
 
 try:
-    from impacket.dcerpc.v5 import samr, lsat, transport
+    from impacket.dcerpc.v5 import lsat, samr, transport
     from impacket.dcerpc.v5.rpcrt import DCERPC_v5
     from impacket.ldap import ldap
-    from impacket.smbconnection import SMBConnection
     from impacket.ntlm import compute_lmhash, compute_nthash
+    from impacket.smbconnection import SMBConnection
 except ImportError:
     print("[!] impacket not installed. Install with: pip install impacket")
     sys.exit(1)

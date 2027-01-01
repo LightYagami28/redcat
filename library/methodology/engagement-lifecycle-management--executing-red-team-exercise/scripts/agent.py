@@ -5,9 +5,8 @@
 import argparse
 import json
 import logging
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
-from dataclasses import dataclass, field, asdict
-from typing import List
 
 try:
     import requests
@@ -38,8 +37,8 @@ class RedTeamOperation:
     target_org: str
     emulated_actor: str
     start_date: str
-    objectives: List[str] = field(default_factory=list)
-    techniques: List[TechniqueExecution] = field(default_factory=list)
+    objectives: list[str] = field(default_factory=list)
+    techniques: list[TechniqueExecution] = field(default_factory=list)
 
 
 def load_attack_techniques(cache_file: str = "attack_enterprise.json") -> dict:
@@ -57,7 +56,7 @@ def load_attack_techniques(cache_file: str = "attack_enterprise.json") -> dict:
     return data
 
 
-def get_actor_techniques(attack_data: dict, actor_name: str) -> List[dict]:
+def get_actor_techniques(attack_data: dict, actor_name: str) -> list[dict]:
     """Extract techniques used by a specific threat actor from ATT&CK data."""
     actor_id = None
     for obj in attack_data.get("objects", []):
@@ -88,7 +87,7 @@ def get_actor_techniques(attack_data: dict, actor_name: str) -> List[dict]:
     return techniques
 
 
-def build_operation_plan(actor_name: str, target: str, objectives: List[str],
+def build_operation_plan(actor_name: str, target: str, objectives: list[str],
                          attack_data: dict) -> RedTeamOperation:
     """Create a red team operation plan based on emulated threat actor TTPs."""
     techniques = get_actor_techniques(attack_data, actor_name)

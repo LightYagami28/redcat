@@ -11,7 +11,6 @@ import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
-
 TZ = timezone(timedelta(hours=8))
 MARKER = b"DVWA_UPLOAD_PROOF_20260608"
 PHP_PAYLOAD = b'<?php echo "DVWA_UPLOAD_PROOF_20260608"; ?>'

@@ -10,7 +10,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 PYTHON_MODULES = [
     "z3",
     "fpylll",

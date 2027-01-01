@@ -19,9 +19,8 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 SKILL_SLUG = "security-requirements-review"
 
@@ -246,7 +245,7 @@ def build_output(input_path: str, intake: dict, analysis: dict) -> dict:
         "evidence_references": evidence_refs,
         "next_agents": next_agents,
         "human_approval_required": False,
-        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
 
@@ -303,7 +302,7 @@ def main() -> int:
             "evidence_references": [],
             "next_agents": [],
             "human_approval_required": False,
-            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
         if args.output == "json":
             print(json.dumps(error_payload, indent=2))

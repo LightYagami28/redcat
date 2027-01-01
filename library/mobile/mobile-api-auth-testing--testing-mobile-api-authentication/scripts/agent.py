@@ -6,13 +6,13 @@ token management, session fixation, privilege escalation, and
 IDOR vulnerabilities using intercepted traffic analysis.
 """
 
-import json
 import base64
 import hashlib
 import hmac
+import json
 import sys
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 try:
     import requests

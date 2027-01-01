@@ -19,7 +19,8 @@ from __future__ import annotations
 
 import os
 import sys
-from typing import Iterable, Optional, Sequence, Tuple, Union
+from collections.abc import Sequence
+from typing import Union
 
 _LOGO = [
     "██████╗ ██╗   ██╗ ██████╗ ██╗  ██╗██╗   ██╗███╗   ██╗████████╗███████╗██████╗ ",
@@ -84,11 +85,11 @@ def _center(text: str, width: int) -> str:
     return " " * pad + text
 
 
-Step = Union[str, Tuple[str, str]]
+Step = Union[str, tuple[str, str]]
 
 
-def print_banner(subtitle: Optional[str] = None, target: Optional[str] = None,
-                 steps: Optional[Sequence[Step]] = None, stream=None) -> None:
+def print_banner(subtitle: str | None = None, target: str | None = None,
+                 steps: Sequence[Step] | None = None, stream=None) -> None:
     """Print the BUGHUNTER banner.
 
     Args:

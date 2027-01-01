@@ -4,9 +4,11 @@ angr template for stack-based input (after scanf).
 Usage: python angr-stack-input.py <path-to-binary> <start-addr> <num-values> <padding-bytes>
 """
 
+import sys
+
 import angr
 import claripy
-import sys
+
 
 def main(argv):
     if len(argv) < 5:

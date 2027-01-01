@@ -42,7 +42,6 @@ import sys
 import threading
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 # ── ANSI ─────────────────────────────────────────────────────────────────────
 
@@ -156,7 +155,7 @@ def print_banner(
     mode: str = "full",
     output_dir: str = "",
     auth: bool = False,
-    extra_lines: Optional[list] = None,
+    extra_lines: list | None = None,
     title: str = "BBHUNT",
     tagline: str = "+ Recon. Hunt. Validate. Report. +",
     version: str = "v4.3",
@@ -239,7 +238,7 @@ class Dashboard:
     _start_ts: float = field(default=0.0, init=False)
     _spinner_idx: int = field(default=0, init=False)
     _lock: threading.Lock = field(default_factory=threading.Lock, init=False)
-    _thread: Optional[threading.Thread] = field(default=None, init=False)
+    _thread: threading.Thread | None = field(default=None, init=False)
     _stop: threading.Event = field(default_factory=threading.Event, init=False)
     _rendered_lines: int = field(default=0, init=False)
     _is_tty: bool = field(default=False, init=False)
@@ -305,7 +304,7 @@ class Dashboard:
                 p.state = "running"
                 p.started_at = time.time()
 
-    def phase_done(self, key: str, note: str = "", elapsed: Optional[str] = None):
+    def phase_done(self, key: str, note: str = "", elapsed: str | None = None):
         with self._lock:
             p = self._phases.get(key)
             if not p:
@@ -509,7 +508,7 @@ class TailParser:
     def __init__(self, dashboard: Dashboard, phase_map: dict):
         self.db = dashboard
         self.phase_map = phase_map  # phase_num_str → phase_key
-        self._current: Optional[str] = None
+        self._current: str | None = None
 
     def feed(self, raw: str):
         line = _strip_ansi(raw).rstrip("\n")

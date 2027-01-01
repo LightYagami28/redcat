@@ -4,7 +4,6 @@
 import argparse
 import json
 
-
 SCAN_CATEGORIES = [
     "secrets-in-env-vars",
     "missing-sast-stage",

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Agent for performing PLC firmware security analysis."""
 
-import json
 import argparse
-import subprocess
 import hashlib
+import json
 import re
-from pathlib import Path
+import subprocess
 from datetime import datetime
+from pathlib import Path
 
 
 def extract_firmware(firmware_file, output_dir="/tmp/fw_extract"):
@@ -65,11 +65,11 @@ def scan_for_credentials(extract_dir):
     """Scan extracted firmware for hardcoded credentials."""
     findings = []
     patterns = {
-        "hardcoded_password": re.compile(r'(?:password|passwd|pwd)\s*[=:]\s*["\']?([^\s"\']{3,})', re.I),
-        "default_credential": re.compile(r'(?:admin|root|user|operator)[:;]\s*([^\s:]{3,})', re.I),
+        "hardcoded_password": re.compile(r'(?:password|passwd|pwd)\s*[=:]\s*["\']?([^\s"\']{3,})', re.IGNORECASE),
+        "default_credential": re.compile(r'(?:admin|root|user|operator)[:;]\s*([^\s:]{3,})', re.IGNORECASE),
         "private_key": re.compile(r"-----BEGIN (?:RSA |EC |DSA )?PRIVATE KEY-----"),
-        "api_key": re.compile(r"(?:api[_-]?key|apikey|secret[_-]?key)\s*[=:]\s*[\"']?([a-zA-Z0-9_\-]{16,})", re.I),
-        "connection_string": re.compile(r"(?:mysql|postgres|mongodb|redis)://[^\s\"']+", re.I),
+        "api_key": re.compile(r"(?:api[_-]?key|apikey|secret[_-]?key)\s*[=:]\s*[\"']?([a-zA-Z0-9_\-]{16,})", re.IGNORECASE),
+        "connection_string": re.compile(r"(?:mysql|postgres|mongodb|redis)://[^\s\"']+", re.IGNORECASE),
     }
     p = Path(extract_dir)
     for f in p.rglob("*"):
@@ -100,11 +100,11 @@ def scan_for_vulnerabilities(extract_dir):
     findings = []
     p = Path(extract_dir)
     vuln_patterns = {
-        "command_injection": re.compile(r"(?:system|popen|exec)\s*\(", re.I),
+        "command_injection": re.compile(r"(?:system|popen|exec)\s*\(", re.IGNORECASE),
         "buffer_overflow_risk": re.compile(r"(?:strcpy|strcat|sprintf|gets)\s*\("),
-        "insecure_protocol": re.compile(r"(?:telnet|ftp|http://|tftp)", re.I),
-        "debug_enabled": re.compile(r"(?:debug\s*=\s*(?:true|1|on)|DEBUG_MODE)", re.I),
-        "backdoor_indicator": re.compile(r"(?:backdoor|rootkit|reverse.?shell)", re.I),
+        "insecure_protocol": re.compile(r"(?:telnet|ftp|http://|tftp)", re.IGNORECASE),
+        "debug_enabled": re.compile(r"(?:debug\s*=\s*(?:true|1|on)|DEBUG_MODE)", re.IGNORECASE),
+        "backdoor_indicator": re.compile(r"(?:backdoor|rootkit|reverse.?shell)", re.IGNORECASE),
     }
     for f in p.rglob("*"):
         if f.is_file() and f.stat().st_size < 1_000_000 and f.suffix in (".c", ".h", ".py", ".sh", ".conf", ".cfg", ".xml", ".json", ".lua", ""):

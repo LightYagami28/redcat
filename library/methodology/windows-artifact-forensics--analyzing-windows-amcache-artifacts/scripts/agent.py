@@ -6,9 +6,9 @@ file metadata, and device information using the regipy library.
 """
 
 import argparse
+import datetime
 import json
 import sys
-import datetime
 
 try:
     from regipy.registry import RegistryHive
@@ -17,8 +17,8 @@ except ImportError:
     HAS_REGIPY = False
 
 
-AMCACHE_FILE_KEY = "Root\InventoryApplicationFile"
-AMCACHE_APP_KEY = "Root\InventoryApplication"
+AMCACHE_FILE_KEY = r"Root\InventoryApplicationFile"
+AMCACHE_APP_KEY = r"Root\InventoryApplication"
 AMCACHE_DEVICE_KEY = r"Root\InventoryDevicePnp"
 AMCACHE_DRIVER_KEY = r"Root\InventoryDriverBinary"
 

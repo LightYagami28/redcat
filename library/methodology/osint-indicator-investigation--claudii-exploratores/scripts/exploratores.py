@@ -25,8 +25,8 @@ import argparse
 import json
 import sys
 
-import osint_core as core
 import iban_tools
+import osint_core as core
 import redactor
 
 

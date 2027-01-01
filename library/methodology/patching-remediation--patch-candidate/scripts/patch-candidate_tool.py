@@ -13,7 +13,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 SLUG = "patch-candidate"
@@ -127,7 +127,7 @@ def _write_summary(target_path: Path, patches):
     artifact = target_path / "PATCH-CANDIDATES.md"
     lines = [
         "# Patch candidates: " + target_path.name + " as of " +
-        datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "",
         "## Awaiting human review",
         "",
@@ -168,7 +168,7 @@ def generate(target: dict):
             "evidence_references": [],
             "next_agents": ["finding-triage"],
             "human_approval_required": True,
-            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "affected_assets": [target_path.name],
         }
 
@@ -193,7 +193,7 @@ def generate(target: dict):
             ],
             "next_agents": ["vuln-scan"],
             "human_approval_required": True,
-            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "affected_assets": [target_path.name],
         }
 
@@ -253,7 +253,7 @@ def generate(target: dict):
         "evidence_references": evidence_refs,
         "next_agents": ["finding-triage"],
         "human_approval_required": True,
-        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mitre_ttps": ["T1190"],
         "affected_assets": [target_path.name],
         "artifact_path": str(summary_path),

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Package an AD External Forest Trust skill into a .skill file."""
 
-import os
 import sys
-import json
 import zipfile
 from pathlib import Path
+
 
 def package_skill(skill_path: str, output_path: str = None) -> str:
     """Package a skill directory into a .skill file."""

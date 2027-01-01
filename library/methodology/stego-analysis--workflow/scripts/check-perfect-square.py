@@ -4,9 +4,10 @@ Check if a file size is a perfect square.
 Useful for detecting potential QR code or raw pixel data.
 """
 
-import sys
 import math
 import os
+import sys
+
 
 def check_perfect_square(filepath):
     """Check if file size is a perfect square."""
@@ -28,9 +29,9 @@ def check_perfect_square(filepath):
         print("  - Raw pixel data for an image")
         print("  - QR code data")
         print("  - Binary image representation")
-        print("")
+        print()
         print("  Try converting to image:")
-        print(f"  - Online: https://www.dcode.fr/binary-image")
+        print("  - Online: https://www.dcode.fr/binary-image")
         print(f"  - Or use PIL to create {sqrt_size}x{sqrt_size} image")
         return True
     else:

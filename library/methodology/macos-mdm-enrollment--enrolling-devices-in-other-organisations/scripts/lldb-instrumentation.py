@@ -11,14 +11,15 @@ Unauthorized access may violate computer crime laws.
 Based on research from: https://duo.com/labs/research/mdm-me-maybe
 """
 
-import lldb
-import sys
-import os
 import argparse
 import json
-import time
+import os
 import re
+import sys
+import time
 from datetime import datetime
+
+import lldb
 
 
 class MDMInstrumentation:

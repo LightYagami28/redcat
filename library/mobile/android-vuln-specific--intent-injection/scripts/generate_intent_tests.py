@@ -13,11 +13,11 @@ Usage:
     python generate_intent_tests.py app.apk --output tests.json
 """
 
-import subprocess
+import argparse
 import json
 import re
+import subprocess
 import sys
-import argparse
 from pathlib import Path
 
 

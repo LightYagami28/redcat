@@ -4,8 +4,11 @@
    Usage: python3 scan_js.py <url_or_file>"""
 
 import os
-import sys, re, os, requests
-from urllib.parse import urljoin
+import re
+import sys
+
+import requests
+
 VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 requests.packages.urllib3.disable_warnings()

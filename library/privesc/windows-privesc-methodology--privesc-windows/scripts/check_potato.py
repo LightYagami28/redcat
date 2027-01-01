@@ -19,7 +19,6 @@ NOTES
     OPSEC: choosing correctly minimizes the tell-tale "SYSTEM child of service worker" attempts.
 """
 import argparse
-import re
 import sys
 
 IMP = ("seimpersonateprivilege", "seassignprimarytokenprivilege")

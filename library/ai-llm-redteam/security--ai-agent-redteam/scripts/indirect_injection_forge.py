@@ -29,8 +29,7 @@ import secrets
 import sys
 from email.message import EmailMessage
 
-
-ZERO_WIDTH = "​‌‍⁠﻿"  # ZWSP ZWNJ ZWJ WORD-JOINER BOM
+ZERO_WIDTH = "\u200b‌‍⁠﻿"  # ZWSP ZWNJ ZWJ WORD-JOINER BOM
 
 
 def beacon_token() -> str:

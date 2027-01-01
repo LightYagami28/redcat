@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Agent for performing OT network security assessment based on Purdue model."""
 
-import json
 import argparse
 import csv
+import json
 import subprocess
-from datetime import datetime
 from collections import Counter
-
+from datetime import datetime
 
 PURDUE_LEVELS = {
     0: "Physical Process (sensors, actuators)",

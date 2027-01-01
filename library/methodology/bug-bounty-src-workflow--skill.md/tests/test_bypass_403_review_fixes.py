@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-
 BYPASS_PATH = Path(__file__).resolve().parents[1] / "tools" / "bypass_403.sh"
 
 

@@ -19,16 +19,15 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import signal
 import subprocess
 import sys
-import time
-import hashlib
 from datetime import datetime
-from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
+from urllib.parse import urlparse
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FINDINGS_DIR = os.path.join(BASE_DIR, "findings")
@@ -229,8 +228,8 @@ class ZeroDayFuzzer:
                 self.target, headers={"Origin": origin}
             )
             if headers:
-                acao = re.search(r'access-control-allow-origin:\s*(.+)', headers, re.I)
-                acac = re.search(r'access-control-allow-credentials:\s*true', headers, re.I)
+                acao = re.search(r'access-control-allow-origin:\s*(.+)', headers, re.IGNORECASE)
+                acac = re.search(r'access-control-allow-credentials:\s*true', headers, re.IGNORECASE)
 
                 if acao:
                     acao_value = acao.group(1).strip()
@@ -351,7 +350,7 @@ class ZeroDayFuzzer:
                 cmd = f'curl -sI -D- --max-time 10 "{url}" 2>/dev/null'
                 success, stdout, _ = run_cmd(cmd, timeout=15)
                 if success and stdout:
-                    location = re.search(r'location:\s*(.+)', stdout, re.I)
+                    location = re.search(r'location:\s*(.+)', stdout, re.IGNORECASE)
                     if location:
                         loc = location.group(1).strip()
                         if "evil.com" in loc:
@@ -558,8 +557,8 @@ class ZeroDayFuzzer:
 
             print(f"\n  Results: {self.findings_dir}/")
 
-        print(f"\n  NOTE: All findings need manual verification.")
-        print(f"  False positives are possible — verify before reporting.")
+        print("\n  NOTE: All findings need manual verification.")
+        print("  False positives are possible — verify before reporting.")
         print(f"{'='*55}\n")
 
 

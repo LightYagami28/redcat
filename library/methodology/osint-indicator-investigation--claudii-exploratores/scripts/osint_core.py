@@ -16,12 +16,12 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 # --------------------------------------------------------------------------- #
 # Catalog loading
 # --------------------------------------------------------------------------- #
-_CATALOG_CACHE: Optional[Dict[str, Any]] = None
+_CATALOG_CACHE: dict[str, Any] | None = None
 
 
 def catalog_path() -> Path:
@@ -29,7 +29,7 @@ def catalog_path() -> Path:
     return Path(__file__).with_name("catalog.json")
 
 
-def load_catalog(path: Optional[str | Path] = None) -> Dict[str, Any]:
+def load_catalog(path: str | Path | None = None) -> dict[str, Any]:
     global _CATALOG_CACHE
     if path is not None:
         with open(path, "r", encoding="utf-8") as fh:
@@ -40,11 +40,11 @@ def load_catalog(path: Optional[str | Path] = None) -> Dict[str, Any]:
     return _CATALOG_CACHE
 
 
-def entries() -> List[Dict[str, Any]]:
+def entries() -> list[dict[str, Any]]:
     return load_catalog()["entries"]
 
 
-def categories() -> Dict[str, int]:
+def categories() -> dict[str, int]:
     return load_catalog()["meta"]["categories"]
 
 
@@ -58,9 +58,7 @@ _ENCODE_SAFE = "-_.!~*'()"
 def encode_uri_component(value: str) -> str:
     out = []
     for ch in value:
-        if ch.isalnum() and ch.isascii():
-            out.append(ch)
-        elif ch in _ENCODE_SAFE:
+        if ch.isalnum() and ch.isascii() or ch in _ENCODE_SAFE:
             out.append(ch)
         else:
             out.append("".join(f"%{b:02X}" for b in ch.encode("utf-8")))
@@ -85,8 +83,8 @@ _PLATFORM_RULES = {
 }
 
 
-def _parse_url_subtypes(query: str) -> List[Dict[str, Any]]:
-    results: List[Dict[str, Any]] = []
+def _parse_url_subtypes(query: str) -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
     try:
         from urllib.parse import urlparse
 
@@ -108,22 +106,22 @@ def _parse_url_subtypes(query: str) -> List[Dict[str, Any]]:
 
 # (type, compiled pattern, score, optional precheck)
 _UNIQUE_RULES = [
-    ("IBAN", re.compile(r"^[A-Z]{2}\d{2}[A-Z\d]{11,30}$", re.I), 1.0, None),
+    ("IBAN", re.compile(r"^[A-Z]{2}\d{2}[A-Z\d]{11,30}$", re.IGNORECASE), 1.0, None),
     ("BTC_ADDRESS", re.compile(r"^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,39}$"), 1.0, None),
     ("CRYPTO_ETH", re.compile(r"^0x[a-fA-F0-9]{40}$"), 1.0, None),
     ("CRYPTO_XMR", re.compile(r"^[48][0-9AB][1-9A-HJ-NP-Za-km-z]{93,105}$"), 1.0, None),
-    ("HASH_SHA256", re.compile(r"^[a-f0-9]{64}$", re.I), 1.0, None),
-    ("HASH_SHA1", re.compile(r"^[a-f0-9]{40}$", re.I), 1.0, None),
-    ("HASH_MD5", re.compile(r"^[a-f0-9]{32}$", re.I), 1.0, None),
+    ("HASH_SHA256", re.compile(r"^[a-f0-9]{64}$", re.IGNORECASE), 1.0, None),
+    ("HASH_SHA1", re.compile(r"^[a-f0-9]{40}$", re.IGNORECASE), 1.0, None),
+    ("HASH_MD5", re.compile(r"^[a-f0-9]{32}$", re.IGNORECASE), 1.0, None),
     ("SSN", re.compile(r"^\d{3}-?\d{2}-?\d{4}$"), 1.0, None),
-    ("ADSENSE_ID", re.compile(r"^pub-\d{16}$", re.I), 1.0, None),
-    ("ANALYTICS_ID", re.compile(r"^(UA-\d{4,}-\d{1,}|G-[A-Z0-9]{10})$", re.I), 1.0, None),
+    ("ADSENSE_ID", re.compile(r"^pub-\d{16}$", re.IGNORECASE), 1.0, None),
+    ("ANALYTICS_ID", re.compile(r"^(UA-\d{4,}-\d{1,}|G-[A-Z0-9]{10})$", re.IGNORECASE), 1.0, None),
     ("IPV4", re.compile(r"^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$"), 0.95, None),
     ("EMAIL", re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$"), 0.95, None),
     ("PHONE_E164", re.compile(r"^\+\d{7,15}$"), 0.9, None),
     ("YOUTUBE_CHANNEL_ID", re.compile(r"^UC[a-zA-Z0-9_-]{22}$"), 0.9, None),
-    ("VEHICLE_VIN", re.compile(r"^[A-HJ-NPR-Z0-9]{17}$", re.I), 0.85, None),
-    ("URL", re.compile(r"^(https?://)?([\da-z\.-]+)\.([a-z\.]{2,6})([/\w \.-]*)*/?$", re.I), 0.8,
+    ("VEHICLE_VIN", re.compile(r"^[A-HJ-NPR-Z0-9]{17}$", re.IGNORECASE), 0.85, None),
+    ("URL", re.compile(r"^(https?://)?([\da-z\.-]+)\.([a-z\.]{2,6})([/\w \.-]*)*/?$", re.IGNORECASE), 0.8,
         lambda q: "." in q and " " not in q),
     ("DOMAIN", _ROBUST_DOMAIN, 0.8, lambda q: " " not in q and "@" not in q),
 ]
@@ -139,7 +137,7 @@ _AMBIGUOUS_RULES = [
 ]
 
 
-def classify_indicator(query: str) -> List[Dict[str, Any]]:
+def classify_indicator(query: str) -> list[dict[str, Any]]:
     """Return a sorted list of {type, score, value} candidates for an input string."""
     q = (query or "").strip()
     if not q:
@@ -154,7 +152,7 @@ def classify_indicator(query: str) -> List[Dict[str, Any]]:
                 results += _parse_url_subtypes(q)
             return results
 
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     for typ, pat, score, precheck in _AMBIGUOUS_RULES:
         if (precheck is None or precheck(q)) and pat.match(q):
             results.append({"type": typ, "score": score, "value": q})
@@ -175,7 +173,7 @@ def classify_indicator(query: str) -> List[Dict[str, Any]]:
 # Field builder — produces the placeholder dict consumed by URL templates.
 # --------------------------------------------------------------------------- #
 # Maps a classifier type to the catalog categories it can drive.
-TYPE_TO_CATEGORIES: Dict[str, List[str]] = {
+TYPE_TO_CATEGORIES: dict[str, list[str]] = {
     "DOMAIN": ["domains"],
     "URL": ["domains", "images"],
     "EMAIL": ["email"],
@@ -213,7 +211,7 @@ def _host_of(value: str) -> str:
 
 
 def build_fields(value: str, indicator_type: str,
-                 extra: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+                 extra: dict[str, str] | None = None) -> dict[str, str]:
     """Build the placeholder->value mapping for a given value and indicator type.
 
     `extra` lets callers supply structured/optional fields (firstname, lastname,
@@ -221,7 +219,7 @@ def build_fields(value: str, indicator_type: str,
     values always win over derived defaults.
     """
     v = (value or "").strip()
-    f: Dict[str, str] = {"term": v, "query": v, "keyword": v}
+    f: dict[str, str] = {"term": v, "query": v, "keyword": v}
     t = indicator_type.upper()
 
     if t in ("DOMAIN",):
@@ -277,7 +275,7 @@ def build_fields(value: str, indicator_type: str,
     return f
 
 
-def _phone_fields(value: str, extra: Dict[str, str]) -> Dict[str, str]:
+def _phone_fields(value: str, extra: dict[str, str]) -> dict[str, str]:
     """Best-effort port of the phone validators' derived fields."""
     cc = str(extra.get("countrycode", "")).lstrip("+").lstrip("0")
     nat = re.sub(r"\D", "", str(extra.get("nationalnumber", "")))
@@ -313,7 +311,7 @@ def _phone_fields(value: str, extra: Dict[str, str]) -> Dict[str, str]:
 _PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 
 
-def _applicable(entry: Dict[str, Any], fields: Dict[str, str]) -> bool:
+def _applicable(entry: dict[str, Any], fields: dict[str, str]) -> bool:
     for ph in entry["placeholders"]:
         key = ph[1:-1]
         if not fields.get(key):
@@ -321,23 +319,23 @@ def _applicable(entry: Dict[str, Any], fields: Dict[str, str]) -> bool:
     return True
 
 
-def render_entry(entry: Dict[str, Any], fields: Dict[str, str]) -> Optional[str]:
+def render_entry(entry: dict[str, Any], fields: dict[str, str]) -> str | None:
     if not _applicable(entry, fields):
         return None
     url = entry["urlTemplate"]
 
-    def repl(m: "re.Match") -> str:
+    def repl(m: re.Match) -> str:
         return encode_uri_component(fields[m.group(1)])
 
     return _PLACEHOLDER_RE.sub(repl, url)
 
 
 def render_urls(value: str,
-                indicator_type: Optional[str] = None,
-                categories_filter: Optional[List[str]] = None,
-                extra: Optional[Dict[str, str]] = None,
+                indicator_type: str | None = None,
+                categories_filter: list[str] | None = None,
+                extra: dict[str, str] | None = None,
                 include_onion: bool = True,
-                limit: Optional[int] = None) -> Dict[str, Any]:
+                limit: int | None = None) -> dict[str, Any]:
     """Produce a curated list of OSINT search URLs for `value`.
 
     - indicator_type: force a type; if None, auto-classified (top candidate).
@@ -392,7 +390,7 @@ def render_urls(value: str,
     }
 
 
-def search_catalog(query: str, limit: int = 50) -> List[Dict[str, Any]]:
+def search_catalog(query: str, limit: int = 50) -> list[dict[str, Any]]:
     """Free-text search across entry ids, labels and categories."""
     q = query.lower()
     out = []

@@ -14,15 +14,15 @@ import json
 import os
 import ssl
 import sys
-import urllib.request
-import urllib.parse
 import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
-from tools.banner import print_banner  # noqa: E402
+from tools.banner import print_banner
 
 # macOS: Python may not have system SSL certs. Use unverified context for API queries.
 _SSL_CTX = ssl.create_default_context()
@@ -173,7 +173,7 @@ def fetch_nvd_cves(tech: str) -> list[dict]:
         score    = None
         severity = "UNKNOWN"
         for key in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
-            if key in metrics and metrics[key]:
+            if metrics.get(key):
                 m = metrics[key][0]
                 score    = m.get("cvssData", {}).get("baseScore")
                 severity = m.get("cvssData", {}).get("baseSeverity", "UNKNOWN")
@@ -269,14 +269,14 @@ def severity_order(s: str) -> int:
 def build_markdown(techs: list[str], results: list[dict]) -> str:
     """Build intel.md content."""
     lines = [
-        f"# Bug Intelligence Report",
-        f"",
+        "# Bug Intelligence Report",
+        "",
         f"**Technologies:** {', '.join(techs)}",
         f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}",
-        f"**Sources:** GitHub Advisory DB, NVD CVE API, HackerOne Hacktivity",
-        f"",
-        f"---",
-        f"",
+        "**Sources:** GitHub Advisory DB, NVD CVE API, HackerOne Hacktivity",
+        "",
+        "---",
+        "",
     ]
 
     # Group by tech

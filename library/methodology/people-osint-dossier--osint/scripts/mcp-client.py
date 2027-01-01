@@ -6,10 +6,10 @@ Usage:
     python3 mcp-client.py <mcp_url> <tool_name> '<json_args>'
 """
 
+import http.client
 import json
 import sys
-import http.client
-from urllib.parse import urlparse, urlencode
+from urllib.parse import urlparse
 
 
 def mcp_request(url: str, method: str, params: dict | None = None, 

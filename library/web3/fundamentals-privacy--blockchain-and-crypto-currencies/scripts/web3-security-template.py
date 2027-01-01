@@ -17,8 +17,6 @@ Types:
 import argparse
 import json
 from datetime import datetime
-from typing import Dict, List, Optional
-
 
 ASSESSMENT_TEMPLATES = {
     'smart-contract': {
@@ -265,7 +263,7 @@ def generate_template(template_type: str, output_format: str = 'markdown') -> st
         raise ValueError(f"Unknown output format: {output_format}")
 
 
-def generate_markdown_template(template: Dict) -> str:
+def generate_markdown_template(template: dict) -> str:
     """Generate markdown format assessment template."""
     
     md = f"""# {template['title']}
@@ -351,7 +349,7 @@ def main():
     
     if args.list:
         print("Available template types:")
-        for template_type in ASSESSMENT_TEMPLATES.keys():
+        for template_type in ASSESSMENT_TEMPLATES:
             print(f"  - {template_type}")
         return
     

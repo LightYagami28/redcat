@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -11,7 +10,6 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-
 
 TZ = timezone(timedelta(hours=8))
 DIFFICULTIES = ["low", "medium", "high", "impossible"]

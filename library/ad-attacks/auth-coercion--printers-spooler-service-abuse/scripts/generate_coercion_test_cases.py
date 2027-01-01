@@ -6,6 +6,7 @@ Creates evals.json with realistic test scenarios.
 
 import json
 
+
 def generate_test_cases():
     """Generate realistic test cases for the NTLM coercion skill"""
     

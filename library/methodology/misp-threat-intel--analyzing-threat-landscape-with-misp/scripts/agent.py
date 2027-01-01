@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """MISP Threat Landscape Analysis Agent - Generates threat landscape reports from MISP event data."""
 
+import argparse
 import json
 import logging
-import argparse
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from collections import defaultdict, Counter
 
 from pymisp import PyMISP
 

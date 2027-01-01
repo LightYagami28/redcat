@@ -4,8 +4,8 @@ This is safety-critical code: 100% coverage required.
 """
 
 import pytest
-
-from scope_checker import ScopeChecker, main as scope_main
+from scope_checker import ScopeChecker
+from scope_checker import main as scope_main
 
 
 class TestWildcardMatch:

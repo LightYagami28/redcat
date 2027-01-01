@@ -7,11 +7,11 @@ Usage:
     python3 target_selector.py [--top N] [--output FILE]
 """
 
+import argparse
 import json
+import os
 import subprocess
 import sys
-import os
-import argparse
 from datetime import datetime
 
 TARGETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "targets")
@@ -215,8 +215,7 @@ def extract_scope_domains(prog):
 
         # Remove protocol prefixes
         for prefix in ("https://", "http://", "*."):
-            if identifier.startswith(prefix):
-                identifier = identifier[len(prefix):]
+            identifier = identifier.removeprefix(prefix)
 
         # Remove trailing paths
         identifier = identifier.split("/")[0]

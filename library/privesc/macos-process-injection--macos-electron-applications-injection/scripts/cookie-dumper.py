@@ -5,10 +5,11 @@ Usage: python3 cookie-dumper.py [port]
 Default port: 9229
 """
 
-import websocket
 import json
 import sys
-import time
+
+import websocket
+
 
 def get_debugger_url(port):
     """Get the WebSocket debugger URL from the JSON endpoint"""
@@ -111,12 +112,12 @@ if __name__ == "__main__":
     
     print("=== Electron Cookie Dumper ===")
     print(f"Target port: {port}")
-    print("")
+    print()
     print("Commands:")
     print("  1. Dump cookies")
     print("  2. Execute JavaScript")
     print("  3. Exit")
-    print("")
+    print()
     
     while True:
         choice = input("Select option (1-3): ").strip()

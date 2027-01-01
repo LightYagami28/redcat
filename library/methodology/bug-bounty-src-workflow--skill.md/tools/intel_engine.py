@@ -15,7 +15,6 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
 
 # Import learn.py functions (same repo)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -23,14 +22,14 @@ sys.path.insert(0, BASE_DIR)
 _REPO = os.path.dirname(BASE_DIR)
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
-from tools.banner import print_banner  # noqa: E402
-
 from learn import fetch_github_advisories, fetch_nvd_cves, severity_order
+
+from tools.banner import print_banner
 
 # Try importing HackerOne MCP server
 try:
     sys.path.insert(0, os.path.join(BASE_DIR, "..", "mcp", "hackerone-mcp"))
-    from server import search_disclosed_reports, get_program_stats, HackerOneAPIError
+    from server import HackerOneAPIError, get_program_stats, search_disclosed_reports
     H1_MCP_AVAILABLE = True
 except ImportError:
     H1_MCP_AVAILABLE = False
@@ -168,7 +167,7 @@ def fetch_all_intel(techs: list[str], target: str, program: str = "") -> list[di
             print(f"  {YELLOW}HackerOne MCP error: {e}{RESET}")
     else:
         print(f"  {DIM}[H1 MCP not available — using learn.py fallback]{RESET}")
-        from learn import fetch_hackerone_hacktivity, TECH_H1_KEYWORDS
+        from learn import TECH_H1_KEYWORDS, fetch_hackerone_hacktivity
         for tech in techs:
             keywords = TECH_H1_KEYWORDS.get(tech.lower(), [tech])
             for kw in keywords[:2]:
@@ -280,10 +279,10 @@ def prioritize_intel(results: list[dict], memory: dict) -> dict:
 def format_output(target: str, intel: dict) -> str:
     """Format intel output for terminal display."""
     lines = [
-        f"",
+        "",
         f"{BOLD}INTEL: {target}{RESET}",
         f"{'═' * 50}",
-        f"",
+        "",
     ]
 
     if intel["critical"]:

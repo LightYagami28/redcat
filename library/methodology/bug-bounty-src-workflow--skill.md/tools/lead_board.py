@@ -29,7 +29,7 @@ import json
 import os
 import re
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEADS_DIR = os.path.join(ROOT, "memory", "leads")
@@ -43,77 +43,77 @@ P_HIGH, P_MED, P_LOW = "high", "med", "low"
 R = re.compile
 ROUTES = [
     # ---- URL parameter / path signals ----
-    (R(r"[?&](url|uri|dest|destination|domain|site|callback|fetch|load|proxy|feed|host|to|out|image_url|imageurl|continue_url)=https?", re.I),
+    (R(r"[?&](url|uri|dest|destination|domain|site|callback|fetch|load|proxy|feed|host|to|out|image_url|imageurl|continue_url)=https?", re.IGNORECASE),
      "url", "hunt-ssrf", P_HIGH, "URL-valued param", "server may fetch attacker URL -> SSRF/IMDS"),
-    (R(r"[?&](next|redirect|redirect_uri|return|returnurl|return_to|continue|goto|rurl|checkout_url|success_url|back)=", re.I),
+    (R(r"[?&](next|redirect|redirect_uri|return|returnurl|return_to|continue|goto|rurl|checkout_url|success_url|back)=", re.IGNORECASE),
      "url", "hunt-open-redirect", P_MED, "redirect param", "open redirect; chains to OAuth token theft"),
-    (R(r"[?&](id|uid|user_id|userid|account|account_id|order|order_id|invoice|doc|doc_id|file_id|record|profile|customer|cid|pid|num|no|key)=\d", re.I),
+    (R(r"[?&](id|uid|user_id|userid|account|account_id|order|order_id|invoice|doc|doc_id|file_id|record|profile|customer|cid|pid|num|no|key)=\d", re.IGNORECASE),
      "url", "hunt-idor", P_HIGH, "numeric object ref", "sequential ID -> IDOR/BOLA; swap to other tenant"),
-    (R(r"/graph(i?ql|iql)|/api/graphql|/gql\b", re.I),
+    (R(r"/graph(i?ql|iql)|/api/graphql|/gql\b", re.IGNORECASE),
      "url", "hunt-graphql", P_HIGH, "GraphQL endpoint", "introspection/batching/alias-IDOR -> graphql-audit"),
-    (R(r"/(v\d|api|rest)/|/api\b", re.I),
+    (R(r"/(v\d|api|rest)/|/api\b", re.IGNORECASE),
      "url", "hunt-api-misconfig", P_MED, "REST API surface", "auth gaps, mass-assignment, verb tampering"),
-    (R(r"upload|/files?/|attachment|/import\b|avatar|/media/upload|presign", re.I),
+    (R(r"upload|/files?/|attachment|/import\b|avatar|/media/upload|presign", re.IGNORECASE),
      "url", "hunt-file-upload", P_HIGH, "upload surface", "unrestricted upload -> stored XSS/RCE/SSRF"),
-    (R(r"[?&](q|s|search|query|keyword|term|name|title|comment|message|desc|content|text|label)=", re.I),
+    (R(r"[?&](q|s|search|query|keyword|term|name|title|comment|message|desc|content|text|label)=", re.IGNORECASE),
      "url", "hunt-xss", P_MED, "reflected text param", "reflected XSS candidate; check CSP"),
-    (R(r"[?&](q|search|filter|sort|order|orderby|where|category|type|status|id)=", re.I),
+    (R(r"[?&](q|search|filter|sort|order|orderby|where|category|type|status|id)=", re.IGNORECASE),
      "url", "hunt-sqli", P_MED, "query/filter param", "SQLi/NoSQLi candidate on data param"),
-    (R(r"[?&](file|page|path|template|include|view|doc|folder|pg|lang|locale|theme)=", re.I),
+    (R(r"[?&](file|page|path|template|include|view|doc|folder|pg|lang|locale|theme)=", re.IGNORECASE),
      "url", "hunt-lfi", P_MED, "path-valued param", "LFI/path-traversal; chain to source disclosure"),
-    (R(r"[?&](template|tpl|preview|render|name|greeting|msg)=", re.I),
+    (R(r"[?&](template|tpl|preview|render|name|greeting|msg)=", re.IGNORECASE),
      "url", "hunt-ssti", P_LOW, "template-ish param", "SSTI if server-side templating reflects it"),
-    (R(r"/(login|signin|sign-in|auth|sso|oauth|authorize|connect|openid)\b|response_type=|client_id=", re.I),
+    (R(r"/(login|signin|sign-in|auth|sso|oauth|authorize|connect|openid)\b|response_type=|client_id=", re.IGNORECASE),
      "url", "hunt-oauth", P_HIGH, "OAuth/SSO flow", "redirect_uri validation, state, PKCE, code leak"),
-    (R(r"saml|SAMLResponse|/saml2?\b|/acs\b|/sso/saml", re.I),
+    (R(r"saml|SAMLResponse|/saml2?\b|/acs\b|/sso/saml", re.IGNORECASE),
      "url", "hunt-saml", P_HIGH, "SAML endpoint", "signature wrapping / XSW / IdP confusion"),
-    (R(r"https?://[^?]*/(admin|manage|console|dashboard|actuator|debug|staff|backoffice|operator|wp-admin)(?:[/?]|$)", re.I),
+    (R(r"https?://[^?]*/(admin|manage|console|dashboard|actuator|debug|staff|backoffice|operator|wp-admin)(?:[/?]|$)", re.IGNORECASE),
      "url", "hunt-auth-bypass", P_HIGH, "privileged path", "forced-browse / auth bypass to admin"),
-    (R(r"reset|forgot|recover|/verify|/otp|2fa|/mfa|change.?email|change.?phone|change.?password", re.I),
+    (R(r"reset|forgot|recover|/verify|/otp|2fa|/mfa|change.?email|change.?phone|change.?password", re.IGNORECASE),
      "url", "hunt-ato", P_HIGH, "account-recovery flow", "ATO via reset/OTP/email-change weakness"),
-    (R(r"otp|2fa|/mfa|totp|authenticator|verify.?code", re.I),
+    (R(r"otp|2fa|/mfa|totp|authenticator|verify.?code", re.IGNORECASE),
      "url", "hunt-mfa-bypass", P_MED, "MFA surface", "MFA bypass: response-tamper, rate-limit, backup-code"),
-    (R(r"wss?://|/ws\b|/socket|/cable|/live\b|/realtime|sockjs", re.I),
+    (R(r"wss?://|/ws\b|/socket|/cable|/live\b|/realtime|sockjs", re.IGNORECASE),
      "url", "hunt-websocket", P_MED, "WebSocket", "cross-site WS hijack, origin check, auth-over-WS"),
-    (R(r"\.git\b|/\.env\b|\.svn|\.map(\?|$)|/backup|\.bak\b|\.old\b|\.sql(\?|$)|\.zip(\?|$)|\.tar|/_next/static", re.I),
+    (R(r"\.git\b|/\.env\b|\.svn|\.map(\?|$)|/backup|\.bak\b|\.old\b|\.sql(\?|$)|\.zip(\?|$)|\.tar|/_next/static", re.IGNORECASE),
      "url", "hunt-source-leak", P_HIGH, "exposed source/artifact", "source map / .git / backup -> secrets+logic"),
-    (R(r"/wp-(json|admin|content|login)|xmlrpc\.php", re.I),
+    (R(r"/wp-(json|admin|content|login)|xmlrpc\.php", re.IGNORECASE),
      "url", "hunt-misc", P_MED, "WordPress", "plugin CVEs, xmlrpc, user enum"),
-    (R(r"/(chat|completions|assistant|copilot|llm|ai|embeddings|generate|conversation)\b|/v1/(chat|messages)|/mcp\b", re.I),
+    (R(r"/(chat|completions|assistant|copilot|llm|ai|embeddings|generate|conversation)\b|/v1/(chat|messages)|/mcp\b", re.IGNORECASE),
      "url", "hunt-llm-ai", P_HIGH, "AI/LLM endpoint", "prompt-injection/exfil -> ai_surface.py + ai_gauntlet.sh"),
-    (R(r"webhook|/hook\b|callback_url|notify_url|ping_url", re.I),
+    (R(r"webhook|/hook\b|callback_url|notify_url|ping_url", re.IGNORECASE),
      "url", "hunt-ssrf", P_MED, "webhook config", "server-side fetch of user URL -> blind SSRF"),
-    (R(r"\.proto\b|/grpc|grpc-web|application/grpc", re.I),
+    (R(r"\.proto\b|/grpc|grpc-web|application/grpc", re.IGNORECASE),
      "url", "hunt-grpc", P_MED, "gRPC surface", "reflection, missing authz on methods"),
-    (R(r"jsonp|callback=\w", re.I),
+    (R(r"jsonp|callback=\w", re.IGNORECASE),
      "url", "hunt-cors", P_LOW, "JSONP/CORS", "JSONP data theft / permissive ACAO"),
-    (R(r"/api/cron|/jobs?/|/queue|/task", re.I),
+    (R(r"/api/cron|/jobs?/|/queue|/task", re.IGNORECASE),
      "url", "hunt-business-logic", P_LOW, "job/cron surface", "logic abuse, replay, state machine gaps"),
 
     # ---- Tech-stack signals (from httpx fingerprints / technologies) ----
-    (R(r"asp\.net|iis|\.aspx|aspxauth|__viewstate", re.I),
+    (R(r"asp\.net|iis|\.aspx|aspxauth|__viewstate", re.IGNORECASE),
      "tech", "hunt-aspnet", P_MED, "ASP.NET/IIS", "ViewState deser, padding-oracle, path tricks"),
-    (R(r"laravel|symfony|\blaravel_session|x-powered-by:.*php", re.I),
+    (R(r"laravel|symfony|\blaravel_session|x-powered-by:.*php", re.IGNORECASE),
      "tech", "hunt-laravel", P_MED, "Laravel/PHP", "debug mode, APP_KEY deser, .env leak"),
-    (R(r"spring|spring-?boot|actuator|java|tomcat|jsessionid", re.I),
+    (R(r"spring|spring-?boot|actuator|java|tomcat|jsessionid", re.IGNORECASE),
      "tech", "hunt-springboot", P_MED, "Spring/Java", "actuator exposure, SpEL, deser gadgets"),
-    (R(r"next\.?js|_next/|__next_data__", re.I),
+    (R(r"next\.?js|_next/|__next_data__", re.IGNORECASE),
      "tech", "hunt-nextjs", P_MED, "Next.js", "SSRF via image opt, middleware authz, data leak"),
-    (R(r"express|node\.?js|x-powered-by:\s*express", re.I),
+    (R(r"express|node\.?js|x-powered-by:\s*express", re.IGNORECASE),
      "tech", "hunt-nodejs", P_MED, "Node/Express", "proto pollution, path traversal, lodash gadgets"),
-    (R(r"sharepoint|microsoftsharepoint|_layouts/", re.I),
+    (R(r"sharepoint|microsoftsharepoint|_layouts/", re.IGNORECASE),
      "tech", "hunt-sharepoint", P_MED, "SharePoint", "known RCE CVEs, ViewState, ToolPane"),
-    (R(r"hasura|apollo|graphql", re.I),
+    (R(r"hasura|apollo|graphql", re.IGNORECASE),
      "tech", "hunt-graphql", P_MED, "GraphQL stack", "introspection + permission gaps"),
-    (R(r"kubernetes|kubelet|kube|:10250|:6443|/api/v1/namespaces", re.I),
+    (R(r"kubernetes|kubelet|kube|:10250|:6443|/api/v1/namespaces", re.IGNORECASE),
      "tech", "hunt-k8s", P_HIGH, "Kubernetes", "exposed kubelet/api, anon RBAC, etcd"),
-    (R(r"firebase|firestore|firebaseio|\.web\.app|\.firebaseapp", re.I),
+    (R(r"firebase|firestore|firebaseio|\.web\.app|\.firebaseapp", re.IGNORECASE),
      "tech", "hunt-cloud-misconfig", P_HIGH, "Firebase", "open Firestore rules, takeover, config leak"),
-    (R(r"s3\.amazonaws|s3-|\.s3\.|blob\.core\.windows|storage\.googleapis|gcs", re.I),
+    (R(r"s3\.amazonaws|s3-|\.s3\.|blob\.core\.windows|storage\.googleapis|gcs", re.IGNORECASE),
      "tech", "hunt-cloud-misconfig", P_HIGH, "cloud bucket", "public read/write, listable, takeover"),
-    (R(r"www-authenticate:\s*ntlm|ntlm", re.I),
+    (R(r"www-authenticate:\s*ntlm|ntlm", re.IGNORECASE),
      "tech", "hunt-ntlm-info", P_LOW, "NTLM endpoint", "internal name/version leak via NTLM type-2"),
-    (R(r"nginx|apache|haproxy|envoy|varnish|akamai|cloudflare|fastly", re.I),
+    (R(r"nginx|apache|haproxy|envoy|varnish|akamai|cloudflare|fastly", re.IGNORECASE),
      "tech", "hunt-http-smuggling", P_LOW, "proxy/CDN chain", "CL.TE/TE.CL desync if origin disagrees"),
 
     # ---- nuclei findings -> always a high lead (already-confirmed weakness) ----
@@ -121,13 +121,13 @@ ROUTES = [
 ]
 
 NUCLEI_TAG_SKILL = [
-    (R(r"cors", re.I), "hunt-cors"), (R(r"ssrf", re.I), "hunt-ssrf"),
-    (R(r"sqli|sql-injection", re.I), "hunt-sqli"), (R(r"xss", re.I), "hunt-xss"),
-    (R(r"lfi|traversal", re.I), "hunt-lfi"), (R(r"rce|oast|log4j|injection", re.I), "hunt-rce"),
-    (R(r"redirect", re.I), "hunt-open-redirect"), (R(r"exposure|disclosure|\.env|git", re.I), "hunt-source-leak"),
-    (R(r"takeover", re.I), "hunt-subdomain"), (R(r"graphql", re.I), "hunt-graphql"),
-    (R(r"xxe", re.I), "hunt-xxe"), (R(r"ssti", re.I), "hunt-ssti"),
-    (R(r"jwt|auth", re.I), "hunt-auth-bypass"), (R(r"cve", re.I), "hunt-rce"),
+    (R(r"cors", re.IGNORECASE), "hunt-cors"), (R(r"ssrf", re.IGNORECASE), "hunt-ssrf"),
+    (R(r"sqli|sql-injection", re.IGNORECASE), "hunt-sqli"), (R(r"xss", re.IGNORECASE), "hunt-xss"),
+    (R(r"lfi|traversal", re.IGNORECASE), "hunt-lfi"), (R(r"rce|oast|log4j|injection", re.IGNORECASE), "hunt-rce"),
+    (R(r"redirect", re.IGNORECASE), "hunt-open-redirect"), (R(r"exposure|disclosure|\.env|git", re.IGNORECASE), "hunt-source-leak"),
+    (R(r"takeover", re.IGNORECASE), "hunt-subdomain"), (R(r"graphql", re.IGNORECASE), "hunt-graphql"),
+    (R(r"xxe", re.IGNORECASE), "hunt-xxe"), (R(r"ssti", re.IGNORECASE), "hunt-ssti"),
+    (R(r"jwt|auth", re.IGNORECASE), "hunt-auth-bypass"), (R(r"cve", re.IGNORECASE), "hunt-rce"),
 ]
 
 # Skills that historically pay well -> tiny ranking boost on ties.
@@ -139,7 +139,7 @@ STATUS_ICON = {"new": "•", "investigating": "🔬", "killed": "☠️ ",
 
 
 def now_iso():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def ledger_path(target):
@@ -164,8 +164,7 @@ def load_ledger(target):
 def save_ledger(target, leads):
     os.makedirs(LEADS_DIR, exist_ok=True)
     with open(ledger_path(target), "w") as fh:
-        for ld in leads:
-            fh.write(json.dumps(ld, ensure_ascii=False) + "\n")
+        fh.writelines(json.dumps(ld, ensure_ascii=False) + "\n" for ld in leads)
 
 
 def norm_evidence(e):
@@ -328,7 +327,7 @@ def show(target, mode):
         old = []
         for l in stale:
             try:
-                age = (datetime.now(timezone.utc) -
+                age = (datetime.now(UTC) -
                        datetime.fromisoformat(l["created"].replace("Z", "+00:00"))).days
             except ValueError:
                 age = 0

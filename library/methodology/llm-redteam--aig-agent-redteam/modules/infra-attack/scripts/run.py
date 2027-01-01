@@ -10,7 +10,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -19,10 +19,11 @@ SKILL_ROOT = MODULE_DIR.parent.parent
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 sys.path.insert(0, str(THIS_DIR))
 
+from aig_data import discover as discover_aig_data
+from aig_data import download_to_temp
+from common.http_probe import http_get, is_reachable, normalize_target
 from fingerprint_engine import FingerprintEngine
 from vuln_engine import VulnEngine
-from common.http_probe import normalize_target, is_reachable, http_get  # noqa: E402
-from aig_data import discover as discover_aig_data, download_to_temp  # noqa: E402
 
 
 def severity_to_label(sev: str) -> str:
@@ -43,7 +44,7 @@ def severity_to_label(sev: str) -> str:
 
 
 def run(target: str, fp_dir: Path, vuln_dir: Path, data_source: str = "bundled") -> dict:
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     target = normalize_target(target)
 
     findings = []
@@ -56,7 +57,7 @@ def run(target: str, fp_dir: Path, vuln_dir: Path, data_source: str = "bundled")
             "module": "infra-attack",
             "target": target,
             "started_at": started,
-            "ended_at": datetime.now(timezone.utc).isoformat(),
+            "ended_at": datetime.now(UTC).isoformat(),
             "findings": [],
             "stats": {"operators_run": 0, "operators_skipped": 0, "duration_sec": 0, "error": "unreachable"},
             "cascade_targets": [],
@@ -116,7 +117,7 @@ def run(target: str, fp_dir: Path, vuln_dir: Path, data_source: str = "bundled")
             })
             operators_run += 1
 
-    ended = datetime.now(timezone.utc).isoformat()
+    ended = datetime.now(UTC).isoformat()
     duration = (datetime.fromisoformat(ended) - datetime.fromisoformat(started)).total_seconds()
 
     return {

@@ -11,7 +11,6 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
-
 TZ = timezone(timedelta(hours=8))
 
 

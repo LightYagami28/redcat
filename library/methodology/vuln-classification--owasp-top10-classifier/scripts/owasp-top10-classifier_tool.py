@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 SLUG = "owasp-top10-classifier"
@@ -154,7 +154,7 @@ def classify(finding: dict) -> dict:
         "evidence_references": evidence_refs,
         "next_agents": next_agents,
         "human_approval_required": False,
-        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
 

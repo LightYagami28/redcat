@@ -8,8 +8,8 @@ and generates a strategic threat landscape report.
 
 import json
 import sys
-from datetime import datetime
 from collections import Counter
+from datetime import datetime
 
 try:
     from attackcti import attack_client

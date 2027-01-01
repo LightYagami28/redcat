@@ -6,13 +6,11 @@ Tracks red team activities, maps them to MITRE ATT&CK techniques,
 and generates engagement reports with detection gap analysis.
 """
 
-import json
 import csv
+import json
 import os
-import hashlib
-from datetime import datetime, timedelta
-from typing import Optional
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
 
 
 @dataclass
@@ -28,9 +26,9 @@ class RedTeamAction:
     tool_used: str
     outcome: str  # success, failure, partial
     detected: bool = False
-    detection_time: Optional[str] = None
-    detection_source: Optional[str] = None
-    evidence_path: Optional[str] = None
+    detection_time: str | None = None
+    detection_source: str | None = None
+    evidence_path: str | None = None
     operator: str = ""
     notes: str = ""
 

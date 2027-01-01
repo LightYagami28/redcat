@@ -5,10 +5,10 @@ Automates file carving from disk images using foremost/scalpel,
 validates carved files, and generates evidence catalogs with hashes.
 """
 
-import subprocess
-import sys
 import hashlib
 import json
+import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 

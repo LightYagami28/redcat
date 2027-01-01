@@ -6,15 +6,14 @@ Automates the execution of Eric Zimmerman's tools against collected
 forensic artifacts and generates consolidated analysis reports.
 """
 
-import subprocess
 import csv
-import os
-import sys
-import json
 import hashlib
-from pathlib import Path
+import json
+import os
+import subprocess
+import sys
 from datetime import datetime
-from collections import defaultdict
+from pathlib import Path
 
 
 class EZToolsProcessor:

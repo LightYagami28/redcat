@@ -14,11 +14,10 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from datetime import UTC, datetime
+from typing import Any
 
-
-COMPENSATING_CONTROLS: Dict[str, List[str]] = {
+COMPENSATING_CONTROLS: dict[str, list[str]] = {
     "network": [
         "Block inbound traffic to affected service at perimeter firewall",
         "Enable enhanced network monitoring for exploitation signatures",
@@ -48,7 +47,7 @@ COMPENSATING_CONTROLS: Dict[str, List[str]] = {
 }
 
 
-def extract_zero_day_fields(fact: Dict[str, Any]) -> Dict[str, Any]:
+def extract_zero_day_fields(fact: dict[str, Any]) -> dict[str, Any]:
     payload = fact.get("raw_payload", {})
     if not isinstance(payload, dict):
         payload = {}
@@ -70,7 +69,7 @@ def extract_zero_day_fields(fact: Dict[str, Any]) -> Dict[str, Any]:
     vulnerability_type = str(payload.get("vulnerability_type") or payload.get("vuln_type") or "unknown").lower()
     affected_vendor = str(payload.get("vendor") or payload.get("affected_vendor") or payload.get("product_vendor") or "unknown")
     affected_product = str(payload.get("product") or payload.get("affected_product") or "unknown")
-    cvss_score: Optional[float] = None
+    cvss_score: float | None = None
     for field in ("cvss_score", "cvss_v3_score", "base_score"):
         val = payload.get(field) or fact.get(field)
         if val is not None:
@@ -109,7 +108,7 @@ def _parse_bool(val: Any) -> bool:
     return str(val).lower() in ("true", "yes", "1", "confirmed", "active")
 
 
-def assess_urgency(fields: Dict[str, Any]) -> tuple[str, str]:
+def assess_urgency(fields: dict[str, Any]) -> tuple[str, str]:
     if fields["exploitation_observed"] or fields["cisa_kev"]:
         return "CRITICAL — active exploitation confirmed. Implement compensating controls immediately.", "critical"
     if not fields["patch_available"] and fields["affected_internal_systems"] > 0:
@@ -121,7 +120,7 @@ def assess_urgency(fields: Dict[str, Any]) -> tuple[str, str]:
     return "MEDIUM — monitoring phase. Track vendor advisories and threat intel feeds.", "medium"
 
 
-def select_controls(vulnerability_type: str) -> List[str]:
+def select_controls(vulnerability_type: str) -> list[str]:
     for key in COMPENSATING_CONTROLS:
         if key in vulnerability_type:
             return COMPENSATING_CONTROLS[key]
@@ -131,7 +130,7 @@ def select_controls(vulnerability_type: str) -> List[str]:
 def main() -> int:
     try:
         raw = sys.stdin.read()
-        fact: Dict[str, Any] = json.loads(raw) if raw.strip() else {}
+        fact: dict[str, Any] = json.loads(raw) if raw.strip() else {}
     except json.JSONDecodeError:
         fact = {}
 
@@ -146,7 +145,7 @@ def main() -> int:
 
     output = {
         "analysis_type": "zero_day_response_pre_analysis",
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "patch_available": fields["patch_available"],
         "exploitation_observed": fields["exploitation_observed"],
         "cisa_kev_listed": fields["cisa_kev"],

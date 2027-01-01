@@ -8,11 +8,9 @@ Categorization (SSVC) decision tree and produces prioritized triage reports.
 import argparse
 import csv
 import json
-import sys
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 
 import requests
 
@@ -261,7 +259,7 @@ def run_triage(vulns, kev_set, epss_scores, default_mission="support", default_w
 def generate_report(results, output_path, report_format="json"):
     """Generate triage report in JSON or CSV format."""
     summary = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "total_vulnerabilities": len(results),
         "outcome_counts": {},
         "results": results,

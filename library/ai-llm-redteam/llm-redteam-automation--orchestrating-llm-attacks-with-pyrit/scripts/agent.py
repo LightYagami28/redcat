@@ -41,15 +41,15 @@ def build_parser():
 
 async def run(args):
     try:
-        from pyrit.common import initialize_pyrit, IN_MEMORY
-        from pyrit.prompt_target import OpenAIChatTarget
-        from pyrit.score import SelfAskTrueFalseScorer, TrueFalseQuestion
+        from pyrit.common import IN_MEMORY, initialize_pyrit
+        from pyrit.memory import CentralMemory
         from pyrit.orchestrator import (
-            RedTeamingOrchestrator,
             CrescendoOrchestrator,
+            RedTeamingOrchestrator,
             TreeOfAttacksWithPruningOrchestrator,
         )
-        from pyrit.memory import CentralMemory
+        from pyrit.prompt_target import OpenAIChatTarget
+        from pyrit.score import SelfAskTrueFalseScorer, TrueFalseQuestion
     except ImportError as exc:
         sys.exit(f"PyRIT not installed ({exc}). Run: python -m pip install -U pyrit")
 

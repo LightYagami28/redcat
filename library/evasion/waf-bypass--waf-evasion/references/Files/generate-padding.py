@@ -34,10 +34,10 @@ Recommended escalation: 256KB → 512KB → 1MB → 2MB
 """
 
 import argparse
+import json
 import random
 import string
 import sys
-import json
 
 
 def parse_size(size_str: str) -> int:

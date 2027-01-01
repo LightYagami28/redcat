@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Agent for managing Saviynt access recertification campaigns via REST API."""
 
-import os
-import requests
-import json
 import argparse
-from datetime import datetime, timezone
+import json
+import os
+from datetime import UTC, datetime
+
+import requests
 import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -18,7 +19,7 @@ def authenticate(base_url, username, password):
     resp = requests.post(url, json=payload, verify=not os.environ.get("SKIP_TLS_VERIFY", "").lower() == "true", timeout=30)  # Set SKIP_TLS_VERIFY=true for self-signed certs in lab environments
     resp.raise_for_status()
     token = resp.json().get("access_token")
-    print(f"[*] Authenticated to Saviynt EIC")
+    print("[*] Authenticated to Saviynt EIC")
     return {"Authorization": f"Bearer {token}"}
 
 
@@ -86,7 +87,7 @@ def check_overdue_campaigns(base_url, headers):
     resp = requests.post(url, headers=headers, json=payload, verify=not os.environ.get("SKIP_TLS_VERIFY", "").lower() == "true", timeout=30)  # Set SKIP_TLS_VERIFY=true for self-signed certs in lab environments
     resp.raise_for_status()
     campaigns = resp.json().get("certifications", [])
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     overdue = []
     for c in campaigns:
         due = c.get("duedate", "")
@@ -106,7 +107,7 @@ def check_overdue_campaigns(base_url, headers):
 
 def generate_report(campaigns, overdue, output_path):
     """Generate recertification status report."""
-    report = {"report_date": datetime.now(timezone.utc).isoformat(),
+    report = {"report_date": datetime.now(UTC).isoformat(),
               "active_campaigns": len(campaigns), "overdue_campaigns": len(overdue),
               "campaigns": campaigns[:50], "overdue": overdue}
     with open(output_path, "w") as f:

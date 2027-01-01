@@ -13,15 +13,15 @@ Design constraints (mirrors the upstream repo's style, hardened):
   - read-only with respect to the project (only writes the report file)
 """
 
+import argparse
+import json
+import logging
 import os
 import re
-import json
 import shutil
-import argparse
-import logging
 import subprocess
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -205,7 +205,7 @@ def run_forge_coverage(project):
     if not _which("forge"):
         return {"available": False}
     rc, out, err = _run(["forge", "coverage", "--report", "summary"], timeout=1200)
-    m = re.search(r"^\|\s*Total\s*\|\s*([\d.]+)%", out, re.M)
+    m = re.search(r"^\|\s*Total\s*\|\s*([\d.]+)%", out, re.MULTILINE)
     lines_pct = float(m.group(1)) if m else None
     return {"available": True, "lines_pct": lines_pct}
 
@@ -270,7 +270,7 @@ def build_report(project, slither, aderyn, mythril, tests, coverage, keys, min_c
         gate_fail.append(f"line coverage {cov}% < {min_coverage}% threshold")
 
     return {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "project": os.path.abspath(project),
         "static_analysis": {
             "slither": {"total": slither["total"], "by_severity": slither["by_severity"],

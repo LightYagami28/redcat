@@ -9,12 +9,12 @@ WARNING: Only use with explicit written authorization for the target domain.
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-import dns.resolver
-import dns.zone
 import dns.query
 import dns.rdatatype
+import dns.resolver
+import dns.zone
 
 
 def enumerate_dns_records(domain: str) -> dict:
@@ -178,7 +178,7 @@ def generate_report(
         "DNS ENUMERATION AND ZONE TRANSFER REPORT — AUTHORIZED TESTING ONLY",
         "=" * 65,
         f"Target Domain: {domain}",
-        f"Date: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Date: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
         "DNS RECORDS:",
     ]
@@ -244,7 +244,7 @@ if __name__ == "__main__":
     report = generate_report(domain, records, nameservers, zone_transfer, email_security, subdomains)
     print(report)
 
-    output = f"dns_enum_{domain.replace('.', '_')}_{datetime.now(timezone.utc).strftime('%Y%m%d')}.json"
+    output = f"dns_enum_{domain.replace('.', '_')}_{datetime.now(UTC).strftime('%Y%m%d')}.json"
     with open(output, "w", encoding='utf-8') as f:
         json.dump({"records": records, "nameservers": nameservers, "zone_transfer": zone_transfer,
                     "email_security": email_security, "subdomains": subdomains}, f, indent=2)

@@ -98,7 +98,7 @@ def _check_exec_only(data):
     """The executive edition is a filtered VIEW, so assert the filter directly
     (deterministic) as well as rendering it (catches a reportlab-level break)."""
     sys.path.insert(0, HERE)
-    from generate_report import exec_only_view, EXEC_ONLY_KEYS
+    from generate_report import EXEC_ONLY_KEYS, exec_only_view
 
     rich = dict(data)
     rich["cve_register"] = [{"cve": "CVE-2021-23017", "score": 9.4}]

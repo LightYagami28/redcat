@@ -2,8 +2,6 @@
 
 import time
 
-import pytest
-
 from memory.pattern_db import PatternDB
 from memory.schemas import CURRENT_SCHEMA_VERSION
 

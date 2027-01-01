@@ -14,8 +14,6 @@ import argparse
 import json
 import re
 import sys
-from typing import Dict, List, Tuple
-
 
 # Security-relevant environment variables
 SECURITY_VARS = {
@@ -53,7 +51,7 @@ DANGEROUS_PATTERNS = [
 ]
 
 
-def parse_env_dump(content: str) -> Dict[str, str]:
+def parse_env_dump(content: str) -> dict[str, str]:
     """Parse U-Boot environment dump into key-value pairs."""
     env_vars = {}
     
@@ -73,7 +71,7 @@ def parse_env_dump(content: str) -> Dict[str, str]:
     return env_vars
 
 
-def analyze_security_vars(env_vars: Dict[str, str]) -> List[Tuple[str, str, str]]:
+def analyze_security_vars(env_vars: dict[str, str]) -> list[tuple[str, str, str]]:
     """Analyze security-relevant environment variables."""
     findings = []
     
@@ -85,7 +83,7 @@ def analyze_security_vars(env_vars: Dict[str, str]) -> List[Tuple[str, str, str]
     return findings
 
 
-def check_dangerous_patterns(env_vars: Dict[str, str]) -> List[Tuple[str, str, str]]:
+def check_dangerous_patterns(env_vars: dict[str, str]) -> list[tuple[str, str, str]]:
     """Check for dangerous patterns in environment values."""
     findings = []
     
@@ -97,7 +95,7 @@ def check_dangerous_patterns(env_vars: Dict[str, str]) -> List[Tuple[str, str, s
     return findings
 
 
-def generate_report(env_vars: Dict[str, str], output_format: str = 'text') -> str:
+def generate_report(env_vars: dict[str, str], output_format: str = 'text') -> str:
     """Generate analysis report."""
     security_findings = analyze_security_vars(env_vars)
     dangerous_findings = check_dangerous_patterns(env_vars)

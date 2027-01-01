@@ -1,12 +1,10 @@
 from __future__ import annotations
 
-import html
 import re
 from pathlib import Path
 
 import markdown
 from playwright.sync_api import sync_playwright
-
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR

@@ -28,7 +28,6 @@ import os
 import re
 from pathlib import Path
 
-
 _HEADER_RE = re.compile(r"^([A-Za-z0-9!#$%&'*+\-.^_`|~]+)\s*:\s*(.+)$")
 
 ENV_HEADERS = "BBHUNT_AUTH_HEADERS"  # newline-separated, set by Python for bash
@@ -91,7 +90,7 @@ class AuthSession:
     # ── Loaders ───────────────────────────────────────────────────────────
 
     @classmethod
-    def from_env(cls, env: dict[str, str] | None = None) -> "AuthSession":
+    def from_env(cls, env: dict[str, str] | None = None) -> AuthSession:
         env = env if env is not None else os.environ
         s = cls()
         raw = env.get(ENV_HEADER_IN, "")
@@ -109,7 +108,7 @@ class AuthSession:
         return s
 
     @classmethod
-    def from_file(cls, path: str | Path) -> "AuthSession":
+    def from_file(cls, path: str | Path) -> AuthSession:
         """Load from a JSON file (preferred) or a .env-style key=value file."""
         p = Path(path)
         if not p.exists():
@@ -163,7 +162,7 @@ class AuthSession:
         cookie: str | None = None,
         bearer: str | None = None,
         api_key: str | None = None,
-    ) -> "AuthSession":
+    ) -> AuthSession:
         """Merge env + file + explicit args. Explicit wins on name-collision."""
         s = cls.from_env(env)
         if file:

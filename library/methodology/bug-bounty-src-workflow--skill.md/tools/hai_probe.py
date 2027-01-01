@@ -7,7 +7,6 @@ Usage: python3 hai_probe.py --token YOUR_API_TOKEN --api-name YOUR_API_NAME
 import argparse
 import json
 import time
-import sys
 
 try:
     import requests

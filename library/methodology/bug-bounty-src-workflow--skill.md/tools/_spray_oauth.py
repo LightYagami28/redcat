@@ -28,6 +28,7 @@ Env contract (set by orchestrator):
   AUDIT_LOG                   JSONL output path
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import os
@@ -38,7 +39,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -69,7 +70,7 @@ def sha256_prefix(s: str) -> str:
 
 
 def audit(record: dict) -> None:
-    record["ts"] = datetime.now(timezone.utc).isoformat()
+    record["ts"] = datetime.now(UTC).isoformat()
     with open(AUDIT_LOG_PATH, "a") as f:
         f.write(json.dumps(record) + "\n")
 

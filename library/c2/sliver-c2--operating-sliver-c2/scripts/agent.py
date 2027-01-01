@@ -25,8 +25,7 @@ import os
 import sys
 
 try:
-    from sliver import SliverClientConfig, SliverClient
-    from sliver import client_pb2
+    from sliver import SliverClient, SliverClientConfig, client_pb2
 except ImportError:
     sys.stderr.write(
         "[!] sliver-py is not installed. Run: pip install sliver-py\n"

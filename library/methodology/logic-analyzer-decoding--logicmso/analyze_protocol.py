@@ -9,7 +9,6 @@ determine the protocol being used.
 import argparse
 import sys
 from pathlib import Path
-from collections import Counter
 
 import numpy as np
 

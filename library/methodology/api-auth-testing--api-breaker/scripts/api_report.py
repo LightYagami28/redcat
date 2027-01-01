@@ -8,7 +8,6 @@ Author: orizon.one
 import argparse
 import json
 import os
-import urllib.parse
 from datetime import datetime
 
 
@@ -260,7 +259,7 @@ def load_findings_from_dir(findings_dir):
             if findings:
                 log(f"Loaded {len(findings)} findings from {filename}")
                 all_findings.extend(findings)
-        except (json.JSONDecodeError, IOError) as e:
+        except (OSError, json.JSONDecodeError) as e:
             warn(f"Failed to load {filename}: {e}")
 
     return all_findings
@@ -350,7 +349,7 @@ def main():
 
     # Print text summary
     print(f"\n{'='*60}")
-    print(f"  API SECURITY REPORT")
+    print("  API SECURITY REPORT")
     print(f"{'='*60}")
     print(f"  Overall Risk        : {overall_risk}")
     print(f"  Total Findings      : {len(finding_reports)}")
@@ -359,7 +358,7 @@ def main():
     print(f"  Medium              : {severity_counts['medium']}")
     print(f"  Low/Info            : {severity_counts['low'] + severity_counts['info']}")
     print(f"{'='*60}")
-    print(f"  OWASP API Top 10 Coverage:")
+    print("  OWASP API Top 10 Coverage:")
     for owasp_id, count in sorted(owasp_counts.items()):
         key = owasp_id.replace(":2023", "")
         name = OWASP_API_TOP10.get(key, {}).get("name", "Unknown")

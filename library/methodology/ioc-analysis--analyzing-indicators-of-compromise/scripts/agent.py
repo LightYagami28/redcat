@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """IOC analysis and enrichment agent using VirusTotal, AbuseIPDB, and MalwareBazaar APIs."""
 
-import re
-import os
-import json
 import datetime
+import os
+import re
 
 try:
     import requests

@@ -6,16 +6,15 @@ Author: orizon.one
 """
 
 import argparse
+import concurrent.futures
 import json
 import re
-import socket
 import ssl
 import subprocess
-import urllib.request
 import urllib.error
-import concurrent.futures
-from pathlib import Path
+import urllib.request
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -454,17 +453,17 @@ def main():
     success(f"Results saved to: {output_path}")
 
     print(f"\n{'='*60}")
-    print(f"  SERVERLESS DISCOVERY SUMMARY")
+    print("  SERVERLESS DISCOVERY SUMMARY")
     print(f"{'='*60}")
     print(f"  Endpoints found      : {len(endpoints)}")
     print(f"  Accessible (no auth) : {len(accessible)}")
     print(f"  With info leaks      : {len(with_issues)}")
     if accessible:
-        print(f"\n  ACCESSIBLE ENDPOINTS:")
+        print("\n  ACCESSIBLE ENDPOINTS:")
         for ep in accessible:
             print(f"    {ep['hostname']} ({ep['service']})")
     if with_issues:
-        print(f"\n  ENDPOINTS WITH ISSUES:")
+        print("\n  ENDPOINTS WITH ISSUES:")
         for ep in with_issues:
             for issue in ep["issues"]:
                 print(f"    {ep['hostname']}: {issue['type']} at {issue.get('path', '/')}")

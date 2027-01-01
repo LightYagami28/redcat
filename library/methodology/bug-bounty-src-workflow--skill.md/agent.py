@@ -47,15 +47,19 @@ import time
 import traceback
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 # ── LangGraph optional import ──────────────────────────────────────────────────
 try:
-    from langgraph.graph import StateGraph, END
+    from langchain_core.messages import (
+        AIMessage,
+        HumanMessage,
+        SystemMessage,
+        ToolMessage,
+    )
+    from langchain_core.tools import tool as lc_tool
+    from langgraph.graph import END, StateGraph
     from langgraph.graph.message import add_messages
     from langgraph.prebuilt import ToolNode, tools_condition
-    from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
-    from langchain_core.tools import tool as lc_tool
     try:
         from langchain_ollama import ChatOllama
         _LANGGRAPH_OK = True
@@ -81,7 +85,8 @@ def _h():
     """Lazy-load hunt module once."""
     global _hunt
     if _hunt is None:
-        import importlib.util, sys as _sys
+        import importlib.util
+        import sys as _sys
         _here = os.path.dirname(os.path.abspath(__file__))
         spec = importlib.util.spec_from_file_location("hunt", os.path.join(_here, "hunt.py"))
         _hunt = importlib.util.module_from_spec(spec)
@@ -93,7 +98,7 @@ def _h():
 try:
     _here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, _here)
-    from brain import Brain, BRAIN_SYSTEM, MODEL_PRIORITY, OLLAMA_HOST, _pick_model
+    from brain import BRAIN_SYSTEM, MODEL_PRIORITY, OLLAMA_HOST, _pick_model
     _BRAIN_OK = True
 except Exception as _brain_err:
     _BRAIN_OK = False
@@ -1322,13 +1327,12 @@ def build_langgraph_agent(domain: str, dispatcher: ToolDispatcher,
             "Or use the built-in ReAct loop (default, no extra deps)."
         )
 
-    from typing import TypedDict, Annotated
-    from langgraph.graph import StateGraph, END
-    from langgraph.graph.message import add_messages
-    from langgraph.prebuilt import ToolNode, tools_condition
-    from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-    from langchain_core.tools import tool as lc_tool, StructuredTool
-    import inspect
+    from typing import Annotated, TypedDict
+
+    from langchain_core.messages import HumanMessage, SystemMessage
+    from langchain_core.tools import tool as lc_tool
+    from langgraph.graph import END, StateGraph
+    from langgraph.prebuilt import ToolNode
 
     # ── Wrap dispatcher calls as LangChain tools ──────────────────────────
     lc_tools = []
@@ -1565,7 +1569,7 @@ Examples:
         bump_file = os.path.join(session_dir, "agent_bump.txt")
         Path(bump_file).write_text(message.strip())
         print(f"[Bump] Wrote guidance to {bump_file}")
-        print(f"[Bump] Agent will pick it up on next step.")
+        print("[Bump] Agent will pick it up on next step.")
         return
 
     if not args.target:

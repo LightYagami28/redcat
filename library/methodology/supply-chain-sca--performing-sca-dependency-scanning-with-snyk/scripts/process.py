@@ -16,9 +16,7 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Optional
-
+from datetime import UTC, datetime
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
@@ -48,7 +46,7 @@ class LicenseIssue:
     dependency_type: str
 
 
-def run_snyk_test(project_path: str, manifest: Optional[str] = None,
+def run_snyk_test(project_path: str, manifest: str | None = None,
                   severity_threshold: str = "low",
                   all_projects: bool = False) -> dict:
     """Execute Snyk test and return JSON results."""
@@ -172,7 +170,7 @@ def generate_report(vulns: list, quality_gate: dict, snyk_json: dict,
     return {
         "report_metadata": {
             "project": project_path,
-            "scan_date": datetime.now(timezone.utc).isoformat(),
+            "scan_date": datetime.now(UTC).isoformat(),
             "total_dependencies": dep_count
         },
         "quality_gate": quality_gate,
@@ -244,7 +242,7 @@ def main():
         print(f"    {sev.upper()}: {count}")
 
     if quality_gate["passed"]:
-        print(f"\n[PASS] Quality gate passed.")
+        print("\n[PASS] Quality gate passed.")
     else:
         print(f"\n[FAIL] {quality_gate['blocking_count']} blocking vulnerabilities.")
         for d in quality_gate["blocking_details"][:10]:

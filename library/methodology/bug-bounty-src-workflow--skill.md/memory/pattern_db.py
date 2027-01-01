@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from memory.rotation import DEFAULT_KEEP, DEFAULT_MAX_BYTES, rotate_if_needed
-from memory.schemas import validate_pattern_entry, SchemaError
+from memory.schemas import SchemaError, validate_pattern_entry
 
 
 class PatternDB:

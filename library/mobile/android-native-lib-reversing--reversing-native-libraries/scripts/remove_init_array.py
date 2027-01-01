@@ -11,6 +11,7 @@ JNI_OnLoad, commonly used for root/emulator/debug detection.
 """
 
 import sys
+
 import lief
 
 
@@ -89,7 +90,7 @@ def patch_init_array(input_path: str, output_path: str) -> None:
     # Write patched binary
     print(f"[*] Writing patched binary to {output_path}")
     binary.write(output_path)
-    print(f"[+] Done! Validate with:")
+    print("[+] Done! Validate with:")
     print(f"    readelf -W -d {output_path} | egrep -i 'init_array'")
     print(f"    readelf -W -s {output_path} | egrep 'INIT0|JNI_OnLoad0'")
 

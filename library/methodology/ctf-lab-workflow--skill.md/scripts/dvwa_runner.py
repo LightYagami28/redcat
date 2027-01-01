@@ -16,10 +16,10 @@ import json
 import socket
 import sys
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 try:
@@ -44,9 +44,9 @@ DISCOVERY_PASSWORDS = ["__not_the_password__", "abc123", "letmein", "charley", "
 class InputParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.inputs: Dict[str, str] = {}
+        self.inputs: dict[str, str] = {}
 
-    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() != "input":
             return
         values = {key.lower(): value or "" for key, value in attrs}
@@ -64,7 +64,7 @@ class Attempt:
     success: bool
     evidence: str
 
-    def to_json(self) -> Dict[str, object]:
+    def to_json(self) -> dict[str, object]:
         return {
             "username": self.username,
             "password": self.password,
@@ -76,7 +76,7 @@ class Attempt:
 
 
 def now_iso() -> str:
-    return dt.datetime.now(dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+    return dt.datetime.now(dt.UTC).astimezone().isoformat(timespec="seconds")
 
 
 def normalize_base_url(url: str) -> str:
@@ -108,7 +108,7 @@ def is_private_or_local_url(url: str) -> bool:
     return False
 
 
-def parse_inputs(html: str) -> Dict[str, str]:
+def parse_inputs(html: str) -> dict[str, str]:
     parser = InputParser()
     parser.feed(html)
     return parser.inputs
@@ -121,10 +121,10 @@ def response_excerpt(text: str, limit: int = 180) -> str:
     return collapsed[: limit - 3] + "..."
 
 
-def load_wordlist(path: Optional[str], defaults: List[str]) -> Tuple[List[str], str]:
+def load_wordlist(path: str | None, defaults: list[str]) -> tuple[list[str], str]:
     if not path:
         return defaults, "generated-defaults"
-    values: List[str] = []
+    values: list[str] = []
     for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
         item = line.strip()
         if item and not item.startswith("#"):
@@ -132,7 +132,7 @@ def load_wordlist(path: Optional[str], defaults: List[str]) -> Tuple[List[str], 
     return values, str(Path(path).resolve())
 
 
-def generate_password_candidates(args: argparse.Namespace) -> Tuple[List[str], str]:
+def generate_password_candidates(args: argparse.Namespace) -> tuple[list[str], str]:
     if args.passwords:
         return load_wordlist(args.passwords, DEFAULT_PASSWORDS)
     if args.mode == "fast":
@@ -140,7 +140,7 @@ def generate_password_candidates(args: argparse.Namespace) -> Tuple[List[str], s
     return DISCOVERY_PASSWORDS, "generated-discovery-candidates"
 
 
-def candidate_pairs(usernames: List[str], passwords: List[str], max_attempts: int) -> Iterable[Tuple[str, str]]:
+def candidate_pairs(usernames: list[str], passwords: list[str], max_attempts: int) -> Iterable[tuple[str, str]]:
     count = 0
     for username in usernames:
         for password in passwords:
@@ -150,20 +150,20 @@ def candidate_pairs(usernames: List[str], passwords: List[str], max_attempts: in
             yield username, password
 
 
-def move_value_to_end(values: List[str], value: str) -> List[str]:
+def move_value_to_end(values: list[str], value: str) -> list[str]:
     if value not in values:
         return values
     return [item for item in values if item != value] + [value]
 
 
-def observation(step: str, detail: str, data: Optional[Dict[str, object]] = None) -> Dict[str, object]:
-    item: Dict[str, object] = {"step": step, "detail": detail}
+def observation(step: str, detail: str, data: dict[str, object] | None = None) -> dict[str, object]:
+    item: dict[str, object] = {"step": step, "detail": detail}
     if data:
         item["data"] = data
     return item
 
 
-def classify_brute_response(html: str) -> Tuple[bool, str]:
+def classify_brute_response(html: str) -> tuple[bool, str]:
     lower = html.lower()
     if "welcome to the password protected area" in lower:
         return True, "Response contains DVWA protected-area welcome text."
@@ -174,7 +174,7 @@ def classify_brute_response(html: str) -> Tuple[bool, str]:
     return False, response_excerpt(html)
 
 
-def find_source_file(source_path: Optional[str], difficulty: str) -> Optional[Path]:
+def find_source_file(source_path: str | None, difficulty: str) -> Path | None:
     if not source_path:
         return None
     root = Path(source_path)
@@ -195,7 +195,7 @@ def find_source_file(source_path: Optional[str], difficulty: str) -> Optional[Pa
     return None
 
 
-def review_source(source_path: Optional[str], difficulty: str) -> Dict[str, object]:
+def review_source(source_path: str | None, difficulty: str) -> dict[str, object]:
     source_file = find_source_file(source_path, difficulty)
     if not source_file:
         return {"provided": bool(source_path), "found": False}
@@ -220,7 +220,7 @@ def review_source(source_path: Optional[str], difficulty: str) -> Dict[str, obje
     }
 
 
-def source_analysis(indicators: Dict[str, bool]) -> List[str]:
+def source_analysis(indicators: dict[str, bool]) -> list[str]:
     notes = []
     if indicators.get("direct_sql_interpolation"):
         notes.append("The source appears to build SQL directly from request data; test authentication and SQL behavior carefully.")
@@ -240,7 +240,7 @@ def source_analysis(indicators: Dict[str, bool]) -> List[str]:
 
 
 class DvwaClient:
-    def __init__(self, base_url: str, proxy: Optional[str], timeout: int) -> None:
+    def __init__(self, base_url: str, proxy: str | None, timeout: int) -> None:
         self.base_url = normalize_base_url(base_url)
         self.session = requests.Session()
         self.timeout = timeout
@@ -297,11 +297,11 @@ class DvwaClient:
         return Attempt(username, password, response.status_code, elapsed_ms, success, evidence)
 
 
-def run_brute_force(args: argparse.Namespace) -> Dict[str, object]:
+def run_brute_force(args: argparse.Namespace) -> dict[str, object]:
     started_at = now_iso()
     walkthrough = args.mode == "walkthrough"
-    observations: List[Dict[str, object]] = []
-    baseline_probe: Optional[Attempt] = None
+    observations: list[dict[str, object]] = []
+    baseline_probe: Attempt | None = None
     base_url = normalize_base_url(args.url)
     local_or_private = is_private_or_local_url(base_url)
     if not local_or_private and not args.allow_non_local:
@@ -365,8 +365,8 @@ def run_brute_force(args: argparse.Namespace) -> Dict[str, object]:
                 baseline_probe.to_json(),
             )
         )
-    attempts: List[Attempt] = []
-    found: Optional[Attempt] = None
+    attempts: list[Attempt] = []
+    found: Attempt | None = None
     for username, password in candidate_pairs(usernames, passwords, args.max_attempts):
         attempt = client.brute_attempt(endpoint, username, password, refresh_token)
         attempts.append(attempt)
@@ -449,7 +449,7 @@ def run_brute_force(args: argparse.Namespace) -> Dict[str, object]:
     }
 
 
-def write_tool_artifacts(args: argparse.Namespace, client: DvwaClient, endpoint: str) -> Dict[str, str]:
+def write_tool_artifacts(args: argparse.Namespace, client: DvwaClient, endpoint: str) -> dict[str, str]:
     artifact_dir = Path(args.output_dir) / "tool-artifacts"
     artifact_dir.mkdir(parents=True, exist_ok=True)
     target = urljoin(client.base_url, endpoint)
@@ -486,9 +486,9 @@ def write_tool_artifacts(args: argparse.Namespace, client: DvwaClient, endpoint:
 
 def test_generation_rationale(
     args: argparse.Namespace,
-    source_review: Dict[str, object],
+    source_review: dict[str, object],
     refresh_token: bool,
-) -> List[str]:
+) -> list[str]:
     notes = [
         "Start with an invalid baseline request to learn failure markers.",
         "Classify success by response content rather than assuming status-code differences.",
@@ -507,7 +507,7 @@ def test_generation_rationale(
     return notes
 
 
-def write_reports(report: Dict[str, object], output_dir: str) -> Tuple[Path, Path]:
+def write_reports(report: dict[str, object], output_dir: str) -> tuple[Path, Path]:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     metadata = report["metadata"]  # type: ignore[index]
@@ -520,7 +520,7 @@ def write_reports(report: Dict[str, object], output_dir: str) -> Tuple[Path, Pat
     return json_path, md_path
 
 
-def render_markdown(report: Dict[str, object]) -> str:
+def render_markdown(report: dict[str, object]) -> str:
     metadata = report["metadata"]  # type: ignore[index]
     finding = report["finding"]  # type: ignore[index]
     test_generation = report["test_generation"]  # type: ignore[index]
@@ -661,7 +661,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:

@@ -1,8 +1,8 @@
 """Shared fixtures for hunt memory and scope checker tests."""
 
-import json
 import os
 import sys
+
 import pytest
 
 # Add both repo root and tools/ so tests can import either `tools.foo` or `foo`.

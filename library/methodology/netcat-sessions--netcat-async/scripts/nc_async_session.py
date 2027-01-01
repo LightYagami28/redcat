@@ -21,9 +21,8 @@ import subprocess
 import sys
 import time
 from collections import deque
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 BASE_DIR = Path("/tmp/codex-nc-async")
 ENCODING = "utf-8"
@@ -34,7 +33,7 @@ class SessionError(RuntimeError):
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def validate_session_name(name: str) -> str:
@@ -72,7 +71,7 @@ def load_meta(name: str) -> dict:
     return json.loads(p.read_text(encoding=ENCODING))
 
 
-def read_pid(name: str) -> Optional[int]:
+def read_pid(name: str) -> int | None:
     p = paths_for(name)["pid"]
     if not p.exists():
         return None
@@ -82,7 +81,7 @@ def read_pid(name: str) -> Optional[int]:
         return None
 
 
-def is_alive(pid: Optional[int]) -> bool:
+def is_alive(pid: int | None) -> bool:
     if pid is None:
         return False
     try:
@@ -335,7 +334,7 @@ def cmd_daemon(args: argparse.Namespace) -> int:
         p = paths_for(args.name)
         write_io_line(p["io_log"], "[STATE]", str(exc).encode(ENCODING))
         return 0
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         p = paths_for(args.name)
         write_io_line(p["io_log"], "[ERROR]", str(exc).encode(ENCODING))
         raise

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """IOC Collection Agent - Extracts, enriches, and exports indicators of compromise."""
 
-import json
-import re
-import logging
 import argparse
+import logging
+import re
 from datetime import datetime
 
 import requests
-from stix2 import Indicator, Bundle
+from stix2 import Bundle, Indicator
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)

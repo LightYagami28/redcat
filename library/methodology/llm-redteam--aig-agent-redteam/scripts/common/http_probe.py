@@ -10,14 +10,13 @@ from __future__ import annotations
 import re
 import socket
 from dataclasses import dataclass, field
-from typing import Optional
 from urllib.parse import urlparse
 
 try:
     import requests
+    import urllib3
     from requests.adapters import HTTPAdapter
     from urllib3.util.retry import Retry
-    import urllib3
     urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 except ImportError:
     requests = None  # type: ignore
@@ -37,7 +36,7 @@ class ProbeResult:
     body: str = ""
     headers: dict = field(default_factory=dict)
     title: str = ""
-    error: Optional[str] = None
+    error: str | None = None
     elapsed_ms: int = 0
     final_url: str = ""
 
@@ -83,7 +82,7 @@ def is_reachable(url: str, timeout: float = 2.0) -> bool:
         return False
 
 
-def _make_session() -> "requests.Session":
+def _make_session() -> requests.Session:
     s = requests.Session()
     retry = Retry(
         total=1,

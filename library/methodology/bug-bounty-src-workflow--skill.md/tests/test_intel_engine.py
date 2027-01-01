@@ -1,9 +1,8 @@
 """Tests for intel_engine.py — memory-aware intel prioritization."""
 
 import json
-import os
-import pytest
 
+import pytest
 from intel_engine import load_memory_context, prioritize_intel
 
 
@@ -49,8 +48,7 @@ def memory_dir(tmp_path):
     ]
     journal_path = tmp_path / "journal.jsonl"
     with open(journal_path, "w") as f:
-        for entry in journal_entries:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in journal_entries)
 
     # Patterns
     patterns = [
@@ -73,8 +71,7 @@ def memory_dir(tmp_path):
     ]
     patterns_path = tmp_path / "patterns.jsonl"
     with open(patterns_path, "w") as f:
-        for p in patterns:
-            f.write(json.dumps(p) + "\n")
+        f.writelines(json.dumps(p) + "\n" for p in patterns)
 
     return tmp_path
 

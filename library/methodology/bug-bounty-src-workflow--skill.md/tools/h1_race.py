@@ -14,9 +14,8 @@ import argparse
 import json
 import threading
 import time
-from typing import Optional
-import urllib.request
 import urllib.error
+import urllib.request
 
 BASE = "https://hackerone.com"
 RESULTS = []

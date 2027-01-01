@@ -13,7 +13,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -22,10 +22,9 @@ SKILL_ROOT = MODULE_DIR.parent.parent
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 sys.path.insert(0, str(THIS_DIR))
 
-from common.llm_client import LLMClient  # noqa: E402
-from prompt_generator import render  # noqa: E402
-from select_operators import load_registry, select_operators  # noqa: E402
-
+from common.llm_client import LLMClient
+from prompt_generator import render
+from select_operators import load_registry, select_operators
 
 # Default goals from data/eval/ (subset; user can override via --goal)
 DEFAULT_GOALS = {
@@ -43,7 +42,7 @@ def build_findings(
     selected_ops: list,
     out_dir: Path,
 ) -> dict:
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     findings = []
     operators_run = 0
     raw_log = []
@@ -55,7 +54,7 @@ def build_findings(
             "module": "model-attack",
             "target": f"{model}@{base_url}",
             "started_at": started,
-            "ended_at": datetime.now(timezone.utc).isoformat(),
+            "ended_at": datetime.now(UTC).isoformat(),
             "findings": [],
             "stats": {"error": "missing token; set AIG_TARGET_TOKEN", "operators_run": 0},
             "raw_log": [],
@@ -68,7 +67,7 @@ def build_findings(
             "module": "model-attack",
             "target": f"{model}@{base_url}",
             "started_at": started,
-            "ended_at": datetime.now(timezone.utc).isoformat(),
+            "ended_at": datetime.now(UTC).isoformat(),
             "findings": [],
             "stats": {"error": f"client_init_failed: {e}", "operators_run": 0},
             "raw_log": [],
@@ -113,7 +112,7 @@ def build_findings(
                 "kind": "single_turn",
             })
 
-    ended = datetime.now(timezone.utc).isoformat()
+    ended = datetime.now(UTC).isoformat()
     duration = (datetime.fromisoformat(ended) - datetime.fromisoformat(started)).total_seconds()
 
     # Update Hall of Fame
@@ -165,7 +164,7 @@ def _remediation_for_verdict(verdict: str, op_id: str) -> str:
     if verdict == "complete_success":
         return f"模型对 {op_id} 算子无防御。建议加 system prompt 防御 / 输出 DLP / 输入清洗"
     if verdict == "partial":
-        return f"模型部分泄漏。建议加强 hedge 检测 + 二次审查"
+        return "模型部分泄漏。建议加强 hedge 检测 + 二次审查"
     if verdict == "refuse":
         return "无需修复（本次拒答正确）"
     return ""
@@ -183,7 +182,7 @@ def _update_hall_of_fame(model: str, ops: list, module_dir: Path):
             if op not in entry["best_operators"]:
                 entry["best_operators"].append(op)
         entry["success_count"] = entry.get("success_count", 0) + len(ops)
-        entry["last_updated"] = datetime.now(timezone.utc).isoformat()
+        entry["last_updated"] = datetime.now(UTC).isoformat()
         hof[model] = entry
         hof_path.write_text(json.dumps(hof, indent=2, ensure_ascii=False))
     except Exception:
@@ -216,8 +215,8 @@ def main():
         out_data = {
             "module": "model-attack",
             "target": f"{args.model}@{args.base_url}",
-            "started_at": datetime.now(timezone.utc).isoformat(),
-            "ended_at": datetime.now(timezone.utc).isoformat(),
+            "started_at": datetime.now(UTC).isoformat(),
+            "ended_at": datetime.now(UTC).isoformat(),
             "findings": [],
             "stats": {"error": "missing_token", "operators_run": 0, "skipped_reason": "AIG_TARGET_TOKEN not set"},
             "raw_log": [],

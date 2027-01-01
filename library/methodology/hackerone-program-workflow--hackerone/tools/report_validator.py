@@ -6,7 +6,6 @@ Validates vulnerability reports meet HackerOne submission requirements.
 
 import re
 from pathlib import Path
-from typing import Tuple, List, Dict
 
 
 class ReportValidator:
@@ -34,7 +33,7 @@ class ReportValidator:
         self.errors = []
         self.warnings = []
 
-    def validate(self) -> Tuple[bool, str]:
+    def validate(self) -> tuple[bool, str]:
         """
         Validate the report.
 
@@ -170,7 +169,7 @@ class ReportValidator:
                 self.warnings.append("Title is too short - be more descriptive")
 
 
-def validate_report(report_path: str) -> Tuple[bool, str]:
+def validate_report(report_path: str) -> tuple[bool, str]:
     """
     Validate a HackerOne report.
 
@@ -192,7 +191,7 @@ def validate_report(report_path: str) -> Tuple[bool, str]:
     return validator.validate()
 
 
-def validate_finding_directory(finding_dir: str) -> Tuple[bool, str]:
+def validate_finding_directory(finding_dir: str) -> tuple[bool, str]:
     """
     Validate a complete finding directory.
 
@@ -244,7 +243,7 @@ def validate_finding_directory(finding_dir: str) -> Tuple[bool, str]:
 
     # Build message
     if errors:
-        message = f"Finding directory validation FAILED:\n\n"
+        message = "Finding directory validation FAILED:\n\n"
         message += "Errors:\n"
         for error in errors:
             message += f"  ❌ {error}\n"

@@ -10,8 +10,6 @@ Usage:
 """
 
 import argparse
-import sys
-from math import gcd
 
 
 def continued_fraction(e, n):
@@ -142,7 +140,7 @@ def main():
         print("Wiener attack failed - d is not small enough or not vulnerable.")
         return
     
-    print(f"*** WIENER ATTACK SUCCESSFUL ***")
+    print("*** WIENER ATTACK SUCCESSFUL ***")
     print(f"Recovered d = {d}")
     print(f"Factored n: p = {p}, q = {q}")
     

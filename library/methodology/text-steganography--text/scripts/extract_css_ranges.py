@@ -15,8 +15,9 @@ Example CSS:
     # Decodes to: FLAG
 """
 
-import sys
 import re
+import sys
+
 
 def extract_unicode_ranges(css_content):
     """Extract all unicode-range values from CSS content."""

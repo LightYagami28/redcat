@@ -9,8 +9,8 @@ import argparse
 import json
 import ssl
 import time
-import urllib.request
 import urllib.parse
+import urllib.request
 from datetime import datetime
 
 

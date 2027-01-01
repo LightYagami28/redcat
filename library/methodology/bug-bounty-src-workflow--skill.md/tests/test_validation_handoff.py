@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VALIDATE_PATH = REPO_ROOT / "tools" / "validate.py"
 

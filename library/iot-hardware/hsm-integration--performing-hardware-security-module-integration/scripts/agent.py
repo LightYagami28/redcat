@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Agent for Hardware Security Module integration via PKCS#11 interface."""
 
-import json
 import argparse
+import json
 from datetime import datetime
 
 try:
     import pkcs11
-    from pkcs11 import KeyType, ObjectClass, Mechanism
+    from pkcs11 import KeyType, Mechanism, ObjectClass
 except ImportError:
     pkcs11 = None
 

@@ -6,10 +6,9 @@ Parses HackerOne scope CSV files and extracts eligible assets for testing.
 
 import csv
 from pathlib import Path
-from typing import List, Dict, Optional
 
 
-def parse_scope_csv(csv_path: str) -> List[Dict[str, str]]:
+def parse_scope_csv(csv_path: str) -> list[dict[str, str]]:
     """
     Parse HackerOne scope CSV file and extract eligible assets.
 
@@ -70,7 +69,7 @@ def parse_scope_csv(csv_path: str) -> List[Dict[str, str]]:
     return assets
 
 
-def categorize_assets(assets: List[Dict[str, str]]) -> Dict[str, List[Dict[str, str]]]:
+def categorize_assets(assets: list[dict[str, str]]) -> dict[str, list[dict[str, str]]]:
     """
     Categorize assets by type for organized testing.
 
@@ -96,7 +95,7 @@ def categorize_assets(assets: List[Dict[str, str]]) -> Dict[str, List[Dict[str, 
     return categorized
 
 
-def filter_by_severity(assets: List[Dict[str, str]], min_severity: str = 'low') -> List[Dict[str, str]]:
+def filter_by_severity(assets: list[dict[str, str]], min_severity: str = 'low') -> list[dict[str, str]]:
     """
     Filter assets by minimum severity level.
 
@@ -119,7 +118,7 @@ def filter_by_severity(assets: List[Dict[str, str]], min_severity: str = 'low') 
     return filtered
 
 
-def get_bounty_eligible_assets(assets: List[Dict[str, str]]) -> List[Dict[str, str]]:
+def get_bounty_eligible_assets(assets: list[dict[str, str]]) -> list[dict[str, str]]:
     """
     Filter to only bounty-eligible assets.
 
@@ -132,7 +131,7 @@ def get_bounty_eligible_assets(assets: List[Dict[str, str]]) -> List[Dict[str, s
     return [asset for asset in assets if asset.get('eligible_for_bounty', False)]
 
 
-def generate_summary(assets: List[Dict[str, str]]) -> str:
+def generate_summary(assets: list[dict[str, str]]) -> str:
     """
     Generate a summary of parsed assets.
 

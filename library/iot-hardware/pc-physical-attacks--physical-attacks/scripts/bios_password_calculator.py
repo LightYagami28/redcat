@@ -9,12 +9,11 @@ that process for known algorithms.
 """
 
 import argparse
-from typing import List, Optional
 
 # Common BIOS password algorithms
 # These are simplified examples - real implementations vary by vendor
 
-def calculate_ami_password(error_code: str) -> Optional[str]:
+def calculate_ami_password(error_code: str) -> str | None:
     """Calculate AMI BIOS password from error code."""
     # AMI uses a simple checksum algorithm
     # This is a simplified version for demonstration
@@ -27,7 +26,7 @@ def calculate_ami_password(error_code: str) -> Optional[str]:
         return None
 
 
-def calculate_award_password(error_code: str) -> Optional[str]:
+def calculate_award_password(error_code: str) -> str | None:
     """Calculate Award BIOS password from error code."""
     # Award uses XOR-based algorithm
     try:
@@ -44,7 +43,7 @@ def calculate_award_password(error_code: str) -> Optional[str]:
         return None
 
 
-def calculate_phoenix_password(error_code: str) -> Optional[str]:
+def calculate_phoenix_password(error_code: str) -> str | None:
     """Calculate Phoenix BIOS password from error code."""
     # Phoenix uses a more complex algorithm
     try:
@@ -56,7 +55,7 @@ def calculate_phoenix_password(error_code: str) -> Optional[str]:
         return None
 
 
-def calculate_generic_password(error_code: str) -> List[str]:
+def calculate_generic_password(error_code: str) -> list[str]:
     """Try multiple algorithms to find matching password."""
     results = []
     
@@ -135,9 +134,9 @@ Always obtain proper authorization before testing.
         results = calculate_generic_password(args.code)
     
     # Display results
-    print(f"\nBIOS Password Calculation Results")
+    print("\nBIOS Password Calculation Results")
     print(f"Error Code: {args.code}")
-    print(f"\nPossible Passwords:")
+    print("\nPossible Passwords:")
     print("-" * 50)
     
     for result in results:

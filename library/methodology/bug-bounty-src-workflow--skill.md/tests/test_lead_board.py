@@ -5,9 +5,8 @@ skill, re-ingesting never wipes a lead's status, and the privileged-path router
 does not false-positive on keywords that appear inside a query value.
 """
 
-import pytest
-
 import lead_board as lb  # tools/ is on sys.path via tests/conftest.py
+import pytest
 
 
 @pytest.fixture

@@ -21,9 +21,9 @@ import base64
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.error
 
 # Microsoft Office first-party client (pre-authorized for broad first-party resources)
 DEFAULT_CLIENT = "d3590ed6-52b3-4102-aeff-aad2292ab01c"

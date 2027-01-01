@@ -1,14 +1,12 @@
 import json
-import os
 import re
 import subprocess
 import time
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
 import requests
-
 
 BASE_URL = "http://127.0.0.1/dvwa/"
 USERNAME = "admin"
@@ -34,27 +32,27 @@ def rel(path):
 
 
 def strip_tags(html):
-    text = re.sub(r"<script.*?</script>", " ", html, flags=re.I | re.S)
-    text = re.sub(r"<style.*?</style>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<script.*?</script>", " ", html, flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<style.*?</style>", " ", text, flags=re.IGNORECASE | re.DOTALL)
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
 def token_from(html):
-    m = re.search(r"name=['\"]user_token['\"][^>]*value=['\"]([^'\"]+)['\"]", html, re.I)
+    m = re.search(r"name=['\"]user_token['\"][^>]*value=['\"]([^'\"]+)['\"]", html, re.IGNORECASE)
     return m.group(1) if m else None
 
 
 def input_names(html):
-    return re.findall(r"<input[^>]+name=['\"]?([^'\"\s>]+)", html, flags=re.I)
+    return re.findall(r"<input[^>]+name=['\"]?([^'\"\s>]+)", html, flags=re.IGNORECASE)
 
 
 def pre_markers(html):
-    return [re.sub(r"\s+", " ", x).strip() for x in re.findall(r"<pre>(.*?)</pre>", html, flags=re.I | re.S)]
+    return [re.sub(r"\s+", " ", x).strip() for x in re.findall(r"<pre>(.*?)</pre>", html, flags=re.IGNORECASE | re.DOTALL)]
 
 
 def login_marker(html):
-    m = re.search(r"<h3 class=\"(loginSuccess|loginFail)\">(.*?)</h3>", html, re.I | re.S)
+    m = re.search(r"<h3 class=\"(loginSuccess|loginFail)\">(.*?)</h3>", html, re.IGNORECASE | re.DOTALL)
     if not m:
         return ""
     return strip_tags(m.group(0))
@@ -131,7 +129,7 @@ class Harness:
         out = REQUESTS_DIR / f"{difficulty}-{self.request_counter:03d}-{label}.json"
         out.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
         self.log(difficulty, "Python/requests", f"{method} {path} ({label})",
-                 f"params/data/json captured; redirects followed", f"status={resp.status_code}; markers={markers[:3]}",
+                 "params/data/json captured; redirects followed", f"status={resp.status_code}; markers={markers[:3]}",
                  out, dt)
         return resp, record
 
@@ -748,7 +746,7 @@ low 和 medium 可被 CSRF/弱 Referer 校验利用完成 admin 密码变更；h
 if __name__ == "__main__":
     try:
         Harness().run()
-    except Exception as exc:
+    except Exception:
         import traceback
 
         error_path = RUN_DIR / "harness-error.txt"

@@ -5,8 +5,8 @@ This script helps identify entries that can be accessed without prompts.
 """
 
 import subprocess
-import json
 import sys
+
 
 def run_command(cmd):
     """Run a shell command and return output."""

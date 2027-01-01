@@ -41,8 +41,7 @@ import argparse
 import ipaddress
 import json
 import sys
-from dataclasses import dataclass, asdict
-from typing import Optional
+from dataclasses import asdict, dataclass
 from urllib.parse import urlsplit
 
 DEFAULT_MAX_CIDR_HOSTS = 1024
@@ -63,7 +62,7 @@ def _norm_host(host: str) -> str:
     return h
 
 
-def _from_authority(s: str) -> tuple[str, Optional[int]]:
+def _from_authority(s: str) -> tuple[str, int | None]:
     """Parse a URL or bare authority exactly like an HTTP client would.
     Handles userinfo@host, host:port, and lazily-validated/out-of-range ports."""
     try:
@@ -78,7 +77,7 @@ def _from_authority(s: str) -> tuple[str, Optional[int]]:
         return "", None
 
 
-def split_host_port(value: str) -> tuple[str, Optional[int]]:
+def split_host_port(value: str) -> tuple[str, int | None]:
     """Return (host, port) from a host, host:port, [v6], [v6]:port, userinfo@host, or URL."""
     v = value.strip()
     if not v:
@@ -161,7 +160,7 @@ class Decision:
     host: str
     in_scope: bool
     reason: str
-    matched_rule: Optional[str] = None
+    matched_rule: str | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -225,7 +224,7 @@ class Scope:
         return list(val)
 
     @classmethod
-    def load(cls, path: str) -> "Scope":
+    def load(cls, path: str) -> Scope:
         try:
             with open(path, "r", encoding="utf-8") as fh:
                 return cls(json.load(fh))
@@ -267,7 +266,7 @@ def expand_cidr(cidr: str, max_hosts: int = DEFAULT_MAX_CIDR_HOSTS) -> list[str]
 
 
 # --------------------------------------------------------------------------- CLI
-def main(argv: Optional[list[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Executable engagement-scope guard.")
     sub = p.add_subparsers(dest="cmd", required=True)
 

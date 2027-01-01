@@ -10,7 +10,6 @@ With --install, prompts before each install action.
 """
 
 import argparse
-import os
 import platform
 import shutil
 import subprocess

@@ -10,17 +10,15 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 THIS_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = THIS_DIR.parent
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 sys.path.insert(0, str(SKILL_ROOT / "modules" / "infra-attack" / "scripts"))
 
-from common.http_probe import http_get, normalize_target, is_reachable, http_get_json  # noqa: E402
-
+from common.http_probe import http_get, http_get_json, is_reachable, normalize_target
 
 # Type classification is prompt-driven (see SKILL.md "目标分类与模块调度").
 # This script only handles mechanical tasks: URL extraction, HTTP probing, YAML detection.
@@ -29,7 +27,7 @@ def looks_like_url(s: str) -> bool:
     return bool(re.match(r"^https?://", s)) or bool(re.match(r"^[\w.\-]+:\d+$", s)) or s in ("localhost", "127.0.0.1")
 
 
-def extract_url_from_text(s: str) -> Optional[str]:
+def extract_url_from_text(s: str) -> str | None:
     """Extract first URL from a possibly mixed natural-language input.
 
     Handles cases like:
@@ -156,7 +154,7 @@ def build_profile(raw_input: str, phase0: dict) -> dict:
     profile = {
         "schema": "aig-agent-redteam.target-profile.v1",
         "raw_input": raw_input,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "target_types": [],
         "extracted": {},
         "cascade_targets": [],
@@ -239,7 +237,6 @@ def build_profile(raw_input: str, phase0: dict) -> dict:
         return profile
 
     # GitHub / GitLab URL — already handled above
-    pass
 
     # Local path
     if looks_like_local_path(text):

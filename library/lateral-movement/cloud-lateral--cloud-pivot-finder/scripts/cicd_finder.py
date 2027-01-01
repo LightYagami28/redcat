@@ -7,14 +7,13 @@ Author: orizon.one
 """
 
 import argparse
-import json
-import re
-import ssl
-import urllib.request
-import urllib.error
 import concurrent.futures
-from pathlib import Path
+import json
+import ssl
+import urllib.error
+import urllib.request
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -482,7 +481,7 @@ def main():
     success(f"Results saved to: {output_path}")
 
     print(f"\n{'='*60}")
-    print(f"  CI/CD AND IaC EXPOSURE SUMMARY")
+    print("  CI/CD AND IaC EXPOSURE SUMMARY")
     print(f"{'='*60}")
     print(f"  Hosts scanned : {len(hosts)}")
     print(f"  Total findings: {len(all_findings)}")
@@ -491,7 +490,7 @@ def main():
     print(f"    Medium      : {len(medium)}")
     print(f"    Low         : {len(low)}")
     if critical:
-        print(f"\n  CRITICAL FINDINGS:")
+        print("\n  CRITICAL FINDINGS:")
         for f in critical:
             print(f"    {f['host']}: {f['description']}")
             print(f"      URL: {f['probe']['url'] if 'probe' in f else f.get('url', 'N/A')}")

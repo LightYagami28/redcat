@@ -4,9 +4,11 @@ angr template for register-based input (after scanf).
 Usage: python angr-register-input.py <path-to-binary> <start-addr> <reg1> <reg2> ...
 """
 
+import sys
+
 import angr
 import claripy
-import sys
+
 
 def main(argv):
     if len(argv) < 4:

@@ -14,20 +14,20 @@ import argparse
 import json
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from urllib.parse import urljoin
-from typing import Dict, Iterable, List, Tuple
 
 TEXT_EXTS = {".html", ".htm", ".js", ".mjs", ".cjs", ".json", ".map", ".txt"}
 IGNORE_DIRS = {"node_modules", ".git", ".cache", "coverage", "__pycache__"}
 MAX_BYTES = 25 * 1024 * 1024
 
-ASSET_RE = re.compile(r"(?P<path>(?:[A-Za-z0-9_./~@-]+/)?[A-Za-z0-9_.~@/-]+\.(?:js|css|map))(?:[?#][^'\"`\s<>)]*)?", re.I)
-SRC_RE = re.compile(r"(?:src|href)\s*=\s*['\"](?P<url>[^'\"]+\.(?:js|css|map)(?:[?#][^'\"]*)?)['\"]", re.I)
-SM_RE = re.compile(r"sourceMappingURL\s*=\s*(?P<map>[^\s*]+)", re.I)
+ASSET_RE = re.compile(r"(?P<path>(?:[A-Za-z0-9_./~@-]+/)?[A-Za-z0-9_.~@/-]+\.(?:js|css|map))(?:[?#][^'\"`\s<>)]*)?", re.IGNORECASE)
+SRC_RE = re.compile(r"(?:src|href)\s*=\s*['\"](?P<url>[^'\"]+\.(?:js|css|map)(?:[?#][^'\"]*)?)['\"]", re.IGNORECASE)
+SM_RE = re.compile(r"sourceMappingURL\s*=\s*(?P<map>[^\s*]+)", re.IGNORECASE)
 PAIR_RE = re.compile(r"(?P<key>[A-Za-z_$][\w$-]*|\d+|['\"][^'\"]+['\"])\s*:\s*['\"](?P<val>[^'\"]{1,240})['\"]")
-HEX_RE = re.compile(r"^[a-f0-9]{6,32}$", re.I)
-JS_EXT_RE = re.compile(r"\.(?:js|css|map)(?:$|[?#])", re.I)
+HEX_RE = re.compile(r"^[a-f0-9]{6,32}$", re.IGNORECASE)
+JS_EXT_RE = re.compile(r"\.(?:js|css|map)(?:$|[?#])", re.IGNORECASE)
 
 
 def iter_files(root: Path) -> Iterable[Path]:
@@ -65,7 +65,7 @@ def clean_asset_path(p: str) -> str:
     return p
 
 
-def add_asset(assets: Dict[str, dict], path: str, kind: str, file: str, line: int, evidence: str, base_url: str | None = None):
+def add_asset(assets: dict[str, dict], path: str, kind: str, file: str, line: int, evidence: str, base_url: str | None = None):
     path = clean_asset_path(path)
     if not path or path.startswith(("data:", "blob:")):
         return
@@ -77,8 +77,8 @@ def add_asset(assets: Dict[str, dict], path: str, kind: str, file: str, line: in
         item["sources"].append(src)
 
 
-def parse_object_maps(text: str) -> List[Tuple[int, int, Dict[str, str]]]:
-    maps: List[Tuple[int, int, Dict[str, str]]] = []
+def parse_object_maps(text: str) -> list[tuple[int, int, dict[str, str]]]:
+    maps: list[tuple[int, int, dict[str, str]]] = []
     # Small balanced-object approximation. Webpack chunk maps are usually compact.
     for m in re.finditer(r"\{[^{}]{10,6000}\}", text):
         pairs = {}
@@ -91,7 +91,7 @@ def parse_object_maps(text: str) -> List[Tuple[int, int, Dict[str, str]]]:
     return maps
 
 
-def compose_from_runtime_maps(text: str, rel: str, assets: Dict[str, dict], base_url: str | None):
+def compose_from_runtime_maps(text: str, rel: str, assets: dict[str, dict], base_url: str | None):
     maps = parse_object_maps(text)
     name_maps = []
     hash_maps = []
@@ -135,7 +135,7 @@ def compose_from_runtime_maps(text: str, rel: str, assets: Dict[str, dict], base
                 add_asset(assets, candidate, "webpack_runtime_composed", rel, line_no(text, min(ns, hs)), f"chunk id {key}: {name} + {h}", base_url)
 
 
-def scan_file(path: Path, root: Path, assets: Dict[str, dict], base_url: str | None):
+def scan_file(path: Path, root: Path, assets: dict[str, dict], base_url: str | None):
     text = read_text(path)
     rel = str(path.relative_to(root))
     for rx, kind in ((SRC_RE, "html_src"), (ASSET_RE, "literal_asset"), (SM_RE, "source_map_ref")):
@@ -155,7 +155,7 @@ def scan_file(path: Path, root: Path, assets: Dict[str, dict], base_url: str | N
             pass
 
 
-def write_markdown(assets: List[dict], out: Path):
+def write_markdown(assets: list[dict], out: Path):
     lines = ["# Webpack/前端构建产物 Chunk 资产清单", ""]
     lines.append(f"- 发现资产候选: {len(assets)}")
     lines.append("- 说明: 这些资产包含浏览器已加载、webpack runtime 引用、source map 暴露或 bundle 字符串中出现的候选；未被浏览器加载但可直接访问的旧 chunk/独立 chunk 也应进入敏感信息扫描。")
@@ -178,7 +178,7 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
-    assets: Dict[str, dict] = {}
+    assets: dict[str, dict] = {}
     for p in iter_files(root):
         try:
             scan_file(p, root, assets, args.base_url)

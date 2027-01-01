@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Analyze Office OOXML files for steganographic content."""
 
+import os
+import shutil
 import subprocess
 import sys
-import os
 import tempfile
-import shutil
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
+
 
 def run_command(cmd, check=True):
     """Run a shell command and return output."""
@@ -89,7 +90,7 @@ def analyze_office(file_path):
                 print(f"  {media_file} ({size} bytes)")
                 # Check for unusual file types
                 if not any(media_file.lower().endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.gif', '.emf', '.wmf']):
-                    print(f"    ⚠️  Unusual file type")
+                    print("    ⚠️  Unusual file type")
         else:
             print("No media directory found.")
         
@@ -117,10 +118,10 @@ def analyze_office(file_path):
                                     print(f"\n[{description}] in {file}:")
                                     for match in matches[:3]:
                                         print(f"  {match}")
-                    except Exception as e:
+                    except Exception:
                         pass
         
-        print(f"\n=== Analysis Complete ===")
+        print("\n=== Analysis Complete ===")
         print(f"Extracted files: {extract_dir}")
         print("\nManual inspection recommended for:")
         print("  - Unusual file types in media/")

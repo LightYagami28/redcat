@@ -10,9 +10,8 @@ Usage:
 
 import re
 import sys
-import urllib.request
 import urllib.parse
-from typing import Optional, Tuple
+import urllib.request
 
 
 def fetch_page(url: str) -> str:
@@ -25,7 +24,7 @@ def fetch_page(url: str) -> str:
         return ""
 
 
-def extract_math_captcha(html: str) -> Optional[str]:
+def extract_math_captcha(html: str) -> str | None:
     """Extract mathematical captcha expression from HTML."""
     # Common patterns for math captchas
     patterns = [
@@ -43,7 +42,7 @@ def extract_math_captcha(html: str) -> Optional[str]:
     return None
 
 
-def solve_expression(expr: str) -> Optional[int]:
+def solve_expression(expr: str) -> int | None:
     """Solve a mathematical expression safely."""
     # Extract numbers and operator
     match = re.match(r'([\d]+)\s*([+\-*/])\s*([\d]+)', expr)
@@ -67,7 +66,7 @@ def solve_expression(expr: str) -> Optional[int]:
     return None
 
 
-def submit_captcha(url: str, captcha_value: int, form_data: dict = None) -> Tuple[int, str]:
+def submit_captcha(url: str, captcha_value: int, form_data: dict = None) -> tuple[int, str]:
     """Submit form with solved captcha value."""
     if form_data is None:
         form_data = {}

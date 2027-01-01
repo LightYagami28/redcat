@@ -9,10 +9,8 @@ Repository: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
 import argparse
 import json
 import logging
-import re
-import sys
 import time
-from typing import Any, Dict, List
+from typing import Any
 from urllib.parse import urljoin, urlparse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -55,7 +53,7 @@ class OWASPScanner:
         self.session = requests.Session()
         self.session.headers["User-Agent"] = "CyberSkill-Scanner/1.0"
         self.session.verify = False
-        self.findings: List[Dict] = []
+        self.findings: list[dict] = []
 
     def check_security_headers(self) -> None:
         logger.info("[A05] Checking security headers...")
@@ -111,7 +109,7 @@ class OWASPScanner:
         except RequestException:
             pass
 
-    def run(self, tests: List[str] = None) -> Dict[str, Any]:
+    def run(self, tests: list[str] = None) -> dict[str, Any]:
         if not HAS_REQUESTS:
             return {"error": "requests library required: pip install requests"}
         logger.info("=" * 50)

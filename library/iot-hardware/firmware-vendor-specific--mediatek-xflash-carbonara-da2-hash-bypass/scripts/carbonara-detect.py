@@ -13,7 +13,6 @@ WARNING: Only use on devices you own or have explicit authorization to test.
 """
 
 import argparse
-import hashlib
 import struct
 import sys
 from pathlib import Path

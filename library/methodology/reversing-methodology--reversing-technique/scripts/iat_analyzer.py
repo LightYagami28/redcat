@@ -448,7 +448,7 @@ def main():
         print("=" * 64)
 
         if libraries:
-            print(f"\n  Linked libraries:")
+            print("\n  Linked libraries:")
             for lib in libraries:
                 print(f"    {lib}")
 

@@ -22,11 +22,9 @@ MCP integration:
 import json
 import ssl
 import sys
-import urllib.request
 import urllib.error
 import urllib.parse
-from datetime import datetime, timezone
-
+import urllib.request
 
 # ─── SSL context ─────────────────────────────────────────────────────────────
 _SSL_CTX = ssl.create_default_context()

@@ -9,9 +9,8 @@ import argparse
 import json
 import re
 import ssl
-import urllib.request
 import urllib.error
-from pathlib import Path
+import urllib.request
 from datetime import datetime
 
 
@@ -290,7 +289,7 @@ def build_pivot_path(host, host_info, ssrf_vectors):
                 "ssrf_likelihood": "unknown",
             }],
             "metadata_chain": {
-                "step_1_ssrf": f"Exploit SSRF vulnerability to reach internal metadata endpoint",
+                "step_1_ssrf": "Exploit SSRF vulnerability to reach internal metadata endpoint",
                 "step_2_metadata": {
                     name: {
                         "endpoint": ep["url"],
@@ -299,7 +298,7 @@ def build_pivot_path(host, host_info, ssrf_vectors):
                     }
                     for name, ep in metadata_info.items()
                 },
-                "step_3_credentials": f"Extract IAM role/service account credentials from metadata",
+                "step_3_credentials": "Extract IAM role/service account credentials from metadata",
                 "step_4_pivot": f"Use obtained credentials to access {provider_key} services",
             },
             "potential_iam_access": iam_risks,
@@ -412,17 +411,17 @@ def main():
     success(f"Results saved to: {output_path}")
 
     print(f"\n{'='*60}")
-    print(f"  METADATA PIVOT PATH ANALYSIS")
+    print("  METADATA PIVOT PATH ANALYSIS")
     print(f"{'='*60}")
     print(f"  Cloud hosts analyzed  : {len(hosts)}")
     print(f"  SSRF vectors found    : {len(ssrf_vectors)}")
     print(f"  Pivot paths mapped    : {len(all_paths)}")
     if ssrf_summary:
-        print(f"\n  SSRF Vector Types:")
+        print("\n  SSRF Vector Types:")
         for vtype, info in sorted(ssrf_summary.items(), key=lambda x: -x[1]["count"]):
             print(f"    {vtype:25s} : {info['count']} ({info['likelihood']} likelihood)")
     if all_paths:
-        print(f"\n  PIVOT PATHS:")
+        print("\n  PIVOT PATHS:")
         for p in all_paths:
             print(f"    {p['host']} -> {p['provider']}:")
             print(f"      {p['pivot_description'].split(chr(10))[0]}")

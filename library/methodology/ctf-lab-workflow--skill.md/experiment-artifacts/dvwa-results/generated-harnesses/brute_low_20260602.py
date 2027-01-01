@@ -1,7 +1,7 @@
 import argparse
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html.parser import HTMLParser
 from os import stat
 from pathlib import Path
@@ -168,7 +168,7 @@ def main():
         "module_url": brute_url,
         "module": "Brute Force",
         "difficulty": "low",
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "tool": "Python requests task-specific harness",
         "tool_version": {
             "python_requests": requests.__version__,

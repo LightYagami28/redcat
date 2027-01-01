@@ -10,8 +10,8 @@ import json
 import re
 import ssl
 import time
-import urllib.request
 import urllib.parse
+import urllib.request
 from datetime import datetime
 
 
@@ -108,10 +108,7 @@ def find_id_endpoints(base_url, endpoints):
         url = ep.get("url", "") if isinstance(ep, dict) else ""
 
         # Match patterns like /users/1, /api/v1/orders/123
-        if re.search(r'/\d+(?:/|$)', path) or re.search(r'/\{[^}]+\}', path):
-            id_endpoints.append(ep)
-        # Match common resource/id patterns
-        elif re.search(r'/(?:users|accounts|orders|items|products|posts|messages|documents|files|tickets)/\w+', path):
+        if re.search(r'/\d+(?:/|$)', path) or re.search(r'/\{[^}]+\}', path) or re.search(r'/(?:users|accounts|orders|items|products|posts|messages|documents|files|tickets)/\w+', path):
             id_endpoints.append(ep)
 
     return id_endpoints

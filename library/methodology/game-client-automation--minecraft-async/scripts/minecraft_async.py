@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from Xlib import X, XK, display, protocol
+    from Xlib import XK, X, display, protocol
     from Xlib.ext import xtest
 except ImportError:  # pragma: no cover - handled at runtime
     X = XK = display = protocol = xtest = None

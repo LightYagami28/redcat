@@ -9,8 +9,8 @@ quality gates, and generates CI/CD-compatible reports.
 import json
 import subprocess
 import sys
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 class TrivyCICDAgent:

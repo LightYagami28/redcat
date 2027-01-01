@@ -4,15 +4,15 @@ Serial Helper for IoT Device UART Console Interaction
 Provides clean command execution and output parsing for serial console devices.
 """
 
-import serial
-import time
 import argparse
-import sys
-import re
 import json
+import re
 import subprocess
-from typing import Optional, List, Tuple, Dict
+import sys
+import time
 from datetime import datetime
+
+import serial
 
 
 class SerialHelper:
@@ -59,8 +59,8 @@ class SerialHelper:
     ]
 
     def __init__(self, device: str, baud: int = 115200, timeout: float = 3.0,
-                 prompt_pattern: Optional[str] = None, debug: bool = False,
-                 logfile: Optional[str] = None, at_mode: bool = False):
+                 prompt_pattern: str | None = None, debug: bool = False,
+                 logfile: str | None = None, at_mode: bool = False):
         """
         Initialize serial helper.
 
@@ -105,7 +105,7 @@ class SerialHelper:
                 self._log(f"Session started: {datetime.now().isoformat()}\n")
                 self._log(f"Device: {device} @ {baud} baud\n")
                 self._log(f"{'='*60}\n")
-            except IOError as e:
+            except OSError as e:
                 print(f"Warning: Could not open logfile {logfile}: {e}", file=sys.stderr)
                 self.logfile = None
 
@@ -176,7 +176,7 @@ class SerialHelper:
 
                 self._debug_print(f"Connected successfully. Detected prompt: {self.detected_prompt}")
             else:
-                self._debug_print(f"Connected successfully (passive monitoring mode)")
+                self._debug_print("Connected successfully (passive monitoring mode)")
 
             return True
 
@@ -208,7 +208,7 @@ class SerialHelper:
             self.serial.flush()
             self._log(data)  # Log sent data
 
-    def _read_raw(self, timeout: Optional[float] = None) -> str:
+    def _read_raw(self, timeout: float | None = None) -> str:
         """
         Read raw data from serial port.
 
@@ -262,7 +262,7 @@ class SerialHelper:
                         self._debug_print(f"Detected prompt pattern: {self.detected_prompt}")
                         return
 
-    def _wait_for_prompt(self, timeout: Optional[float] = None) -> Tuple[str, bool]:
+    def _wait_for_prompt(self, timeout: float | None = None) -> tuple[str, bool]:
         """
         Read until prompt is detected or timeout occurs.
 
@@ -295,7 +295,7 @@ class SerialHelper:
 
             time.sleep(0.05)
 
-    def _wait_for_at_response(self, timeout: Optional[float] = None) -> Tuple[str, bool, bool]:
+    def _wait_for_at_response(self, timeout: float | None = None) -> tuple[str, bool, bool]:
         """
         Wait for AT command response (OK, ERROR, etc.)
         Used in AT mode for cellular/satellite modems.
@@ -388,8 +388,8 @@ class SerialHelper:
 
         return '\n'.join(result_lines)
 
-    def send_command(self, command: str, timeout: Optional[float] = None,
-                    clean: bool = True) -> Tuple[str, bool]:
+    def send_command(self, command: str, timeout: float | None = None,
+                    clean: bool = True) -> tuple[str, bool]:
         """
         Send command and wait for output.
 
@@ -443,7 +443,7 @@ class SerialHelper:
         self._debug_print(f"Command completed. Success: {success}")
         return output, success
 
-    def send_commands(self, commands: List[str], delay: float = 0.5) -> List[dict]:
+    def send_commands(self, commands: list[str], delay: float = 0.5) -> list[dict]:
         """
         Send multiple commands in sequence.
 
@@ -497,8 +497,8 @@ class SerialHelper:
         except KeyboardInterrupt:
             print("\nExiting interactive mode...")
 
-    def monitor_mode(self, duration: float = 30.0, trigger_script: Optional[str] = None,
-                     trigger_delay: float = 5.0, baseline_duration: float = 0.0) -> Dict:
+    def monitor_mode(self, duration: float = 30.0, trigger_script: str | None = None,
+                     trigger_delay: float = 5.0, baseline_duration: float = 0.0) -> dict:
         """
         Passive monitoring mode - continuously read serial output.
         Optionally run an external trigger script and capture before/during/after output.
@@ -610,7 +610,7 @@ class SerialHelper:
                             print(f"[TRIGGER] stderr: {proc.stderr[:200]}", file=sys.stderr)
 
                     except subprocess.TimeoutExpired:
-                        print(f"[TRIGGER] WARNING: Script timed out", file=sys.stderr)
+                        print("[TRIGGER] WARNING: Script timed out", file=sys.stderr)
                         result['trigger_exit_code'] = -1
                         result['trigger_executed'] = True
                     except Exception as e:
@@ -644,7 +644,7 @@ class SerialHelper:
         }
 
         print(f"\n{'='*50}")
-        print(f"Monitoring complete")
+        print("Monitoring complete")
         print(f"Captured {result['summary']['total_bytes']} bytes total")
         if trigger_script:
             print(f"Baseline: {result['summary']['baseline_bytes']} bytes")
@@ -842,7 +842,7 @@ Examples:
             except FileNotFoundError:
                 print(f"Error: Script file '{args.script}' not found", file=sys.stderr)
                 sys.exit(1)
-            except IOError as e:
+            except OSError as e:
                 print(f"Error reading script file: {e}", file=sys.stderr)
                 sys.exit(1)
 

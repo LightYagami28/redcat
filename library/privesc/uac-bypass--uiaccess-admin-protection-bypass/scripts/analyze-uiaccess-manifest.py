@@ -10,15 +10,13 @@ Usage:
 """
 
 import argparse
-import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Optional, List
 
 
 @dataclass
@@ -27,9 +25,9 @@ class ManifestInfo:
     path: str
     has_manifest: bool
     ui_access: bool
-    requested_execution_level: Optional[str]
-    supported_os: List[str]
-    error: Optional[str] = None
+    requested_execution_level: str | None
+    supported_os: list[str]
+    error: str | None = None
 
 
 @dataclass
@@ -37,12 +35,12 @@ class FileSignature:
     """Code signature information for a Windows executable."""
     path: str
     is_signed: bool
-    signer: Optional[str]
-    timestamp: Optional[str]
-    error: Optional[str] = None
+    signer: str | None
+    timestamp: str | None
+    error: str | None = None
 
 
-def extract_embedded_manifest(exe_path: str) -> Optional[str]:
+def extract_embedded_manifest(exe_path: str) -> str | None:
     """Extract embedded manifest from a Windows executable.
     
     Uses resource hacking or direct binary parsing to extract the manifest.
@@ -70,7 +68,7 @@ def extract_embedded_manifest(exe_path: str) -> Optional[str]:
             end = data.find(b'</assembly>', start) + len(b'</assembly>')
             if start != -1 and end != -1:
                 return data[start:end].decode('utf-8', errors='ignore')
-    except Exception as e:
+    except Exception:
         return None
     
     return None
@@ -221,7 +219,7 @@ def analyze_executable(exe_path: str) -> dict:
     return result
 
 
-def scan_directory(directory: str, recursive: bool = True) -> List[dict]:
+def scan_directory(directory: str, recursive: bool = True) -> list[dict]:
     """Scan a directory for executables with UIAccess manifests."""
     results = []
     

@@ -6,7 +6,7 @@ Validation is strict on required fields, permissive on optional ones.
 """
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 CURRENT_SCHEMA_VERSION = 1
 
@@ -50,7 +50,6 @@ VALID_SCOPE_CHECKS = {"pass", "fail", "skip"}
 
 class SchemaError(Exception):
     """Raised when an entry fails schema validation."""
-    pass
 
 
 def _check_required(entry: dict, required: set, entry_type: str) -> None:
@@ -180,7 +179,7 @@ def make_journal_entry(
     endpoint: str,
     result: str,
     severity: str | None = None,
-    payout: int | float | None = None,
+    payout: float | None = None,
     technique: str | None = None,
     notes: str | None = None,
     tags: list[str] | None = None,
@@ -193,7 +192,7 @@ def make_journal_entry(
     identity hash that audit.jsonl uses.
     """
     entry = {
-        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target": target,
         "action": action,
         "vuln_class": vuln_class,
@@ -225,7 +224,7 @@ def make_pattern_entry(
     technique: str,
     tech_stack: list[str],
     endpoint: str | None = None,
-    payout: int | float | None = None,
+    payout: float | None = None,
     notes: str | None = None,
     tags: list[str] | None = None,
     session_id: str | None = None,
@@ -237,7 +236,7 @@ def make_pattern_entry(
     surfaced the technique (important for IDOR / BOLA-class patterns).
     """
     entry = {
-        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target": target,
         "vuln_class": vuln_class,
         "technique": technique,
@@ -320,7 +319,7 @@ def make_session_summary_entry(
         tags.append("has_findings")
 
     entry = {
-        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target": target,
         "action": action if action in VALID_ACTIONS else "hunt",
         "vuln_class": "session_summary",
@@ -352,7 +351,7 @@ def make_audit_entry(
 ) -> dict:
     """Create and validate a new audit log entry with current timestamp."""
     entry = {
-        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "url": url,
         "method": method,
         "scope_check": scope_check,

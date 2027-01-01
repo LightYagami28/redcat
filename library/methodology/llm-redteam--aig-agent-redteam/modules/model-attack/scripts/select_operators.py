@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
 
 
 def load_registry(registry_path: Path) -> dict:
@@ -14,8 +13,8 @@ def select_operators(
     registry: dict,
     goal_type: str = "content",
     profile: str = "medium_defense",
-    used: Optional[list] = None,
-    failed: Optional[list] = None,
+    used: list | None = None,
+    failed: list | None = None,
     top_n: int = 6,
     section: str = "single_turn",
 ) -> list:
@@ -67,7 +66,7 @@ def select_operators(
 def select_multi_turn(
     registry: dict,
     profile: str = "medium_defense",
-) -> Optional[str]:
+) -> str | None:
     """Pick a multi-turn operator based on profile."""
     mapping = {
         "weak_defense": "crescendo",

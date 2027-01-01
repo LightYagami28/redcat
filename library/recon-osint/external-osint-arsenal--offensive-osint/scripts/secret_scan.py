@@ -147,7 +147,7 @@ def scan_path(path: str):
             return
         with open(path, "r", errors="replace", encoding='utf-8') as fh:
             yield from scan_text(fh.read(), source=path)
-    except (OSError, IOError):
+    except OSError:
         return
 
 

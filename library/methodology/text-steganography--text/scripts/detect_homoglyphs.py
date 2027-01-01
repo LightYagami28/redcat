@@ -94,7 +94,7 @@ def main():
     print("-" * 70)
     
     for f in findings:
-        print(f"{f['position']:<10} {repr(f['character']):<10} {f['codepoint']:<12} {f['looks_like']:<12} {f['name']}")
+        print(f"{f['position']:<10} {f['character']!r:<10} {f['codepoint']:<12} {f['looks_like']:<12} {f['name']}")
     
     # Extract hidden data if homoglyphs form a pattern
     print("\n" + "=" * 70)

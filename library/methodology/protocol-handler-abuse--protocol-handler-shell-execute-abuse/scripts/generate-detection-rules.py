@@ -7,7 +7,6 @@ Usage:
 """
 
 import argparse
-import sys
 from pathlib import Path
 
 
@@ -154,7 +153,7 @@ def generate_regex_rules() -> str:
 
 # Python
 import re
-pattern = re.compile(r'(\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}', re.IGNORECASE)
+pattern = re.compile(r'(\x3C|\\[[^\x5d]+\\]\\()file:(\x2f|\x5c\x5c){4}', re.IGNORECASE)
 if pattern.search(content):
     print("Suspicious file:// link detected")
 

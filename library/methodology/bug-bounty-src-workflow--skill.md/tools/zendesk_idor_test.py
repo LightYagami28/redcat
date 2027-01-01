@@ -12,10 +12,10 @@ Usage:
 Scope: Zendesk Suite (agent/admin) + Zendesk Front End (end-user)
 """
 
-import os
-import sys
 import argparse
 import json
+import os
+import sys
 from urllib.parse import urljoin
 
 try:
@@ -270,7 +270,7 @@ def test_graphql():
                         # Save full schema
                         with open("recon/zendesk/graphql_schema.json", "w") as f:
                             json.dump(data, f, indent=2)
-                        print(f"    Schema saved to recon/zendesk/graphql_schema.json")
+                        print("    Schema saved to recon/zendesk/graphql_schema.json")
                     else:
                         print(f"  [GraphQL {path}] Status 200 but no schema: {json.dumps(data)[:200]}")
                 except Exception:
@@ -359,7 +359,7 @@ def main(argv=None) -> int:
         print(f"ERROR: {error}")
         return 1
 
-    print(f"Zendesk IDOR/Access Control Tester")
+    print("Zendesk IDOR/Access Control Tester")
     print(f"Target: {BASE_URL}")
     print(f"Auth: {EMAIL}")
     print("=" * 60)

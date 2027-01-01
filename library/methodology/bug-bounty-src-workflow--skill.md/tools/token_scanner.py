@@ -27,14 +27,14 @@ import json
 import os
 import re
 import sys
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
-from tools.banner import print_banner  # noqa: E402
+from tools.banner import print_banner
 
 # ── Colors ──────────────────────────────────────────────────────────────────
 

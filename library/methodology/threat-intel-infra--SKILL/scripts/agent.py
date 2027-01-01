@@ -6,13 +6,13 @@ network fingerprinting to discover, pivot across, and map
 adversary-controlled infrastructure.
 """
 
+import hashlib
 import json
-import sys
 import socket
 import ssl
-import hashlib
-from pathlib import Path
+import sys
 from datetime import datetime
+from pathlib import Path
 
 try:
     import requests

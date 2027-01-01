@@ -8,6 +8,7 @@ Customize for your target binary's leak opportunity.
 
 from pwn import *
 
+
 def leak_libc_address(binary_path, libc_path):
     """Template for leaking libc address."""
     print("[*] libc Address Leaker Template")

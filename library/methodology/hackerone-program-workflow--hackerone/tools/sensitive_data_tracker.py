@@ -8,9 +8,8 @@ during penetration testing in a structured JSON format.
 
 import json
 import os
-from datetime import datetime, timezone
-from typing import Dict, List, Optional, Any
-import hashlib
+from datetime import UTC, datetime
+from typing import Any
 
 
 class SensitiveDataTracker:
@@ -47,7 +46,7 @@ class SensitiveDataTracker:
         self.metadata = {
             "program": program_name,
             "asset_identifier": asset_identifier,
-            "testing_date_start": datetime.now(timezone.utc).isoformat(),
+            "testing_date_start": datetime.now(UTC).isoformat(),
             "testing_date_end": None,
             "tester": "Pentester Agent",
             "sensitive_data_categories": {cat: [] for cat in self.CATEGORIES},
@@ -68,11 +67,11 @@ class SensitiveDataTracker:
         data_type: str,
         location: str,
         finding_id: str,
-        data_preview: Dict[str, Any],
+        data_preview: dict[str, Any],
         severity: str,
-        impact_assessment: Dict[str, Any],
-        evidence: Optional[Dict[str, str]] = None,
-        remediation: Optional[str] = None
+        impact_assessment: dict[str, Any],
+        evidence: dict[str, str] | None = None,
+        remediation: str | None = None
     ) -> None:
         """
         Add discovered sensitive data to tracking
@@ -99,7 +98,7 @@ class SensitiveDataTracker:
             "type": data_type,
             "location": location,
             "finding_id": finding_id,
-            "discovered_date": datetime.now(timezone.utc).isoformat(),
+            "discovered_date": datetime.now(UTC).isoformat(),
             "data": data_preview,
             "severity": severity,
             "impact_assessment": impact_assessment,
@@ -133,8 +132,8 @@ class SensitiveDataTracker:
         account_type: str,
         location: str,
         finding_id: str,
-        hash_algorithm: Optional[str] = None,
-        evidence: Optional[Dict[str, str]] = None
+        hash_algorithm: str | None = None,
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add discovered credentials"""
 
@@ -167,11 +166,11 @@ class SensitiveDataTracker:
         self,
         key_id: str,
         key_preview: str,
-        scope: List[str],
+        scope: list[str],
         location: str,
         finding_id: str,
         token_type: str = "API Key",
-        evidence: Optional[Dict[str, str]] = None
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add discovered API key or token"""
 
@@ -207,8 +206,8 @@ class SensitiveDataTracker:
         purpose: str,
         location: str,
         finding_id: str,
-        systems_accessible: Optional[List[str]] = None,
-        evidence: Optional[Dict[str, str]] = None
+        systems_accessible: list[str] | None = None,
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add discovered private key"""
 
@@ -245,8 +244,8 @@ class SensitiveDataTracker:
         database_name: str,
         location: str,
         finding_id: str,
-        records_affected: Optional[int] = None,
-        evidence: Optional[Dict[str, str]] = None
+        records_affected: int | None = None,
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add discovered database credentials"""
 
@@ -278,12 +277,12 @@ class SensitiveDataTracker:
 
     def add_user_pii(
         self,
-        pii_types: List[str],
+        pii_types: list[str],
         records_affected: int,
         location: str,
         finding_id: str,
-        affected_jurisdictions: Optional[List[str]] = None,
-        evidence: Optional[Dict[str, str]] = None
+        affected_jurisdictions: list[str] | None = None,
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add discovered user PII"""
 
@@ -318,7 +317,7 @@ class SensitiveDataTracker:
         data_exposed: str,
         location: str,
         finding_id: str,
-        evidence: Optional[Dict[str, str]] = None
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add exposed configuration data"""
 
@@ -348,11 +347,11 @@ class SensitiveDataTracker:
     def add_other_sensitive_data(
         self,
         data_type: str,
-        items: List[str],
+        items: list[str],
         location: str,
         finding_id: str,
         severity: str = "MEDIUM",
-        evidence: Optional[Dict[str, str]] = None
+        evidence: dict[str, str] | None = None
     ) -> None:
         """Add other sensitive data"""
 
@@ -380,7 +379,7 @@ class SensitiveDataTracker:
 
     def finalize(self) -> None:
         """Finalize tracking upon testing completion"""
-        self.metadata["testing_date_end"] = datetime.now(timezone.utc).isoformat()
+        self.metadata["testing_date_end"] = datetime.now(UTC).isoformat()
         self._save_metadata()
 
     def generate_summary_report(self) -> str:
@@ -431,7 +430,7 @@ class SensitiveDataTracker:
         with open(filepath, 'w') as f:
             json.dump(self.metadata, f, indent=2)
 
-    def export_summary(self, output_path: Optional[str] = None) -> str:
+    def export_summary(self, output_path: str | None = None) -> str:
         """Export markdown summary report"""
         if not output_path:
             output_path = os.path.join(self.output_dir, "sensitive_data_report.md")

@@ -7,10 +7,10 @@ security skill's effectiveness.
 """
 
 import json
-from typing import List, Dict, Any
+from typing import Any
 
 
-def create_evals() -> Dict[str, Any]:
+def create_evals() -> dict[str, Any]:
     """Create evaluation test cases."""
     
     evals = {
@@ -126,7 +126,7 @@ def main():
     """Main entry point."""
     
     print("Creating test evaluations for prompt-injection-security skill...")
-    print("")
+    print()
     
     evals = create_evals()
     
@@ -136,7 +136,7 @@ def main():
     
     print(f"Created {len(evals['evals'])} test evaluations")
     print("Saved to: evals.json")
-    print("")
+    print()
     
     # Print summary
     print("EVALUATION SUMMARY")

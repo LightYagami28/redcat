@@ -14,14 +14,14 @@ import json
 import os
 import ssl
 import sys
-import urllib.request
 import urllib.error
+import urllib.request
 from datetime import datetime
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
-from tools.banner import print_banner  # noqa: E402
+from tools.banner import print_banner
 
 # macOS: Python may not have system SSL certs. Use unverified context for API queries.
 _SSL_CTX = ssl.create_default_context()
@@ -231,7 +231,7 @@ def ask_choice(prompt: str, choices: list[tuple[str, str]]) -> str:
     for key, label in choices:
         print(f"    {CYAN}{key}{RESET}) {label}")
     while True:
-        val = input(f"  Choice: ").strip().upper()
+        val = input("  Choice: ").strip().upper()
         if val in [k for k, _ in choices]:
             return val
         print(f"  {YELLOW}Invalid — enter one of: {', '.join(k for k,_ in choices)}{RESET}")
@@ -924,10 +924,10 @@ def main():
     print(f"  {BOLD}{GREEN}Submission notes saved:{RESET} {notes_path}")
     print(f"  {BOLD}{GREEN}Validation JSON saved:{RESET} {validation_path}")
     print(f"\n  {BOLD}Next steps:{RESET}")
-    print(f"    1. Fill in the actual HTTP request + response in the PoC section")
-    print(f"    2. Attach screenshots (naming: TARGET-VULN-TYPE-STEP-N.png)")
-    print(f"    3. Replace all [bracketed] placeholders with specific details")
-    print(f"    4. Review submission-notes.md before sending the report")
+    print("    1. Fill in the actual HTTP request + response in the PoC section")
+    print("    2. Attach screenshots (naming: TARGET-VULN-TYPE-STEP-N.png)")
+    print("    3. Replace all [bracketed] placeholders with specific details")
+    print("    4. Review submission-notes.md before sending the report")
     print()
 
 

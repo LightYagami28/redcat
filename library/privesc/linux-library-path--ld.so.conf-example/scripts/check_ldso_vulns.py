@@ -7,14 +7,13 @@ allow privilege escalation through malicious library injection.
 """
 
 import os
-import sys
-import subprocess
 import stat
+import subprocess
+import sys
 from pathlib import Path
-from typing import List, Tuple, Optional
 
 
-def check_path_writable(path: str) -> Tuple[bool, str]:
+def check_path_writable(path: str) -> tuple[bool, str]:
     """Check if a path is writable by the current user."""
     if not os.path.exists(path):
         return False, "Path does not exist"
@@ -33,7 +32,7 @@ def check_path_writable(path: str) -> Tuple[bool, str]:
         return False, f"Error checking: {e}"
 
 
-def parse_ldso_conf(filepath: str) -> List[str]:
+def parse_ldso_conf(filepath: str) -> list[str]:
     """Parse an ld.so configuration file and return library paths."""
     paths = []
     
@@ -65,7 +64,7 @@ def parse_ldso_conf(filepath: str) -> List[str]:
     return paths
 
 
-def check_ldso_config() -> List[dict]:
+def check_ldso_config() -> list[dict]:
     """Check /etc/ld.so.conf and /etc/ld.so.conf.d/ for vulnerabilities."""
     results = []
     
@@ -103,7 +102,7 @@ def check_ldso_config() -> List[dict]:
     return results
 
 
-def check_binary_libraries(binary_path: str) -> List[dict]:
+def check_binary_libraries(binary_path: str) -> list[dict]:
     """Check which libraries a binary loads and where from."""
     results = []
     
@@ -175,7 +174,7 @@ def check_ldconfig_sudo() -> dict:
     return result
 
 
-def print_results(title: str, results: List[dict], risk_filter: str = None):
+def print_results(title: str, results: list[dict], risk_filter: str = None):
     """Print results in a formatted table."""
     print(f"\n{'='*60}")
     print(f"{title}")
@@ -276,7 +275,7 @@ def main():
             elif check['check'] == 'ldconfig_sudo':
                 result = check['results'][0]
                 print(f"\n{'='*60}")
-                print(f"ldconfig Sudo Privilege Check")
+                print("ldconfig Sudo Privilege Check")
                 print(f"{'='*60}")
                 print(f"Can run with sudo: {result['can_run_sudo']}")
                 print(f"Has SUID bit: {result['has_suid']}")

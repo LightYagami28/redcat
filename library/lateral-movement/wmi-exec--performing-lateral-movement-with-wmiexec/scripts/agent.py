@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Agent for performing lateral movement detection and simulation with WMIExec — authorized testing only."""
 
-import json
 import argparse
-import subprocess
+import json
 import re
+import subprocess
 
 
 def detect_wmiexec_artifacts_evtx(evtx_file):
     """Detect WMIExec lateral movement artifacts in Windows Event Logs."""
     try:
-        import Evtx.Evtx as evtx
         import xml.etree.ElementTree as ET
+
+        import Evtx.Evtx as evtx
     except ImportError:
         return {"error": "python-evtx not installed — pip install python-evtx"}
     ns = {"e": "http://schemas.microsoft.com/win/2004/08/events/event"}
@@ -48,7 +49,7 @@ def detect_wmiexec_artifacts_evtx(evtx_file):
                         })
                 elif eid == "7045":
                     svc_name = data.get("ServiceName", "")
-                    if re.search(r"(BTOBTO|wmiprvse|wmi_|cmd\.exe)", svc_name, re.I):
+                    if re.search(r"(BTOBTO|wmiprvse|wmi_|cmd\.exe)", svc_name, re.IGNORECASE):
                         indicators["service_install"].append({
                             "service": svc_name,
                             "path": data.get("ImagePath", "")[:200],

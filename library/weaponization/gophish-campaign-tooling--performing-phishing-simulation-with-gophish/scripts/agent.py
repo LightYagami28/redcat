@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Agent for performing phishing simulation campaigns with GoPhish API."""
 
+import argparse
 import json
 import os
-import argparse
 from datetime import datetime
 
 try:

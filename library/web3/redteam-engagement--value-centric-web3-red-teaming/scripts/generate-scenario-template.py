@@ -5,11 +5,9 @@ Creates a structured markdown document for planning and documenting
 a specific AADAPT-based attack scenario.
 """
 
-import json
 import argparse
-from pathlib import Path
 from datetime import datetime
-
+from pathlib import Path
 
 SCENARIO_TEMPLATES = {
     "flash-loan": {
@@ -173,7 +171,7 @@ def generate_scenario_template(scenario_type: str, scenario_name: str = None) ->
     lines.append(f"# Scenario: {name}")
     lines.append(f"Generated: {datetime.now().isoformat()}")
     lines.append("")
-    lines.append(f"## AADAPT Techniques")
+    lines.append("## AADAPT Techniques")
     lines.append("")
     for technique in template["aadapt_techniques"]:
         lines.append(f"- {technique}")

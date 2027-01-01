@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Analyze Keenadu-style C2 payloads."""
 
-import sys
-import struct
 import hashlib
+import struct
+import sys
 from pathlib import Path
 
 # Known C2 keys
@@ -81,7 +81,7 @@ def analyze_payload(filepath):
     # Calculate file hash
     file_md5 = hashlib.md5(data).hexdigest()
     file_sha256 = hashlib.sha256(data).hexdigest()
-    print(f"\nFile hashes:")
+    print("\nFile hashes:")
     print(f"  MD5: {file_md5}")
     print(f"  SHA256: {file_sha256}")
     
@@ -89,7 +89,7 @@ def analyze_payload(filepath):
     payload = parse_keenadu_payload(data)
     
     if payload:
-        print(f"\n=== KeenaduPayload Structure ===")
+        print("\n=== KeenaduPayload Structure ===")
         print(f"Version: {payload['version']}")
         print(f"Salt: {payload['salt']}")
         print(f"Total size: {payload['total_size']} bytes")
@@ -103,11 +103,11 @@ def analyze_payload(filepath):
             # Try to identify chunk type
             chunk_str = chunk['data'][:100].decode('utf-8', errors='ignore')
             if 'config' in chunk_str.lower() or 'cfg' in chunk_str.lower():
-                print(f"    Type: Likely config")
+                print("    Type: Likely config")
             elif 'payload' in chunk_str.lower() or 'dex' in chunk_str.lower():
-                print(f"    Type: Likely payload")
+                print("    Type: Likely payload")
             elif 'sig' in chunk_str.lower() or 'sign' in chunk_str.lower():
-                print(f"    Type: Likely signature")
+                print("    Type: Likely signature")
     else:
         print("\n=== Raw Analysis ===")
         print("Could not parse as KeenaduPayload structure")

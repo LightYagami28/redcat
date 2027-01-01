@@ -2,13 +2,12 @@
 # For authorized OT/ICS security monitoring only
 """Modbus TCP Traffic Anomaly Detector - Monitors SCADA networks for suspicious Modbus activity."""
 
+import argparse
 import json
 import logging
-import argparse
 import struct
-import time
-from datetime import datetime, timezone
 from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -488,7 +487,7 @@ class ModbusAnomalyDetector:
             self.alerts, key=lambda a: severity_order.get(a.get("severity", "LOW"), 99)
         )
         report = {
-            "report_generated": datetime.now(timezone.utc).isoformat(),
+            "report_generated": datetime.now(UTC).isoformat(),
             "total_anomalies": len(sorted_alerts),
             "severity_summary": {
                 "CRITICAL": sum(1 for a in sorted_alerts if a["severity"] == "CRITICAL"),
@@ -504,7 +503,7 @@ class ModbusAnomalyDetector:
 def analyze_pcap(pcap_file, detector):
     """Analyze a pcap file for Modbus TCP anomalies using Scapy."""
     try:
-        from scapy.all import rdpcap, TCP, IP
+        from scapy.all import IP, TCP, rdpcap
     except ImportError:
         logger.error("Scapy is required for pcap analysis: pip install scapy")
         return
@@ -541,7 +540,7 @@ def analyze_pcap(pcap_file, detector):
 def live_capture(interface, detector, duration=0):
     """Capture and analyze Modbus TCP traffic in real-time using Scapy."""
     try:
-        from scapy.all import sniff, TCP, IP
+        from scapy.all import IP, TCP, sniff
     except ImportError:
         logger.error("Scapy is required for live capture: pip install scapy")
         return

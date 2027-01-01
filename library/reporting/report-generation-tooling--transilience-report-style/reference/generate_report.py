@@ -16,18 +16,35 @@ Precedence: --theme > engagement.theme > light; an unknown value falls back to l
 Design system: formats/transilience-report-style/SKILL.md
 Fonts + logo:  formats/transilience-report-style/{fonts,transilience-logo.png}
 """
-import os, sys, json, html, argparse, re
+import argparse
+import html
+import json
+import os
+import re
+import sys
 from collections import Counter
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.units import mm
+
 from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.enums import TA_JUSTIFY, TA_CENTER
+from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
-from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer,
-                                Table, TableStyle, Image, PageBreak, NextPageTemplate, KeepTogether)
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import (
+    BaseDocTemplate,
+    Frame,
+    Image,
+    KeepTogether,
+    NextPageTemplate,
+    PageBreak,
+    PageTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 
 def _load_shape():
@@ -41,7 +58,7 @@ def _load_shape():
         if os.path.isfile(os.path.join(d, "report_data_shape.py")) and d not in sys.path:
             sys.path.insert(0, d)
             break
-    from report_data_shape import require_report_data_shape, default_metrics
+    from report_data_shape import default_metrics, require_report_data_shape
     return require_report_data_shape, default_metrics
 
 
@@ -407,7 +424,8 @@ def build(data, dest, assets, theme=None):
         path = src
         if src.startswith(("http://", "https://")):
             try:
-                import urllib.request, tempfile
+                import tempfile
+                import urllib.request
                 with urllib.request.urlopen(src, timeout=8) as resp:
                     data = resp.read()
                 fd, path = tempfile.mkstemp(suffix=".img")

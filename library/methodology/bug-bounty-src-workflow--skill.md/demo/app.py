@@ -128,7 +128,7 @@ class DemoHandler(BaseHTTPRequestHandler):
     server_version = "shuvonsec/1.0"
 
     # Quiet the default per-request access log so the recording stays clean.
-    def log_message(self, fmt, *args):  # noqa: A003
+    def log_message(self, fmt, *args):
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
 
     def _send(self, status: int, body: bytes, headers: dict) -> None:
@@ -140,7 +140,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):  # noqa: N802
+    def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
@@ -204,7 +204,7 @@ class DemoHandler(BaseHTTPRequestHandler):
                 return self._send(*_text("Usage: /fetch?url=https://example.com", 400))
             try:
                 req = urllib.request.Request(target, headers={"User-Agent": "shuvonsec/1.0"})
-                with urllib.request.urlopen(req, timeout=4) as resp:  # noqa: S310 — intentional
+                with urllib.request.urlopen(req, timeout=4) as resp:
                     body = resp.read(8192)
                     ctype = resp.headers.get("Content-Type", "text/plain")
                 return self._send(200, body, {"Content-Type": ctype})

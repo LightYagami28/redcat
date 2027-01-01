@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -64,7 +64,7 @@ class RecoveryTest:
             "rto_met": rto <= self.rto_target if rto else None,
             "rpo_met": rpo <= self.rpo_target if rpo else None,
             "timestamps": {
-                k: datetime.fromtimestamp(v, tz=timezone.utc).isoformat()
+                k: datetime.fromtimestamp(v, tz=UTC).isoformat()
                 for k, v in self.timestamps.items()
             },
             "validations": self.validations,
@@ -159,7 +159,7 @@ def check_database_connectivity(db_type, host="localhost", port=None):
             "port": port,
             "reachable": result == 0,
         }
-    except socket.error as e:
+    except OSError as e:
         return {"database": db_type, "host": host, "port": port, "reachable": False,
                 "error": str(e)}
     finally:
@@ -234,7 +234,7 @@ def run_recovery_drill(config):
 def generate_report(results, output_path=None):
     """Generate a recovery test report."""
     report = {
-        "report_date": datetime.now(timezone.utc).isoformat(),
+        "report_date": datetime.now(UTC).isoformat(),
         "drill_type": "ransomware_recovery_validation",
         "systems_tested": len(results),
         "systems_meeting_rto": sum(1 for r in results if r.get("rto_met")),

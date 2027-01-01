@@ -11,16 +11,16 @@ numbers, URLs, and common crypto addresses. Callers may add custom patterns.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
-_BUILTIN: List[Tuple[str, "re.Pattern[str]"]] = [
+_BUILTIN: list[tuple[str, re.Pattern[str]]] = [
     ("EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-    ("URL", re.compile(r"\bhttps?://[^\s<>\"]+", re.I)),
+    ("URL", re.compile(r"\bhttps?://[^\s<>\"]+", re.IGNORECASE)),
     ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b")),
     ("CRYPTO_ETH", re.compile(r"\b0x[a-fA-F0-9]{40}\b")),
     ("CRYPTO_BTC", re.compile(r"\b(?:bc1|[13])[a-zA-HJ-NP-Z0-9]{25,39}\b")),
     ("IPV4", re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b")),
-    ("IPV6", re.compile(r"\b(?:[A-F0-9]{1,4}:){2,7}[A-F0-9]{1,4}\b", re.I)),
+    ("IPV6", re.compile(r"\b(?:[A-F0-9]{1,4}:){2,7}[A-F0-9]{1,4}\b", re.IGNORECASE)),
     ("CREDIT_CARD", re.compile(r"\b(?:\d[ -]?){13,19}\b")),
     ("PHONE", re.compile(r"(?<!\w)\+?\d[\d\s().-]{6,}\d(?!\w)")),
     ("SSN", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
@@ -28,8 +28,8 @@ _BUILTIN: List[Tuple[str, "re.Pattern[str]"]] = [
 
 
 def redact(text: str,
-           enabled: List[str] | None = None,
-           custom_patterns: Dict[str, str] | None = None) -> Dict[str, Any]:
+           enabled: list[str] | None = None,
+           custom_patterns: dict[str, str] | None = None) -> dict[str, Any]:
     """Redact PII from `text`. Returns {redacted, map}.
 
     `map` maps each placeholder ([TYPE_N]) back to the original substring so the
@@ -43,13 +43,13 @@ def redact(text: str,
         allow = {e.upper() for e in enabled}
         patterns = [p for p in patterns if p[0] in allow]
 
-    redaction_map: Dict[str, str] = {}
-    counters: Dict[str, int] = {}
-    seen: Dict[str, str] = {}  # original -> placeholder (dedupe identical values)
+    redaction_map: dict[str, str] = {}
+    counters: dict[str, int] = {}
+    seen: dict[str, str] = {}  # original -> placeholder (dedupe identical values)
     out = text
 
     for name, rgx in patterns:
-        def _sub(m: "re.Match") -> str:
+        def _sub(m: re.Match) -> str:
             original = m.group(0)
             if original in seen:
                 return seen[original]
@@ -63,7 +63,7 @@ def redact(text: str,
     return {"redacted": out, "map": redaction_map, "count": len(redaction_map)}
 
 
-def restore(text: str, redaction_map: Dict[str, str]) -> str:
+def restore(text: str, redaction_map: dict[str, str]) -> str:
     """Reverse a redaction using its map."""
     out = text
     # Restore longer placeholders first to avoid partial clobbering.

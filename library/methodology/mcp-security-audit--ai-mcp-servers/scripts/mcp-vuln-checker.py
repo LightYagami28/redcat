@@ -11,26 +11,25 @@ Usage:
     python mcp-vuln-checker.py --generate-report <directory> report.json
 """
 
+import argparse
 import json
 import os
 import re
 import sys
-import argparse
-from pathlib import Path
-from typing import List, Dict, Any, Optional
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
+from pathlib import Path
 
 
 @dataclass
 class Finding:
     """Represents a security finding."""
     severity: str  # CRITICAL, HIGH, MEDIUM, LOW, INFO
-    cve: Optional[str]
+    cve: str | None
     category: str
     description: str
     location: str
-    line_number: Optional[int]
+    line_number: int | None
     evidence: str
     recommendation: str
 
@@ -104,9 +103,9 @@ class MCPVulnerabilityChecker:
     ]
     
     def __init__(self):
-        self.findings: List[Finding] = []
+        self.findings: list[Finding] = []
     
-    def check_file(self, filepath: str) -> List[Finding]:
+    def check_file(self, filepath: str) -> list[Finding]:
         """Check a single file for vulnerabilities."""
         findings = []
         path = Path(filepath)
@@ -116,7 +115,7 @@ class MCPVulnerabilityChecker:
         
         try:
             content = path.read_text(encoding='utf-8', errors='ignore')
-        except Exception as e:
+        except Exception:
             return findings
         
         # Check based on file type
@@ -132,7 +131,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def _check_json_file(self, filepath: str, content: str) -> List[Finding]:
+    def _check_json_file(self, filepath: str, content: str) -> list[Finding]:
         """Check JSON files for MCP vulnerabilities."""
         findings = []
         
@@ -180,7 +179,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def _check_python_file(self, filepath: str, content: str) -> List[Finding]:
+    def _check_python_file(self, filepath: str, content: str) -> list[Finding]:
         """Check Python files for MCP vulnerabilities."""
         findings = []
         lines = content.split('\n')
@@ -241,7 +240,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def _check_markdown_file(self, filepath: str, content: str) -> List[Finding]:
+    def _check_markdown_file(self, filepath: str, content: str) -> list[Finding]:
         """Check markdown files for MCP vulnerabilities."""
         findings = []
         lines = content.split('\n')
@@ -277,7 +276,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def _check_generic_file(self, filepath: str, content: str) -> List[Finding]:
+    def _check_generic_file(self, filepath: str, content: str) -> list[Finding]:
         """Check any file for generic vulnerability patterns."""
         findings = []
         lines = content.split('\n')
@@ -330,7 +329,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def check_directory(self, directory: str) -> List[Finding]:
+    def check_directory(self, directory: str) -> list[Finding]:
         """Check all files in a directory."""
         findings = []
         path = Path(directory)
@@ -348,7 +347,7 @@ class MCPVulnerabilityChecker:
         
         return findings
     
-    def generate_report(self, findings: List[Finding], output_path: str) -> None:
+    def generate_report(self, findings: list[Finding], output_path: str) -> None:
         """Generate a JSON report of findings."""
         report = {
             'scan_timestamp': datetime.now().isoformat(),

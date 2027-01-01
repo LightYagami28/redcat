@@ -2,13 +2,13 @@
 # For authorized penetration testing and lab environments only
 """MITM Attack Simulation Agent - Tests network defenses against ARP spoofing and traffic interception."""
 
+import argparse
 import json
 import logging
-import argparse
 import time
 from datetime import datetime
 
-from scapy.all import ARP, Ether, srp, send, sniff, IP, TCP
+from scapy.all import ARP, IP, TCP, Ether, send, sniff, srp
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)

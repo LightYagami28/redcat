@@ -18,7 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # Standard relative locations inside a Windows user profile.
 PROTECT_REL = os.path.join("AppData", "Roaming", "Microsoft", "Protect")
@@ -105,7 +105,7 @@ def main():
     parser.add_argument("--timeout", type=int, default=120, help="Per-command timeout")
     args = parser.parse_args()
 
-    ts = datetime.now(timezone.utc).isoformat()
+    ts = datetime.now(UTC).isoformat()
     print(f"[*] DPAPI triage helper — {ts}")
     print("[!] Authorized use only. Confirm rules-of-engagement before proceeding.\n")
 

@@ -10,19 +10,18 @@ inspection when needed.
 
 from __future__ import annotations
 
-import re
 import json
+import re
 import shutil
 import sys
 import time
 import urllib.parse
 import urllib.request
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence
 from urllib.parse import urljoin
-
 
 ROOT = Path(__file__).resolve().parents[1]
 KB_ROOT = ROOT / "references" / "knowledge-base"
@@ -35,10 +34,10 @@ GITHUB_RAW = "https://raw.githubusercontent.com/ffffffff0x/1earn/master/1earn/Se
 class Module:
     slug: str
     title: str
-    cnblogs_url: Optional[str]
+    cnblogs_url: str | None
     github_heading: str
     route: str
-    notes: List[str]
+    notes: list[str]
 
 
 @dataclass(frozen=True)
@@ -47,10 +46,10 @@ class MarkdownSection:
     start_line: int
     end_line: int
     text: str
-    images: List[str]
+    images: list[str]
 
 
-MODULES: List[Module] = [
+MODULES: list[Module] = [
     Module(
         "setup",
         "DVWA Setup And Usage",
@@ -235,7 +234,7 @@ MODULES: List[Module] = [
     ),
 ]
 
-DETAILS: Dict[str, str] = {
+DETAILS: dict[str, str] = {
     "setup": """
 ## Detailed Walkthrough Process
 
@@ -681,9 +680,9 @@ class CnblogsImageParser(HTMLParser):
     def __init__(self, base_url: str) -> None:
         super().__init__()
         self.base_url = base_url
-        self.images: List[str] = []
+        self.images: list[str] = []
 
-    def handle_starttag(self, tag: str, attrs: List[tuple[str, Optional[str]]]) -> None:
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() != "img":
             return
         data = {key.lower(): value or "" for key, value in attrs}
@@ -700,7 +699,7 @@ class CnblogsImageParser(HTMLParser):
 
 
 def fetch_text(url: str) -> str:
-    last_error: Optional[Exception] = None
+    last_error: Exception | None = None
     for attempt in range(3):
         try:
             request = urllib.request.Request(iri_to_uri(url), headers={"User-Agent": "dvwa-skill-sync/0.1"})
@@ -713,7 +712,7 @@ def fetch_text(url: str) -> str:
 
 
 def fetch_bytes(url: str) -> bytes:
-    last_error: Optional[Exception] = None
+    last_error: Exception | None = None
     for attempt in range(3):
         try:
             request = urllib.request.Request(iri_to_uri(url), headers={"User-Agent": "dvwa-skill-sync/0.1"})
@@ -732,7 +731,7 @@ def iri_to_uri(url: str) -> str:
     return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, query, parsed.fragment))
 
 
-def cnblogs_images(url: Optional[str]) -> List[str]:
+def cnblogs_images(url: str | None) -> list[str]:
     if not url:
         return []
     parser = CnblogsImageParser(url)
@@ -743,8 +742,8 @@ def cnblogs_images(url: Optional[str]) -> List[str]:
     return parser.images
 
 
-def github_images_by_heading(markdown: str) -> Dict[str, List[str]]:
-    sections: Dict[str, List[str]] = {}
+def github_images_by_heading(markdown: str) -> dict[str, list[str]]:
+    sections: dict[str, list[str]] = {}
     current = ""
     raw_base = GITHUB_RAW.rsplit("/", 1)[0] + "/"
     for line in markdown.splitlines():
@@ -766,14 +765,14 @@ def github_images_by_heading(markdown: str) -> Dict[str, List[str]]:
     return sections
 
 
-def split_markdown_sections(markdown: str) -> Dict[str, MarkdownSection]:
+def split_markdown_sections(markdown: str) -> dict[str, MarkdownSection]:
     lines = markdown.splitlines()
-    starts: List[tuple[str, int]] = []
+    starts: list[tuple[str, int]] = []
     for index, line in enumerate(lines, start=1):
         match = re.match(r"^##\s+(.+?)\s*$", line)
         if match:
             starts.append((match.group(1).strip(), index))
-    sections: Dict[str, MarkdownSection] = {}
+    sections: dict[str, MarkdownSection] = {}
     for pos, (heading, start_line) in enumerate(starts):
         end_line = starts[pos + 1][1] - 1 if pos + 1 < len(starts) else len(lines)
         section_text = "\n".join(lines[start_line - 1 : end_line])
@@ -782,7 +781,7 @@ def split_markdown_sections(markdown: str) -> Dict[str, MarkdownSection]:
     return sections
 
 
-def find_local_github_walkthrough() -> Optional[Path]:
+def find_local_github_walkthrough() -> Path | None:
     candidates = [
         ROOT.parent / "1earn" / "1earn" / "Security" / "RedTeam" / "Web???" / "???" / "DVWA-WalkThrough.md",
         ROOT / ".." / "1earn" / "1earn" / "Security" / "RedTeam" / "Web???" / "???" / "DVWA-WalkThrough.md",
@@ -796,7 +795,7 @@ def find_local_github_walkthrough() -> Optional[Path]:
     return None
 
 
-def source_image_ref(markdown_path: Optional[Path], image: str) -> str:
+def source_image_ref(markdown_path: Path | None, image: str) -> str:
     if image.startswith("http://") or image.startswith("https://"):
         return image
     if markdown_path:
@@ -808,11 +807,11 @@ def source_image_ref(markdown_path: Optional[Path], image: str) -> str:
 
 def github_images_for(
     module: Module,
-    sections: Dict[str, Sequence[str]],
-    markdown_path: Optional[Path] = None,
-) -> List[str]:
+    sections: dict[str, Sequence[str]],
+    markdown_path: Path | None = None,
+) -> list[str]:
     pattern = re.compile("^" + module.github_heading + "$", re.IGNORECASE)
-    images: List[str] = []
+    images: list[str] = []
     for heading, section_images in sections.items():
         if pattern.match(heading):
             images.extend(source_image_ref(markdown_path, image) for image in section_images)
@@ -821,7 +820,7 @@ def github_images_for(
     return list(dict.fromkeys(images))
 
 
-def github_section_for(module: Module, sections: Dict[str, MarkdownSection]) -> Optional[MarkdownSection]:
+def github_section_for(module: Module, sections: dict[str, MarkdownSection]) -> MarkdownSection | None:
     pattern = re.compile("^" + module.github_heading + "$", re.IGNORECASE)
     for heading, section in sections.items():
         if pattern.match(heading):
@@ -839,10 +838,10 @@ def image_extension(url: str) -> str:
     return ".png"
 
 
-def mirror_images(module_dir: Path, source: str, urls: List[str]) -> List[tuple[str, str]]:
+def mirror_images(module_dir: Path, source: str, urls: list[str]) -> list[tuple[str, str]]:
     images_dir = module_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
-    mirrored: List[tuple[str, str]] = []
+    mirrored: list[tuple[str, str]] = []
     for index, url in enumerate(urls, start=1):
         filename = f"{source}-{index:02d}{image_extension(url)}"
         path = images_dir / filename
@@ -865,8 +864,8 @@ def mirror_images(module_dir: Path, source: str, urls: List[str]) -> List[tuple[
 
 def render_module(
     module: Module,
-    gh_images: List[tuple[str, str]],
-    cb_images: List[tuple[str, str]],
+    gh_images: list[tuple[str, str]],
+    cb_images: list[tuple[str, str]],
 ) -> str:
     lines = [
         f"# {module.title}",
@@ -942,9 +941,9 @@ def render_source_notes(
     module: Module,
     source_name: str,
     source_url: str,
-    images: List[tuple[str, str]],
-    local_source: Optional[Path] = None,
-    section: Optional[MarkdownSection] = None,
+    images: list[tuple[str, str]],
+    local_source: Path | None = None,
+    section: MarkdownSection | None = None,
 ) -> str:
     detail = DETAILS.get(module.slug, "").strip()
     lines = [
@@ -1051,8 +1050,8 @@ def render_index(modules: Iterable[Module]) -> str:
 
 def write_source_map(
     modules: Iterable[Module],
-    local_github_path: Optional[Path],
-    github_sections: Dict[str, MarkdownSection],
+    local_github_path: Path | None,
+    github_sections: dict[str, MarkdownSection],
 ) -> None:
     records = []
     for module in modules:
@@ -1092,8 +1091,8 @@ def write_source_map(
 def main() -> int:
     KB_ROOT.mkdir(parents=True, exist_ok=True)
     local_github_path = find_local_github_walkthrough()
-    github_markdown_sections: Dict[str, MarkdownSection] = {}
-    github_image_sections: Dict[str, Sequence[str]] = {}
+    github_markdown_sections: dict[str, MarkdownSection] = {}
+    github_image_sections: dict[str, Sequence[str]] = {}
     if local_github_path:
         github_markdown = local_github_path.read_text(encoding="utf-8", errors="replace")
         github_markdown_sections = split_markdown_sections(github_markdown)

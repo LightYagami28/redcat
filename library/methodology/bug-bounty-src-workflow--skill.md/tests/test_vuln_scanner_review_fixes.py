@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-
 SCANNER_PATH = Path(__file__).resolve().parents[1] / "tools" / "vuln_scanner.sh"
 
 

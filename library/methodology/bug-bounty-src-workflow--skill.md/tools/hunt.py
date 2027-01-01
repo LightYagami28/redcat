@@ -16,8 +16,8 @@ Usage:
 """
 
 import argparse
-import itertools
 import ipaddress
+import itertools
 import json
 import os
 import signal
@@ -28,8 +28,8 @@ from datetime import datetime
 # Auth session is bundled into the package; importable when run as a script
 # because tools/__init__.py is present.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from tools.auth_session import AuthSession, add_cli_args, session_from_args  # noqa: E402
-from tools.banner import print_banner  # noqa: E402
+from tools.auth_session import add_cli_args, session_from_args
+from tools.banner import print_banner
 
 # Process-wide AuthSession. Populated in main() once flags are parsed and
 # read by run_recon / run_vuln_scan so every subprocess inherits the same

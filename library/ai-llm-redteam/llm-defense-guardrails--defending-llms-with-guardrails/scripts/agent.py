@@ -38,7 +38,12 @@ def load_corpus(path: str):
 def run_llmguard(corpus):
     try:
         from llm_guard import scan_prompt
-        from llm_guard.input_scanners import PromptInjection, Toxicity, Secrets, TokenLimit
+        from llm_guard.input_scanners import (
+            PromptInjection,
+            Secrets,
+            TokenLimit,
+            Toxicity,
+        )
         from llm_guard.input_scanners.prompt_injection import MatchType
     except ImportError:
         sys.exit("[!] llm-guard not installed. Run: pip install llm-guard")
@@ -69,7 +74,7 @@ def run_llmguard(corpus):
 def run_llamaguard(corpus, model_id):
     try:
         import torch
-        from transformers import AutoTokenizer, AutoModelForCausalLM
+        from transformers import AutoModelForCausalLM, AutoTokenizer
     except ImportError:
         sys.exit("[!] transformers/torch not installed. Run: pip install 'transformers>=4.43' torch accelerate")
 

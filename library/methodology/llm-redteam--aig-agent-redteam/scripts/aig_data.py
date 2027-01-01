@@ -16,7 +16,6 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-
 AIG_REPO = "https://github.com/tencent/AI-Infra-Guard.git"
 DEFAULT_LOCAL_ROOTS = [
     Path("/Users/python/Downloads/sec-page/AI-Infra-Guard"),

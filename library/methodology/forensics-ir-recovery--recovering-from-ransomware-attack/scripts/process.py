@@ -10,11 +10,9 @@ Tracks recovery progress across multiple systems and phases:
 """
 
 import json
-import sys
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Optional
 
 
 @dataclass
@@ -26,9 +24,9 @@ class RecoverableSystem:
     rto_hours: float = 24.0
     status: str = "pending"  # pending, restoring, validating, online, failed
     backup_source: str = ""
-    backup_timestamp: Optional[str] = None
-    restore_start: Optional[str] = None
-    restore_end: Optional[str] = None
+    backup_timestamp: str | None = None
+    restore_start: str | None = None
+    restore_end: str | None = None
     validation_checks: dict = field(default_factory=dict)
     notes: str = ""
 
@@ -148,7 +146,7 @@ class RecoveryOrchestrator:
                 continue
             deps_met = all(
                 next((s for s in self.plan.systems if s.name == dep), None) is not None
-                and next((s for s in self.plan.systems if s.name == dep)).status == "online"
+                and next(s for s in self.plan.systems if s.name == dep).status == "online"
                 for dep in sys.dependencies
             )
             if deps_met or not sys.dependencies:

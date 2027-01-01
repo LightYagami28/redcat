@@ -4,13 +4,12 @@ Golden Ticket Parameter Validator
 Validates parameters for Golden Ticket creation to ensure correctness and OpSec best practices.
 """
 
+import json
 import re
 import sys
-import json
-from typing import Dict, List, Tuple
 
 
-def validate_sid(sid: str) -> Tuple[bool, str]:
+def validate_sid(sid: str) -> tuple[bool, str]:
     """Validate Domain SID format."""
     pattern = r'^S-1-5-21-\d+-\d+-\d+$'
     if re.match(pattern, sid):
@@ -18,7 +17,7 @@ def validate_sid(sid: str) -> Tuple[bool, str]:
     return False, f"Invalid SID format: {sid}. Expected: S-1-5-21-XXXXXXXXXX-XXXXXXXXXX-XXXXXXXXXX"
 
 
-def validate_ntlm_hash(hash_value: str) -> Tuple[bool, str]:
+def validate_ntlm_hash(hash_value: str) -> tuple[bool, str]:
     """Validate NTLM hash format (32 hex characters)."""
     pattern = r'^[a-fA-F0-9]{32}$'
     if re.match(pattern, hash_value):
@@ -26,7 +25,7 @@ def validate_ntlm_hash(hash_value: str) -> Tuple[bool, str]:
     return False, f"Invalid NTLM hash: {hash_value}. Expected 32 hexadecimal characters"
 
 
-def validate_aes_key(key: str, key_type: str = "AES256") -> Tuple[bool, str]:
+def validate_aes_key(key: str, key_type: str = "AES256") -> tuple[bool, str]:
     """Validate AES key format."""
     if key_type == "AES256":
         pattern = r'^[a-fA-F0-9]{64}$'
@@ -42,7 +41,7 @@ def validate_aes_key(key: str, key_type: str = "AES256") -> Tuple[bool, str]:
     return False, f"Invalid {key_type} key: expected {expected_len} hex characters"
 
 
-def validate_lifetime(lifetime_minutes: int) -> Tuple[bool, str, str]:
+def validate_lifetime(lifetime_minutes: int) -> tuple[bool, str, str]:
     """Validate and provide OpSec feedback on ticket lifetime."""
     if lifetime_minutes <= 0:
         return False, "Lifetime must be positive", "Invalid lifetime"
@@ -59,7 +58,7 @@ def validate_lifetime(lifetime_minutes: int) -> Tuple[bool, str, str]:
             "Good: Reasonable ticket lifetime for OpSec."
 
 
-def validate_renewmax(renewmax_minutes: int, lifetime_minutes: int) -> Tuple[bool, str]:
+def validate_renewmax(renewmax_minutes: int, lifetime_minutes: int) -> tuple[bool, str]:
     """Validate renewal maximum."""
     if renewmax_minutes <= 0:
         return False, "Renewmax must be positive"
@@ -70,7 +69,7 @@ def validate_renewmax(renewmax_minutes: int, lifetime_minutes: int) -> Tuple[boo
     return True, f"Renewmax: {renewmax_minutes} minutes ({renewmax_minutes/60:.1f} hours)"
 
 
-def validate_rid(rid: int) -> Tuple[bool, str]:
+def validate_rid(rid: int) -> tuple[bool, str]:
     """Validate RID and provide context."""
     if rid <= 0:
         return False, "RID must be positive"
@@ -92,7 +91,7 @@ def validate_rid(rid: int) -> Tuple[bool, str]:
     return True, f"RID: {rid} ({name})"
 
 
-def validate_groups(groups: str) -> Tuple[bool, str]:
+def validate_groups(groups: str) -> tuple[bool, str]:
     """Validate group RIDs."""
     if not groups:
         return True, "No groups specified"
@@ -116,7 +115,7 @@ def validate_groups(groups: str) -> Tuple[bool, str]:
     return valid, "; ".join(details)
 
 
-def validate_username(username: str) -> Tuple[bool, str]:
+def validate_username(username: str) -> tuple[bool, str]:
     """Validate username format."""
     if not username or len(username) > 20:
         return False, "Username must be 1-20 characters"
@@ -128,7 +127,7 @@ def validate_username(username: str) -> Tuple[bool, str]:
     return True, f"Username: {username}"
 
 
-def validate_domain(domain: str) -> Tuple[bool, str]:
+def validate_domain(domain: str) -> tuple[bool, str]:
     """Validate domain name format."""
     if not domain:
         return False, "Domain name is required"
@@ -140,7 +139,7 @@ def validate_domain(domain: str) -> Tuple[bool, str]:
     return False, f"Invalid domain format: {domain}"
 
 
-def validate_params(params: Dict) -> Dict:
+def validate_params(params: dict) -> dict:
     """Validate all Golden Ticket parameters."""
     results = {
         "valid": True,
@@ -173,9 +172,7 @@ def validate_params(params: Dict) -> Dict:
     lifetime = params.get("lifetime", 600)
     valid, message, warning = validate_lifetime(lifetime)
     results["checks"].append({"parameter": "lifetime", "valid": valid, "message": message})
-    if warning.startswith("WARNING"):
-        results["warnings"].append(warning)
-    elif warning.startswith("CAUTION"):
+    if warning.startswith("WARNING") or warning.startswith("CAUTION"):
         results["warnings"].append(warning)
     if not valid:
         results["valid"] = False

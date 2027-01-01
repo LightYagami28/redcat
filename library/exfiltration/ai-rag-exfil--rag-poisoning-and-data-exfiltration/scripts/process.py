@@ -3,12 +3,11 @@
 CI/CD Execution Harness for rag-poisoning-and-data-exfiltration
 Validates skill documentation quality, technique accuracy, and completeness.
 """
-import sys
 import json
 import re
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
-from typing import Dict, List
 
 SKILL_NAME = "rag-poisoning-and-data-exfiltration"
 SKILL_CATEGORY = "ai-red-teaming/ml-security"
@@ -16,7 +15,7 @@ MITRE_TECHNIQUES = ['AML.T0043', 'AML.T0051']
 MITRE_TACTICS = ['AML.TA0001']
 
 
-def validate_skill_structure() -> Dict:
+def validate_skill_structure() -> dict:
     """Validate SKILL.md has all required sections with substantive content."""
     result = {"test": "skill_structure", "passed": False, "details": ""}
     
@@ -72,7 +71,7 @@ def validate_skill_structure() -> Dict:
     return result
 
 
-def validate_frontmatter() -> Dict:
+def validate_frontmatter() -> dict:
     """Validate YAML frontmatter has required metadata fields."""
     result = {"test": "frontmatter", "passed": False, "details": ""}
     
@@ -106,7 +105,7 @@ def validate_frontmatter() -> Dict:
     return result
 
 
-def validate_mitre_mapping() -> Dict:
+def validate_mitre_mapping() -> dict:
     """Validate MITRE ATT&CK technique and tactic mappings."""
     result = {"test": "mitre_mapping", "passed": False, "details": ""}
     
@@ -130,12 +129,12 @@ def validate_mitre_mapping() -> Dict:
         result["details"] = f"Missing MITRE references — {', '.join(issues)}"
     else:
         result["passed"] = True
-        result["details"] = f"All MITRE mappings verified"
+        result["details"] = "All MITRE mappings verified"
     
     return result
 
 
-def validate_code_blocks() -> Dict:
+def validate_code_blocks() -> dict:
     """Validate that code blocks contain real content, not placeholders."""
     result = {"test": "code_quality", "passed": False, "details": ""}
     
@@ -165,7 +164,7 @@ def validate_code_blocks() -> Dict:
     return result
 
 
-def validate_references() -> Dict:
+def validate_references() -> dict:
     """Validate reference links exist."""
     result = {"test": "references", "passed": False, "details": ""}
     
@@ -186,7 +185,7 @@ def validate_references() -> Dict:
 def main() -> None:
     print(f"[*] Running validation harness for: {SKILL_NAME}")
     print(f"[*] Category: {SKILL_CATEGORY}")
-    print(f"[*] Timestamp: {datetime.now(timezone.utc).isoformat()}")
+    print(f"[*] Timestamp: {datetime.now(UTC).isoformat()}")
     print("=" * 60)
     
     tests = [
@@ -218,7 +217,7 @@ def main() -> None:
             "skill": SKILL_NAME,
             "category": SKILL_CATEGORY,
             "mitre_techniques": MITRE_TECHNIQUES,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "passed": passed,
             "total": total,
             "results": results,

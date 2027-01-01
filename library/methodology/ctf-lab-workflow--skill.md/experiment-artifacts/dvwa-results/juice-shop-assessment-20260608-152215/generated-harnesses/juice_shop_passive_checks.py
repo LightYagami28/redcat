@@ -6,7 +6,6 @@ from urllib.parse import urljoin
 
 import requests
 
-
 PATHS = ["/", "/robots.txt", "/ftp", "/.well-known", "/api-docs/", "/rest/products/search?q=apple", "/rest/admin/application-version", "/rest/admin/application-configuration", "/rest/user/whoami", "/api/Products", "/rest/languages"]
 
 

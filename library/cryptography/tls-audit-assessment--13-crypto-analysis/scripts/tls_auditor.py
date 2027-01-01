@@ -11,9 +11,8 @@ import json
 import logging
 import socket
 import ssl
-import sys
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 try:
     from cryptography import x509
@@ -42,7 +41,7 @@ class TLSAuditor:
         self.port = port
         self.timeout = timeout
 
-    def audit(self) -> Dict[str, Any]:
+    def audit(self) -> dict[str, Any]:
         """Perform full TLS audit."""
         logger.info("=" * 60)
         logger.info("TLS Audit: %s:%d", self.host, self.port)
@@ -66,7 +65,7 @@ class TLSAuditor:
         logger.info("Overall Grade: %s", results["grade"])
         return results
 
-    def _check_certificate(self) -> Dict[str, Any]:
+    def _check_certificate(self) -> dict[str, Any]:
         """Check server certificate details."""
         cert_info = {"valid": False}
         try:
@@ -99,7 +98,7 @@ class TLSAuditor:
                     logger.info("[Cert] Valid, expires in %.0f days", days_remaining)
 
         except ssl.SSLCertVerificationError as e:
-            cert_info["error"] = f"Certificate verification failed: {str(e)}"
+            cert_info["error"] = f"Certificate verification failed: {e!s}"
             cert_info["valid"] = False
             logger.warning("[Cert] Verification failed: %s", str(e))
             # create_default_context() raises here on ANY verification
@@ -146,7 +145,7 @@ class TLSAuditor:
 
         return cert_info
 
-    def _check_protocols(self) -> Dict[str, str]:
+    def _check_protocols(self) -> dict[str, str]:
         """Check which TLS/SSL protocols are supported."""
         protocols = {}
         protocol_map = {
@@ -174,7 +173,7 @@ class TLSAuditor:
 
         return protocols
 
-    def _get_cipher_info(self) -> Dict[str, Any]:
+    def _get_cipher_info(self) -> dict[str, Any]:
         """Get cipher suite information."""
         cipher_info = {}
         try:
@@ -203,7 +202,7 @@ class TLSAuditor:
 
         return cipher_info
 
-    def _check_security_headers(self) -> Dict[str, Any]:
+    def _check_security_headers(self) -> dict[str, Any]:
         """Check for security-related HTTP headers (if HTTPS web server)."""
         headers_result = {}
         try:
@@ -238,7 +237,7 @@ class TLSAuditor:
 
         return headers_result
 
-    def _assess_vulnerabilities(self, results: Dict) -> List[Dict]:
+    def _assess_vulnerabilities(self, results: dict) -> list[dict]:
         """Assess vulnerabilities based on audit results."""
         vulns = []
 
@@ -272,7 +271,7 @@ class TLSAuditor:
 
         return vulns
 
-    def _calculate_grade(self, results: Dict) -> str:
+    def _calculate_grade(self, results: dict) -> str:
         """Calculate overall TLS grade (A-F)."""
         score = 100
 

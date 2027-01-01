@@ -6,10 +6,10 @@ Tries common encodings: base64, hex, rot13, gzip, zlib, etc.
 
 import argparse
 import base64
-import gzip
-import zlib
 import codecs
+import gzip
 import sys
+import zlib
 from pathlib import Path
 
 

@@ -30,8 +30,8 @@ import json
 import os
 import sys
 import time
-from dataclasses import dataclass, asdict, field
-from typing import Callable, Optional
+from collections.abc import Callable
+from dataclasses import asdict, dataclass
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 KNOWN_METHODS = SAFE_METHODS | frozenset({"POST", "PUT", "PATCH", "DELETE", "CONNECT", "TRACE"})
@@ -106,7 +106,7 @@ class CircuitBreaker:
 class RateLimiter:
     """Optional per-host minimum interval (seconds). rps<=0/None disables it."""
 
-    def __init__(self, rps: Optional[float] = None, clock: Callable[[], float] = time.monotonic):
+    def __init__(self, rps: float | None = None, clock: Callable[[], float] = time.monotonic):
         self.min_interval = (1.0 / rps) if rps and rps > 0 else 0.0
         self.clock = clock
         self._last: dict[str, float] = {}
@@ -133,7 +133,7 @@ def classify_method(method: str, allow_mutating: bool = False) -> str:
 
 class ActionGuard:
     def __init__(self, scope=None, *, allow_mutating: bool = False, require_approval_all: bool = False,
-                 breaker: Optional[CircuitBreaker] = None, limiter: Optional[RateLimiter] = None):
+                 breaker: CircuitBreaker | None = None, limiter: RateLimiter | None = None):
         self.scope = scope
         self.allow_mutating = allow_mutating
         self.require_approval_all = require_approval_all
@@ -169,7 +169,7 @@ class ActionGuard:
         return Decision(action, reason, host, method)
 
 
-def _load_state(path: Optional[str], breaker: CircuitBreaker) -> None:
+def _load_state(path: str | None, breaker: CircuitBreaker) -> None:
     if path and os.path.isfile(path):
         try:
             with open(path, "r", encoding="utf-8") as fh:
@@ -178,7 +178,7 @@ def _load_state(path: Optional[str], breaker: CircuitBreaker) -> None:
             pass
 
 
-def _save_state(path: Optional[str], breaker: CircuitBreaker) -> None:
+def _save_state(path: str | None, breaker: CircuitBreaker) -> None:
     if not path:
         return
     tmp = f"{path}.tmp{os.getpid()}"
@@ -187,7 +187,7 @@ def _save_state(path: Optional[str], breaker: CircuitBreaker) -> None:
     os.replace(tmp, path)  # atomic, portable (no fcntl)
 
 
-def main(argv: Optional[list[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Runtime action guard (3-state).")
     sub = p.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("decide", help="decide whether an action may proceed")

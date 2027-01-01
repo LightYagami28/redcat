@@ -9,7 +9,6 @@ to change. Covers:
 """
 
 import pytest
-
 from memory.schemas import (
     CURRENT_SCHEMA_VERSION,
     JOURNAL_OPTIONAL,

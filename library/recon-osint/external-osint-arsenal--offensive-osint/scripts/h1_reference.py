@@ -38,12 +38,11 @@ Usage examples:
 import argparse
 import base64
 import json
-import sys
 import re
+import sys
 import time
-import urllib.request
 import urllib.error
-from typing import Optional
+import urllib.request
 
 GRAPHQL_URL = "https://hackerone.com/graphql"
 HEADERS = {
@@ -127,7 +126,7 @@ def gql_vars(query: str, variables: dict) -> dict:
         sys.exit(1)
 
 
-def lookup_program(handle: str) -> Optional[str]:
+def lookup_program(handle: str) -> str | None:
     data = gql_vars(TEAM_LOOKUP_QUERY, {"handle": handle})
     team = data.get("data", {}).get("team")
     if not team:
@@ -137,7 +136,7 @@ def lookup_program(handle: str) -> Optional[str]:
     return team["_id"]
 
 
-def build_page_query(args, after: Optional[str] = None) -> str:
+def build_page_query(args, after: str | None = None) -> str:
     """
     Build an inline GraphQL query for one page of results.
 
@@ -254,7 +253,7 @@ def client_sort(results: list[dict], args) -> list[dict]:
     return results
 
 
-def format_severity(s: Optional[str]) -> str:
+def format_severity(s: str | None) -> str:
     if not s:
         return "none"
     colors = {

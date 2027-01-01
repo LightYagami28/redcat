@@ -4,8 +4,9 @@ Generate SPF and DMARC DNS records for email configuration.
 Usage: python generate_spf_dmarc.py <domain> <mail-server-ip>
 """
 
-import sys
 import json
+import sys
+
 
 def generate_spf(ip_address, include_mx=True, include_a=True):
     """Generate SPF record."""

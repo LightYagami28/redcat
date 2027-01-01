@@ -29,7 +29,7 @@ import sys
 
 try:
     from cryptography import x509
-    from cryptography.hazmat.primitives.asymmetric import rsa, ec, dsa, ed25519, ed448
+    from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed448, ed25519, rsa
     HAVE_CRYPTO = True
 except ImportError:
     HAVE_CRYPTO = False
@@ -88,7 +88,7 @@ def cmd_scan(args):
             print(f"== Remote endpoint {args.host}:{args.port} ({version}, {cipher[0]}) ==")
             if _inspect_cert_pem(pem, f"{args.host}:{args.port} leaf cert"):
                 findings += 1
-        except (socket.error, ssl.SSLError, OSError) as exc:
+        except (ssl.SSLError, OSError) as exc:
             sys.stderr.write(f"ERROR: could not connect to {args.host}:{args.port}: {exc}\n")
     cert_paths = []
     for pattern in args.certs:

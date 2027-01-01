@@ -22,8 +22,7 @@ from pathlib import Path
 # Make memory/ importable when running as a script from repo root.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tools.banner import print_banner  # noqa: E402
-from memory.rotation import (  # noqa: E402
+from memory.rotation import (
     DEFAULT_KEEP,
     DEFAULT_MAX_BYTES,
     list_backups,
@@ -31,6 +30,8 @@ from memory.rotation import (  # noqa: E402
     rotate_if_needed,
     total_bytes,
 )
+
+from tools.banner import print_banner
 
 # Files we consider rotatable. Anything else in the directory is left alone.
 ROTATABLE = ("audit.jsonl", "patterns.jsonl", "journal.jsonl")
@@ -86,7 +87,7 @@ def report(root: Path, max_bytes: int, keep: int) -> int:
             over += 1
         rel = path.relative_to(root) if path.is_relative_to(root) else path
         print(
-            f"{str(rel):<60} {_human_size(live):>10} "
+            f"{rel!s:<60} {_human_size(live):>10} "
             f"{_human_size(total):>10} {backups:>8}  {status}"
         )
     return over

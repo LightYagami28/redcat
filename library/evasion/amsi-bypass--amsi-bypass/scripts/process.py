@@ -3,12 +3,12 @@
 CI/CD Execution Harness for amsi-bypass
 Validates AMSI bypass technique knowledge and detection capabilities.
 """
-import sys
-import json
 import base64
+import json
 import struct
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 SKILL_NAME = "amsi-bypass"
 SKILL_CATEGORY = "red-teaming/evasion"
@@ -149,7 +149,7 @@ def validate_skill_structure() -> dict:
 def main() -> None:
     print(f"[*] Running validation harness for: {SKILL_NAME}")
     print(f"[*] Category: {SKILL_CATEGORY}")
-    print(f"[*] Timestamp: {datetime.now(timezone.utc).isoformat()}")
+    print(f"[*] Timestamp: {datetime.now(UTC).isoformat()}")
     print("=" * 60)
     
     tests = [
@@ -177,7 +177,7 @@ def main() -> None:
         json.dump({
             "skill": SKILL_NAME,
             "category": SKILL_CATEGORY,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "passed": passed,
             "total": total,
             "results": results,

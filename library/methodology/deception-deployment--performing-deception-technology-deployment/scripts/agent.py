@@ -11,8 +11,8 @@ import os
 import secrets
 import sys
 import threading
-from datetime import datetime, timezone
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from datetime import UTC, datetime
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 def generate_honeytoken_credentials(count: int = 5) -> list[dict]:
@@ -37,7 +37,7 @@ def generate_honeytoken_credentials(count: int = 5) -> list[dict]:
             "description": description,
             "deployment_location": "Active Directory / LSASS memory",
             "alert_on": "Any authentication attempt",
-            "created": datetime.now(timezone.utc).isoformat(),
+            "created": datetime.now(UTC).isoformat(),
         })
 
     return honeytokens
@@ -62,9 +62,9 @@ def generate_canary_files(output_dir: str, count: int = 5) -> list[dict]:
         token_id = secrets.token_hex(4)
 
         content = f"# CANARY FILE - Token: {token_id}\n"
-        content += f"# This file is a decoy. Any access triggers a security alert.\n"
+        content += "# This file is a decoy. Any access triggers a security alert.\n"
         content += f"# Description: {description}\n"
-        content += f"# Generated: {datetime.now(timezone.utc).isoformat()}\n\n"
+        content += f"# Generated: {datetime.now(UTC).isoformat()}\n\n"
 
         if "credentials" in filename or "password" in filename:
             content += "admin:P@ssw0rd_fake_canary_2024\n"
@@ -84,7 +84,7 @@ def generate_canary_files(output_dir: str, count: int = 5) -> list[dict]:
             "description": description,
             "sha256": hashlib.sha256(content.encode()).hexdigest(),
             "alert_on": "File open / read access",
-            "created": datetime.now(timezone.utc).isoformat(),
+            "created": datetime.now(UTC).isoformat(),
         })
 
     return canary_files
@@ -100,9 +100,9 @@ def generate_dns_canary_tokens(domain: str, count: int = 3) -> list[dict]:
             "token_id": f"DNS-{token_id[:8]}",
             "type": "dns_canary",
             "hostname": hostname,
-            "usage": f"Embed in config files, documents, or network shares",
+            "usage": "Embed in config files, documents, or network shares",
             "alert_on": "DNS resolution of hostname",
-            "created": datetime.now(timezone.utc).isoformat(),
+            "created": datetime.now(UTC).isoformat(),
         })
 
     return tokens
@@ -115,7 +115,7 @@ class HoneypotHTTPHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         alert = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "source_ip": self.client_address[0],
             "source_port": self.client_address[1],
             "method": "GET",
@@ -135,7 +135,7 @@ class HoneypotHTTPHandler(BaseHTTPRequestHandler):
         body = self.rfile.read(content_length).decode("utf-8", errors="ignore")
 
         alert = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "source_ip": self.client_address[0],
             "method": "POST",
             "path": self.path,
@@ -169,7 +169,7 @@ def generate_deployment_report(
     lines = [
         "DECEPTION TECHNOLOGY DEPLOYMENT REPORT",
         "=" * 50,
-        f"Date: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Date: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}",
         f"Total Decoys Deployed: {total}",
         "",
         f"HONEYTOKEN CREDENTIALS ({len(credentials)}):",
@@ -206,7 +206,7 @@ if __name__ == "__main__":
         "canary_files": canary_files,
         "dns_tokens": dns_tokens,
     }
-    output = f"deception_inventory_{datetime.now(timezone.utc).strftime('%Y%m%d')}.json"
+    output = f"deception_inventory_{datetime.now(UTC).strftime('%Y%m%d')}.json"
     with open(output, "w") as f:
         json.dump(inventory, f, indent=2)
     print(f"\n[*] Inventory saved to {output}")

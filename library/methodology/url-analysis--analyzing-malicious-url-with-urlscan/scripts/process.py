@@ -14,14 +14,13 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
+import os
 import sys
 import time
-import os
-import hashlib
-from datetime import datetime, timezone
-from pathlib import Path
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 
 try:
     import requests
@@ -251,7 +250,7 @@ def extract_iocs(result: URLScanResult) -> dict:
         "hashes": [h["hash"] for h in result.resource_hashes if h.get("hash")],
         "tls_fingerprint": result.tls_subject,
         "scan_uuid": result.uuid,
-        "scan_date": datetime.now(timezone.utc).isoformat(),
+        "scan_date": datetime.now(UTC).isoformat(),
     }
     # Deduplicate URLs
     iocs["urls"] = list(set(u for u in iocs["urls"] if u))
@@ -327,7 +326,7 @@ def format_report(result: URLScanResult) -> str:
             lines.append(f"  - {ind}")
         lines.append("")
 
-    lines.append(f"[INFRASTRUCTURE]")
+    lines.append("[INFRASTRUCTURE]")
     lines.append(f"  Domains contacted: {len(result.domains_contacted)}")
     lines.append(f"  IPs contacted: {len(result.ips_contacted)}")
     lines.append(f"  Resource hashes: {len(result.resource_hashes)}")

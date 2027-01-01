@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Forensic timeline reconstruction agent using Plaso subprocess wrappers."""
 
-import subprocess
-import os
-import sys
 import csv
-from datetime import datetime
+import os
+import subprocess
+import sys
 from collections import defaultdict
+from datetime import datetime
 
 
 def verify_plaso_installed():

@@ -91,7 +91,7 @@ def main():
     
     output_path.write_text(payload)
     print(f"PoC payload written to: {output_path}")
-    print(f"\nGenerated payload:")
+    print("\nGenerated payload:")
     print("-" * 40)
     print(payload)
     print("-" * 40)

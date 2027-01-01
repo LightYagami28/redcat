@@ -19,10 +19,7 @@ Usage:
 
 import argparse
 import json
-import sys
 from datetime import datetime
-from collections import defaultdict
-from typing import Optional
 
 import requests
 
@@ -40,7 +37,7 @@ class InfrastructureTracker:
         self.st_key = securitytrails_key
         self.findings = {"ips": {}, "domains": {}, "certificates": [], "pivots": []}
 
-    def shodan_host_lookup(self, ip: str) -> Optional[dict]:
+    def shodan_host_lookup(self, ip: str) -> dict | None:
         """Look up IP on Shodan."""
         if not self.shodan_api:
             print("[-] Shodan API not configured")
@@ -118,7 +115,7 @@ class InfrastructureTracker:
             print(f"[-] C2 search error: {e}")
             return []
 
-    def ct_log_search(self, domain: str) -> Optional[dict]:
+    def ct_log_search(self, domain: str) -> dict | None:
         """Search Certificate Transparency logs via crt.sh."""
         try:
             resp = requests.get(
@@ -154,7 +151,7 @@ class InfrastructureTracker:
             print(f"[-] CT search error: {e}")
         return None
 
-    def passive_dns_securitytrails(self, domain: str) -> Optional[dict]:
+    def passive_dns_securitytrails(self, domain: str) -> dict | None:
         """Query SecurityTrails passive DNS."""
         if not self.st_key:
             print("[-] SecurityTrails API key not configured")

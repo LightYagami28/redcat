@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Agent for performing mobile app certificate pinning bypass testing — authorized testing only."""
 
-import json
 import argparse
+import json
 import subprocess
 from pathlib import Path
-
 
 FRIDA_SSL_BYPASS_SCRIPT = """
 Java.perform(function() {

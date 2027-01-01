@@ -9,20 +9,18 @@ Usage:
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import IsolationForest
-from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
-from sklearn.mixture import GaussianMixture
+from sklearn.cluster import DBSCAN, KMeans
 from sklearn.decomposition import PCA
+from sklearn.ensemble import IsolationForest
 from sklearn.manifold import TSNE
+from sklearn.metrics import davies_bouldin_score, silhouette_score
+from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import silhouette_score, davies_bouldin_score
 
 try:
     from hdbscan import HDBSCAN
@@ -322,7 +320,7 @@ def main():
         json.dump(output, f, indent=2)
     
     print(f"\nBenchmark results saved to {args.output}")
-    print(f"\nSummary:")
+    print("\nSummary:")
     print(f"  Samples: {summary['n_samples']}")
     print(f"  Features: {summary['n_features']}")
     print(f"  Successful: {summary['algorithms_successful']}/{summary['algorithms_run']}")

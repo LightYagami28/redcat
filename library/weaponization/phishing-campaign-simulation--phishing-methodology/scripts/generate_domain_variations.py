@@ -4,8 +4,9 @@ Generate domain variations for phishing assessment testing.
 Usage: python generate_domain_variations.py <target-domain>
 """
 
-import sys
 import re
+import sys
+
 
 def generate_variations(domain):
     """Generate various domain name variations."""

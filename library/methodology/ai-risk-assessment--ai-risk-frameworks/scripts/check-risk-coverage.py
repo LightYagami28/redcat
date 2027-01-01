@@ -7,9 +7,7 @@ Usage: python check-risk-coverage.py --input assessment.md
 """
 
 import argparse
-import re
 from pathlib import Path
-
 
 # OWASP Top 10 ML vulnerabilities
 OWASP_RISKS = [

@@ -18,15 +18,14 @@ from __future__ import annotations
 
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import yaml
 
 THIS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(THIS_DIR.parent.parent.parent / "scripts"))
-from common.http_probe import http_get, ProbeResult  # noqa: E402
+from common.http_probe import ProbeResult, http_get
 
 
 @dataclass
@@ -85,7 +84,7 @@ class _Tokenizer:
         return self.pos >= len(self.s)
 
 
-def _parse_field(tok: _Tokenizer) -> Optional[tuple]:
+def _parse_field(tok: _Tokenizer) -> tuple | None:
     """Parse field=value or field!=value, return (field, op, value) or None."""
     tok.skip_ws()
     start = tok.pos
@@ -189,7 +188,7 @@ class FingerprintEngine:
             except Exception as e:
                 print(f"warn: cannot parse {yf}: {e}", file=sys.stderr)
 
-    def match(self, base_url: str, primary_response: Optional[ProbeResult] = None) -> Optional[FingerprintMatch]:
+    def match(self, base_url: str, primary_response: ProbeResult | None = None) -> FingerprintMatch | None:
         """Match the given URL against all fingerprint rules. Return first match."""
         # Cache primary response for paths == "/"
         primary = primary_response or http_get(base_url)

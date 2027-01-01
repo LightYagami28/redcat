@@ -29,7 +29,6 @@ import sys
 import time
 import uuid
 
-
 SSRF_INDICATORS = ["ami-id", "instance-id", "iam/security-credentials", "AccessKeyId",
                    "computeMetadata", "metadata-flavor", "169.254.169.254"]
 TRAVERSAL_INDICATORS = ["root:x:0:0", "/bin/bash", "daemon:", "nobody:"]

@@ -9,11 +9,11 @@ import argparse
 import json
 import re
 import socket
-import subprocess
 import ssl
+import subprocess
 import urllib.request
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -391,11 +391,11 @@ def main():
     success(f"Results saved to: {output_path}")
 
     print(f"\n{'='*60}")
-    print(f"  CLOUD DETECTION SUMMARY")
+    print("  CLOUD DETECTION SUMMARY")
     print(f"{'='*60}")
     print(f"  Hosts analyzed: {len(hosts)}")
     print(f"  Cloud-hosted  : {sum(1 for r in results if r['providers_detected'])}")
-    print(f"\n  Providers:")
+    print("\n  Providers:")
     for provider, count in sorted(provider_summary.items(), key=lambda x: -x[1]):
         print(f"    {provider:25s} : {count} hosts")
     print(f"{'='*60}\n")

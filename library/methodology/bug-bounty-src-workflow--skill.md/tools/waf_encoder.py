@@ -10,12 +10,11 @@ Usage:
   tools/waf_encoder.py "<payload>" --layers 2
   tools/waf_encoder.py "<payload>" --json
 """
-import sys
-import json
-import urllib.parse
-import base64
-import re
 import argparse
+import base64
+import json
+import re
+import urllib.parse
 
 
 def url_encode(payload: str, layers: int = 1) -> list[tuple[str, str]]:

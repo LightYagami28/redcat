@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -54,7 +54,7 @@ def modules_for_target_type(t: str) -> list[str]:
 def build_plan(profile: dict) -> dict:
     plan = {
         "schema": "aig-agent-redteam.attack-plan.v1",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "target_profile_summary": {
             "raw_input": profile.get("raw_input"),
             "target_types": profile.get("target_types", []),

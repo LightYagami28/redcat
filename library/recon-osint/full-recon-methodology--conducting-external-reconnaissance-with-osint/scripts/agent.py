@@ -2,14 +2,15 @@
 # For authorized penetration testing and lab environments only
 """External Reconnaissance Agent - Maps organization attack surface using passive OSINT."""
 
-import os
+import argparse
 import json
 import logging
-import argparse
+import os
 from datetime import datetime
 
 import requests
 import shodan
+
 VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")

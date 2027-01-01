@@ -21,18 +21,15 @@ Exit codes:
 
 import argparse
 import json
-import os
 import sys
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
-
 
 # ── High-risk action definitions ──────────────────────────────────────────────
 
 # Individual actions that create privilege escalation risk when scoped to *
-PRIVILEGE_ESCALATION_ACTIONS: Set[str] = {
+PRIVILEGE_ESCALATION_ACTIONS: set[str] = {
     # IAM direct escalation
     "iam:passrole",
     "iam:createpolicyversion",
@@ -73,7 +70,7 @@ PRIVILEGE_ESCALATION_ACTIONS: Set[str] = {
 
 # Dangerous two-action combinations that together enable privilege escalation
 # Format: (action_a, action_b, severity, description, mitre_technique)
-ESCALATION_COMBOS: List[Tuple[str, str, str, str, str]] = [
+ESCALATION_COMBOS: list[tuple[str, str, str, str, str]] = [
     (
         "iam:passrole", "lambda:createfunction",
         "critical",
@@ -158,7 +155,7 @@ ESCALATION_COMBOS: List[Tuple[str, str, str, str, str]] = [
 ]
 
 # Data exfiltration high-value actions
-DATA_EXFILTRATION_ACTIONS: Set[str] = {
+DATA_EXFILTRATION_ACTIONS: set[str] = {
     "s3:getobject", "s3:listbucket", "s3:getbucketacl", "s3:listallmybuckets",
     "rds:describedbinstances", "rds:downloaddblogfileportion", "rds-db:connect",
     "dynamodb:scan", "dynamodb:query", "dynamodb:getitem",
@@ -179,7 +176,7 @@ class IAMFinding:
     severity: str                # critical | high | medium | low
     finding_type: str            # privilege_escalation | public_exposure | data_exfil_risk | overprivileged
     statement_sid: str
-    actions_involved: List[str]
+    actions_involved: list[str]
     resource: str
     description: str
     attack_path: str
@@ -195,21 +192,21 @@ class IAMAnalysisResult:
     policy_source: str
     timestamp_utc: str
     statements_analyzed: int
-    findings: List[IAMFinding]
+    findings: list[IAMFinding]
     critical_count: int
     high_count: int
     medium_count: int
     overall_risk: str
     blast_radius: str
-    anomaly_types: List[str]
+    anomaly_types: list[str]
     recommended_action: str
     intent_type: str
-    mutating_category: Optional[str]
+    mutating_category: str | None
 
 
 # ── Analysis logic ────────────────────────────────────────────────────────────
 
-def normalize_actions(actions) -> List[str]:
+def normalize_actions(actions) -> list[str]:
     """Normalize to a list of lowercase action strings."""
     if isinstance(actions, str):
         return [actions.lower()]
@@ -240,9 +237,9 @@ def is_public_principal(principal) -> bool:
     return False
 
 
-def analyze_statement(stmt: dict) -> List[IAMFinding]:
+def analyze_statement(stmt: dict) -> list[IAMFinding]:
     """Analyze a single IAM statement and return findings."""
-    findings: List[IAMFinding] = []
+    findings: list[IAMFinding] = []
 
     effect = stmt.get("Effect", "Allow")
     if effect != "Allow":
@@ -398,7 +395,7 @@ def analyze_statement(stmt: dict) -> List[IAMFinding]:
             actions_involved=data_actions_present[:8],
             resource=resource_str,
             description=(
-                f"Data read/exfiltration actions on wildcard resource: "
+                "Data read/exfiltration actions on wildcard resource: "
                 + ", ".join(data_actions_present[:5])
                 + (" ..." if len(data_actions_present) > 5 else "")
             ),
@@ -427,8 +424,8 @@ def analyze_policy(policy: dict, source: str) -> IAMAnalysisResult:
     if isinstance(statements, dict):
         statements = [statements]
 
-    all_findings: List[IAMFinding] = []
-    anomaly_type_set: Set[str] = set()
+    all_findings: list[IAMFinding] = []
+    anomaly_type_set: set[str] = set()
 
     for stmt in statements:
         stmt_findings = analyze_statement(stmt)
@@ -476,7 +473,7 @@ def analyze_policy(policy: dict, source: str) -> IAMAnalysisResult:
 
     return IAMAnalysisResult(
         policy_source=source,
-        timestamp_utc=datetime.now(timezone.utc).isoformat(),
+        timestamp_utc=datetime.now(UTC).isoformat(),
         statements_analyzed=len(statements),
         findings=all_findings,
         critical_count=critical,
@@ -505,7 +502,7 @@ _RESET = "\033[0m"
 
 def print_text_report(result: IAMAnalysisResult) -> None:
     color = _COLORS.get(result.overall_risk, "")
-    print(f"\nUSAP IAM Policy Analyzer")
+    print("\nUSAP IAM Policy Analyzer")
     print(f"Source   : {result.policy_source}")
     print(f"Analyzed : {result.statements_analyzed} statements  |  {result.timestamp_utc}")
     print(f"Risk     : {color}{result.overall_risk.upper()}{_RESET}  "
@@ -597,7 +594,7 @@ def main() -> int:
     parser.add_argument("--directory", "-d", action="store_true", help="Treat path as directory of policy files")
     args = parser.parse_args()
 
-    policies_to_analyze: List[Tuple[str, dict]] = []
+    policies_to_analyze: list[tuple[str, dict]] = []
 
     try:
         if args.policy == "-":

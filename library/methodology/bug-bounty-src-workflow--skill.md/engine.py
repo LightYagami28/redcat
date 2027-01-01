@@ -146,7 +146,7 @@ def _import_brain():
     """Import Brain and LLMClient from brain.py."""
     sys.path.insert(0, str(HERE))
     try:
-        from brain import Brain, LLMClient  # noqa: PLC0415
+        from brain import Brain, LLMClient
         return Brain, LLMClient
     except ImportError as e:
         err(f"Could not import brain.py: {e}")
@@ -313,7 +313,7 @@ def cmd_providers(args):
         print(f"  {BOLD}{prov:<12}{NC} {tier[prov]:<16} {status:<30} {DIM}{note}{NC}{marker}")
 
     print(f"\n  Config: {CONFIG}")
-    print(f"  Change: ./engine.py setup\n")
+    print("  Change: ./engine.py setup\n")
 
 
 def cmd_models(args):
@@ -477,7 +477,7 @@ def cmd_chain(args):
         err("No AI provider available. Run: ./engine.py setup")
         sys.exit(1)
     sys.path.insert(0, str(HERE))
-    from brain import BRAIN_SYSTEM  # noqa: PLC0415
+    from brain import BRAIN_SYSTEM
     result = client.chat(None, system or BRAIN_SYSTEM,
                          f"Build an exploit chain starting from this bug:\n\n{finding}")
     if result:
@@ -493,7 +493,7 @@ def cmd_chat(args):
         sys.exit(1)
 
     sys.path.insert(0, str(HERE))
-    from brain import BRAIN_SYSTEM  # noqa: PLC0415
+    from brain import BRAIN_SYSTEM
 
     ok(f"Connected: {client.description}")
     print(f"{DIM}Type 'exit' or Ctrl+C to quit{NC}\n")

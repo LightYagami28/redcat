@@ -1,7 +1,6 @@
 import json
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
 
 RUN_DIR = Path(__file__).resolve().parents[1]
 REPORT_JSON = RUN_DIR / "report.json"

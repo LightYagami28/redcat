@@ -11,7 +11,6 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass
-from typing import List, Optional
 
 
 @dataclass
@@ -19,7 +18,7 @@ class Vulnerability:
     severity: str  # 'critical', 'high', 'medium', 'low'
     category: str
     description: str
-    line_number: Optional[int]
+    line_number: int | None
     code_snippet: str
     recommendation: str
 
@@ -89,9 +88,9 @@ class PostMessageAnalyzer:
     def __init__(self, code: str):
         self.code = code
         self.lines = code.split('\n')
-        self.vulnerabilities: List[Vulnerability] = []
+        self.vulnerabilities: list[Vulnerability] = []
     
-    def analyze(self) -> List[Vulnerability]:
+    def analyze(self) -> list[Vulnerability]:
         """Run all vulnerability checks."""
         for name, config in self.VULNERABILITY_PATTERNS.items():
             self._check_pattern(name, config)

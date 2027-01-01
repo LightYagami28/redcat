@@ -4,9 +4,11 @@ angr template for file-based input.
 Usage: python angr-file-input.py <path-to-binary> <start-addr> <filename> <file-size-bytes>
 """
 
+import sys
+
 import angr
 import claripy
-import sys
+
 
 def main(argv):
     if len(argv) < 5:

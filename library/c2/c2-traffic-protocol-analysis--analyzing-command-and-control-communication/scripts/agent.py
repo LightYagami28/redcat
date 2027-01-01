@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """C2 communication analysis agent for beacon detection and protocol decoding."""
 
-import statistics
 import base64
 import os
+import statistics
 import sys
 from collections import defaultdict
 
 try:
-    from scapy.all import rdpcap, IP, TCP, DNS, DNSQR
+    from scapy.all import DNS, DNSQR, IP, TCP, rdpcap
     HAS_SCAPY = True
 except ImportError:
     HAS_SCAPY = False

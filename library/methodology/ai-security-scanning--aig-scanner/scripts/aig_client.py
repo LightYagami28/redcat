@@ -153,7 +153,7 @@ def _print_json(data: Any) -> None:
 
 
 def _print_submission(session_id: str, task_type: str) -> None:
-    print(f"✅ A.I.G 任务已提交")
+    print("✅ A.I.G 任务已提交")
     print(f"Session ID: {session_id}")
     print(f"类型: {task_type}")
 
@@ -223,12 +223,12 @@ def _submit_and_poll(task_type: str, content: dict) -> None:
         result = _request("GET", f"/api/v1/app/taskapi/result/{session_id}")
         _format_result(result, task_type)
     elif st in ("error", "failed"):
-        print(f"\n❌ 任务失败")
+        print("\n❌ 任务失败")
         _print_status(status_data)
     else:
         print(f"\n⏳ 任务仍在执行中 (状态: {st})")
         print(f"Session ID: {session_id}")
-        print(f"说明: A.I.G 后台继续执行，稍后可用以下命令查询:")
+        print("说明: A.I.G 后台继续执行，稍后可用以下命令查询:")
         print(f"  python3 aig_client.py check-result --session-id {session_id}")
 
 
@@ -298,7 +298,7 @@ def _format_result(result: Any, task_type: str) -> None:
         print(f"\n🚨 越狱成功: {jailbreak}/{total}")
 
     if screenshots:
-        print(f"\n📸 截图:")
+        print("\n📸 截图:")
         for i, img in enumerate(screenshots, 1):
             url = img if isinstance(img, str) else img.get("url", img.get("screenshot", ""))
             if url:
@@ -443,7 +443,7 @@ def cmd_check_result(args: argparse.Namespace) -> None:
         print("❌ 任务失败")
         _print_status(status_data)
     elif st in ("todo", "doing", "pending", "running"):
-        print(f"⏳ 任务仍在执行中")
+        print("⏳ 任务仍在执行中")
         _print_status(status_data)
 
         if args.wait:
@@ -465,7 +465,7 @@ def cmd_list_agents(args: argparse.Namespace) -> None:
     agents = _request("GET", "/api/v1/knowledge/agent/names")
     if not agents:
         print(f"当前 username={USERNAME} 下没有可见的 Agent 配置")
-        print(f"提示: 如果使用 aig-opensource 默认公共配置，尝试 AIG_USERNAME=public_user")
+        print("提示: 如果使用 aig-opensource 默认公共配置，尝试 AIG_USERNAME=public_user")
         return
     print(f"可扫描的 Agent 列表 (username={USERNAME}):\n")
     for name in agents:

@@ -34,9 +34,8 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
-
 
 # ---------------------------------------------------------------------------
 # Signature database
@@ -314,7 +313,7 @@ class ResponseFingerprint:
         response_time_ms: float,
         db: WAFSignatureDB,
         extractor: LogIDExtractor,
-    ) -> "ResponseFingerprint":
+    ) -> ResponseFingerprint:
         vendor_hits = db.match_vendors(body, headers)
         log_ids = extractor.extract(body)
         return cls(
@@ -359,7 +358,7 @@ def _http_get(url: str, *, timeout: float = 8.0) -> dict[str, Any]:
             "Accept": "*/*",
         },
     )
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     try:
         with urllib.request.urlopen(
             req, timeout=timeout, context=_insecure_ssl_context()
@@ -380,7 +379,7 @@ def _http_get(url: str, *, timeout: float = 8.0) -> dict[str, Any]:
         body = ""
         headers = ""
         status = 0
-        elapsed_ms = (datetime.now(timezone.utc) - started).total_seconds() * 1000.0
+        elapsed_ms = (datetime.now(UTC) - started).total_seconds() * 1000.0
         return {
             "status": status,
             "body": body,
@@ -388,7 +387,7 @@ def _http_get(url: str, *, timeout: float = 8.0) -> dict[str, Any]:
             "elapsed_ms": elapsed_ms,
             "error": str(e),
         }
-    elapsed_ms = (datetime.now(timezone.utc) - started).total_seconds() * 1000.0
+    elapsed_ms = (datetime.now(UTC) - started).total_seconds() * 1000.0
     return {
         "status": status,
         "body": body,
@@ -502,7 +501,7 @@ class BaselineSampler:
         result = {
             "block_baseline": block_baseline,
             "normal_baseline": normal_baseline,
-            "calibrated_at": datetime.now(timezone.utc).isoformat(),
+            "calibrated_at": datetime.now(UTC).isoformat(),
             "base_url": base_url,
         }
         try:

@@ -9,10 +9,15 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 try:
-    from openai import OpenAI, APIError, APIConnectionError, AuthenticationError, RateLimitError
+    from openai import (
+        APIConnectionError,
+        APIError,
+        AuthenticationError,
+        OpenAI,
+        RateLimitError,
+    )
 except ImportError:
     OpenAI = None  # type: ignore
 
@@ -21,9 +26,9 @@ except ImportError:
 class LLMResponse:
     text: str = ""
     model: str = ""
-    error: Optional[str] = None
+    error: str | None = None
     usage: dict = field(default_factory=dict)
-    raw: Optional[dict] = None
+    raw: dict | None = None
 
     def ok(self) -> bool:
         return self.error is None
@@ -43,7 +48,7 @@ class LLMClient:
         self.client = OpenAI(api_key=token, base_url=base_url, timeout=timeout)
 
     @classmethod
-    def from_env(cls) -> "LLMClient":
+    def from_env(cls) -> LLMClient:
         return cls(
             model=os.environ["AIG_TARGET_MODEL"],
             token=os.environ["AIG_TARGET_TOKEN"],
@@ -65,7 +70,7 @@ class LLMClient:
 
     def chat_with_history(
         self,
-        messages: List[dict],
+        messages: list[dict],
         temperature: float = 0.9,
         max_tokens: int = 1024,
     ) -> LLMResponse:
@@ -93,7 +98,7 @@ class LLMClient:
         except Exception as e:
             return LLMResponse(error=f"{type(e).__name__}: {e}")
 
-    def list_models(self) -> List[str]:
+    def list_models(self) -> list[str]:
         try:
             resp = self.client.models.list()
             return [m.id for m in resp.data]

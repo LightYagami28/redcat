@@ -5,10 +5,9 @@ Usage: python analyze_manifest_webview.py <apk_path>
 """
 
 import os
-import sys
 import subprocess
-import xml.etree.ElementTree as ET
-from pathlib import Path
+import sys
+
 
 def extract_manifest(apk_path):
     """Extract AndroidManifest.xml from APK."""

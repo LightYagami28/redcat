@@ -4,10 +4,11 @@ Query macOS user databases for forensic analysis
 Usage: python3 query_user_databases.py [--messages|--notes|--notifications] [--user <username>]
 """
 
+import os
 import sqlite3
 import sys
-import os
 from pathlib import Path
+
 
 def get_user_home(username=None):
     """Get user home directory"""

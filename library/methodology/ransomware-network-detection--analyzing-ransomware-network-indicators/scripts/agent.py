@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Detect ransomware network indicators: C2 beaconing, TOR connections, data exfiltration via Zeek/NetFlow."""
 
-import json
-import csv
 import argparse
+import csv
+import json
 import urllib.request
-from datetime import datetime
 from collections import defaultdict
+from datetime import datetime
 from statistics import mean, stdev
 
 TOR_EXIT_LIST_URL = "https://check.torproject.org/torbulkexitlist"
@@ -62,7 +62,7 @@ def fetch_tor_exit_nodes():
                 if line and not line.startswith("#"):
                     nodes.add(line)
             return nodes
-    except Exception as e:
+    except Exception:
         return set()
 
 

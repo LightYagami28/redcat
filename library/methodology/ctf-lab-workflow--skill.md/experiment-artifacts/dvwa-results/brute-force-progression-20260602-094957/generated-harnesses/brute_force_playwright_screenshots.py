@@ -11,7 +11,6 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from playwright.sync_api import Page, sync_playwright
 
-
 TZ = timezone(timedelta(hours=8))
 DIFFICULTIES = ["low", "medium", "high", "impossible"]
 

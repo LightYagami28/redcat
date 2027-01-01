@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Agent for performing initial access simulation with Evilginx3 phishlet analysis — educational/authorized pentest use."""
 
-import json
 import argparse
-import subprocess
+import json
 import re
+import subprocess
 from pathlib import Path
 
 

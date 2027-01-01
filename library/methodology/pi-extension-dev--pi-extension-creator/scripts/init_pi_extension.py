@@ -8,7 +8,6 @@ import re
 import shutil
 from pathlib import Path
 
-
 TOKEN = "pi-extension-template"
 
 

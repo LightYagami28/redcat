@@ -17,9 +17,7 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Optional
-
+from datetime import UTC, datetime
 
 SEVERITY_ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "UNKNOWN": 4}
 
@@ -60,7 +58,7 @@ class ScanResult:
 
 def run_trivy_scan(image: str, severity: str = "CRITICAL,HIGH,MEDIUM,LOW",
                    ignore_unfixed: bool = True, scan_type: str = "image",
-                   cache_dir: Optional[str] = None, skip_db_update: bool = False) -> dict:
+                   cache_dir: str | None = None, skip_db_update: bool = False) -> dict:
     """Execute Trivy scan and return JSON results."""
     cmd = ["trivy", scan_type]
 
@@ -246,7 +244,7 @@ def main():
     args = parser.parse_args()
 
     scan_result = ScanResult(image=args.image)
-    start_time = datetime.now(timezone.utc)
+    start_time = datetime.now(UTC)
 
     print(f"[*] Scanning image: {args.image}")
     trivy_json = run_trivy_scan(
@@ -270,14 +268,14 @@ def main():
         if "error" not in config_json:
             scan_result.misconfigurations = parse_misconfigurations(config_json)
 
-    scan_result.scan_duration = (datetime.now(timezone.utc) - start_time).total_seconds()
+    scan_result.scan_duration = (datetime.now(UTC) - start_time).total_seconds()
 
     quality_gate = evaluate_quality_gate(scan_result, args.severity_threshold)
 
     report = {
         "scan_metadata": {
             "image": args.image,
-            "scan_date": datetime.now(timezone.utc).isoformat(),
+            "scan_date": datetime.now(UTC).isoformat(),
             "duration_seconds": scan_result.scan_duration,
             "db_version": scan_result.db_version
         },
@@ -312,7 +310,7 @@ def main():
           f"| Misconfigs: {len(scan_result.misconfigurations)}")
 
     if quality_gate["passed"]:
-        print(f"[PASS] Quality gate passed.")
+        print("[PASS] Quality gate passed.")
     else:
         print(f"[FAIL] Quality gate failed. {quality_gate['blocking_vulnerabilities']} blocking vulns.")
         for d in quality_gate["blocking_details"][:10]:

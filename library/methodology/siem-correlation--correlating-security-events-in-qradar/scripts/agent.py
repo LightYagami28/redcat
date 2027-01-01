@@ -2,10 +2,10 @@
 """IBM QRadar SIEM correlation and offense management agent."""
 
 import json
-import sys
-import urllib.request
-import urllib.parse
 import ssl
+import sys
+import urllib.parse
+import urllib.request
 from datetime import datetime
 
 

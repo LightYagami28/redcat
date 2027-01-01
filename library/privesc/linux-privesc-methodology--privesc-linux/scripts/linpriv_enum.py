@@ -16,14 +16,14 @@ SECTIONS: sysinfo sudo suid sgid caps cron systemd path passwd writable creds ke
 OPSEC: --quick avoids whole-filesystem walks (no find-storm). Prefer it on EDR-monitored hosts.
        Stage this script in /dev/shm with a dotted name; shred -u when done.
 """
+import argparse
+import json
 import os
 import re
-import sys
-import stat
-import json
 import shutil
-import argparse
+import stat
 import subprocess
+import sys
 from datetime import datetime
 
 # GTFOBins-able binaries (basename) - SUID/sudo escape candidates worth flagging.
@@ -316,7 +316,7 @@ def s_creds():
     for h in [os.path.expanduser("~/.bash_history"), os.path.expanduser("~/.zsh_history")]:
         d = readf(h)
         for ln in d.splitlines():
-            if re.search(r"(pass|secret|token|key|mysql -p|psql|ssh .*@|curl .*://[^ ]*:[^ ]*@)", ln, re.I):
+            if re.search(r"(pass|secret|token|key|mysql -p|psql|ssh .*@|curl .*://[^ ]*:[^ ]*@)", ln, re.IGNORECASE):
                 hist.append(ln.strip())
     if hist:
         add("creds", "med", "Possible creds in shell history", hist[:15])
@@ -429,9 +429,7 @@ def main():
     if args.section:
         wanted = [s.strip() for s in args.section.split(",")]
         for w in wanted:
-            if w == "suid":
-                s_suid(full)
-            elif w == "sgid":
+            if w == "suid" or w == "sgid":
                 s_suid(full)
             elif w == "writable":
                 s_writable(full)

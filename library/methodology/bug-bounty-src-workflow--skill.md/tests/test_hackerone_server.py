@@ -1,20 +1,22 @@
 """Tests for mcp/hackerone-mcp/server.py — HackerOne MCP server tools."""
 
 import json
-import pytest
-from unittest.mock import patch, MagicMock
-from urllib.error import HTTPError, URLError
+import os
+import sys
 from io import BytesIO
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError, URLError
 
-import sys, os
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "mcp", "hackerone-mcp"))
 
 from server import (
-    search_disclosed_reports,
-    get_program_stats,
-    get_program_policy,
     HackerOneAPIError,
     _graphql_request,
+    get_program_policy,
+    get_program_stats,
+    search_disclosed_reports,
 )
 
 

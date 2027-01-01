@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import base64
 import os
-from typing import Optional
 
 
 def mask(secret: str, show_start: int = 3, show_end: int = 2) -> str:
@@ -33,10 +32,10 @@ def mask(secret: str, show_start: int = 3, show_end: int = 2) -> str:
 
 
 class Cred:
-    __slots__ = ("_token", "scheme", "header_name", "username", "cookie_name")
+    __slots__ = ("_token", "cookie_name", "header_name", "scheme", "username")
 
-    def __init__(self, token: str, scheme: str = "bearer", *, header_name: Optional[str] = None,
-                 username: Optional[str] = None, cookie_name: str = "session"):
+    def __init__(self, token: str, scheme: str = "bearer", *, header_name: str | None = None,
+                 username: str | None = None, cookie_name: str = "session"):
         if not token:
             raise ValueError("empty credential")
         scheme = scheme.lower()
@@ -49,7 +48,7 @@ class Cred:
         self.cookie_name = cookie_name
 
     @classmethod
-    def from_env(cls, var: str, scheme: str = "bearer", *, required: bool = True, **kw) -> Optional["Cred"]:
+    def from_env(cls, var: str, scheme: str = "bearer", *, required: bool = True, **kw) -> Cred | None:
         val = os.environ.get(var)
         if not val:
             if required:
@@ -65,7 +64,7 @@ class Cred:
         if self.scheme == "cookie":
             return {"Cookie": f"{self.cookie_name}={self._token}"}
         if self.scheme == "basic":
-            raw = f"{self.username or ''}:{self._token}".encode("utf-8")
+            raw = f"{self.username or ''}:{self._token}".encode()
             return {"Authorization": "Basic " + base64.b64encode(raw).decode("ascii")}
         raise ValueError(self.scheme)  # pragma: no cover
 

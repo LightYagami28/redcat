@@ -11,9 +11,7 @@ Usage:
 import argparse
 import json
 import subprocess
-import sys
 from datetime import datetime
-
 
 ENUMERATE_SCRIPT = """
 if (ObjC.available) {

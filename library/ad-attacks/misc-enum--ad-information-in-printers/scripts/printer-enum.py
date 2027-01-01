@@ -4,9 +4,9 @@ Printer Enumeration Tool for AD Credential Harvesting
 Scans printers for open ports and potential attack vectors
 """
 
+import argparse
 import socket
 import sys
-import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Common printer ports and their significance
@@ -37,7 +37,7 @@ def check_port(ip, port, timeout=2):
         result = sock.connect_ex((ip, port))
         sock.close()
         return port, result == 0
-    except socket.error:
+    except OSError:
         return port, False
 
 def check_udp_port(ip, port, timeout=2):
@@ -51,10 +51,10 @@ def check_udp_port(ip, port, timeout=2):
             data, addr = sock.recvfrom(1024)
             sock.close()
             return port, True
-        except socket.timeout:
+        except TimeoutError:
             sock.close()
             return port, False
-    except socket.error:
+    except OSError:
         return port, False
 
 def scan_printer(ip, timeout=2):
@@ -64,7 +64,7 @@ def scan_printer(ip, timeout=2):
     # TCP ports
     with ThreadPoolExecutor(max_workers=10) as executor:
         futures = {executor.submit(check_port, ip, port, timeout): port 
-                   for port in PRINTER_PORTS.keys() if port not in [161, 162]}
+                   for port in PRINTER_PORTS if port not in [161, 162]}
         
         for future in as_completed(futures):
             port, is_open = future.result()

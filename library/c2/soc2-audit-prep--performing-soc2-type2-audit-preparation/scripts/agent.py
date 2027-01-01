@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Agent for SOC 2 Type II audit preparation, evidence collection, and compliance monitoring."""
 
+import argparse
+import json
 import os
 import sys
-import json
-import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import requests
 
@@ -115,7 +115,7 @@ TRUST_SERVICES_CRITERIA = {
 def perform_gap_assessment(controls_status):
     """Perform a gap assessment against all Trust Services Criteria CC1-CC9."""
     results = {
-        "assessment_date": datetime.now(timezone.utc).isoformat(),
+        "assessment_date": datetime.now(UTC).isoformat(),
         "summary": {
             "total_controls": 0, "implemented": 0, "partial": 0,
             "not_implemented": 0, "not_assessed": 0,
@@ -178,7 +178,7 @@ def collect_aws_iam_evidence():
 
     iam = boto3.client("iam")
     evidence = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collected_at": datetime.now(UTC).isoformat(),
         "criteria": "CC6",
         "type": "aws_iam",
     }
@@ -240,7 +240,7 @@ def collect_aws_cloudtrail_evidence():
 
     ct = boto3.client("cloudtrail")
     evidence = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collected_at": datetime.now(UTC).isoformat(),
         "criteria": "CC7",
         "type": "aws_cloudtrail",
     }
@@ -275,7 +275,7 @@ def collect_aws_s3_public_access_evidence():
 
     s3 = boto3.client("s3")
     evidence = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collected_at": datetime.now(UTC).isoformat(),
         "criteria": "CC6",
         "type": "aws_s3_public_access",
     }
@@ -336,14 +336,14 @@ def collect_aws_s3_public_access_evidence():
 def collect_github_change_management_evidence(org, repo, token, since=None):
     """Collect GitHub PR evidence for CC8 (Change Management)."""
     if since is None:
-        since = (datetime.now(timezone.utc) - timedelta(days=90)).isoformat()
+        since = (datetime.now(UTC) - timedelta(days=90)).isoformat()
 
     headers = {
         "Authorization": "token " + token,
         "Accept": "application/vnd.github.v3+json",
     }
     evidence = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collected_at": datetime.now(UTC).isoformat(),
         "criteria": "CC8",
         "type": "github_change_management",
         "repository": org + "/" + repo,
@@ -417,7 +417,7 @@ def collect_branch_protection_evidence(org, repo, token):
         "Accept": "application/vnd.github.v3+json",
     }
     evidence = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collected_at": datetime.now(UTC).isoformat(),
         "criteria": "CC8",
         "type": "github_branch_protection",
     }
@@ -454,7 +454,7 @@ def collect_branch_protection_evidence(org, repo, token):
 def run_continuous_compliance_checks(aws_enabled=True):
     """Run a suite of continuous compliance checks and return findings."""
     findings = {
-        "check_time": datetime.now(timezone.utc).isoformat(),
+        "check_time": datetime.now(UTC).isoformat(),
         "checks": [], "passing": 0, "failing": 0, "errors": 0,
     }
     checks = []
@@ -554,7 +554,7 @@ def run_continuous_compliance_checks(aws_enabled=True):
 def generate_remediation_plan(gap_assessment):
     """Generate a prioritized remediation plan from gap assessment results."""
     plan = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "total_gaps": len(gap_assessment.get("gaps", [])),
         "remediation_items": [],
     }
@@ -599,7 +599,7 @@ def generate_evidence_manifest(audit_start, audit_end):
     """Generate a manifest of required evidence packages organized by criteria."""
     manifest = {
         "audit_period": {"start": audit_start, "end": audit_end},
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "evidence_packages": {},
     }
 
@@ -673,7 +673,7 @@ def generate_readiness_report(gap_assessment=None, compliance_checks=None):
     """Generate a comprehensive audit readiness report."""
     report = {
         "report_type": "SOC 2 Type II Audit Readiness",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "overall_readiness": "unknown",
         "sections": {},
     }
@@ -742,7 +742,7 @@ def main():
     parser.add_argument("--aws", action="store_true")
     args = parser.parse_args()
 
-    report = {"generated_at": datetime.now(timezone.utc).isoformat(), "action": args.action}
+    report = {"generated_at": datetime.now(UTC).isoformat(), "action": args.action}
 
     if args.action == "list-criteria":
         print("[*] AICPA Trust Services Criteria - Common Criteria (CC1-CC9):\n")

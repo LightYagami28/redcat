@@ -6,19 +6,19 @@ contract and will validate the implementation when it's built.
 """
 
 import json
-import pytest
-from unittest.mock import patch, MagicMock
-from urllib.error import HTTPError, URLError
 from io import BytesIO
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError, URLError
 
+import pytest
 
 # The HackerOne MCP module path — tests will import once it exists.
 # For now, we test the contract via helper functions that mirror server.py's planned API.
 
 def _mock_hackerone_request(url, data=None, timeout=10):
     """Simulate an HTTP request to HackerOne's public API."""
-    import urllib.request
     import ssl
+    import urllib.request
 
     ctx = ssl.create_default_context()
     req = urllib.request.Request(

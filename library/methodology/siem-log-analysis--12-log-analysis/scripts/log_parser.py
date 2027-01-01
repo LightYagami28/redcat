@@ -7,14 +7,12 @@ Repository: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
 """
 
 import argparse
-import csv
 import json
 import logging
 import os
 import re
-import sys
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 logging.basicConfig(
     level=logging.INFO,
@@ -92,7 +90,7 @@ class LogParser:
                 return fmt
         return "raw"
 
-    def parse_file(self, filepath: str) -> List[Dict[str, Any]]:
+    def parse_file(self, filepath: str) -> list[dict[str, Any]]:
         """Parse a log file into structured events."""
         logger.info("[Parse] Processing: %s", filepath)
         events = []
@@ -124,7 +122,7 @@ class LogParser:
         logger.info("[Parse] Extracted %d events", len(events))
         return events
 
-    def _parse_json_logs(self, f) -> List[Dict]:
+    def _parse_json_logs(self, f) -> list[dict]:
         """Parse JSON-formatted logs (one JSON per line)."""
         events = []
         for line_num, line in enumerate(f, 1):
@@ -139,7 +137,7 @@ class LogParser:
                 pass
         return events
 
-    def _parse_pattern_logs(self, f, pattern, filepath: str) -> List[Dict]:
+    def _parse_pattern_logs(self, f, pattern, filepath: str) -> list[dict]:
         """Parse logs matching a regex pattern."""
         events = []
         for line_num, line in enumerate(f, 1):
@@ -154,7 +152,7 @@ class LogParser:
                 events.append(event)
         return events
 
-    def _parse_raw_logs(self, f, filepath: str) -> List[Dict]:
+    def _parse_raw_logs(self, f, filepath: str) -> list[dict]:
         """Parse unstructured logs."""
         events = []
         for line_num, line in enumerate(f, 1):
@@ -168,7 +166,7 @@ class LogParser:
             })
         return events
 
-    def _enrich_auth_log_event(self, event: Dict[str, Any]) -> None:
+    def _enrich_auth_log_event(self, event: dict[str, Any]) -> None:
         """Pull user/src_ip/status out of an auth_log message in place, for
         downstream tools (e.g. anomaly_detector.py) that key off those
         field names rather than re-parsing raw message text themselves."""
@@ -189,7 +187,7 @@ class LogParser:
                 return category
         return "other"
 
-    def summarize(self, events: List[Dict]) -> Dict[str, Any]:
+    def summarize(self, events: list[dict]) -> dict[str, Any]:
         """Generate summary statistics from parsed events."""
         categories = {}
         for event in events:

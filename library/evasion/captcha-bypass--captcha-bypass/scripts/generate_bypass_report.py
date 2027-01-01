@@ -8,20 +8,18 @@ Usage:
 """
 
 import argparse
-import json
 from datetime import datetime
-from typing import Dict, List, Optional
 
 
 def generate_report(
     target_url: str,
     captcha_type: str,
     bypassable: str,
-    methods_tested: List[str],
-    successful_methods: List[str],
+    methods_tested: list[str],
+    successful_methods: list[str],
     risk_level: str = "Medium",
     notes: str = "",
-    output_file: Optional[str] = None
+    output_file: str | None = None
 ) -> str:
     """Generate a markdown report for captcha bypass assessment."""
     

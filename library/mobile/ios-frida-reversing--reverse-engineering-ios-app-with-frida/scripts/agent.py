@@ -6,8 +6,8 @@ methods, bypass SSL pinning, dump keychain entries, and trace
 API calls for security assessment.
 """
 
-import subprocess
 import json
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path

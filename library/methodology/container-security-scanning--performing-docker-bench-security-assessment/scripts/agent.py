@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Agent for performing Docker CIS Benchmark security assessment."""
 
-import json
 import argparse
+import json
 import subprocess
 from datetime import datetime
 

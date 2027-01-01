@@ -9,12 +9,9 @@ Usage:
     python process.py --gophish-url https://localhost:3333 --api-key <key> --output ./results
 """
 
-import json
-import csv
 import argparse
 import datetime
 from pathlib import Path
-from typing import Optional
 
 try:
     import requests
@@ -119,7 +116,7 @@ def analyze_by_department(results: list[dict]) -> dict[str, dict]:
 def generate_report(stats: dict, dept_analysis: dict, output_dir: Path) -> str:
     """Generate campaign analysis report."""
     report_file = output_dir / "se_campaign_report.md"
-    timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    timestamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC")
 
     with open(report_file, "w", encoding='utf-8') as f:
         f.write("# Social Engineering Campaign Analysis Report\n\n")
@@ -139,8 +136,7 @@ def generate_report(stats: dict, dept_analysis: dict, output_dir: Path) -> str:
         f.write("## Department Breakdown\n\n")
         f.write("| Department | Total | Clicked | Submitted | Reported |\n")
         f.write("|-----------|-------|---------|-----------|----------|\n")
-        for dept, data in sorted(dept_analysis.items()):
-            f.write(f"| {dept} | {data['total']} | {data['clicked']} | {data['submitted']} | {data['reported']} |\n")
+        f.writelines(f"| {dept} | {data['total']} | {data['clicked']} | {data['submitted']} | {data['reported']} |\n" for dept, data in sorted(dept_analysis.items()))
         f.write("\n")
 
         f.write("## Risk Assessment\n\n")

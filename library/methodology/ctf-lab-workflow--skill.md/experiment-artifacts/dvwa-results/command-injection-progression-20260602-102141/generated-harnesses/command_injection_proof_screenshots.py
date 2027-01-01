@@ -6,7 +6,6 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-
 TZ = timezone(timedelta(hours=8))
 PROOFS = [
     ("low", "127.0.0.1 & whoami"),

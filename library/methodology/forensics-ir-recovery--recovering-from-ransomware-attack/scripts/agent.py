@@ -11,7 +11,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-
 RECOVERY_PRIORITY = [
     ("Domain Controllers", "critical", "Rebuild from clean media first"),
     ("DNS/DHCP Servers", "critical", "Required for network functionality"),

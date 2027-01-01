@@ -10,10 +10,9 @@ import argparse
 import json
 import logging
 import os
-import sys
 import time
 from collections import Counter, defaultdict
-from typing import Any, Dict, List
+from typing import Any
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,7 +22,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 try:
-    from scapy.all import rdpcap, IP, TCP, UDP, DNS, DNSQR, Raw
+    from scapy.all import DNS, DNSQR, IP, TCP, UDP, Raw, rdpcap
     from scapy.layers.http import HTTPRequest, HTTPResponse
     HAS_SCAPY = True
 except ImportError:
@@ -37,7 +36,7 @@ class PCAPAnalyzer:
     def __init__(self, filepath: str):
         self.filepath = filepath
         self.packets = None
-        self.results: Dict[str, Any] = {}
+        self.results: dict[str, Any] = {}
 
     def load(self) -> bool:
         """Load PCAP file."""
@@ -54,7 +53,7 @@ class PCAPAnalyzer:
             logger.error("[PCAP] Load error: %s", str(e))
             return False
 
-    def protocol_stats(self) -> Dict[str, int]:
+    def protocol_stats(self) -> dict[str, int]:
         """Calculate protocol distribution statistics."""
         protocols = Counter()
         for pkt in self.packets:
@@ -70,7 +69,7 @@ class PCAPAnalyzer:
                 protocols["IP"] += 1
         return dict(protocols)
 
-    def top_talkers(self, n: int = 10) -> Dict[str, List]:
+    def top_talkers(self, n: int = 10) -> dict[str, list]:
         """Identify top source and destination IPs by volume."""
         src_counter = Counter()
         dst_counter = Counter()
@@ -90,7 +89,7 @@ class PCAPAnalyzer:
             "top_conversations": [{"flow": flow, "packets": count} for flow, count in conversations.most_common(n)],
         }
 
-    def extract_dns(self) -> Dict[str, Any]:
+    def extract_dns(self) -> dict[str, Any]:
         """Extract DNS queries and responses."""
         queries = Counter()
         query_types = Counter()
@@ -121,7 +120,7 @@ class PCAPAnalyzer:
             "suspicious": suspicious,
         }
 
-    def detect_beaconing(self, threshold_count: int = 10) -> List[Dict]:
+    def detect_beaconing(self, threshold_count: int = 10) -> list[dict]:
         """Detect beaconing patterns (regular interval callbacks)."""
         ip_timestamps = defaultdict(list)
 
@@ -160,7 +159,7 @@ class PCAPAnalyzer:
 
         return sorted(beacons, key=lambda x: x["jitter_ratio"])
 
-    def detect_port_scanning(self) -> List[Dict]:
+    def detect_port_scanning(self) -> list[dict]:
         """Detect port scanning activity."""
         src_dst_ports = defaultdict(set)
 
@@ -184,7 +183,7 @@ class PCAPAnalyzer:
 
         return sorted(scanners, key=lambda x: x["unique_ports_scanned"], reverse=True)
 
-    def run(self, include_dns: bool = True, top_n: int = 10) -> Dict[str, Any]:
+    def run(self, include_dns: bool = True, top_n: int = 10) -> dict[str, Any]:
         """Execute full PCAP analysis."""
         if not self.load():
             return {"error": "Failed to load PCAP"}

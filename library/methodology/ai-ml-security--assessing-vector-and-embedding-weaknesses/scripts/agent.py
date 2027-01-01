@@ -76,7 +76,7 @@ def cmd_membership(args):
 
 
 def cmd_isolation(args):
-    from qdrant_client.models import Filter, FieldCondition, MatchValue
+    from qdrant_client.models import FieldCondition, Filter, MatchValue
     model = get_embedder(args.model)
     client = get_qdrant(args.url)
     vec = model.encode([args.query])[0].tolist()

@@ -6,12 +6,12 @@ Author: orizon.one
 """
 
 import argparse
+import concurrent.futures
 import json
 import ssl
 import time
-import urllib.request
 import urllib.parse
-import concurrent.futures
+import urllib.request
 from datetime import datetime
 
 

@@ -12,7 +12,7 @@ while non-matching requests must be diverted (302) to a decoy.
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 NGINX_TEMPLATE = """server {{
     listen 443 ssl;
@@ -73,7 +73,7 @@ def validate_redirector(args):
         sys.exit("[!] pip install requests for --validate")
 
     base = f"https://{args.domain}"
-    report = {"checked": datetime.now(timezone.utc).isoformat(), "results": []}
+    report = {"checked": datetime.now(UTC).isoformat(), "results": []}
 
     # 1. Non-matching request should be diverted (302/redirect to decoy)
     r1 = requests.get(base + "/", allow_redirects=False, verify=False, timeout=15)

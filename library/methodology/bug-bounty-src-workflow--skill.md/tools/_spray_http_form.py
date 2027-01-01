@@ -32,6 +32,7 @@ Env contract (all set by spray_orchestrator.sh):
   AUDIT_LOG               JSONL output path
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import os
@@ -43,7 +44,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # Permissive SSL — many BB targets use self-signed staging certs
 SSL_CTX = ssl.create_default_context()
@@ -75,7 +76,7 @@ def sha256_prefix(s: str) -> str:
 
 
 def audit(record: dict) -> None:
-    record["ts"] = datetime.now(timezone.utc).isoformat()
+    record["ts"] = datetime.now(UTC).isoformat()
     with open(AUDIT_LOG_PATH, "a") as f:
         f.write(json.dumps(record) + "\n")
 
@@ -210,9 +211,9 @@ def main() -> int:
 
     print(f"[+] HTTP form spray: {url}")
     print(f"[+] {len(users)} users × {len(passwords)} passwords = {len(users)*len(passwords)} attempts")
-    print(f"[+] Spray order: pass[i] × all_users per round")
+    print("[+] Spray order: pass[i] × all_users per round")
     print(f"[+] Audit log: {AUDIT_LOG_PATH}")
-    print("")
+    print()
 
     hits: list[tuple[str, str]] = []
 

@@ -7,9 +7,8 @@ Author: orizon.one
 
 import argparse
 import json
-import os
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -47,7 +46,7 @@ def find_report_files(project, search_dir="."):
     file_patterns = {
         "cloud_detection": [
             f"cloud_detection_{project.replace('.', '_')}.json",
-            f"cloud_detection_multi.json",
+            "cloud_detection_multi.json",
             "cloud_detection_*.json",
         ],
         "bucket_enumeration": [
@@ -387,7 +386,7 @@ def generate_remediation_plan(sections):
             ),
             "remediation": [
                 "Fix identified SSRF vulnerabilities",
-                f"Enable IMDSv2 (AWS) or equivalent metadata protection",
+                "Enable IMDSv2 (AWS) or equivalent metadata protection",
                 "Apply least-privilege IAM roles",
                 "Implement network-level metadata endpoint restrictions",
                 "Monitor for unusual metadata service access patterns",
@@ -536,7 +535,7 @@ def _write_text_report(report, path):
     w("  CLOUD SECURITY ASSESSMENT REPORT")
     w(f"  Project: {report['meta']['project']}")
     w(f"  Date: {report['meta']['timestamp']}")
-    w(f"  Tool: cloud-pivot-finder by orizon.one")
+    w("  Tool: cloud-pivot-finder by orizon.one")
     w("=" * 70)
 
     # Executive Summary
@@ -654,7 +653,7 @@ def _write_text_report(report, path):
             w(f"\n  {i}. [{action['severity'].upper()}] {action['title']}")
             w(f"     Category: {action['category']}")
             w(f"     {action['description'][:200]}")
-            w(f"     Remediation steps:")
+            w("     Remediation steps:")
             for step in action.get("remediation", []):
                 w(f"       - {step}")
     else:
@@ -682,13 +681,13 @@ def _print_summary(report):
     print(f"  Cloud providers   : {', '.join(es['cloud_providers_detected']) or 'None'}")
 
     if es["key_findings"]:
-        print(f"\n  Key Findings:")
+        print("\n  Key Findings:")
         for kf in es["key_findings"]:
             print(f"    - {kf}")
 
     remediation = report["remediation_plan"]
     if remediation:
-        print(f"\n  Top Remediation Actions:")
+        print("\n  Top Remediation Actions:")
         for action in remediation[:5]:
             print(f"    [{action['severity'].upper()}] {action['title']}")
 

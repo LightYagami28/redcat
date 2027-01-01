@@ -15,16 +15,14 @@ exit:   0=low/medium, 1=high, 2=critical
 from __future__ import annotations
 
 import json
-import re
 import sys
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Set, Tuple
-
+from datetime import UTC, datetime
+from typing import Any
 
 # ── Anomaly type detection patterns ──────────────────────────────────────────
 # Each entry: (anomaly_type, keywords, severity, mitre_technique)
 
-ANOMALY_PATTERNS: List[Tuple[str, List[str], str, str]] = [
+ANOMALY_PATTERNS: list[tuple[str, list[str], str, str]] = [
     (
         "privilege_escalation",
         ["passrole", "pass_role", "createpolicyversion", "create_policy_version",
@@ -127,7 +125,7 @@ ANOMALY_PATTERNS: List[Tuple[str, List[str], str, str]] = [
 ]
 
 # CloudTrail attack pattern signatures (5 patterns from SKILL.md)
-CLOUDTRAIL_PATTERNS: List[Tuple[str, List[str], str]] = [
+CLOUDTRAIL_PATTERNS: list[tuple[str, list[str], str]] = [
     (
         "enumeration_burst",
         ["getcalleridentity", "getaccountsummary", "listusers", "listroles",
@@ -157,7 +155,7 @@ CLOUDTRAIL_PATTERNS: List[Tuple[str, List[str], str]] = [
 ]
 
 # Blast radius keyword signals
-BLAST_RADIUS_SIGNALS: Dict[str, List[str]] = {
+BLAST_RADIUS_SIGNALS: dict[str, list[str]] = {
     "full_account": [
         "administrator", "administeraccess", "iam:*", "action: *", "resource: *",
         "root account", "root user", "all resources", "full access",
@@ -174,7 +172,7 @@ BLAST_RADIUS_SIGNALS: Dict[str, List[str]] = {
 }
 
 
-def extract_all_text(fact: Dict[str, Any]) -> str:
+def extract_all_text(fact: dict[str, Any]) -> str:
     """Flatten all string fields in the SecurityFact to a single searchable string."""
     parts = []
 
@@ -194,7 +192,7 @@ def extract_all_text(fact: Dict[str, Any]) -> str:
     return " ".join(parts).lower()
 
 
-def detect_anomaly_types(text: str) -> List[Dict[str, Any]]:
+def detect_anomaly_types(text: str) -> list[dict[str, Any]]:
     """Scan text for IAM anomaly type indicators."""
     detected = []
     for anomaly_type, keywords, severity, mitre in ANOMALY_PATTERNS:
@@ -209,7 +207,7 @@ def detect_anomaly_types(text: str) -> List[Dict[str, Any]]:
     return detected
 
 
-def detect_cloudtrail_patterns(text: str) -> List[Dict[str, Any]]:
+def detect_cloudtrail_patterns(text: str) -> list[dict[str, Any]]:
     """Check for known CloudTrail attack pattern signatures in the text."""
     matched = []
     for pattern_name, event_names, description in CLOUDTRAIL_PATTERNS:
@@ -233,10 +231,10 @@ def assess_blast_radius(text: str) -> str:
 
 
 def estimate_severity(
-    anomaly_types: List[Dict],
-    cloudtrail_patterns: List[Dict],
+    anomaly_types: list[dict],
+    cloudtrail_patterns: list[dict],
     blast_radius: str,
-) -> Tuple[str, str]:
+) -> tuple[str, str]:
     """Return (severity, primary_reason)."""
     # Defense evasion is always critical — attacker is destroying evidence
     if any(a["anomaly_type"] == "defense_evasion" for a in anomaly_types):
@@ -263,7 +261,7 @@ def estimate_severity(
 
 
 def score_confidence(
-    fact: Dict[str, Any],
+    fact: dict[str, Any],
     anomaly_count: int,
     cloudtrail_count: int,
 ) -> float:
@@ -283,11 +281,11 @@ def score_confidence(
 def main() -> int:
     try:
         raw = sys.stdin.read()
-        fact: Dict[str, Any] = json.loads(raw) if raw.strip() else {}
+        fact: dict[str, Any] = json.loads(raw) if raw.strip() else {}
     except json.JSONDecodeError:
         fact = {}
 
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
 
     # Extract all searchable text from the SecurityFact
     full_text = extract_all_text(fact)

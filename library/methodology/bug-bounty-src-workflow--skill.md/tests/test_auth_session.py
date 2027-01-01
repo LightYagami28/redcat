@@ -14,19 +14,17 @@ import argparse
 import os
 
 import pytest
-
 from tools.auth_session import (
-    AuthSession,
-    ENV_HEADER_IN,
-    ENV_COOKIE,
-    ENV_BEARER,
     ENV_API_KEY,
+    ENV_BEARER,
+    ENV_COOKIE,
+    ENV_HEADER_IN,
     ENV_HEADERS,
     ENV_SESSION_ID,
+    AuthSession,
     add_cli_args,
     session_from_args,
 )
-
 
 # ── Basic construction ────────────────────────────────────────────────────────
 

@@ -4,9 +4,9 @@ Analyze iOS Info.plist for URL scheme configurations
 Usage: python analyze_url_schemes.py <path-to-Info.plist>
 """
 
-import sys
-import plistlib
 import json
+import plistlib
+import sys
 from pathlib import Path
 
 

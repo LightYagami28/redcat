@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Threat Intelligence Feed Integration Agent - Ingests STIX/TAXII and open-source TI feeds."""
 
-import json
-import logging
-import os
 import argparse
 import hashlib
+import logging
+import os
 from datetime import datetime, timedelta
 
 import requests
+from stix2 import Bundle, Indicator, parse
 from taxii2client.v21 import Collection
-from stix2 import Indicator, Bundle, parse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)

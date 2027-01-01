@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Phishing Reporting Button Workflow Agent - Processes user-reported phishing emails via button integration."""
 
+import argparse
+import hashlib
 import json
 import logging
-import argparse
 import re
-import hashlib
 from datetime import datetime
 from email import policy
 from email.parser import BytesParser

@@ -23,7 +23,6 @@ import shutil
 import subprocess
 import sys
 
-
 REQUIRED_BLOCKS = ["Teamserver", "Operators", "Listeners", "Demon"]
 
 

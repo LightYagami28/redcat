@@ -9,7 +9,6 @@ import os
 import re
 import subprocess
 from datetime import datetime
-from typing import List, Optional
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -39,7 +38,7 @@ def verify_dump(dump_path: str) -> dict:
     return {"valid": True, "size_bytes": size, "sha256_1mb": sha256}
 
 
-def run_vol3(dump_path: str, plugin: str, extra_args: Optional[List[str]] = None) -> str:
+def run_vol3(dump_path: str, plugin: str, extra_args: list[str] | None = None) -> str:
     """Run a volatility3 plugin and return stdout."""
     cmd = ["vol", "-f", dump_path, plugin]
     if extra_args:
@@ -69,7 +68,7 @@ def get_os_info(dump_path: str) -> dict:
     return info
 
 
-def find_lsass_pid(dump_path: str) -> Optional[int]:
+def find_lsass_pid(dump_path: str) -> int | None:
     """Find LSASS process PID from process list."""
     output = run_vol3(dump_path, "windows.pslist")
     for line in output.splitlines():
@@ -81,7 +80,7 @@ def find_lsass_pid(dump_path: str) -> Optional[int]:
     return None
 
 
-def extract_hashdump(dump_path: str) -> List[dict]:
+def extract_hashdump(dump_path: str) -> list[dict]:
     """Extract SAM hashes using windows.hashdump."""
     output = run_vol3(dump_path, "windows.hashdump")
     results = []
@@ -96,7 +95,7 @@ def extract_hashdump(dump_path: str) -> List[dict]:
     return results
 
 
-def extract_lsadump(dump_path: str) -> List[dict]:
+def extract_lsadump(dump_path: str) -> list[dict]:
     """Extract LSA secrets using windows.lsadump."""
     output = run_vol3(dump_path, "windows.lsadump")
     results = []
@@ -108,7 +107,7 @@ def extract_lsadump(dump_path: str) -> List[dict]:
     return results
 
 
-def extract_cachedump(dump_path: str) -> List[dict]:
+def extract_cachedump(dump_path: str) -> list[dict]:
     """Extract cached domain credentials using windows.cachedump."""
     output = run_vol3(dump_path, "windows.cachedump")
     results = []
@@ -137,7 +136,7 @@ def run_pypykatz(dump_path: str, output_dir: str) -> dict:
     return {}
 
 
-def parse_pypykatz_creds(pypykatz_data: dict) -> List[dict]:
+def parse_pypykatz_creds(pypykatz_data: dict) -> list[dict]:
     """Parse pypykatz JSON output into structured credential list."""
     creds = []
     for session_key, session in pypykatz_data.get("logon_sessions", {}).items():
@@ -168,7 +167,7 @@ def parse_pypykatz_creds(pypykatz_data: dict) -> List[dict]:
     return creds
 
 
-def search_cloud_keys(dump_path: str) -> List[dict]:
+def search_cloud_keys(dump_path: str) -> list[dict]:
     """Search memory strings for cloud credentials and auth tokens."""
     output = run_vol3(dump_path, "windows.strings", ["--pid", "0"])
     findings = []

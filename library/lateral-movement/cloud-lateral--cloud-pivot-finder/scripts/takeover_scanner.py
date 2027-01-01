@@ -6,16 +6,16 @@ Author: orizon.one
 """
 
 import argparse
+import concurrent.futures
 import json
 import re
 import socket
 import ssl
 import subprocess
-import urllib.request
 import urllib.error
-import concurrent.futures
-from pathlib import Path
+import urllib.request
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -370,13 +370,13 @@ def main():
     success(f"Results saved to: {output_path}")
 
     print(f"\n{'='*60}")
-    print(f"  SUBDOMAIN TAKEOVER SCAN SUMMARY")
+    print("  SUBDOMAIN TAKEOVER SCAN SUMMARY")
     print(f"{'='*60}")
     print(f"  Subdomains scanned : {len(subdomains)}")
     print(f"  With CNAME         : {sum(1 for r in results if r['cname'])}")
     print(f"  VULNERABLE         : {len(vulnerable)}")
     if vulnerable:
-        print(f"\n  VULNERABLE SUBDOMAINS:")
+        print("\n  VULNERABLE SUBDOMAINS:")
         for v in vulnerable:
             print(f"    {v['subdomain']}")
             print(f"      CNAME   : {v['cname']}")

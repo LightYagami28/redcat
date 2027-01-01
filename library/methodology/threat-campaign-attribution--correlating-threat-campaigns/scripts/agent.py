@@ -2,9 +2,9 @@
 """Threat campaign correlation agent using MISP and STIX."""
 
 import json
+import ssl
 import sys
 import urllib.request
-import ssl
 from collections import Counter
 from datetime import datetime
 

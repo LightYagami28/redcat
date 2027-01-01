@@ -13,7 +13,6 @@ WARNING: This code can brick devices. Use at your own risk.
 
 import hashlib
 import struct
-from typing import Optional, Tuple
 
 # This would be your mtkclient connection object
 # from mtkclient.mtk_client import MtkClient

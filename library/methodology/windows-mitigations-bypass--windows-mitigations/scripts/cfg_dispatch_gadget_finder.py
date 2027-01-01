@@ -152,7 +152,7 @@ def main():
                 except ValueError:
                     pass
 
-    print(f"\n[*] CFG-valid call targets (first 4000 shown):")
+    print("\n[*] CFG-valid call targets (first 4000 shown):")
     candidates = []
     for i in range(min(gcf_count, 4000)):
         ent = tbl_off + i * stride

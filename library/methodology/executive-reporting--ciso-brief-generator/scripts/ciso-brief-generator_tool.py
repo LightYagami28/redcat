@@ -4,7 +4,6 @@
 import argparse
 import json
 
-
 BRIEF_TYPES = [
     "board_quarterly",
     "monthly_ciso_report",

@@ -1226,7 +1226,8 @@ def camoufox_install_helper(host: str = "claude-code") -> dict[str, Any]:
           "when_to_use":            "...short rubric...",
         }
     """
-    import importlib.util, shutil, sys
+    import importlib.util
+    import shutil
 
     py_installed = importlib.util.find_spec("camoufox_reverse_mcp") is not None
     # camoufox CLI presence ≈ binary cache populated
@@ -1513,7 +1514,7 @@ def mcp_stack_recommendation(target_url: str, antibot_signals: list[str] | None 
           "install_command":   "...",
         }
     """
-    signals = set((antibot_signals or []))
+    signals = set(antibot_signals or [])
     strong = {"412_redirect", "sensor_data", "cf_turnstile", "datadome_js",
               "fssbb_token", "akamai_abck", "rs_acmescripts"}
     needs_debugger = {"jsvmp_loaded", "obfuscator", "control_flow_flat"}

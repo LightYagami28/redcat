@@ -14,9 +14,8 @@ import argparse
 import json
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
 
@@ -24,7 +23,7 @@ SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
 def collect_findings(run_dir: Path) -> dict:
     aggregated = {
         "schema": "aig-agent-redteam.aggregated.v1",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "run_dir": str(run_dir),
         "modules": {},
         "all_findings": [],

@@ -26,7 +26,7 @@ Author: offensive-claude / crypto-analysis skill. Authorized engagements only.
 """
 import argparse
 import sys
-from math import isqrt, gcd
+from math import gcd, isqrt
 
 
 # ---------- key loading ----------

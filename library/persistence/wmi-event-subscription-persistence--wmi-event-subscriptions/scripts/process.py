@@ -4,12 +4,11 @@ CI/CD Execution Harness for wmi-event-subscriptions
 Validates WMI persistence technique documentation, detection coverage,
 and attack methodology completeness.
 """
-import sys
 import json
 import re
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
-from typing import Dict, List
 
 SKILL_NAME = "wmi-event-subscriptions"
 SKILL_CATEGORY = "red-teaming/persistence"
@@ -17,7 +16,7 @@ MITRE_TECHNIQUES = ["T1546.003", "T1047"]
 MITRE_TACTICS = ["TA0003", "TA0002"]
 
 
-def validate_skill_structure() -> Dict:
+def validate_skill_structure() -> dict:
     """Validate SKILL.md has all required sections with substantive content."""
     result = {"test": "skill_structure", "passed": False, "details": ""}
     
@@ -41,7 +40,7 @@ def validate_skill_structure() -> Dict:
         ("## Output Format", 50),
     ]
     
-    issues: List[str] = []
+    issues: list[str] = []
     for section_header, min_chars in required_sections:
         if section_header not in content:
             issues.append(f"Missing: {section_header}")
@@ -67,7 +66,7 @@ def validate_skill_structure() -> Dict:
     return result
 
 
-def validate_mitre_mapping() -> Dict:
+def validate_mitre_mapping() -> dict:
     """Validate MITRE ATT&CK technique and tactic mappings."""
     result = {"test": "mitre_mapping", "passed": False, "details": ""}
     
@@ -86,7 +85,7 @@ def validate_mitre_mapping() -> Dict:
     return result
 
 
-def validate_detection_coverage() -> Dict:
+def validate_detection_coverage() -> dict:
     """Ensure blue team detection references are comprehensive."""
     result = {"test": "detection_coverage", "passed": False, "details": ""}
     
@@ -112,7 +111,7 @@ def validate_detection_coverage() -> Dict:
     return result
 
 
-def validate_code_blocks() -> Dict:
+def validate_code_blocks() -> dict:
     """Validate that code blocks contain real, executable content."""
     result = {"test": "code_quality", "passed": False, "details": ""}
     
@@ -141,7 +140,7 @@ def validate_code_blocks() -> Dict:
     return result
 
 
-def validate_mermaid_diagram() -> Dict:
+def validate_mermaid_diagram() -> dict:
     """Ensure mermaid decision diagram has labeled nodes."""
     result = {"test": "mermaid_diagram", "passed": False, "details": ""}
     
@@ -171,7 +170,7 @@ def validate_mermaid_diagram() -> Dict:
     return result
 
 
-def validate_references() -> Dict:
+def validate_references() -> dict:
     """Validate that references contain real URLs."""
     result = {"test": "references", "passed": False, "details": ""}
     
@@ -194,7 +193,7 @@ def main() -> None:
     print(f"[*] Running validation harness for: {SKILL_NAME}")
     print(f"[*] Category: {SKILL_CATEGORY}")
     print(f"[*] MITRE: {', '.join(MITRE_TECHNIQUES)}")
-    print(f"[*] Timestamp: {datetime.now(timezone.utc).isoformat()}")
+    print(f"[*] Timestamp: {datetime.now(UTC).isoformat()}")
     print("=" * 60)
     
     tests = [
@@ -227,7 +226,7 @@ def main() -> None:
             "skill": SKILL_NAME,
             "category": SKILL_CATEGORY,
             "mitre_techniques": MITRE_TECHNIQUES,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "passed": passed,
             "total": total,
             "results": results,

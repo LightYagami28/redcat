@@ -2,13 +2,13 @@
 
 import pytest
 from memory.schemas import (
+    CURRENT_SCHEMA_VERSION,
+    SchemaError,
+    make_journal_entry,
+    make_pattern_entry,
     validate_journal_entry,
     validate_pattern_entry,
     validate_target_profile,
-    make_journal_entry,
-    make_pattern_entry,
-    SchemaError,
-    CURRENT_SCHEMA_VERSION,
 )
 
 

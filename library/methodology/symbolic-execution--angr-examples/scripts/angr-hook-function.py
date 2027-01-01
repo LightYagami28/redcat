@@ -4,9 +4,11 @@ angr template for hooking a function with SimProcedure.
 Usage: python angr-hook-function.py <path-to-binary> <function-symbol> <expected-string>
 """
 
+import sys
+
 import angr
 import claripy
-import sys
+
 
 def main(argv):
     if len(argv) < 4:

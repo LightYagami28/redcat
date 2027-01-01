@@ -9,7 +9,6 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-
 COMPROMISE_INDICATORS = {
     4662: {"name": "DCSync Detection", "description": "Directory service object accessed with replication rights"},
     4769: {"name": "Kerberoasting", "description": "Kerberos service ticket requested with RC4 encryption"},

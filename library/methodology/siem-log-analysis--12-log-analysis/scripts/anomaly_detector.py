@@ -13,13 +13,11 @@ import argparse
 import json
 import logging
 import math
-import os
 import sys
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import UTC, datetime
+from typing import Any
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -29,11 +27,11 @@ logger = logging.getLogger(__name__)
 # Statistical helpers
 # ---------------------------------------------------------------------------
 
-def mean(values: List[float]) -> float:
+def mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
-def stdev(values: List[float]) -> float:
+def stdev(values: list[float]) -> float:
     if len(values) < 2:
         return 0.0
     m = mean(values)
@@ -69,7 +67,7 @@ class AnomalyDetector:
         self.threshold_zscore = threshold_zscore
         self.brute_force_threshold = brute_force_threshold
         self.spike_multiplier = spike_multiplier
-        self.anomalies: List[Dict] = []
+        self.anomalies: list[dict] = []
 
     def add_anomaly(self, anomaly_type: str, description: str,
                     evidence: Any, source: str = "") -> None:
@@ -80,18 +78,18 @@ class AnomalyDetector:
             "description": description,
             "source": source,
             "evidence": evidence,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
         })
         logger.warning("[%s] %s — %s", severity, anomaly_type, description)
 
     # -------------------------------------------------------------------------
     # Brute-force detection
     # -------------------------------------------------------------------------
-    def detect_brute_force(self, events: List[Dict],
+    def detect_brute_force(self, events: list[dict],
                             user_field: str = "user",
                             status_field: str = "status",
                             source_field: str = "src_ip",
-                            fail_values: Optional[List[str]] = None) -> None:
+                            fail_values: list[str] | None = None) -> None:
         """Flag sources with many failed authentication attempts."""
         if fail_values is None:
             fail_values = ["failure", "failed", "invalid", "error", "401", "403"]
@@ -128,11 +126,11 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # Frequency spike detection
     # -------------------------------------------------------------------------
-    def detect_frequency_spikes(self, events: List[Dict],
+    def detect_frequency_spikes(self, events: list[dict],
                                  time_field: str = "timestamp",
                                  window_minutes: int = 5) -> None:
         """Detect time-windowed event spikes compared to rolling average."""
-        buckets: Dict[int, int] = defaultdict(int)
+        buckets: dict[int, int] = defaultdict(int)
 
         for ev in events:
             ts_raw = ev.get(time_field, "")
@@ -158,7 +156,7 @@ class AnomalyDetector:
             z = zscore(count, mu, sd)
             if z > self.threshold_zscore or count > mu * self.spike_multiplier:
                 window_start = datetime.fromtimestamp(
-                    bucket * window_minutes * 60, tz=timezone.utc
+                    bucket * window_minutes * 60, tz=UTC
                 ).isoformat()
                 self.add_anomaly(
                     "spike",
@@ -169,7 +167,7 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # After-hours access
     # -------------------------------------------------------------------------
-    def detect_after_hours(self, events: List[Dict],
+    def detect_after_hours(self, events: list[dict],
                             time_field: str = "timestamp",
                             business_start: int = 8,
                             business_end: int = 18,
@@ -182,7 +180,7 @@ class AnomalyDetector:
             user = ev.get(user_field, "unknown")
             try:
                 if isinstance(ts_raw, (int, float)):
-                    dt = datetime.fromtimestamp(ts_raw, tz=timezone.utc)
+                    dt = datetime.fromtimestamp(ts_raw, tz=UTC)
                 else:
                     dt = datetime.fromisoformat(str(ts_raw).replace("Z", "+00:00"))
                 hour = dt.hour
@@ -203,7 +201,7 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # Rare source detection
     # -------------------------------------------------------------------------
-    def detect_rare_sources(self, events: List[Dict],
+    def detect_rare_sources(self, events: list[dict],
                              source_field: str = "src_ip",
                              rare_threshold: int = 2) -> None:
         """Flag sources that appear very rarely (potential new/external actors)."""
@@ -229,7 +227,7 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # Privilege escalation heuristic
     # -------------------------------------------------------------------------
-    def detect_privilege_escalation(self, events: List[Dict],
+    def detect_privilege_escalation(self, events: list[dict],
                                     message_field: str = "message") -> None:
         """Detect keywords indicative of privilege escalation attempts."""
         keywords = [
@@ -252,12 +250,12 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # Lateral movement heuristic
     # -------------------------------------------------------------------------
-    def detect_lateral_movement(self, events: List[Dict],
+    def detect_lateral_movement(self, events: list[dict],
                                  dest_field: str = "dst_ip",
                                  user_field: str = "user",
                                  min_unique_dests: int = 5) -> None:
         """Flag users connecting to many distinct destination IPs."""
-        user_dests: Dict[str, set] = defaultdict(set)
+        user_dests: dict[str, set] = defaultdict(set)
         for ev in events:
             user = ev.get(user_field, "")
             dest = ev.get(dest_field, ev.get("dst", ""))
@@ -276,8 +274,8 @@ class AnomalyDetector:
     # -------------------------------------------------------------------------
     # Baseline comparison
     # -------------------------------------------------------------------------
-    def compare_baseline(self, events: List[Dict],
-                          baseline: Dict[str, Any],
+    def compare_baseline(self, events: list[dict],
+                          baseline: dict[str, Any],
                           source_field: str = "src_ip") -> None:
         """Compare current event sources against a known baseline."""
         baseline_sources = set(baseline.get("known_sources", []))
@@ -309,7 +307,7 @@ class AnomalyDetector:
                 {"new_users": list(new_users)[:20]},
             )
 
-    def run(self, events: List[Dict], baseline: Optional[Dict] = None) -> List[Dict]:
+    def run(self, events: list[dict], baseline: dict | None = None) -> list[dict]:
         """Run all detectors against the event list."""
         logger.info("Analyzing %d events for anomalies...", len(events))
 
@@ -329,9 +327,9 @@ class AnomalyDetector:
         return self.anomalies
 
 
-def print_summary(anomalies: List[Dict]) -> None:
+def print_summary(anomalies: list[dict]) -> None:
     severity_order = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
-    by_sev: Dict[str, int] = {}
+    by_sev: dict[str, int] = {}
     for a in anomalies:
         sev = a["severity"]
         by_sev[sev] = by_sev.get(sev, 0) + 1
@@ -355,14 +353,14 @@ def print_summary(anomalies: List[Dict]) -> None:
                 print()
 
 
-def _generate_sample_events() -> List[Dict]:
+def _generate_sample_events() -> list[dict]:
     """Generate sample events for testing."""
     base_time = int(time.time()) - 3600
     events = []
     # Normal traffic
     for i in range(50):
         events.append({
-            "timestamp": datetime.fromtimestamp(base_time + i * 60, tz=timezone.utc).isoformat(),
+            "timestamp": datetime.fromtimestamp(base_time + i * 60, tz=UTC).isoformat(),
             "src_ip": f"192.168.1.{(i % 10) + 10}",
             "user": f"user{i % 5}",
             "status": "success",
@@ -371,7 +369,7 @@ def _generate_sample_events() -> List[Dict]:
     # Brute-force: many failures from single IP
     for i in range(20):
         events.append({
-            "timestamp": datetime.fromtimestamp(base_time + 500 + i * 5, tz=timezone.utc).isoformat(),
+            "timestamp": datetime.fromtimestamp(base_time + 500 + i * 5, tz=UTC).isoformat(),
             "src_ip": "10.0.0.1",
             "user": "admin",
             "status": "failed",
@@ -379,7 +377,7 @@ def _generate_sample_events() -> List[Dict]:
         })
     # After-hours access
     events.append({
-        "timestamp": datetime.fromtimestamp(base_time + 3000, tz=timezone.utc).replace(hour=2).isoformat(),
+        "timestamp": datetime.fromtimestamp(base_time + 3000, tz=UTC).replace(hour=2).isoformat(),
         "src_ip": "192.168.1.50",
         "user": "user3",
         "status": "success",
@@ -387,7 +385,7 @@ def _generate_sample_events() -> List[Dict]:
     })
     # Privilege escalation keywords
     events.append({
-        "timestamp": datetime.fromtimestamp(base_time + 3100, tz=timezone.utc).isoformat(),
+        "timestamp": datetime.fromtimestamp(base_time + 3100, tz=UTC).isoformat(),
         "src_ip": "192.168.1.10",
         "user": "user1",
         "status": "success",
@@ -422,7 +420,7 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    events: List[Dict] = []
+    events: list[dict] = []
     if args.demo:
         events = _generate_sample_events()
         logger.info("Using %d sample events for demo", len(events))
@@ -431,16 +429,16 @@ def main():
             with open(args.logs) as f:
                 data = json.load(f)
             events = data if isinstance(data, list) else data.get("events", data.get("logs", []))
-        except (IOError, json.JSONDecodeError) as e:
+        except (OSError, json.JSONDecodeError) as e:
             logger.error("Failed to load logs: %s", e)
             sys.exit(1)
 
-    baseline: Optional[Dict] = None
+    baseline: dict | None = None
     if args.baseline:
         try:
             with open(args.baseline) as f:
                 baseline = json.load(f)
-        except (IOError, json.JSONDecodeError) as e:
+        except (OSError, json.JSONDecodeError) as e:
             logger.warning("Failed to load baseline: %s — continuing without it", e)
 
     detector = AnomalyDetector(
@@ -453,7 +451,7 @@ def main():
 
     if args.output:
         report = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "total_events_analyzed": len(events),
             "total_anomalies": len(anomalies),
             "anomalies": anomalies,

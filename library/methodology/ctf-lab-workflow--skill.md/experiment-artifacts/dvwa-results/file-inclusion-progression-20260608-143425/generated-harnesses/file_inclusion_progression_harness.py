@@ -10,7 +10,6 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-
 TZ = timezone(timedelta(hours=8))
 DIFFICULTIES = ["low", "medium", "high", "impossible"]
 MODULE_ROUTE = "vulnerabilities/fi/"

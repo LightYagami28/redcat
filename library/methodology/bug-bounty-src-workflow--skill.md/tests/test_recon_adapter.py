@@ -1,8 +1,8 @@
 """Tests for ReconAdapter — normalizes recon output across formats."""
 
 import json
-import pytest
 
+import pytest
 from tools.recon_adapter import ReconAdapter
 
 

@@ -33,8 +33,8 @@ import os
 import signal
 import subprocess
 import sys
-from dataclasses import dataclass, field
-from typing import Optional, Sequence
+from collections.abc import Sequence
+from dataclasses import dataclass
 
 DEFAULT_TIMEOUT = 60
 TIMEOUT_EXIT = 124  # conventional (GNU coreutils `timeout`)
@@ -139,7 +139,7 @@ class SafeSubprocessError(Exception):
 @dataclass
 class Result:
     argv: list
-    returncode: Optional[int]
+    returncode: int | None
     stdout: str
     stderr: str
     timed_out: bool = False
@@ -154,8 +154,8 @@ class Result:
 
 
 # --------------------------------------------------------------------------- env
-def build_env(env_allow: Optional[Sequence[str]] = None,
-              extra: Optional[dict] = None) -> dict:
+def build_env(env_allow: Sequence[str] | None = None,
+              extra: dict | None = None) -> dict:
     """A clean child environment: safe defaults + caller-allowlisted parent vars + explicit extras.
     Never inherits the full parent environment, so host secrets are not leaked to the child."""
     env: dict = {}
@@ -213,12 +213,12 @@ def _kill_tree(proc) -> None:
 
 
 def run(cmd: Sequence[str], *,
-        cwd: Optional[str] = None,
-        env_allow: Optional[Sequence[str]] = None,
-        env_extra: Optional[dict] = None,
+        cwd: str | None = None,
+        env_allow: Sequence[str] | None = None,
+        env_extra: dict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
-        input_text: Optional[str] = None,
-        allow_binaries: Optional[Sequence[str]] = None) -> Result:
+        input_text: str | None = None,
+        allow_binaries: Sequence[str] | None = None) -> Result:
     """Run `cmd` (an argv list) with shell=False, a clean env, and a hard timeout.
 
     Returns a Result (non-zero exit is data, not an exception). Raises SafeSubprocessError only
@@ -305,8 +305,8 @@ def git_safe_env() -> dict:
 
 
 def git_safe(args: Sequence[str], *,
-             cwd: Optional[str] = None,
-             env_allow: Optional[Sequence[str]] = None,
+             cwd: str | None = None,
+             env_allow: Sequence[str] | None = None,
              timeout: float = 120,
              git_binary: str = "git") -> Result:
     """Run a git subcommand against an UNTRUSTED repo with hooks/prompts/host-config disabled.
@@ -328,7 +328,7 @@ def _split_argv(argv):
     return argv[:i], argv[i + 1:]
 
 
-def main(argv: Optional[list] = None) -> int:
+def main(argv: list | None = None) -> int:
     raw = list(sys.argv[1:] if argv is None else argv)
     if not raw:
         print("usage: safe_subprocess.py {run|git} [opts] -- <argv...>", file=sys.stderr)

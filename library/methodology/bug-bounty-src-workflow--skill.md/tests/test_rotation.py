@@ -6,11 +6,9 @@ import os
 from pathlib import Path
 
 import pytest
-
 from memory.audit_log import AuditLog
 from memory.pattern_db import PatternDB
 from memory.rotation import (
-    DEFAULT_KEEP,
     list_backups,
     needs_rotation,
     purge_backups,
@@ -18,7 +16,6 @@ from memory.rotation import (
     rotate_if_needed,
     total_bytes,
 )
-from memory.schemas import CURRENT_SCHEMA_VERSION, make_audit_entry
 
 
 def _write_bytes(path: Path, n: int) -> None:

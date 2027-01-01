@@ -13,15 +13,12 @@ Usage:
 """
 
 import argparse
-import json
-import sys
 import csv
+import json
 import os
-from datetime import datetime, timezone
-from pathlib import Path
-from dataclasses import dataclass, field
-from typing import Optional
+import sys
 from collections import defaultdict
+from datetime import UTC, datetime
 
 try:
     import requests
@@ -303,7 +300,7 @@ tr:hover {{ background: #f8f9fa; }}
 <p><strong>Campaign:</strong> {name}<br>
 <strong>Date:</strong> {created}<br>
 <strong>Status:</strong> {status}<br>
-<strong>Generated:</strong> {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}</p>
+<strong>Generated:</strong> {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}</p>
 
 <h2>Campaign Metrics</h2>
 <div class="metric-grid">

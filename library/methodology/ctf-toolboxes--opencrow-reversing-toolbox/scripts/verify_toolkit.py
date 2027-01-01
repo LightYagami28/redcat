@@ -11,7 +11,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 PYTHON_MODULES = [
     "angr",
     "claripy",

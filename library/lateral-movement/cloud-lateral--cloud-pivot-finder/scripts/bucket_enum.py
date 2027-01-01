@@ -6,13 +6,13 @@ Author: orizon.one
 """
 
 import argparse
+import concurrent.futures
 import json
 import ssl
-import urllib.request
 import urllib.parse
-import concurrent.futures
-from pathlib import Path
+import urllib.request
 from datetime import datetime
+from pathlib import Path
 
 
 def log(msg):
@@ -257,7 +257,7 @@ def main():
     print(f"  PUBLIC (listing): {len(public_buckets)}")
     print(f"  Private         : {len(private_buckets)}")
     if public_buckets:
-        print(f"\n  PUBLIC BUCKETS (CRITICAL):")
+        print("\n  PUBLIC BUCKETS (CRITICAL):")
         for b in public_buckets:
             files = b.get("files_visible", "?")
             print(f"    {b['name']} ({b['provider']}) - {files} files visible")

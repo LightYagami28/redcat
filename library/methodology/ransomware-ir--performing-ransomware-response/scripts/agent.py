@@ -6,11 +6,11 @@ verification, IOC extraction, and recovery tracking during
 ransomware incident response.
 """
 
+import hashlib
 import json
 import sys
-import hashlib
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 class RansomwareResponseAgent:

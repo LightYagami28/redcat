@@ -9,8 +9,8 @@ import argparse
 import json
 import ssl
 import time
-import urllib.request
 import urllib.parse
+import urllib.request
 from datetime import datetime
 
 
@@ -232,10 +232,7 @@ def probe_fields_via_errors(url, method="POST", extra_headers=None, delay=0):
             if status in (200, 201, 422, 400):
                 # If 422/400 mentions the field differently than "unknown field", it's recognized
                 lower_body = resp_body.lower()
-                if status in (200, 201):
-                    discovered_fields[field] = infer_type(payload[field])
-                    break
-                elif field.lower() in lower_body and "unknown" not in lower_body:
+                if status in (200, 201) or field.lower() in lower_body and "unknown" not in lower_body:
                     discovered_fields[field] = infer_type(payload[field])
                     break
 

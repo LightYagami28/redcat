@@ -10,10 +10,9 @@ Usage:
 Note: Requires read access to TCC database (may need elevated permissions)
 """
 
+import os
 import sqlite3
 import sys
-import os
-from pathlib import Path
 from datetime import datetime
 
 # Default TCC database path
@@ -29,7 +28,7 @@ def analyze_tcc_database(db_path):
         print(f"\nExpected location: {DEFAULT_TCC_DB}")
         return
     
-    print(f"=== TCC Database Analysis ===")
+    print("=== TCC Database Analysis ===")
     print(f"Database: {db_path}")
     print(f"Size: {os.path.getsize(db_path):,} bytes")
     print(f"Modified: {datetime.fromtimestamp(os.path.getmtime(db_path))}")

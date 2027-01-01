@@ -21,8 +21,8 @@ except ImportError:
     print("[error] pymisp not installed: pip install pymisp", file=sys.stderr)
     sys.exit(1)
 
-import urllib.request
 import ssl
+import urllib.request
 
 IOC_TYPES = ["ip-dst", "ip-src", "domain", "hostname", "url", "md5", "sha256"]
 

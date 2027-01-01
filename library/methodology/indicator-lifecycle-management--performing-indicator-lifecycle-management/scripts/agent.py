@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 """Agent for performing indicator of compromise (IOC) lifecycle management."""
 
-import json
 import argparse
 import csv
+import json
 import re
 from datetime import datetime
 from pathlib import Path
 
-
 IOC_PATTERNS = {
     "ipv4": re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
     "domain": re.compile(r"\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}\b"),
-    "md5": re.compile(r"\b[a-f0-9]{32}\b", re.I),
-    "sha256": re.compile(r"\b[a-f0-9]{64}\b", re.I),
-    "sha1": re.compile(r"\b[a-f0-9]{40}\b", re.I),
+    "md5": re.compile(r"\b[a-f0-9]{32}\b", re.IGNORECASE),
+    "sha256": re.compile(r"\b[a-f0-9]{64}\b", re.IGNORECASE),
+    "sha1": re.compile(r"\b[a-f0-9]{40}\b", re.IGNORECASE),
     "url": re.compile(r"https?://[^\s<>\"']+"),
     "email": re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b"),
-    "cve": re.compile(r"CVE-\d{4}-\d{4,}", re.I),
+    "cve": re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE),
 }
 
 

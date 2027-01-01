@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Web Server Log Intrusion Analyzer - Detects SQLi, LFI, XSS, and scanner activity in access logs."""
 
-import re
+import argparse
 import json
 import logging
-import argparse
+import re
 from collections import defaultdict
 from datetime import datetime
 

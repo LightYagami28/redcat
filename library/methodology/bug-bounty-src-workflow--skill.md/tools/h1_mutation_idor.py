@@ -13,12 +13,12 @@ Usage:
 
 import argparse
 import json
+import re
 import ssl
-import urllib.request
+import time
 import urllib.error
 import urllib.parse
-import re
-import time
+import urllib.request
 
 BASE = "https://hackerone.com"
 
@@ -140,7 +140,7 @@ def main():
     # Try node GID access
     q = f'{{ node(id: "{gid}") {{ ... on Report {{ id title state }} }} }}'
     status, resp = gql(args.cookie_b, csrf_b, q)
-    if check(f"node(GID) read as B", status, resp):
+    if check("node(GID) read as B", status, resp):
         findings.append("node GID read")
     time.sleep(0.5)
 

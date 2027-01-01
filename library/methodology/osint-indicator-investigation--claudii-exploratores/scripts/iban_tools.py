@@ -9,7 +9,7 @@ instead it returns the bank/branch identifier substring where the layout is know
 from __future__ import annotations
 
 import re
-from typing import Any, Dict
+from typing import Any
 
 try:  # generated table
     from ._iban_countries import IBAN_COUNTRIES  # type: ignore
@@ -28,10 +28,10 @@ def _mod97(iban: str) -> int:
     return rem
 
 
-def verify_iban(value: str) -> Dict[str, Any]:
+def verify_iban(value: str) -> dict[str, Any]:
     raw = (value or "").strip()
     iban = re.sub(r"\s+", "", raw).upper()
-    result: Dict[str, Any] = {"input": raw, "normalised": iban, "valid": False}
+    result: dict[str, Any] = {"input": raw, "normalised": iban, "valid": False}
 
     if not re.match(r"^[A-Z]{2}\d{2}[A-Z0-9]+$", iban):
         result["error"] = "Format not IBAN-like (expected 2 letters, 2 digits, then alphanumerics)."

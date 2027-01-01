@@ -4,11 +4,11 @@ Extract macOS shadow password hashes in hashcat format (-m 7100)
 Usage: python3 extract_shadow_hashes.py [--user <username>]
 """
 
+import base64
+import os
 import subprocess
 import sys
-import os
-import base64
-import re
+
 
 def run_command(cmd):
     """Run a shell command and return output"""

@@ -11,7 +11,6 @@ configured for third-party applications.
 
 import subprocess
 import sys
-import json
 from pathlib import Path
 
 

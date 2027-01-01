@@ -2,10 +2,10 @@
 
 import json
 import time
-import pytest
 
-from memory.audit_log import AuditLog, RateLimiter, CircuitBreaker
-from memory.schemas import SchemaError, CURRENT_SCHEMA_VERSION, make_audit_entry
+import pytest
+from memory.audit_log import AuditLog, CircuitBreaker, RateLimiter
+from memory.schemas import CURRENT_SCHEMA_VERSION, SchemaError, make_audit_entry
 
 
 class TestAuditLogWrite:

@@ -27,7 +27,6 @@ See references/kernel-user-boundary.md.
 """
 import argparse
 import ctypes
-import os
 import random
 import sys
 from ctypes import wintypes

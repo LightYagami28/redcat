@@ -15,7 +15,6 @@ import argparse
 import json
 import os
 import re
-import sys
 
 TEXT_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".go", ".cs", ".rs",
             ".java", ".rb", ".php", ".md", ".json", ".yaml", ".yml", ".toml"}
@@ -24,9 +23,9 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv",
 
 # (rule_id, severity, regex, message)
 LINE_RULES = [
-    ("mcp-session-id", "error", re.compile(r"Mcp-Session-Id", re.I),
+    ("mcp-session-id", "error", re.compile(r"Mcp-Session-Id", re.IGNORECASE),
      "Mcp-Session-Id was removed from native 2026-07-28; use explicit server-minted handles"),
-    ("last-event-id", "error", re.compile(r"Last-Event-ID", re.I),
+    ("last-event-id", "error", re.compile(r"Last-Event-ID", re.IGNORECASE),
      "SSE resumability/Last-Event-ID was removed; retry a broken stream as a new request id"),
     ("tasks-list", "error", re.compile(r"tasks/list"),
      "no official tasks/list method exists; expose a custom admin list tool, labelled as custom"),
@@ -48,14 +47,14 @@ LINE_RULES = [
 
 SENSITIVE_XHDR = re.compile(
     r"x-mcp-header.{0,80}?(password|secret|token|api[_-]?key|authorization|bearer)",
-    re.I | re.S)
+    re.IGNORECASE | re.DOTALL)
 LIST_METHOD = re.compile(
     r"tools/list|prompts/list|resources/list|resources/read|resources/templates/list")
 SERVER_MARKER = re.compile(r"tools/call|tools/list|server/discover")
 
 
 class Finding:
-    __slots__ = ("path", "line", "severity", "rule", "message")
+    __slots__ = ("line", "message", "path", "rule", "severity")
 
     def __init__(self, path, line, severity, rule, message):
         self.path = path

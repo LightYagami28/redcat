@@ -7,7 +7,6 @@ from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
-
 TZ = timezone(timedelta(hours=8))
 PROOFS = [
     ("low", "../../robots.txt"),
